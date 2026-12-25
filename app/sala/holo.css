@@ -11,7 +11,7 @@ html[data-quieto] #holo .h-luz{transition:none}
 #holo canvas{position:absolute;inset:0;width:100%;height:100%}
 /* Lo que está detrás del texto se apaga por zonas, sin borde: no es una caja. */
 #holo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,12,.86) 0,rgba(6,8,12,.5) 60px,transparent 120px),linear-gradient(180deg,transparent calc(var(--h-texto-y) - 70px),rgba(6,8,12,.74) calc(var(--h-texto-y) + 4px),rgba(6,8,12,.94) calc(var(--h-texto-y) + 60px))}
-html[data-interfaz][data-holo-vista="pc"] #holo::after{background:linear-gradient(180deg,rgba(6,8,12,.8) 0,transparent 130px),linear-gradient(0deg,rgba(6,8,12,.86) 0,transparent 170px),linear-gradient(90deg,transparent calc(var(--h-texto-x) - var(--h-velo,170px)),rgba(7,9,13,.80) calc(var(--h-texto-x) + 10px),rgba(7,9,13,.88) 100%)}
+html[data-interfaz][data-holo-vista="pc"] #holo::after{background:linear-gradient(180deg,rgba(6,8,12,.8) 0,transparent 130px),linear-gradient(0deg,rgba(6,8,12,.86) 0,transparent 170px),linear-gradient(90deg,transparent calc(var(--h-texto-x) - var(--h-velo,80px)),rgba(7,9,13,.80) calc(var(--h-texto-x) + 10px),rgba(7,9,13,.88) 100%)}
 
 html[data-interfaz][data-holo],html[data-interfaz][data-holo] body{background:#07080a!important;overflow:hidden;height:100%}
 /* El salón se funde con la mesa del curso cuando su imagen ya está; con el movimiento reducido, cambia de golpe. */
@@ -170,7 +170,7 @@ html[data-interfaz][data-holo] #app .h-figura{position:fixed;z-index:1;top:var(-
 html[data-interfaz][data-holo] #app .h-figura.en-luz{cursor:grab}
 html[data-interfaz][data-holo] #app .h-figura>:is(.fig-gen,.kit-escena){position:absolute;inset:0;margin:0;padding:0;background:none;border:0;box-shadow:none;display:grid;place-items:end center;max-width:none}
 html[data-interfaz][data-holo] #app .h-figura svg{width:var(--fw,100%);height:var(--fh,100%);max-width:none;max-height:none;overflow:visible;color:#e8f1ff;filter:drop-shadow(0 0 5px rgba(150,195,255,.55))}
-html[data-interfaz][data-holo] #app .h-figura .kit-lienzo{width:var(--fw,100%);height:var(--fh,100%);background:none;border:0}
+html[data-interfaz][data-holo] #app .h-figura .kit-lienzo{width:var(--fw,100%);height:var(--fh,100%);max-width:none;margin:0;border-radius:0;background:none;border:0}
 /* Sin figura, en la luz va el enunciado: letras de frente, de pie sobre la lente. */
 html[data-interfaz][data-holo] #app .h-figura.dicho{padding:0 14px 34px;place-items:center}
 html[data-interfaz][data-holo] #app .h-figura.dicho .enun{margin:0;font-size:20px;line-height:1.45;font-weight:600;text-align:center;text-wrap:balance;text-shadow:0 0 18px rgba(150,195,255,.6),0 1px 5px #000}
@@ -390,7 +390,7 @@ html[data-interfaz][data-holo-fase="leer"] #holo::after{background:linear-gradie
   html[data-interfaz][data-holo-vista="pc"] #app .lec-panel{left:var(--h-texto-x);right:56px;top:88px;bottom:80px;padding:0;overflow:auto}
   html[data-interfaz][data-holo-vista="pc"][data-holo-fase="leer"] #app .lec-panel{top:auto}
   html[data-interfaz][data-holo-vista="pc"][data-holo-fase="leer"] #app .lec-leido .sub{display:block;font-size:17px;color:var(--ink)}
-  html[data-interfaz][data-holo-vista="pc"][data-holo-fase] #holo::after{background:linear-gradient(90deg,transparent calc(var(--h-x) - 420px),rgba(9,7,5,.80) calc(var(--h-x) - 290px),rgba(9,7,5,.80) calc(var(--h-x) + 290px),rgba(8,8,10,.86) calc(var(--h-x) + 420px)) 0 0/100% calc(var(--h-y) - 40px) no-repeat,linear-gradient(90deg,transparent calc(var(--h-texto-x) - var(--h-velo,170px)),rgba(7,9,13,.86) calc(var(--h-texto-x) + 10px)),linear-gradient(0deg,rgba(6,8,12,.86) 0,transparent 150px)}
+  html[data-interfaz][data-holo-vista="pc"][data-holo-fase] #holo::after{background:linear-gradient(90deg,transparent calc(var(--h-x) - 420px),rgba(9,7,5,.80) calc(var(--h-x) - 290px),rgba(9,7,5,.80) calc(var(--h-x) + 290px),rgba(8,8,10,.86) calc(var(--h-x) + 420px)) 0 0/100% calc(var(--h-y) - 40px) no-repeat,linear-gradient(90deg,transparent calc(var(--h-texto-x) - var(--h-velo,80px)),rgba(7,9,13,.86) calc(var(--h-texto-x) + 10px)),linear-gradient(0deg,rgba(6,8,12,.86) 0,transparent 150px)}
 }
 
 /* ---------- La mesa de un tema ---------- */

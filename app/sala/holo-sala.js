@@ -48,7 +48,7 @@
     S.setProperty('--h-tope', `${arriba}px`); S.setProperty('--h-fig-h', `${ALTO_FIG()}px`);
     S.setProperty('--h-fig-w', `${ANCHO_FIG()}px`);
     S.setProperty('--h-texto-y', `${pc ? 88 : e.larga ? 80 : ly + r * 0.36 + 26}px`); S.setProperty('--h-texto-x', `${pc ? Math.round(Math.max(lx + ANCHO_FIG() / 2 + 8, an * 0.585)) : 0}px`);
-    S.setProperty('--h-velo', an < 1200 ? '50px' : '170px'); raiz.dataset.holoVista = vista; tallar(); S.setProperty('--h-oy', `${Math.max(0, e.cam.oy)}px`); const ab = e.cam.oy + e.cam.img[1]; S.setProperty('--h-ab', `${ab >= al ? al + 200 : ab}px`); fondo(); pedir();
+    S.setProperty('--h-velo', an < 1200 ? '50px' : '80px'); raiz.dataset.holoVista = vista; tallar(); S.setProperty('--h-oy', `${Math.max(0, e.cam.oy)}px`); const ab = e.cam.oy + e.cam.img[1]; S.setProperty('--h-ab', `${ab >= al ? al + 200 : ab}px`); fondo(); pedir();
   }
   // El svg mide justo lo que mide su dibujo, sin márgenes: los arrastres de la app convierten px a unidades con su caja.
   const ALTO_FIG = () => Math.max(120, e.cam.lente[1] - 74 - LENTE_PX() * 0.2);
