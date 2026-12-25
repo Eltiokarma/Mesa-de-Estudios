@@ -1,7 +1,8 @@
 /*
  * El holograma dentro de la app (docs/holograma.md). app/teoria.js, app/practica.js y app/lectura.js siguen llevando el
  * contenido, el avance, la medición y el glosario; aquí se pone la mesa detrás, la figura en la luz del proyector y el
- * texto delante, sin tarjetas. Con el modo plano (html[data-aula="plana"]) o sin la sala no hace nada: queda la app de siempre.
+ * texto delante, sin tarjetas. Si el alumno elige la pantalla plana (html[data-pantalla="plana"]) o sin la sala no hace nada:
+ * queda la app de siempre. No usa WebGL: donde el salón 3D no entra (html[data-aula="plana"]), el holograma sí.
  *
  *   Holo.enTeoria(fig, P, datos, estado) → true si la figura la pinta el holograma (la plana queda debajo, para la lupa)
  *   Holo.mirar(ctx)     lo llama la cáscara al entrar a una estación;   Holo.apagar()  al salir
@@ -10,7 +11,7 @@
 (function (root) {
   'use strict';
   const H = root.Holo, d = root.document; if (!H || !d) return;
-  const raiz = d.documentElement, encendido = () => raiz.dataset.interfaz === 'sala' && raiz.dataset.aula !== 'plana';
+  const raiz = d.documentElement, encendido = () => raiz.dataset.interfaz === 'sala' && raiz.dataset.pantalla !== 'plana';
   const quieto = () => 'quieto' in raiz.dataset || root.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Cada curso tiene su mesa (herramientas/holograma/mesa.py); uno nuevo usa la de Álgebra hasta tener la suya.
   const CON_MESA = ['aritmetica', 'algebra', 'razonamiento-matematico', 'razonamiento-verbal', 'geometria', 'trigonometria', 'fisica', 'quimica'];
@@ -24,6 +25,10 @@
     const n = d.createElement('div'); n.id = 'holo'; n.setAttribute('aria-hidden', 'true');
     n.innerHTML = '<div class="h-mesa"><img class="h-base" alt="" decoding="async"><img class="h-luz" alt="" decoding="async"></div><canvas></canvas>';
     d.body.insertBefore(n, d.getElementById('app'));
+    // Se funde con lo que hubiera detrás (el salón, mientras la cámara llega a la mesa) y recién ahí lo apaga.
+    // El salón se queda detrás hasta que la cámara llega y la imagen de la mesa está; si no carga, igual se pasa.
+    const listo = () => { if (n.isConnected) raiz.dataset.holoListo = '1'; }, img = n.querySelector('.h-base'), ya = new Promise(r => { img.addEventListener('load', r, { once: true }); setTimeout(r, 2500); });
+    Promise.all([ya, new Promise(r => setTimeout(r, quieto() ? 0 : 420))]).then(listo);
     e = { n, base: n.querySelector('.h-base'), luz: n.querySelector('.h-luz'), lz: n.querySelector('canvas'), cam: null, de: null, a: null, t0: 0, giro: 0, enc: 0, raf: 0, toques: [], modo: '', escena: '' };
     e.ctx = e.lz.getContext('2d'); e.br = d.createElement('canvas'); e.ro = () => medir(); root.addEventListener('resize', e.ro);
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => pedir());
@@ -315,6 +320,6 @@
     H.mirar(ctx, curso); if (!e) return; const t = x.$app.querySelector('.h-texto'); d.body.classList.add('h-dentro'); solo(); tallar();
     t.addEventListener('scroll', () => subir(t.scrollTop), { passive: true });
   };
-  H.apagar = () => { if (mira) mira.disconnect(); mira = null; x = null; d.body.classList.remove('h-dentro', 'h-ideas-abiertas'); for (const k of ['holo', 'holoFase', 'holoPlana', 'holoVista']) delete raiz.dataset[k]; if (e) { root.cancelAnimationFrame(e.raf); root.removeEventListener('resize', e.ro); e.n.remove(); e = null; } };
+  H.apagar = () => { if (mira) mira.disconnect(); mira = null; x = null; d.body.classList.remove('h-dentro', 'h-ideas-abiertas'); for (const k of ['holo', 'holoFase', 'holoPlana', 'holoVista', 'holoListo']) delete raiz.dataset[k]; if (e) { root.cancelAnimationFrame(e.raf); root.removeEventListener('resize', e.ro); e.n.remove(); e = null; } };
   Object.assign(H, { poner, solo, nada, encendido });
 })(typeof window !== 'undefined' ? window : globalThis);

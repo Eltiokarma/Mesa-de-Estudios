@@ -116,6 +116,8 @@ function aplicarSala() {
   const mov = (est.prefs || {}).movimiento, quieta = on && (mov === 'no' || (mov !== 'si' && matchMedia('(prefers-reduced-motion: reduce)').matches));
   if (quieta) raiz.dataset.quieto = '1'; else delete raiz.dataset.quieto;
   if (on) raiz.dataset.aula = (est.prefs || {}).aula === 'plana' || sinAula || !hayGL() || typeof DecompressionStream !== 'function' ? 'plana' : 'viva'; else delete raiz.dataset.aula;
+  // El holograma no usa WebGL: solo se apaga si el alumno elige la pantalla plana, no porque el equipo sea lento.
+  if (on && (est.prefs || {}).aula === 'plana') raiz.dataset.pantalla = 'plana'; else delete raiz.dataset.pantalla;
   if (on) { raiz.dataset.interfaz = 'sala'; raiz.dataset.theme = 'dark';
     if (!document.getElementById('css-sala')) document.head.append(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/estaciones.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/holo.css' })); }
   else { delete raiz.dataset.interfaz; if (window.SalaApp) SalaApp.apagar(); }

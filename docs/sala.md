@@ -76,7 +76,7 @@ Lo que se aprende sale de un proyector sobre la mesa del curso: `app/sala/holo.j
 
 ## Hoja y teclas: las estaciones de siempre sobre la mesa
 
-Desde el 25 dic es el aspecto del modo plano (`html[data-aula="plana"]`) y de las pantallas que no son de un tema.
+Desde el 25 dic es el aspecto del modo plano (`html[data-pantalla="plana"]`) y de las pantallas que no son de un tema.
 
 `app/sala/estaciones.js` y `estaciones.css` acomodan en el espacio lo que pintan `app/practica.js`, `app/app.js`, `app/lectura.js` y `app/teoria.js`. Esos archivos no cambian: un oyente mira los hijos de `#app` y reparte la pantalla antes del primer cuadro.
 

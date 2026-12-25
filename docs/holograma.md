@@ -78,11 +78,14 @@ La base se aclara con gama 0,86 y las dos se guardan en webp a calidad 82. **La 
 
 - `Holo.mirar(ctx, curso)` al entrar a `unidad`, `practica`, `lectura` o `camino`; `Holo.apagar()` al salir. Los llama `app/sala/cascara.js`.
 - Al llegar a una estación, la cámara del salón debería terminar frente al disco: en celular, centrado y al 40 % del alto; en PC, al 37 % del ancho y 72 % del alto. Ahí funde a esta mesa. `docs/aula-plano.md` lo pone hoy cerca del borde de abajo.
+- Al entrar, el holograma se funde en 480 ms sobre lo que haya detrás, mientras la cámara del salón todavía llega. El texto se puede leer desde el primer cuadro.
 - La posición del disco queda en `--h-x`, `--h-y` y `--h-r`.
 
 ## Modo plano
 
-Con `html[data-aula="plana"]` el holograma no se monta y la app queda con las estaciones de `app/sala/estaciones.js`: mismas funciones, sin mesa ni haz. El interruptor es del salón (Perfil). Vale al entrar a la siguiente pantalla.
+El interruptor está en Perfil → Aula → «Pantalla plana». Pone `html[data-pantalla="plana"]`: el holograma no se monta y la app queda con las estaciones de `app/sala/estaciones.js`, con las mismas funciones y sin mesa ni haz. Vale desde la siguiente pantalla.
+
+`html[data-aula="plana"]` es otra cosa: el salón 3D se apaga solo cuando falta WebGL 2 o el equipo es lento. El holograma sigue, porque es un lienzo 2D que se pinta solo cuando algo cambia.
 
 ## Sin probar
 

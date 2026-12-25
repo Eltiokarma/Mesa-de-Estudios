@@ -14,9 +14,10 @@ html[data-quieto] #holo .h-luz{transition:none}
 html[data-interfaz][data-holo-vista="pc"] #holo::after{background:linear-gradient(180deg,rgba(6,8,12,.8) 0,transparent 130px),linear-gradient(0deg,rgba(6,8,12,.86) 0,transparent 170px),linear-gradient(90deg,transparent calc(var(--h-texto-x) - var(--h-velo,170px)),rgba(7,9,13,.80) calc(var(--h-texto-x) + 10px),rgba(7,9,13,.88) 100%)}
 
 html[data-interfaz][data-holo],html[data-interfaz][data-holo] body{background:#07080a!important;overflow:hidden;height:100%}
-/* El salón se funde con la mesa del curso cuando la cámara llega; con el movimiento reducido, cambia de golpe. */
-html[data-interfaz][data-holo] .sala-cielo{animation:h-cielo 700ms linear both;pointer-events:none}@keyframes h-cielo{0%,40%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-html[data-quieto][data-interfaz][data-holo] .sala-cielo{animation:none;display:none}
+/* El salón se funde con la mesa del curso cuando su imagen ya está; con el movimiento reducido, cambia de golpe. */
+html[data-interfaz][data-holo] .sala-cielo{pointer-events:none}html[data-interfaz][data-holo] .sala-cielo::after{background:rgba(6,8,12,.72)}
+html[data-interfaz][data-holo-listo] .sala-cielo{visibility:hidden;opacity:0;transition:opacity 480ms linear,visibility 0s 480ms}
+html[data-quieto][data-interfaz][data-holo-listo] .sala-cielo{transition:none}
 html[data-interfaz][data-holo] body[data-sala] .sala{z-index:3;background:none}
 html[data-interfaz][data-holo] body[data-sala] :is(.sala-cab,.consola){background:none!important;border:0!important;transform:none!important}
 html[data-interfaz][data-holo] body[data-sala] .sala-cab{min-height:60px;gap:6px;padding-inline:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
@@ -211,7 +212,7 @@ html[data-interfaz][data-holo] #app>:is(.volver,h1,p.sub){display:none}
 @media (prefers-reduced-motion:no-preference){html[data-interfaz][data-holo]:not([data-quieto]) #app .h-llega{animation:h-llega 320ms cubic-bezier(0,0,.2,1)}}
 @keyframes h-llega{from{opacity:0;translate:0 14px}}
 html[data-interfaz][data-holo] #app .h-lista{bottom:calc(54px + env(safe-area-inset-bottom));gap:0}
-html[data-interfaz][data-holo] #app .h-lista :is(.card,.te-ej,.te-fic,.ej,.glo-carta,.glo-top){background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0;margin:0;color:var(--ink)!important;
+html[data-interfaz][data-holo][data-holo] #app .h-lista.h-lista :is(.card,.te-ej,.te-fic,.ej,.glo-carta,.glo-top){background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0;margin:0;color:var(--ink)!important;
   --card:transparent;--ink:#f3f6fb;--muted:#c3ccd8;--line:rgba(200,220,255,.26);--bg:transparent;--c-o:#f0a04a;--c-i:#3dcdc3;--c-h:#f17384;--c-d:#a3d65e;--c-f:#ab8cf2;color-scheme:dark}
 html[data-interfaz][data-holo] #app :is(.te-fichas,.lista.ejercicios){display:block;margin:0;padding:0;list-style:none}
 html[data-interfaz][data-holo] #app .h-lista :is(.te-fic,.te-ej,.ej){display:block;padding:14px 0 26px!important;opacity:.62;transition:opacity 200ms linear}
