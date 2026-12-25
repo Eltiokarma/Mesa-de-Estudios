@@ -20,6 +20,7 @@ let x = null, mira = null, antes = '';
 const MANO = '.alts,.kit-acciones,.retro-fila,#retro,#sol,#extra,.solo-teclado,.ex-blanco';
 
 function hoja(a) {
+  if (d.documentElement.dataset.holo) return;   // con el holograma, el problema lo reparte app/sala/holo-sala.js
   if (a.dataset.sala || a.matches('.cm') || a.closest('.lec-panel')) return;
   a.dataset.sala = '1';
   const h = d.createElement('div'), m = d.createElement('div'); h.className = 'hoja-s'; m.className = 'mano-s';
@@ -51,7 +52,7 @@ function mazos(app) {
   app.querySelectorAll('.lista.ejercicios .ej').forEach((e, k) => {
     const a = e.querySelector('a.t'), id = a && (/^#\/practica\/([^/]+)/.exec(a.getAttribute('href')) || [])[1], p = id && pr[decodeURIComponent(id)];
     if (k === 0) e.classList.add('primero');
-    if (p && p.hechos) e.querySelector('.ej-tx').insertAdjacentHTML('beforeend', `<span class="ej-va">${p.hechos} ${p.hechos === 1 ? 'resuelto' : 'resueltos'} · ${p.aciertos} bien</span>`);
+    if (p && p.hechos && !e.querySelector('.ej-va')) e.querySelector('.ej-tx').insertAdjacentHTML('beforeend', `<span class="ej-va">${p.hechos} ${p.hechos === 1 ? 'resuelto' : 'resueltos'} · ${p.aciertos} bien</span>`);
   });
 }
 

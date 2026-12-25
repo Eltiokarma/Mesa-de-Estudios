@@ -1,0 +1,360 @@
+/* El holograma (docs/holograma.md). Todo cuelga de html[data-interfaz][data-holo]: con el modo plano, o sin la sala, no cambia nada.
+   Tres planos: la mesa (render), la luz (lienzo) y el texto. Lo que se lee va de frente, quieto, sin caja y sobre la
+   parte oscura de la mesa o del salón. El color del curso (--luz) queda en los mandos; en la figura mandan las variables. */
+#holo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#07080a;pointer-events:none}
+#holo img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
+#holo .h-mesa{position:absolute;inset:0;-webkit-mask:linear-gradient(180deg,transparent var(--h-oy,0px),#000 calc(var(--h-oy,0px)*2),#000 calc(var(--h-ab,200vh) - 150px),transparent var(--h-ab,200vh));mask:linear-gradient(180deg,transparent var(--h-oy,0px),#000 calc(var(--h-oy,0px)*2),#000 calc(var(--h-ab,200vh) - 150px),transparent var(--h-ab,200vh))}
+#holo .h-luz{mix-blend-mode:screen;opacity:0;transition:opacity 320ms linear}
+html[data-quieto] #holo .h-luz{transition:none}
+/* Una figura de líneas finas pide un fondo más callado que una escena. */
+#holo .h-base{transition:opacity 320ms linear}html[data-holo-plana] #holo .h-base{opacity:.5}
+#holo canvas{position:absolute;inset:0;width:100%;height:100%}
+/* Lo que está detrás del texto se apaga por zonas, sin borde: no es una caja. */
+#holo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,12,.86) 0,rgba(6,8,12,.5) 60px,transparent 120px),linear-gradient(180deg,transparent calc(var(--h-texto-y) - 70px),rgba(6,8,12,.74) calc(var(--h-texto-y) + 4px),rgba(6,8,12,.94) calc(var(--h-texto-y) + 60px))}
+html[data-interfaz][data-holo-vista="pc"] #holo::after{background:linear-gradient(180deg,rgba(6,8,12,.8) 0,transparent 130px),linear-gradient(0deg,rgba(6,8,12,.86) 0,transparent 170px),linear-gradient(90deg,transparent calc(var(--h-texto-x) - 170px),rgba(7,9,13,.80) calc(var(--h-texto-x) + 10px),rgba(7,9,13,.88) 100%)}
+
+html[data-interfaz][data-holo],html[data-interfaz][data-holo] body{background:#07080a!important;overflow:hidden;height:100%}
+html[data-interfaz][data-holo] .sala-cielo{display:none}
+html[data-interfaz][data-holo] body[data-sala] .sala{z-index:3;background:none}
+html[data-interfaz][data-holo] body[data-sala] :is(.sala-cab,.consola){background:none!important;border:0!important;transform:none!important}
+html[data-interfaz][data-holo] body[data-sala] .sala-cab{min-height:60px;gap:6px;padding-inline:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+html[data-interfaz][data-holo] body[data-sala][data-sala] .sala-cab h1{display:block;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;-webkit-line-clamp:1;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+html[data-interfaz][data-holo] body[data-sala] .sala-cab .ruta{font-size:13px;color:#d9dfe8;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+html[data-interfaz][data-holo] .sala-cab .s-red{background:none;border-color:transparent}
+.h-ideas{flex:none;min-height:44px;padding:0 6px 0 12px;border:0;background:none;font-size:15px!important;font-weight:700!important;color:var(--luz)!important;white-space:nowrap}
+.h-ideas span,.h-ideas small{font-size:14px;font-weight:400;color:#d9dfe8}
+.h-ideas::after{content:"";display:inline-block;width:7px;height:7px;margin:0 4px 3px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* La barra de estaciones, más baja y sin panel. */
+html[data-interfaz][data-holo] .consola{padding:0 8px calc(4px + env(safe-area-inset-bottom));gap:0}
+html[data-interfaz][data-holo] .consola .barra-s{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
+html[data-interfaz][data-holo] .consola .barra-s a{min-height:50px;gap:2px;font-size:12px;color:#c9d1dc;text-shadow:0 1px 4px #000}
+html[data-interfaz][data-holo] .consola .barra-s a svg{width:20px;height:20px}
+html[data-interfaz][data-holo] .consola .barra-s [aria-current]{background:none;color:var(--luz)}
+
+/* ---------- La página sobre la luz ---------- */
+html[data-interfaz][data-holo] body[data-sala="dentro"] #app{position:fixed;inset:0;z-index:4;padding:0!important;margin:0;max-width:none;pointer-events:none;--card:transparent;--bg:transparent;--ink:#f3f6fb;--muted:#c3ccd8;--line:rgba(200,220,255,.26);--borde:rgba(200,220,255,.4)}
+html[data-interfaz][data-holo] #app>*{pointer-events:auto}
+html[data-interfaz][data-holo] body[data-sala="dentro"] .sala{pointer-events:none}
+html[data-interfaz][data-holo] #app .te-ideas{position:fixed;z-index:9;inset:64px 0 0 0;margin:0;padding:16px 16px 90px!important;display:none;flex-direction:column;overflow:auto;background:rgba(6,8,12,.94);gap:0}
+html[data-interfaz][data-holo] body.h-ideas-abiertas #app .te-ideas{display:flex}
+html[data-interfaz][data-holo] #app .te-ideas .te-chip{max-width:none;width:min(100%,560px);margin:0 auto;border:0;border-radius:0;background:none;box-shadow:none;min-height:56px;padding:6px 4px;font-size:17px;flex:none}
+html[data-interfaz][data-holo] #app .te-ideas .te-chip>*{display:block;overflow:visible;clip:auto;position:static}
+html[data-interfaz][data-holo] #app .te-ideas .te-num{display:grid;background:none;border-color:rgba(200,220,255,.5);margin-right:8px}
+html[data-interfaz][data-holo] #app .te-ideas .on{color:var(--luz)}html[data-interfaz][data-holo] #app .te-ideas .on .te-num{border-color:var(--luz);color:var(--luz)}
+html[data-interfaz][data-holo] #app .te-historia{display:none}
+
+html[data-interfaz][data-holo] #app .te-idea{display:block;position:static;background:none!important;border:0!important;box-shadow:none!important;padding:0;margin:0}
+html[data-interfaz][data-holo] #app .te-idea::before{display:none}
+html[data-interfaz][data-holo] #app .te-idea>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Los momentos: una línea de luz con el nombre del actual. */
+html[data-interfaz][data-holo] #app .te-momentos{position:fixed;z-index:2;left:16px;right:16px;top:calc(62px + env(safe-area-inset-top));display:flex;gap:4px;height:22px;align-items:start;font-size:13px}
+html[data-interfaz][data-holo] #app .te-momentos li{flex:1 1 0;padding:0;border:0;height:3px;border-radius:2px;background:rgba(200,220,255,.28);font-size:0;overflow:visible;position:relative}
+html[data-interfaz][data-holo] #app .te-momentos li.pasado{background:color-mix(in srgb,var(--luz) 60%,transparent);cursor:pointer}
+html[data-interfaz][data-holo] #app .te-momentos li.pasado::after{content:"";position:absolute;inset:-12px 0}
+html[data-interfaz][data-holo] #app .te-momentos li.on{background:var(--luz);box-shadow:0 0 10px var(--luz);flex-grow:1.4}
+
+/* La figura: en la luz del proyector. */
+html[data-interfaz][data-holo] #app .te-figcaja,html[data-interfaz][data-holo] #app .te-idea.te-banco .te-figcaja{position:fixed;z-index:1;top:calc(var(--h-tope));left:calc(var(--h-x) - var(--h-fig-w)/2);width:var(--h-fig-w);height:var(--h-fig-h);margin:0;padding:0;background:none;box-shadow:none;display:block}
+html[data-interfaz][data-holo] #app .te-fig{position:absolute;inset:0;min-height:0;margin:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:end center;overflow:visible;touch-action:pan-y;background:none;border:0}
+html[data-interfaz][data-holo] #app .te-fig:empty{display:none}
+html[data-interfaz][data-holo] #app .en-luz .te-fig{cursor:grab}
+html[data-interfaz][data-holo] #app .en-luz .te-fig>svg{opacity:0;pointer-events:none}
+html[data-interfaz][data-holo] #app .te-fig>svg{width:100%;height:100%;max-width:none;max-height:100%;color:#e8f1ff;overflow:visible;filter:drop-shadow(0 0 5px rgba(150,195,255,.55))}
+html[data-interfaz][data-holo] #app .te-figbarra{position:absolute;right:-6px;top:auto;bottom:-46px;margin:0;height:44px}
+html[data-interfaz][data-holo] #app .te-zoom{border:0;background:none;color:#d9e4f5}
+html[data-interfaz][data-holo] #app .te-figcaja>.te-lectura{position:fixed;z-index:2;left:var(--h-texto-x);right:0;top:calc(var(--h-texto-y));min-height:0;padding:0 16px;font-size:18px;line-height:1.35;text-wrap:balance;text-align:center;text-shadow:0 1px 6px #000}
+
+/* Una hoja larga no se para sobre la lente: sale del proyector y corre con el texto, a su tamaño. */
+html[data-interfaz][data-holo][data-holo] #app .h-texto>.h-larga{position:static;width:100%;height:auto;order:-1}
+html[data-interfaz][data-holo][data-holo] #app .h-texto>.h-larga :is(.te-fig,.fig-gen,.kit-escena,.kit-lienzo){position:static;display:block;height:auto}
+html[data-interfaz][data-holo][data-holo] #app .h-texto>.h-larga .te-figbarra{display:none}
+html[data-interfaz][data-holo][data-holo] #app .h-texto>.h-larga svg{display:block;width:100%;height:auto;max-height:none}
+html[data-interfaz][data-holo][data-holo] #app .h-texto>.h-larga>.te-lectura{position:static;width:auto;height:auto;clip-path:none;padding:8px 0 0}
+html[data-interfaz][data-holo][data-holo] #app .te-banco .h-texto:has(>.h-larga),html[data-interfaz][data-holo][data-holo] #app .te-labo .h-texto:has(>.h-larga){top:var(--h-texto-y)}
+html[data-interfaz][data-holo][data-holo] #app .te-idea[data-m="juega"] .h-texto>.h-larga{order:0}
+html[data-interfaz][data-holo][data-holo] #app .h-figura.h-asoma{overflow:hidden;place-items:start center;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+html[data-interfaz][data-holo][data-holo] #app .h-figura.h-asoma svg{height:auto;max-height:none}
+html[data-interfaz][data-holo][data-holo] #app .h-con-fig .te-ej-fig{display:block!important}html[data-interfaz][data-holo][data-holo] #app .h-con-fig .te-ej-fig svg{width:100%;height:auto}
+/* El texto: letras de luz sobre la parte oscura. Corre por dentro y se desvanece en los bordes. */
+html[data-interfaz][data-holo] #app .h-texto{position:fixed;left:var(--h-texto-x);right:0;top:calc(var(--h-texto-y));bottom:calc(120px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:10px 20px 40px;display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.5;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 44px),transparent);mask:linear-gradient(180deg,transparent 0,#000 14px,#000 calc(100% - 44px),transparent)}
+html[data-interfaz][data-holo] #app .te-banco .h-texto{top:calc(var(--h-texto-y) + var(--h-lec,30px))}
+/* Cuando la figura ya dice la igualdad en el aire, la lectura queda para el lector de pantalla. */
+html[data-interfaz][data-holo] #app .ya-dice>.te-lectura{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+html[data-interfaz][data-holo] #app .te-banco.h-ya-dice .h-texto{top:calc(var(--h-texto-y))}
+html[data-interfaz][data-holo] #app .h-texto::-webkit-scrollbar{display:none}
+html[data-interfaz][data-holo] #app .h-texto>*{flex:none;margin:0}
+html[data-interfaz][data-holo] #app .te-zona{gap:14px;min-height:0;background:none}
+html[data-interfaz][data-holo] #app .te-consigna{font-size:17px;line-height:1.45;background:none;border:0;padding:0}
+html[data-interfaz][data-holo] #app .h-texto :is(.te-datos,.te-res-enun,.te-res-paso,.te-mision,.te-invita,.te-fb,.te-paso,.te-regla,.te-cond,.te-leyenda,.te-pista,.te-casos,.te-res-resp,.te-lee-t,.card,details,.te-mundo){background:none!important;border:0!important;box-shadow:none!important;padding:0;border-radius:0}
+html[data-interfaz][data-holo] #app .h-texto h3{margin:0;font-size:19px;line-height:1.35}
+html[data-interfaz][data-holo] #app .h-texto>.te-lectura:empty,html[data-interfaz][data-holo] #app .te-aviso:empty,html[data-interfaz][data-holo] #app .te-fb:empty{display:none}
+html[data-interfaz][data-holo] #app .te-aviso{color:var(--s-aviso)}
+html[data-interfaz][data-holo] #app .te-ec{font-size:21px;text-align:center}
+html[data-interfaz][data-holo] #app :is(.te-ec,.te-lectura){font-family:var(--s-letra)}
+/* Lee: una tarjeta era una caja; ahora es una página de luz por vez. */
+html[data-interfaz][data-holo] #app .te-lee{gap:0;margin:0 -20px;padding:0;scroll-padding:0}
+html[data-interfaz][data-holo] #app .h-texto .te-lee-t{flex:0 0 100%;padding:0 20px;gap:6px;margin:0}
+html[data-interfaz][data-holo] #app .te-lee-t h4{color:var(--ink);font-size:20px}
+html[data-interfaz][data-holo] #app .te-lee-t p{font-size:17px;line-height:1.5}
+html[data-interfaz][data-holo] #app .te-lee-n{display:none}
+html[data-interfaz][data-holo] #app .te-lee-puntos span.on{background:var(--luz)}
+html[data-interfaz][data-holo] #app .te-lee-saltar{font-size:16px;font-weight:400}
+html[data-interfaz][data-holo] #app .te-pista-glo{position:static;transform:none;background:none;border:0;box-shadow:none;padding:0;font-size:15px;color:var(--muted)}
+/* Al jugar: la consigna, lo que se toca y después la misión y la leyenda. */
+html[data-interfaz][data-holo] #app .te-idea[data-m="juega"] :is(.te-zona){display:contents}
+html[data-interfaz][data-holo] #app .te-idea[data-m="juega"] .h-texto>*{order:5}
+html[data-interfaz][data-holo] #app .te-idea[data-m="juega"] .te-consigna-arriba{order:0;font-weight:400}
+html[data-interfaz][data-holo] #app .te-idea[data-m="juega"] .te-controles{order:1}
+html[data-interfaz][data-holo] #app .te-idea[data-m="juega"] .te-mision{order:2}
+html[data-interfaz][data-holo] #app .te-idea[data-m="juega"] .te-pista{order:3}
+html[data-interfaz][data-holo] #app .te-idea[data-m="juega"] .te-reinicio{order:6;align-self:flex-start;min-height:44px;padding:0 16px;font-size:16px}
+html[data-interfaz][data-holo] #app .te-mision p{font-weight:400}
+/* Mandos: una línea de luz con su perilla. */
+html[data-interfaz][data-holo] #app .te-control{grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"etq etq val" "menos barra mas";gap:0 8px;border:0;padding:0;background:none}
+html[data-interfaz][data-holo] #app .te-control.corto{grid-template-columns:minmax(0,1fr) 44px minmax(44px,auto) 44px;grid-template-areas:"etq menos val mas"}
+html[data-interfaz][data-holo] #app .te-control.corto input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0}
+html[data-interfaz][data-holo] #app .te-control.corto:has(input:focus-visible) output{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+html[data-interfaz][data-holo] #app .te-control.corto output{text-align:center;font-size:18px}
+html[data-interfaz][data-holo] #app .te-controles{gap:2px}
+html[data-interfaz][data-holo] #app .te-control .te-etq{font-size:16px;font-weight:400}
+html[data-interfaz][data-holo] #app .te-mm{border:0;background:none;color:var(--ink);font-size:26px;font-weight:400;box-shadow:none}
+html[data-interfaz][data-holo] #app input[type=range]{-webkit-appearance:none;appearance:none;background:none;height:44px;min-height:44px;--t:var(--cv,#dbe8ff)}
+html[data-interfaz][data-holo] #app input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:color-mix(in srgb,var(--t) 55%,transparent);box-shadow:0 0 8px color-mix(in srgb,var(--t) 40%,transparent)}
+html[data-interfaz][data-holo] #app input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:color-mix(in srgb,var(--t) 55%,transparent)}
+html[data-interfaz][data-holo] #app input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:color-mix(in srgb,var(--t) 60%,#fff);box-shadow:0 0 14px var(--t)}
+html[data-interfaz][data-holo] #app input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:color-mix(in srgb,var(--t) 60%,#fff);box-shadow:0 0 14px var(--t)}
+/* Opciones de un mando y botones menores: letras de luz; la elegida va llena de color y subrayada. */
+html[data-interfaz][data-holo] #app .te-opc{gap:4px 18px;border:0;padding:0;background:none}
+html[data-interfaz][data-holo] #app .te-opc button,html[data-interfaz][data-holo] #app :is(.te-play,.te-ritmo,.te-ritmo button){background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0 2px;min-height:44px;min-width:44px;color:var(--muted);font-size:17px;font-weight:400}
+html[data-interfaz][data-holo] #app .te-opc button[aria-pressed="true"]{color:#fff;font-weight:700;text-decoration:underline 3px var(--luz);text-underline-offset:8px}
+html[data-interfaz][data-holo] #app :is(.te-play,.te-ritmo){color:var(--luz)}
+/* Alternativas: un aro con su letra y el texto. Elegida, se llena de luz; correcta o no, lo dice con palabras. */
+html[data-interfaz][data-holo] #app .alts{display:grid;gap:4px;grid-template-columns:1fr}
+html[data-interfaz][data-holo] #app .alt,html[data-interfaz][data-holo] #app .alt:is(.on,.elegida,.ok,.mal,:disabled){position:relative;min-height:48px;padding:6px 0;gap:14px;border:0;background:none!important;box-shadow:none!important;transform:none!important;color:var(--ink);font-size:17px;font-weight:400;line-height:1.35}
+html[data-interfaz][data-holo] #app .alt .letra{width:34px;height:34px;border:1.5px solid rgba(210,226,255,.7);background:none;color:var(--ink);font-size:15px;font-weight:700}
+html[data-interfaz][data-holo] #app .alt:is(.on,.elegida){font-weight:700}
+html[data-interfaz][data-holo] #app .alt:is(.on,.elegida) .letra{background:var(--luz);border-color:var(--luz);color:var(--luz-tinta);box-shadow:0 0 16px color-mix(in srgb,var(--luz) 60%,transparent)}
+html[data-interfaz][data-holo] #app .alt.ok .letra{background:var(--s-bien);border-color:var(--s-bien);color:#0c2416;box-shadow:0 0 16px color-mix(in srgb,var(--s-bien) 55%,transparent)}
+html[data-interfaz][data-holo] #app .alt.mal .letra{background:none;border-color:var(--s-mal);color:var(--s-mal)}
+html[data-interfaz][data-holo] #app .alt.ok{font-weight:700}
+html[data-interfaz][data-holo] #app .alt:is(.ok,.mal)::after{content:"Correcta"!important;position:static!important;margin-left:auto;padding:0!important;background:none!important;color:var(--s-bien)!important;font-size:14px!important;font-weight:700}
+html[data-interfaz][data-holo] #app .alt.mal::after{content:"Tu respuesta"!important;color:var(--s-mal)!important}
+html[data-interfaz][data-holo] #app .alt:disabled:not(.ok):not(.mal){color:var(--muted)}
+html[data-interfaz][data-holo] #app .alt:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:10px}
+
+html[data-interfaz][data-holo] #app .te-voz{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;min-height:0;align-items:center}
+html[data-interfaz][data-holo] #app .te-voz .mascota{width:44px;height:44px}
+html[data-interfaz][data-holo] #app .te-dice{background:none;border:0;padding:0;min-height:0;font-size:16px;color:var(--muted)}
+/* La acción: un solo botón lleno; lo demás, letras. */
+html[data-interfaz][data-holo] #app .te-accion{position:fixed;z-index:3;left:var(--h-texto-x);right:0;bottom:calc(60px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:0 20px;background:none}
+html[data-interfaz][data-holo] #app .btn{border:0;box-shadow:none!important;border-radius:999px;min-height:52px}
+html[data-interfaz][data-holo] #app .btn.borde{background:none;color:var(--ink);font-weight:400;box-shadow:inset 0 0 0 1.5px rgba(210,226,255,.45)!important}
+html[data-interfaz][data-holo] #app .te-accion .te-atras{min-width:0;padding:0 14px;box-shadow:none!important}
+html[data-interfaz][data-holo] #app .te-accion .te-sig{flex:1;font-size:17px;box-shadow:0 0 26px color-mix(in srgb,var(--luz) 38%,transparent)!important}
+html[data-interfaz][data-holo] #app .kit-play{border:0;box-shadow:0 0 16px color-mix(in srgb,var(--luz) 45%,transparent)}
+html[data-interfaz][data-holo] #app .te-term{text-decoration-color:rgba(210,226,255,.55)}
+
+/* ---------- El ejercicio ---------- */
+html[data-interfaz][data-holo] #app .practica{display:block;position:static;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+html[data-interfaz][data-holo] #app .practica::before{display:none!important}
+html[data-interfaz][data-holo] #app .h-figura{position:fixed;z-index:1;top:var(--h-tope);left:calc(var(--h-x) - var(--h-fig-w)/2);width:var(--h-fig-w);height:var(--h-fig-h);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:end center;touch-action:pan-y}
+html[data-interfaz][data-holo] #app .h-figura.en-luz{cursor:grab}
+html[data-interfaz][data-holo] #app .h-figura>:is(.fig-gen,.kit-escena){position:absolute;inset:0;margin:0;padding:0;background:none;border:0;box-shadow:none;display:grid;place-items:end center;max-width:none}
+html[data-interfaz][data-holo] #app .h-figura svg{width:100%;height:100%;max-width:none;max-height:100%;overflow:visible;color:#e8f1ff;filter:drop-shadow(0 0 5px rgba(150,195,255,.55))}
+html[data-interfaz][data-holo] #app .h-figura .kit-lienzo{width:100%;height:100%;background:none;border:0}
+/* Sin figura, en la luz va el enunciado: letras de frente, de pie sobre la lente. */
+html[data-interfaz][data-holo] #app .h-figura.dicho{padding:0 14px 34px;place-items:center}
+html[data-interfaz][data-holo] #app .h-figura.dicho .enun{margin:0;font-size:20px;line-height:1.45;font-weight:600;text-align:center;text-wrap:balance;text-shadow:0 0 18px rgba(150,195,255,.6),0 1px 5px #000}
+html[data-interfaz][data-holo] #app .practica .h-texto{gap:10px}
+html[data-interfaz][data-holo] #app .practica .etq-p{display:none}
+html[data-interfaz][data-holo] #app .practica .enun{font-size:17px;line-height:1.45}
+html[data-interfaz][data-holo] #app .practica .preg{font-size:18px;font-weight:700;line-height:1.35}
+html[data-interfaz][data-holo] #app .datos-pl{order:6}
+html[data-interfaz][data-holo] #app .practica .alts{gap:2px;margin:0}
+html[data-interfaz][data-holo] #app .practica .alts:not(:has(:disabled)) .alt.nose,html[data-interfaz][data-holo] #app .alt.nose{justify-content:flex-start;color:var(--muted);font-size:16px;padding-left:48px}
+html[data-interfaz][data-holo] #app .practica .alts.cortas{grid-template-columns:1fr 1fr;column-gap:16px}
+html[data-interfaz][data-holo] #app .practica .alts.cortas .alt.nose:nth-child(even){grid-column:auto;padding-left:0}
+html[data-interfaz][data-holo] #app .solo-teclado{display:none}
+html[data-interfaz][data-holo] #app :is(.retro,.sol-t,.sol,.expl,.corr-previo,.previo,.previo-hecho,.cita){background:none!important;border:0!important;box-shadow:none!important;padding:0;margin:0}
+html[data-interfaz][data-holo] #app .retro-fila{order:-2;margin:0;scroll-margin-top:20px;gap:12px;display:flex}
+html[data-interfaz][data-holo] #app .retro-fila:not(:has(.retro)){display:none}
+html[data-interfaz][data-holo] #app .retro-fila .mascota{width:48px;height:48px;order:-1;position:static}
+html[data-interfaz][data-holo] #app .retro-fila>#retro{min-height:0}
+html[data-interfaz][data-holo] #app #retro{scroll-margin-top:20px}
+html[data-interfaz][data-holo] #app .retro>b{font-size:19px}html[data-interfaz][data-holo] #app .retro.bien>b{color:var(--s-bien)}html[data-interfaz][data-holo] #app .retro.malo>b{color:var(--s-mal)}
+html[data-interfaz][data-holo] #app .retro p{margin:4px 0 0}
+html[data-interfaz][data-holo] #app #sol{order:-1;display:grid;gap:10px}
+html[data-interfaz][data-holo] #app #sol:empty{display:none}
+html[data-interfaz][data-holo] #app .sol-t{font-size:16px;font-weight:700}
+html[data-interfaz][data-holo] #app .sol{padding-left:22px;line-height:1.5}
+html[data-interfaz][data-holo] #app .h-libre{grid-template-columns:44px minmax(0,1fr) 44px}
+html[data-interfaz][data-holo] #app .h-libre [data-paso="-1"]{grid-area:menos}html[data-interfaz][data-holo] #app .h-libre [data-paso="1"]{grid-area:mas}html[data-interfaz][data-holo] #app .h-libre input{grid-area:barra}
+html[data-interfaz][data-holo] #app .h-libre output{grid-area:val;white-space:nowrap;color:var(--c-o);font-weight:700;text-align:right}
+html[data-interfaz][data-holo] #app .te-accion>#otro{flex:1;margin:0;font-size:17px}
+html[data-interfaz][data-holo] #app>:is(.volver,h1,p.sub){display:none}
+
+/* ---------- Lo que se recorre: ideas, ejemplos, glosario, ejercicios ---------- */
+@media (prefers-reduced-motion:no-preference){html[data-interfaz][data-holo]:not([data-quieto]) #app .h-llega{animation:h-llega 320ms cubic-bezier(0,0,.2,1)}}
+@keyframes h-llega{from{opacity:0;translate:0 14px}}
+html[data-interfaz][data-holo] #app .h-lista{bottom:calc(54px + env(safe-area-inset-bottom));gap:0}
+html[data-interfaz][data-holo] #app .h-lista :is(.card,.te-ej,.te-fic,.ej,.glo-carta,.glo-top){background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0;margin:0;color:var(--ink)!important;
+  --card:transparent;--ink:#f3f6fb;--muted:#c3ccd8;--line:rgba(200,220,255,.26);--bg:transparent;--c-o:#f0a04a;--c-i:#3dcdc3;--c-h:#f17384;--c-d:#a3d65e;--c-f:#ab8cf2;color-scheme:dark}
+html[data-interfaz][data-holo] #app :is(.te-fichas,.lista.ejercicios){display:block;margin:0;padding:0;list-style:none}
+html[data-interfaz][data-holo] #app .h-lista :is(.te-fic,.te-ej,.ej){display:block;padding:14px 0 26px!important;opacity:.62;transition:opacity 200ms linear}
+html[data-interfaz][data-holo] #app .h-lista :is(.te-fic,.te-ej,.ej).h-aqui,html[data-interfaz][data-holo] #app .h-lista :is(.te-fic,.te-ej,.ej):focus-within,html[data-interfaz][data-holo] #app .h-mazos .ej{opacity:1}
+html[data-interfaz][data-holo] #app .te-fic-cab{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+html[data-interfaz][data-holo] #app .te-fic-n{width:auto;height:auto;border:0;background:none;color:var(--luz);font-size:19px;font-weight:700;display:inline}
+html[data-interfaz][data-holo] #app .te-fic-cab h3{font-size:19px;flex:1;margin:0}
+html[data-interfaz][data-holo] #app .te-fic-estado{background:none;border:0;padding:0;margin:0!important;color:var(--luz);font-size:14px;font-weight:400}
+html[data-interfaz][data-holo] #app :is(.te-fic-fig,.te-fic-pal,.te-fic-verfig,.te-ej-fig,.te-ej-intro){display:none!important}
+html[data-interfaz][data-holo] #app .te-fic-txt p{margin:0 0 6px;font-size:17px;line-height:1.45;color:var(--ink);font-weight:400}
+html[data-interfaz][data-holo] #app .te-fic-act{color:var(--muted)!important}
+html[data-interfaz][data-holo] #app .te-fic-acc{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:10px}
+html[data-interfaz][data-holo] #app .te-fic-acc .btn{min-height:46px;padding:0 24px}
+html[data-interfaz][data-holo] #app .te-fic-regla{border:0;background:none;padding:0}html[data-interfaz][data-holo] #app .te-fic-regla[open]{flex:1 0 100%}
+html[data-interfaz][data-holo] #app .te-fic-regla summary{min-height:44px;display:flex;align-items:center;color:var(--luz);font-size:16px;font-weight:400}
+/* Ejemplos */
+html[data-interfaz][data-holo] #app .te-ej-niv{margin:0!important}
+html[data-interfaz][data-holo] #app .te-ej-niv>h3{margin:18px 0 0;font-size:15px;font-weight:400;color:var(--muted)}
+html[data-interfaz][data-holo] #app .te-ej-niv>h3 span{background:none!important;color:var(--luz)!important;padding:0;font-weight:700}
+html[data-interfaz][data-holo] #app .te-ej-cab{display:flex;gap:10px;align-items:baseline;margin:0 0 6px}
+html[data-interfaz][data-holo] #app .te-ej-n{width:auto;height:auto;background:none!important;border:0;color:var(--luz)!important;font-size:18px;font-weight:700;display:inline}
+html[data-interfaz][data-holo] #app .te-ej-cab h4{font-size:18px;color:var(--ink)}
+html[data-interfaz][data-holo] #app .te-ej-enun{font-size:17px!important}
+html[data-interfaz][data-holo] #app .te-ej .te-datos{padding:0;background:none;border:0}
+html[data-interfaz][data-holo] #app .te-ej-ver>summary{background:none!important;color:var(--luz)!important;box-shadow:none!important;padding:0!important;justify-content:flex-start!important;min-height:48px;font-size:17px}
+html[data-interfaz][data-holo] #app .te-ej :is(.te-ej-sol,.te-ej-resp){background:none;border:0;padding:0;margin:6px 0 0}
+html[data-interfaz][data-holo] #app .te-ej-bloq .btn{margin-top:14px;display:inline-flex}
+html[data-interfaz][data-holo] #app .te-ej-bloq-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* La barra para cambiar de idea o de mesa: tres mandos en fila, sin recuadro. */
+html[data-interfaz][data-holo] #app .lab-cab{position:relative;z-index:3;background:none;border:0;padding:0;margin:0;box-shadow:none}
+html[data-interfaz][data-holo] #app .lab-mesa{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px;background:none;border:0;padding:0}
+html[data-interfaz][data-holo] #app .lab-de{grid-column:1/-1;margin:0;text-align:center;font-size:14px;color:var(--muted);font-weight:400;padding:0}
+html[data-interfaz][data-holo] #app :is(.lab-paso,.lab-elige){background:none!important;border:0!important;box-shadow:none!important;color:var(--ink);min-height:44px}
+html[data-interfaz][data-holo] #app .lab-paso{font-size:26px;color:var(--luz)}
+html[data-interfaz][data-holo] #app .lab-elige{justify-content:center;font-weight:700}
+html[data-interfaz][data-holo] #app .lab-lista{position:static;margin:6px 0 10px;background:none;border:0;box-shadow:none;max-height:none;padding:0}
+html[data-interfaz][data-holo] #app .lab-item{background:none;border:0;border-radius:0;box-shadow:none;min-height:46px;padding:4px 0}
+html[data-interfaz][data-holo] #app .lab-item[aria-current="true"]{color:var(--luz);font-weight:700}
+/* Glosario: la palabra, en la luz. */
+html[data-interfaz][data-holo] #app .h-palabra{text-align:center;padding:0 10px;text-shadow:0 0 20px rgba(150,195,255,.6),0 1px 5px #000}
+html[data-interfaz][data-holo] #app .h-palabra p{margin:0 0 6px;font-size:30px;font-weight:700;line-height:1.15}
+html[data-interfaz][data-holo] #app .h-palabra span{font-size:18px;line-height:1.4;display:block;text-wrap:balance}
+html[data-interfaz][data-holo] #app .glo-top{display:grid;gap:8px}html[data-interfaz][data-holo] #app .glo-top :is(h2,.sub){display:none}
+html[data-interfaz][data-holo] #app .glo-top .te-glo-q{width:100%;min-height:46px;border:0!important;border-bottom:1.5px solid rgba(210,226,255,.55)!important;border-radius:0!important;background:none!important;color:var(--ink);font-size:17px;padding:0 2px}
+html[data-interfaz][data-holo] #app .glo-resumen{display:flex;align-items:center;justify-content:space-between;font-size:15px}
+html[data-interfaz][data-holo] #app .glo-resumen .btn{background:none!important;color:var(--luz)!important;padding:0;min-height:44px;font-weight:700}
+html[data-interfaz][data-holo] #app .glo-mazo{margin:14px 0 0;padding:0;background:none;border:0}
+html[data-interfaz][data-holo] #app .glo-mazo-t{margin:0;font-size:15px;font-weight:400;color:var(--muted);display:flex;gap:8px;align-items:baseline}
+html[data-interfaz][data-holo] #app :is(.glo-n,.glo-cuenta){background:none!important;color:var(--luz)!important;border:0;padding:0;min-width:0;width:auto;height:auto;font-size:15px}
+html[data-interfaz][data-holo] #app .glo-fila{gap:0!important;padding:6px 0 10px!important;margin:0;perspective:none!important;scroll-snap-type:x mandatory;align-items:start}
+html[data-interfaz][data-holo] #app .glo-fila .glo-carta{flex:0 0 100%!important;width:100%;max-width:none;scroll-snap-align:start;animation:none!important;transform:none!important;border-top:0!important;padding:0 14px 0 0;min-height:0;height:auto}
+html[data-interfaz][data-holo] #app .glo-carta h3{color:var(--ink)!important;font-size:20px;margin:0 0 4px}
+html[data-interfaz][data-holo] #app .glo-carta :is(.glo-carta-cab,.glo-simple){display:none}
+html[data-interfaz][data-holo] #app .glo-carta .glo-def{font-size:17px;line-height:1.45;margin:0}
+html[data-interfaz][data-holo] #app .glo-carta .glo-ej{background:none;border:0;padding:0}
+html[data-interfaz][data-holo] #app .glo-carta .glo-ej summary{color:var(--luz);min-height:44px;display:flex;align-items:center}
+html[data-interfaz][data-holo] #app .glo-acc{display:flex;gap:18px;flex-direction:row;flex-wrap:wrap}
+html[data-interfaz][data-holo] #app .glo-b{background:none!important;border:0!important;color:var(--luz)!important;padding:0!important;min-height:44px;width:auto;box-shadow:none!important;font-size:16px}
+/* Ejercicios del tema */
+html[data-interfaz][data-holo] #app .h-mazos .ej{padding:8px 0 14px!important;position:relative}
+html[data-interfaz][data-holo] #app .h-mazos .ej-ic{display:none}
+html[data-interfaz][data-holo] #app .h-mazos .ej .t{font-size:18px;color:var(--ink)}
+html[data-interfaz][data-holo] #app .h-mazos .ej .etq-f{font-size:14px}
+html[data-interfaz][data-holo] #app .h-mazos .ej-tx{display:grid;gap:2px}
+html[data-interfaz][data-holo] #app .h-mazos .ej>[aria-hidden="true"]:not(.ej-ic){position:absolute;right:4px;top:22px;background:none;border:0;color:var(--luz)}
+html[data-interfaz][data-holo] #app .h-mazos .ej-ideas{margin:4px -20px 0!important;padding:0 20px!important;gap:20px!important}
+html[data-interfaz][data-holo] #app .h-mazos :is(.ej-ideas a,.ej-papel){background:none!important;border:0!important;padding:0!important;min-height:44px;display:inline-flex;align-items:center;color:var(--luz);font-weight:400;font-size:16px}
+html[data-interfaz][data-holo] #app .ej-mas{font-size:15px;font-weight:400;color:var(--muted);margin:14px 0 0}
+html[data-interfaz][data-holo] #app .cm-puerta{background:none!important;border:0!important;padding:8px 0!important;margin:0}
+
+/* ---------- El laboratorio: la escena 3D, también en la luz ---------- */
+html[data-interfaz][data-holo] #app .te-labo{display:block;position:static;background:none!important;border:0!important;box-shadow:none!important;padding:0;margin:0}
+html[data-interfaz][data-holo] #app :is(.lab-banco,.lab-vista,.lab-guia,.lab-panel){display:block;position:static;background:none;border:0;box-shadow:none;padding:0;margin:0}
+html[data-interfaz][data-holo] #app .te-labo .h-texto{top:calc(var(--h-texto-y) + var(--h-lec,30px));bottom:calc(54px + env(safe-area-inset-bottom))}
+html[data-interfaz][data-holo] #app .te-labo .lab-vista>.te-lectura{position:fixed;z-index:2;left:var(--h-texto-x);right:0;top:var(--h-texto-y);padding:0 16px;min-height:0;text-align:center;font-size:18px;text-shadow:0 1px 6px #000}
+html[data-interfaz][data-holo] #app .te-labo .te-figcaja{top:calc(var(--h-tope) - 10px)}
+html[data-interfaz][data-holo] #app .te-fig>.kit-3d,html[data-interfaz][data-holo] #app .h-figura .kit-3d{position:absolute;inset:0;display:flex;flex-direction:column;background:none;border:0}
+html[data-interfaz][data-holo] #app .kit-3d-lienzo{flex:1;min-height:0;width:100%;background:none!important;border-radius:0}
+html[data-interfaz][data-holo] #app .kit-3d svg{width:100%;height:100%;max-height:100%}
+html[data-interfaz][data-holo] #app .kit-3d-pie{position:absolute;left:0;right:0;bottom:-30px;justify-content:center}
+html[data-interfaz][data-holo] #app .kit-3d-inicio{background:none;border:0;color:var(--luz);font-weight:400}
+html[data-interfaz][data-holo] #app .kit-3d-nota{font-size:14px;color:var(--muted);text-align:center!important}
+html[data-interfaz][data-holo] #app .kit-3d-etq{background:rgba(8,12,20,.72);box-shadow:none}
+html[data-interfaz][data-holo] #app .te-invita{padding:0!important;color:var(--ink)}
+html[data-interfaz][data-holo] #app .te-labo-acc{display:flex;flex-wrap:wrap;gap:10px}
+html[data-interfaz][data-holo] #app .te-caso{background:none;border:0;padding:0}
+
+/* ---------- La lectura: el texto sale del libro ---------- */
+html[data-interfaz][data-holo] #app .lectura .lec-cab{display:none}
+html[data-interfaz][data-holo] #app .lec-cols{display:block;margin:0;padding:0}
+html[data-interfaz][data-holo] #app .lec-velo{display:none}
+html[data-interfaz][data-holo] #app .lectura .lec-texto.lec-texto{position:fixed;z-index:2;left:0;right:0;top:60px;bottom:calc(100dvh - var(--h-y) + 62px);height:auto;max-height:none;margin:0;padding:22px 22px 60px;background:none!important;border:0;border-radius:0;box-shadow:none!important;color:var(--ink);overflow:auto;scrollbar-width:none;transform:none;visibility:hidden;transition:none;color-scheme:dark;
+  --ink:#f6f3ec;--muted:#c9c3b8;--c-o:#ffb05c;--c-i:#4ddecf;--c-f:#bea3ff;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 26px,#000 calc(100% - 84px),transparent);mask:linear-gradient(180deg,transparent 0,#000 26px,#000 calc(100% - 84px),transparent)}
+html[data-interfaz][data-holo-fase="leer"] #app .lec-texto{visibility:visible!important}
+html[data-interfaz][data-holo] #app .lec-cuerpo{font-size:18px;line-height:1.62;margin:0 auto;text-shadow:0 0 14px rgba(255,238,205,.28),0 1px 4px rgba(0,0,0,.9)}
+html[data-interfaz][data-holo] #app .lec-cuerpo:has([class*="pinta-"]) .o:not([class*="pinta-"]){color:#b9b3a8}
+html[data-interfaz][data-holo] #app .lec-cuerpo .o[class*="pinta-"]{color:#fff;text-shadow:0 0 16px rgba(255,244,220,.75)}
+html[data-interfaz][data-holo] #app .lec-hoja-barra{position:static;display:none}
+html[data-interfaz][data-holo] #app .marcable{background:none;border:0;border-radius:0;padding:6px 0;box-shadow:none;color:var(--ink)}
+html[data-interfaz][data-holo] #app .marcable.sel{color:#fff;font-weight:700;box-shadow:inset 3px 0 0 var(--luz);padding-left:14px}
+html[data-interfaz][data-holo] #app .lec-panel{position:fixed;z-index:3;left:0;right:0;top:var(--h-texto-y);bottom:calc(56px + env(safe-area-inset-bottom));overflow:auto;scrollbar-width:none;padding:4px 20px 0}
+html[data-interfaz][data-holo] #app .lec-panel>.etq-p{margin:0 0 6px;font-size:14px;text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
+html[data-interfaz][data-holo] #app .lec-panel :is(.card,.practica,.previo){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:12px;overflow:visible}
+html[data-interfaz][data-holo] #app .lec-panel .previo .etq-p{display:none}
+html[data-interfaz][data-holo] #app .lec-panel :is(.pide,.preg){font-size:18px;font-weight:700;line-height:1.38;margin:0}
+html[data-interfaz][data-holo] #app .previo-hecho{font-size:15px;color:var(--muted);margin-bottom:10px}
+html[data-interfaz][data-holo] #app .opcs{display:grid;gap:2px}
+html[data-interfaz][data-holo] #app .opc{display:flex;gap:14px;align-items:center;min-height:48px;padding:6px 0;border:0;background:none;box-shadow:none;color:var(--ink);font-size:17px;font-weight:400;text-align:left}
+html[data-interfaz][data-holo] #app .opc .num{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(210,226,255,.7);background:none;color:var(--ink);font-weight:700;font-size:15px}
+html[data-interfaz][data-holo] #app .opc.sel{font-weight:700}html[data-interfaz][data-holo] #app .opc.sel .num{background:var(--luz);border-color:var(--luz);color:var(--luz-tinta)}
+html[data-interfaz][data-holo] #app .alts-bloqueadas{background:none;border:0;padding:0;font-size:15px;color:var(--muted)}
+html[data-interfaz][data-holo] #app :is(.lec-confirmar,.lec-panel #otro,.lec-leido){position:sticky;bottom:0;z-index:2;margin:0;border:0;box-shadow:none!important}
+html[data-interfaz][data-holo] #app .lec-confirmar{position:sticky!important;padding:22px 0 8px;background:linear-gradient(180deg,transparent,#08090c 24px);border-radius:0;flex-wrap:nowrap}
+html[data-interfaz][data-holo] #app .lec-confirmar .btn{flex:none;padding:0 28px}
+html[data-interfaz][data-holo] #app .expl{display:grid;gap:10px}html[data-interfaz][data-holo] #app .expl p{margin:0}
+html[data-interfaz][data-holo] #app .expl .cita{padding-left:14px;border-left:2px solid rgba(200,220,255,.35)!important}
+/* Leyendo: el panel es solo el botón. */
+html[data-interfaz][data-holo-fase="leer"] #app .lec-panel{top:auto;overflow:visible;padding:0 20px 6px}
+html[data-interfaz][data-holo-fase="leer"] #app .lec-leido .sub{display:none}
+html[data-interfaz][data-holo-fase="leer"] #app .hoja-abierta .lec-panel{visibility:hidden}
+html[data-interfaz][data-holo] #app .hoja-abierta .lec-franja{display:none}
+html[data-interfaz][data-holo] #app .hoja-abierta .lec-hoja-barra{display:block;position:sticky;top:0;z-index:2;margin:0 0 10px;padding:0;text-align:right;background:none}
+html[data-interfaz][data-holo] #app .hoja-abierta .lec-hoja-barra .asa{display:none}
+html[data-interfaz][data-holo-vista="celular"] #app .fase-preg .lec-franja{position:fixed;z-index:3;left:0;right:0;top:66px;width:auto;height:64px;margin:0;padding:0 24px;display:grid;justify-items:center;align-content:center;gap:2px;background:none;border:0;box-shadow:none;color:#fff;text-shadow:0 0 16px rgba(255,240,210,.6),0 1px 4px #000}
+html[data-interfaz][data-holo] #app .lec-franja b{display:none}html[data-interfaz][data-holo] #app .lec-franja span{font-size:17px;font-weight:700;color:#fff}
+html[data-interfaz][data-holo] #app .lec-panel .te-datos{background:none;border:0;padding:0;margin:0}
+html[data-interfaz][data-holo] #app .sonda{margin:0;padding:0;border:0;background:none;box-shadow:none;font-size:19px;line-height:1.4;text-shadow:0 0 16px rgba(255,240,210,.45)}
+html[data-interfaz][data-holo-fase="leer"] #holo::after{background:linear-gradient(180deg,rgba(9,7,5,.90) 0,rgba(9,7,5,.80) calc(var(--h-y) - 190px),transparent calc(var(--h-y) - 40px)),linear-gradient(0deg,rgba(6,8,12,.92) 0,rgba(6,8,12,.7) 90px,transparent 150px)}
+
+@media (min-width:900px){
+  html[data-interfaz][data-holo-vista="pc"] #app .h-texto{padding:10px 56px 60px 0;font-size:18px;bottom:148px}
+  html[data-interfaz][data-holo-vista="pc"] #app .te-accion{padding:0 56px 0 0;bottom:84px}
+  html[data-interfaz][data-holo-vista="pc"] #app .te-momentos{left:var(--h-texto-x);right:56px;top:72px}
+  html[data-interfaz][data-holo-vista="pc"] #app .te-lee{margin:0}html[data-interfaz][data-holo-vista="pc"] #app .te-lee-t{padding:0}
+  html[data-interfaz][data-holo-vista="pc"] #app .te-figcaja>.te-lectura{padding:0;text-align:left;right:56px;font-size:22px}
+  html[data-interfaz][data-holo-vista="pc"] #app .te-banco .h-texto{top:calc(var(--h-texto-y) + var(--h-lec,30px) + 8px)}
+  html[data-interfaz][data-holo-vista="pc"] #app .te-lee-t{padding:0!important}
+  html[data-interfaz][data-holo-vista="pc"] #app .te-figbarra{bottom:-90px}
+  html[data-interfaz][data-holo][data-holo-vista="pc"] #app .h-larga{overflow:auto;height:auto;bottom:84px;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 70px),transparent);mask:linear-gradient(transparent,#000 14px,#000 calc(100% - 70px),transparent)}
+  html[data-interfaz][data-holo][data-holo-vista="pc"] #app .h-larga :is(.te-fig,.fig-gen,.kit-escena,.kit-lienzo){position:static;display:block;height:auto}
+  html[data-interfaz][data-holo][data-holo-vista="pc"] #app .h-larga svg{display:block;width:min(100%,440px);height:auto;max-height:none;margin:16px auto 70px}
+  html[data-interfaz][data-holo-vista="pc"] .consola .barra-s{width:min(100%,560px)}
+  html[data-interfaz][data-holo-vista="pc"] body[data-sala] .sala-cab{padding-inline:24px}
+  html[data-interfaz][data-holo-vista="pc"] #app .practica .h-texto{gap:12px}
+  html[data-interfaz][data-holo-vista="pc"] #app .h-lista{bottom:84px;top:88px}
+  html[data-interfaz][data-holo-vista="pc"] #app .te-labo .h-texto{bottom:84px;top:calc(var(--h-texto-y) + var(--h-lec,30px) + 8px)}
+  html[data-interfaz][data-holo-vista="pc"] #app .te-labo .lab-vista>.te-lectura{text-align:left;padding:0;right:56px;font-size:20px}
+  html[data-interfaz][data-holo-vista="pc"] #app .h-palabra p{font-size:40px}
+  html[data-interfaz][data-holo-vista="pc"] #app .h-palabra span{font-size:21px;max-width:30ch;margin:0 auto}
+  html[data-interfaz][data-holo-vista="pc"] #app .kit-3d-pie{bottom:-96px}
+  html[data-interfaz][data-holo-vista="pc"] #app .h-figura.dicho .enun{font-size:24px;max-width:26ch}
+  html[data-interfaz][data-holo-vista="pc"] #app .lectura .lec-texto.lec-texto{visibility:visible!important;left:calc(var(--h-x) - 300px);right:auto;width:600px;padding:22px 30px 70px}
+  html[data-interfaz][data-holo-vista="pc"] #app .lec-cuerpo{font-size:19px}
+  html[data-interfaz][data-holo-vista="pc"] #app .lec-panel{left:var(--h-texto-x);right:56px;top:88px;bottom:80px;padding:0;overflow:auto}
+  html[data-interfaz][data-holo-vista="pc"][data-holo-fase="leer"] #app .lec-panel{top:auto}
+  html[data-interfaz][data-holo-vista="pc"][data-holo-fase="leer"] #app .lec-leido .sub{display:block;font-size:17px;color:var(--ink)}
+  html[data-interfaz][data-holo-vista="pc"][data-holo-fase] #holo::after{background:linear-gradient(90deg,transparent calc(var(--h-x) - 420px),rgba(9,7,5,.80) calc(var(--h-x) - 290px),rgba(9,7,5,.80) calc(var(--h-x) + 290px),rgba(8,8,10,.86) calc(var(--h-x) + 420px)) 0 0/100% calc(var(--h-y) - 40px) no-repeat,linear-gradient(90deg,transparent calc(var(--h-texto-x) - 170px),rgba(7,9,13,.86) calc(var(--h-texto-x) + 10px)),linear-gradient(0deg,rgba(6,8,12,.86) 0,transparent 150px)}
+}

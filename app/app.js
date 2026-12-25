@@ -114,7 +114,7 @@ function aplicarSala() {
   const mov = (est.prefs || {}).movimiento, quieta = on && (mov === 'no' || (mov !== 'si' && matchMedia('(prefers-reduced-motion: reduce)').matches));
   if (quieta) raiz.dataset.quieto = '1'; else delete raiz.dataset.quieto;
   if (on) { raiz.dataset.interfaz = 'sala'; raiz.dataset.theme = 'dark';
-    if (!document.getElementById('css-sala')) document.head.append(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/plano.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/estaciones.css' })); }
+    if (!document.getElementById('css-sala')) document.head.append(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/estaciones.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/holo.css' })); }
   else { delete raiz.dataset.interfaz; if (window.SalaApp) SalaApp.apagar(); }
   if (on !== antes && cat) setTimeout(render);
 }
@@ -1401,7 +1401,7 @@ async function vPapel(id) {
 // cargan sus scripts al entrar a su ruta. Todos están en la CASCARA de sw.js, así que sin conexión salen de la caché.
 const MODULOS = {
   // Interfaz de sala (docs/sala.md): solo se carga si está encendida.
-  sala: ['/app/sala/sala.js', '/app/sala/mesa3d-sala.js', '/app/sala/plano.js', '/app/sala/plano-sala.js', '/app/sala/estaciones.js', '/app/sala/cascara.js'],
+  sala: ['/app/sala/sala.js', '/app/sala/mesa3d-sala.js', '/app/sala/holo.js', '/app/sala/holo-escenas.js', '/app/sala/holo-sala.js', '/app/sala/estaciones.js', '/app/sala/cascara.js'],
   prueba: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/app/prueba.js'],
   practica: ['/nucleo/azar.js', '/nucleo/predicciones.js', '/nucleo/convencion.js', '/app/practica.js'],
   lectura: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/nucleo/lectura.js', '/app/prueba.js', '/app/lectura.js'],

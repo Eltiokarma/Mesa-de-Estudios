@@ -200,7 +200,7 @@ function vista(x, ruta, partes, clasica) {
   const primera = antes === null, dir = primera ? 0 : Math.sign(NIVEL[nivel] - NIVEL[antes]); antes = nivel;
   document.body.dataset.sala = nivel;
   if (v) {
-    x.$app.innerHTML = ''; const y = v(); e.pasar(dir, y.pintar);
+    if (root.Holo && Holo.apagar) Holo.apagar(); x.$app.innerHTML = ''; const y = v(); e.pasar(dir, y.pintar);
     if (dir) y.enfocar(); else if (primera && nivel === 'sala') llegar(); return true;
   }
   // Dentro: una pieza nueva si alguien la registró; si no, la pantalla de siempre entre el cielo y la consola.
@@ -215,8 +215,9 @@ function vista(x, ruta, partes, clasica) {
     if (P) { x.$app.innerHTML = ''; const m = document.createElement('div'); m.className = 'mesa'; e.piso.innerHTML = ''; e.piso.appendChild(m); document.body.dataset.sala = 'pieza'; pieza = P.montar(m, { c, u, sub, est: x.est, ctx: x }) || null; return true; }
   }
   if (root.SalaEstaciones) SalaEstaciones.mirar(x);
+  if (root.Holo && Holo.mirar) { if (deCurso && /^(unidad|practica|lectura|camino)$/.test(ruta)) Holo.mirar(x, deCurso.id); else Holo.apagar(); }
   clasica(); return false;
 }
-function apagar() { limpiar(); if (root.SalaEstaciones) SalaEstaciones.apagar(); const r = document.getElementById('sala'); if (r) r.remove(); e = null; antes = null; delete document.body.dataset.sala; delete document.documentElement.dataset.salaCurso; }
+function apagar() { limpiar(); if (root.Holo && Holo.apagar) Holo.apagar(); if (root.SalaEstaciones) SalaEstaciones.apagar(); const r = document.getElementById('sala'); if (r) r.remove(); e = null; antes = null; delete document.body.dataset.sala; delete document.documentElement.dataset.salaCurso; }
 root.SalaApp = { vista, apagar };
 })(window);
