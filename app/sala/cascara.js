@@ -1,16 +1,17 @@
-/* Cáscara de la sala: las tres distancias (sala, curso, unidad) sobre las rutas de siempre (docs/sala.md).
- * La llama app/app.js cuando la sala está encendida: SalaApp.vista(ctx, ruta, partes, clasica).
- * Lo que la sala todavía no dibuja (teoría, práctica, perfil…) lo pinta la pantalla de siempre, con la piel de la sala. */
+/* Cáscara de la sala: las distancias del aula (tu mesa, el salón entero, un curso, un tema) sobre las rutas de siempre
+ * (docs/sala.md). La llama app/app.js cuando la sala está encendida: SalaApp.vista(ctx, ruta, partes, clasica).
+ * El lugar lo pinta aula.js; aquí va lo que se lee y se toca. En modo plano (html[data-aula="plana"]) lo mismo va en listas.
+ * Lo que la sala no dibuja (teoría, práctica, perfil…) lo pinta la pantalla de siempre, con la piel de la sala. */
 (function (root) {
 'use strict';
 const S = root.Sala, esc = S.esc, E = encodeURIComponent;
-let e = null, arco = null, antes = null, pieza = null, borrador = [];
-const NIVEL = { sala: 0, curso: 1, unidad: 2, dentro: 3 };
+let e = null, aula = null, abriendo = null, antes = null, pieza = null, borrador = [], alTocar = null, alLlegar = null;
 const caja = () => { let x = document.getElementById('sala'); if (!x) { x = document.createElement('div'); x.id = 'sala'; document.body.insertBefore(x, document.body.firstChild); } return x; };
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
-const limpiar = () => { if (arco) arco.soltar(); arco = null; if (pieza && pieza.soltar) pieza.soltar(); pieza = null; borrador.forEach(f => f()); borrador = []; };
+const plana = () => document.documentElement.dataset.aula === 'plana';
+const limpiar = () => { alTocar = alLlegar = null; if (aula) { aula.letreros([]); aula.quieta(false); } if (pieza && pieza.soltar) pieza.soltar(); pieza = null; borrador.forEach(f => f()); borrador = []; };
 
-const PRINCIPAL = [{ id: 'sala', href: '#/inicio', icono: 'sala', texto: 'Sala' }, { id: 'buscar', href: '#buscar', icono: 'buscar', texto: 'Buscar' },
+const PRINCIPAL = [{ id: 'sala', href: '#/inicio', icono: 'sala', texto: 'Mesa' }, { id: 'buscar', href: '#buscar', icono: 'buscar', texto: 'Buscar' },
   { id: 'progreso', href: '#/progreso', icono: 'avance', texto: 'Avance' }, { id: 'perfil', href: '#/perfil', icono: 'perfil', texto: 'Perfil' }];
 // Las estaciones de una unidad: solo las que existen.
 const estaciones = u => [u.teoria && { id: 'teoria', icono: 'ideas', texto: 'Ideas' }, u.teoria && { id: 'teoria/ejemplos', icono: 'ejemplos', texto: 'Ejemplos' },
@@ -27,97 +28,94 @@ function consola(items, activo, nombre, mando = '') {
   e.consola.innerHTML = mando; S.consola(e.consola, items, activo, nombre);
   const b = e.consola.querySelector('[data-id="buscar"]'); if (b) b.addEventListener('click', ev => { ev.preventDefault(); buscar(); });
 }
-// El mando del arco: anterior, dónde estás y siguiente.
-const mando = que => `<div class="mando"><button type="button" class="s-btn s-red" data-paso="-1" aria-label="${que} anterior">${S.icono('antes')}</button>
-  <p class="lugar" style="margin:0"></p><button type="button" class="s-btn s-red" data-paso="1" aria-label="${que} siguiente">${S.icono('sigue')}</button></div>`;
-function atarMando(n, vuelta) {
-  const bs = [...e.consola.querySelectorAll('[data-paso]')]; bs.forEach(b => { b.onclick = () => arco.ir(arco.k + +b.dataset.paso); });
-  return (k, titulo, sub) => { e.consola.querySelector('.lugar').innerHTML = `${esc(titulo)}<small>${esc(sub)}</small>`;
-    bs.forEach(b => { const fuera = !vuelta && (k + +b.dataset.paso < 0 || k + +b.dataset.paso >= n); b.setAttribute('aria-disabled', String(fuera)); b.style.opacity = fuera ? '.4' : ''; }); };
+const irAula = (d, op) => { if (aula) aula.ir(d, op); else espera = { d, op }; };
+let espera = null, casa = null;
+
+// ---------- El aula: se abre una vez y acompaña a todas las pantallas ----------
+function abrirAula(x) {
+  if (plana() || aula || abriendo) return abriendo;
+  const cursos = x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length);
+  return (abriendo = x.tres().then(() => Aula.abrir(e.cielo, {
+    cursos: cursos.map(c => ({ id: c.id, nombre: c.nombre, unidades: c.unidades.map(u => ({ id: u.id, nombre: u.nombre, rama: u.rama })) })),
+    hayLeccion: () => !!leccion(ctx), pizarra: (g, w, h) => tiza(ctx, g, w, h),
+    tocar: q => { if (alTocar && alTocar(q)) return; if (q.tipo === 'modulo') location.hash = `#/curso/${E(q.curso)}`; else if (q.tipo === 'mesa') location.hash = '#/inicio'; else if (q.tipo === 'pizarra') location.hash = '#/progreso'; else if (q.tipo === 'piso') aula.ir({ tipo: 'libre', x: q.x, z: q.z }); },
+    lugar: d => { if (alLlegar) alLlegar(d); }, modulo: id => { if (alLlegar) alLlegar({ tipo: 'modulo', curso: id }); },
+    lenta: () => { if (!(ctx.est.prefs || {}).aula) { ctx.aula('plana', true); } },
+  })).then(a => { aula = a; abriendo = null; e.el.dataset.lista = '1'; const z = espera; espera = null; if (z) a.ir(z.d, Object.assign({ golpe: true }, z.op)); if (alLlegar) alLlegar({ tipo: 'lista' }); return a; })
+    .catch(err => { abriendo = null; console.warn('Aula', err); ctx.aula('plana', true); }));
+}
+function cerrarAula() { if (aula) aula.soltar(); aula = null; abriendo = null; if (e) delete e.el.dataset.lista; }
+// La pizarra del fondo lleva tu avance escrito con tiza.
+function tiza(x, g, w, h) {
+  const cs = x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length), L = 'Archivo,system-ui,sans-serif'; g.clearRect(0, 0, w, h); g.textBaseline = 'middle'; g.fillStyle = 'rgba(247,243,232,.94)'; g.font = `700 30px ${L}`; g.fillText('Tu avance', 26, 32);
+  g.textAlign = 'right'; g.font = `400 20px ${L}`; g.fillText(plural(x.racha(), 'día seguido', 'días seguidos'), w - 26, 32); g.textAlign = 'left'; g.fillStyle = 'rgba(247,243,232,.5)'; g.fillRect(26, 56, w - 52, 2);
+  cs.forEach((c, i) => { const a = x.avance(c, x.est.uni), X = 26 + (i % 2) * (w / 2), y = 86 + Math.floor(i / 2) * 48, W = w / 2 - 330; g.fillStyle = 'rgba(247,243,232,.92)'; g.font = `400 21px ${L}`; g.fillText(c.nombre, X, y); g.strokeStyle = 'rgba(247,243,232,.55)'; g.lineWidth = 2; g.strokeRect(X + 246, y - 8, W, 16);
+    g.fillStyle = '#' + ({ fisica: 'b9b4ff', quimica: '93dcb8', algebra: '9ccbff', aritmetica: 'f5c56f', geometria: 'ffb3bd', trigonometria: 'ffb58a', 'razonamiento-matematico': 'e8dc7a', 'razonamiento-verbal': '86dbe0' }[c.id] || 'f4eee6'); if (a > 0) g.fillRect(X + 248, y - 6, Math.max(4, (W - 4) * a), 12); g.fillText(`${Math.round(a * 100)} %`, X + 256 + W, y); });
 }
 
-// ---------- Sala: los cursos ----------
-const quieta = id => `${S.BASE}objetos/${id}.webp`, giro = id => `${S.BASE}objetos/${id}-giro.webp`;
-// Tu lección: lo último que dejaste a medias, puesto sobre la mesa. null si es tu primera vez o si no hay nada que seguir.
+// ---------- Tu mesa y el salón ----------
+const quieta = id => `${S.BASE}objetos/${id}.webp`;
+// Tu lección: lo último que dejaste a medias. null si es tu primera vez o si no hay nada que seguir.
 function leccion(x) {
   const p = x.seguir(); if (!p) return null;
   const [, r, a, b] = p.hash.split('/').map(decodeURIComponent), u = x.unidadPorId(r === 'practica' ? b || '' : a || ''), c = u && x.cursoDeUnidad(u.id); if (!c) return null;
   const que = p.titulo.startsWith(u.nombre) ? p.titulo.slice(u.nombre.length).replace(/^[\s·:,–-]+/, '') : p.titulo;
   return { hash: p.hash, u, c, que };
 }
-// La entrada: llegas a tu mesa con la lección a la mano; los cursos están a los lados.
-function vSala(x) {
-  const cs = x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length), guardado = sessionStorage.getItem('sala-curso'), l = leccion(x), m = l ? 1 : 0, n = cs.length + m;
-  const visto = cs.findIndex(c => c.id === guardado), k0 = visto < 0 ? 0 : visto + m, nuevo = !l && !Object.keys(x.est.vistas || {}).length && !cs.some(c => x.avance(c, x.est.uni) > 0);
+function vSala(x, todo) {
+  const cs = x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length), l = leccion(x), nuevo = !l && !Object.keys(x.est.vistas || {}).length && !cs.some(c => x.avance(c, x.est.uni) > 0);
   // El equipo pide menos movimiento y nadie eligió en Perfil: se respeta, se avisa una vez y se puede cambiar aquí mismo.
-  const avisa = S.quieto() && !(x.est.prefs || {}).movimiento;
-  const pct = c => Math.round(x.avance(c, x.est.uni) * 100);
-  cabecera({ ruta: x.est.nombre ? `Hola, ${x.est.nombre}` : 'Mesa de Estudios', titulo: nuevo ? 'Elige tu primer curso' : 'Tu mesa de estudios',
-    extra: `<span class="sala-racha" title="Días seguidos de estudio"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.5 1 2 1.5 2C11 8 10.5 5.5 12 3z"/></svg>${x.racha()}<span class="sala-lector"> ${x.racha() === 1 ? 'día seguido' : 'días seguidos'}</span></span>${botonLista}` });
-  consola(PRINCIPAL, 'sala', 'Secciones', `<div class="pendientes">${avisa ? '<div class="sala-seguir calma" role="group" aria-label="Tu equipo pide reducir el movimiento"><span>Movimiento reducido</span><button type="button" data-mover="si">Activar</button><button type="button" data-mover="no">Dejar así</button></div>' : ''}${x.salidas().map(z => `<a class="sala-seguir" href="${esc(z.href)}"><b>Prueba de salida de ${esc(z.nombre)}</b></a>`).join('')}${x.repaso() ? `<a class="sala-seguir" href="#/repaso"><span>Repaso de hoy:</span><b>${plural(x.repaso(), 'pregunta', 'preguntas')}</b></a>` : ''}</div>` + mando('Panel'));
-  e.nivel('sala');
+  const avisa = !plana() && S.quieto() && !(x.est.prefs || {}).movimiento, pct = c => Math.round(x.avance(c, x.est.uni) * 100);
+  cabecera({ volver: todo ? '#/inicio' : '', aVolver: 'Volver a tu mesa', ruta: todo ? 'Toca un módulo para ir' : x.est.nombre ? `Hola, ${x.est.nombre}` : 'Mesa de Estudios', titulo: todo ? 'Todo el salón' : nuevo ? 'Elige tu primer curso' : 'Tu mesa de estudios',
+    extra: `${todo ? '' : `<span class="sala-racha" title="Días seguidos de estudio"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.5 1 2 1.5 2C11 8 10.5 5.5 12 3z"/></svg>${x.racha()}<span class="sala-lector"> ${x.racha() === 1 ? 'día seguido' : 'días seguidos'}</span></span>`}${plana() || todo ? '' : `<a class="s-btn s-red" href="#/cursos" aria-label="Ver todo el salón">${S.icono('salon')}</a>`}${botonLista}` });
+  const pend = `${avisa ? '<div class="sala-seguir calma" role="group" aria-label="Tu equipo pide reducir el movimiento"><span>Movimiento reducido</span><button type="button" data-mover="si">Activar</button><button type="button" data-mover="no">Dejar así</button></div>' : ''}${x.salidas().map(z => `<a class="sala-seguir" href="${esc(z.href)}"><b>Prueba de salida de ${esc(z.nombre)}</b></a>`).join('')}${x.repaso() ? `<a class="sala-seguir" href="#/repaso"><span>Repaso de hoy:</span><b>${plural(x.repaso(), 'pregunta', 'preguntas')}</b></a>` : ''}`;
+  const lec = l && !todo ? `<section class="muelle" data-sala-curso="${esc(l.c.id)}" aria-label="Tu lección"><div class="tx"><p>${esc([l.c.nombre, l.que].filter(Boolean).join(' · '))}</p><h2>${esc(l.u.nombre)}</h2></div><a class="s-btn pri" href="${esc(l.hash)}">Continuar</a></section>` : '';
+  const atajos = `<nav class="atajos" aria-label="Ir directo a un curso">${cs.map(c => `<a href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}"><i aria-hidden="true"></i>${esc(c.nombre)}<span class="sala-lector">, ${pct(c)} % estudiado</span></a>`).join('')}</nav>`;
+  consola(PRINCIPAL, 'sala', 'Secciones', `<div class="pendientes">${pend}</div>${lec}${plana() ? '' : atajos}`);
+  e.nivel(todo ? 'salon' : 'sala'); e.curso('');
   e.consola.querySelectorAll('[data-mover]').forEach(b => b.addEventListener('click', () => {
     const si = b.dataset.mover === 'si'; x.mover(b.dataset.mover); b.closest('.calma').remove();
-    e.decir(`${si ? 'Movimiento completo' : 'Movimiento reducido'}. Se cambia en Perfil.`); if (arco) arco.enfocar(); if (si) e.llegar(false);
+    e.decir(`${si ? 'Movimiento completo' : 'Movimiento reducido'}. Se cambia en Perfil.`); e.cab.querySelector('h1').focus({ preventScroll: true }); if (si && aula) { aula.ir({ tipo: 'alto' }, { golpe: true }); aula.ir({ tipo: 'mesa' }, { dura: 2600 }); }
   }));
-  const lugar = atarMando(n, true);
-  let espera = 0, cambia = 0, puesto = false, obj = null;
-  // El cuarto cambia cuando el arco se queda quieto: dos fondos a pantalla completa en pleno movimiento daban tirones.
-  const cuarto = id => { clearTimeout(cambia); if (!puesto) { puesto = true; return e.curso(id); } cambia = setTimeout(() => e && e.curso(id), 320); };
-  // El aro va a los pies del objeto: justo encima del texto del panel de frente.
-  const ponerAro = () => { const a = e.piso.querySelector('.aro'), p = e.piso.querySelector('.arco-item.centro .pie'); if (!a || !p) return;
-    const li = p.closest('.arco-item'); a.style.top = `${e.piso.clientHeight / 2 - li.offsetHeight / 2 + p.offsetTop - 44}px`; };
-  const alCentro = k => {
-    const c = cs[k - m], aro = e.piso.querySelector('.aro'); clearTimeout(espera); if (aro) aro.hidden = true;
-    if (!c) { sessionStorage.removeItem('sala-curso'); cuarto(l.c.id); lugar(k, 'Tu lección', 'Los cursos están a los lados'); e.decir(`Tu lección: ${l.u.nombre}, de ${l.c.nombre}`); return; }
-    sessionStorage.setItem('sala-curso', c.id); cuarto(c.id);
-    lugar(k, c.nombre, `Curso ${k - m + 1} de ${cs.length}`); e.decir(`${c.nombre}, curso ${k - m + 1} de ${cs.length}`);
-    espera = setTimeout(() => {   // la vuelta completa se baja solo del curso en el que te quedas
-      const li = e.piso.querySelector(`.arco-item[data-k="${k}"] .obj`); if (!li || !aro) return;
-      let d = li.querySelector('.objeto'); if (!d) { d = document.createElement('span'); li.prepend(d); }
-      if (obj) obj.soltar(); obj = S.objeto(d, { quieta: quieta(c.id), src: giro(c.id), cuadros: 24 });
-      ponerAro(); aro.hidden = false; S.aro(aro, obj, `Girar el objeto de ${c.nombre}`);
-    }, 450);
-  };
-  borrador.push(() => { clearTimeout(espera); clearTimeout(cambia); if (obj) obj.soltar(); });
   return { pintar() {
-    e.piso.innerHTML = '<div class="nivel-s" style="position:absolute;inset:0"><div class="riel-s"></div><div class="aro" hidden></div></div>';
-    const mueve = pos => e.paralaje(-14 * Math.sin(pos * Math.PI * 2 / n));
-    const suya = l && { id: 'leccion', href: l.hash, curso: l.c.id, titulo: l.u.nombre, clase: 'con-relieve leccion', abre: 'Continuar', detalle: [l.c.nombre, l.que].filter(Boolean).join(' · '),
-      figura: `<span class="lam-s">${S.relieve(x.dibujo(l.c, l.u), 6, 5)}</span><span class="marca-s aqui">Tu lección</span>` };
-    arco = S.arco(e.piso.querySelector('.riel-s'), [suya, ...cs.map(c => ({ id: c.id, curso: c.id, href: `#/curso/${E(c.id)}`, titulo: c.nombre, clase: 'con-objeto',
-      figura: `<span class="obj"><img src="${quieta(c.id)}" alt="" width="420" height="420" decoding="async"></span>`,
-      abre: 'Entrar', html: `<span class="avance-s" style="--va:${pct(c)}%"><span>${plural(x.unidadesDe(c, x.est.uni).length, 'tema', 'temas')}</span><i></i><span>${pct(c)} %</span></span>` }))].filter(Boolean),
-    { k: k0, nombre: 'Tu lección y tus cursos', vuelta: true, alCambiar: alCentro, alMover: mueve });
-    // El dibujo propio del tema llega con los de su curso; mientras, la viñeta.
-    if (l) x.dibujos(l.c).then(() => { const f = e && e.piso.querySelector('.leccion .lam-s'); if (f) f.innerHTML = S.relieve(x.dibujo(l.c, l.u), 6, 5); });
-    alCentro(k0); ponerAro(); if (root.ResizeObserver) { const ro = new ResizeObserver(ponerAro); ro.observe(e.piso); borrador.push(() => ro.disconnect()); }
-  }, enfocar: () => arco.enfocar() };
+    if (plana()) {
+      e.piso.innerHTML = `<div class="llano"><h2>Tus cursos</h2><ul class="cursos-l">${cs.map(c => `<li><a href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}"><img src="${quieta(c.id)}" alt="" width="72" height="72" loading="lazy"><span><b>${esc(c.nombre)}</b><small>${plural(x.unidadesDe(c, x.est.uni).length, 'tema', 'temas')} · ${pct(c)} %</small><i class="barrita" style="--va:${pct(c)}%"></i></span></a></li>`).join('')}</ul><p class="volver3d"><button type="button" class="s-btn" data-aula3d>Ver el aula en 3D</button></p></div>`;
+      e.piso.querySelector('[data-aula3d]').onclick = () => x.aula(''); return;
+    }
+    e.piso.innerHTML = '<div class="paso-libre"></div>';
+    // Sobre el proyector de tu mesa: el dibujo del tema que dejaste, hecho de luz.
+    const poner = () => { if (!aula || todo) return; const n = document.createElement('div'); n.className = 'holo-mesa'; n.dataset.salaCurso = l ? l.c.id : ''; if (l) { n.innerHTML = S.relieve(x.dibujo(l.c, l.u), 7, 4); aula.letreros([{ nodo: n, p: [aula.plano.mesa[0], 0.98, -aula.plano.mesa[1]] }]); } };
+    alLlegar = d => { if (d.tipo === 'lista') { poner(); if (l) x.dibujos(l.c).then(poner); } }; if (aula) { poner(); if (l) x.dibujos(l.c).then(() => { if (aula && location.hash.replace(/^#\/?$/, '#/inicio') === '#/inicio') poner(); }); aula.pizarra(); }
+  }, enfocar: () => e.cab.querySelector('h1').focus({ preventScroll: true }) };
 }
 
-// ---------- Curso: sus unidades ----------
+// ---------- Curso: su módulo. Cada tema es un objeto del módulo; se camina de rama en rama ----------
 function vCurso(x, id) {
   const c = x.cat.cursos.find(k => k.id === id), m = x.mapa(c), ns = m.ramas.flatMap((r, i) => r.pisos.flat().map((n, j) => Object.assign({ rama: i, orden: j }, n)));
-  const ult = sessionStorage.getItem('ultima-unidad'); let k0 = ns.findIndex(n => n.id === ult);
-  if (k0 < 0) k0 = Math.max(0, ns.findIndex(n => m.siguiente && n.id === m.siguiente.id));
-  const nombres = ids => ids.map(p => (x.unidadPorId(p) || {}).nombre).filter(Boolean).join(' y ');
-  cabecera({ volver: '#/inicio', aVolver: 'Volver a la sala', ruta: `${plural(ns.length, 'tema', 'temas')} · ${Math.round(x.avance(c, x.est.uni) * 100)} % estudiado`, titulo: c.nombre,
-    mini: `<img class="mini" src="${quieta(c.id)}" alt="" width="56" height="56">`, extra: botonLista });
-  consola(PRINCIPAL, '', 'Secciones', mando('Tema')); e.nivel('curso'); e.curso(c.id);
-  const lugar = atarMando(ns.length);
-  const alCentro = k => { const n = ns[k], r = m.ramas[n.rama]; lugar(k, r.nombre, `Tema ${n.orden + 1} de ${r.nodos.length}`); e.decir(`${n.unidad.nombre}, tema ${k + 1} de ${ns.length}`);
-    sessionStorage.setItem('ultima-unidad', n.id);
-    e.piso.querySelectorAll('.ramas-s button').forEach((b, i) => { if (i === n.rama) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: S.quieto() ? 'auto' : 'smooth' }); } else b.removeAttribute('aria-current'); }); };
-  return { pintar() {
-    e.piso.innerHTML = `<div class="nivel-s con-ramas" style="position:absolute;inset:0"><div class="ramas-s" role="group" aria-label="Ramas de ${esc(c.nombre)}">${m.ramas.map((r, i) => `<button type="button" data-rama="${i}">${esc(r.nombre)} · ${r.hechas}/${r.nodos.length}</button>`).join('')}</div><div class="riel-s"></div></div>`;
-    arco = S.arco(e.piso.querySelector('.riel-s'), ns.map(n => { const aqui = m.siguiente && m.siguiente.id === n.id, u = n.unidad;
-      return { id: n.id, href: `#/unidad/${E(n.id)}`, titulo: u.nombre, clase: `con-relieve${n.abierta ? '' : ' cerrada'}`, abre: n.abierta ? 'Abrir' : 'Ver qué falta',
-        detalle: n.abierta ? (u.teoria ? plural(u.teoria.ideas || 0, 'idea', 'ideas') : 'Ejercicios') : `Se abre con ${nombres(n.faltan)}`,
-        figura: `<span class="lam-s">${S.relieve(x.dibujo(c, u), 4, 4)}</span>${n.hecha ? `<span class="marca-s ok">${S.icono('hecho')}Estudiada</span>` : aqui ? '<span class="marca-s aqui">Sigue aquí</span>' : n.abierta ? '' : `<span class="marca-s">${S.icono('candado')}Cerrada</span>`}` }; }),
-    { k: k0, nombre: `Temas de ${c.nombre}`, alCambiar: alCentro, alMover: e.paralajeDe(ns.length) });
-    e.piso.querySelectorAll('[data-rama]').forEach(b => { b.onclick = () => arco.ir(ns.findIndex(n => n.rama === +b.dataset.rama)); });
-    alCentro(k0);
-  }, enfocar: () => arco.enfocar() };
+  const nombres = ids => ids.map(p => (x.unidadPorId(p) || {}).nombre).filter(Boolean).join(' y '), enCat = u => c.unidades.findIndex(q => q.id === u);
+  cabecera({ volver: '#/inicio', aVolver: 'Volver a tu mesa', ruta: `${plural(ns.length, 'tema', 'temas')} · ${Math.round(x.avance(c, x.est.uni) * 100)} % estudiado`, titulo: c.nombre, extra: botonLista });
+  e.nivel('curso'); e.curso(c.id);
+  if (plana()) { consola(PRINCIPAL, '', 'Secciones'); return { pintar() { e.piso.innerHTML = `<div class="llano">${m.ramas.map(r => `<h2>${esc(r.nombre)}</h2>${filas(x, r.pisos.flat().map(n => [c, x.unidadPorId(n.id)]))}`).join('')}</div>`; }, enfocar: () => e.cab.querySelector('h1').focus({ preventScroll: true }) }; }
+  const ult = sessionStorage.getItem('ultima-unidad'), sig = m.siguiente && m.siguiente.id; let k = Math.max(0, ns.findIndex(n => n.id === (ns.some(q => q.id === ult) ? ult : sig))), cerca = false;
+  consola(PRINCIPAL, '', 'Secciones', `<div class="ramas-s" role="group" aria-label="Ramas de ${esc(c.nombre)}">${m.ramas.map((r, i) => `<button type="button" data-rama="${i}">${esc(r.nombre)} · ${r.hechas}/${r.nodos.length}</button>`).join('')}</div>
+    <section class="muelle tema" aria-label="Tema elegido"><button type="button" class="s-btn s-red" data-paso="-1" aria-label="Tema anterior">${S.icono('antes')}</button><div class="tx"><p></p><h2></h2></div><button type="button" class="s-btn s-red" data-paso="1" aria-label="Tema siguiente">${S.icono('sigue')}</button><a class="s-btn pri" href="#"></a></section>`);
+  const q = s => e.consola.querySelector(s), cartel = document.createElement('div'); cartel.className = 'cartel';
+  const rotulos = () => { if (!aula) return; const M = aula.modulo(c.id), pos = i => { const t = (M.temas || []).find(z => z.i === i); return t && [t.centro[0], t.centro[1] + (t.radio || 0.14) + 0.03, t.centro[2]]; };
+    if (cerca) { const p = pos(enCat(ns[k].id)); cartel.textContent = ns[k].unidad.nombre; return aula.letreros(p ? [{ nodo: cartel, curso: c.id, p, borde: 90 }] : []); }
+    aula.letreros(m.ramas.map((r, i) => { const ps = ns.filter(n => n.rama === i).map(n => pos(enCat(n.id))).filter(Boolean); if (!ps.length) return null; const n = document.createElement('button'); n.type = 'button'; n.className = 'cartel rama'; n.textContent = r.nombre; n.tabIndex = -1; n.onclick = () => aRama(i);
+      return { nodo: n, curso: c.id, borde: 60, p: [ps.reduce((s, a) => s + a[0], 0) / ps.length, Math.max(...ps.map(a => a[1])) + 0.05, ps.reduce((s, a) => s + a[2], 0) / ps.length] }; }).filter(Boolean)); };
+  const poner = (j, ir) => { k = (j + ns.length) % ns.length; const n = ns[k], u = n.unidad, r = m.ramas[n.rama], b = q('.muelle .pri'), st = n.hecha ? 'Estudiado' : n.id === sig ? 'Sigue aquí' : n.abierta ? '' : `Se abre con ${nombres(n.faltan)}`;
+    q('.muelle h2').textContent = u.nombre; q('.muelle p').textContent = [r.nombre, `tema ${n.orden + 1} de ${r.nodos.length}`, st].filter(Boolean).join(' · '); b.href = `#/unidad/${E(n.id)}`; b.textContent = n.abierta ? 'Abrir' : 'Ver qué falta';
+    e.consola.querySelectorAll('[data-rama]').forEach((z, i) => { if (i === n.rama) { z.setAttribute('aria-current', 'true'); if (ir !== undefined) z.scrollIntoView({ block: 'nearest', inline: 'center', behavior: S.quieto() ? 'auto' : 'smooth' }); } else z.removeAttribute('aria-current'); });
+    if (ir) { e.decir(`${u.nombre}, tema ${k + 1} de ${ns.length}`); sessionStorage.setItem('ultima-unidad', n.id); cerca = true; irAula({ tipo: 'rama', curso: c.id, rama: n.rama }); }
+    if (aula) aula.tema(c.id, enCat(n.id)); rotulos(); };
+  const aRama = i => { const s = ns.findIndex(n => n.rama === i && n.id === sig), a = ns.findIndex(n => n.rama === i && !n.hecha); poner(s >= 0 ? s : a >= 0 ? a : ns.findIndex(n => n.rama === i), true); };
+  alTocar = z => { if (z.tipo === 'tema') { const j = ns.findIndex(n => enCat(n.id) === z.tema); if (j < 0) return true; if (cerca && j === k) location.hash = `#/unidad/${E(ns[k].id)}`; else poner(j, true); return true; }
+    if (z.tipo === 'modulo' && z.curso === c.id) { if (cerca) { cerca = false; irAula({ tipo: 'curso', curso: c.id }); rotulos(); } return true; } return false; };
+  alLlegar = d => { if (d.tipo === 'lista' || d.tipo === 'modulo') { if (aula) aula.tema(c.id, enCat(ns[k].id)); rotulos(); } };
+  e.consola.querySelectorAll('[data-paso]').forEach(b => { b.onclick = () => poner(k + +b.dataset.paso, true); });
+  e.consola.querySelectorAll('[data-rama]').forEach(b => { b.onclick = () => aRama(+b.dataset.rama); });
+  return { pintar() { e.piso.innerHTML = '<div class="paso-libre"></div>'; poner(k); }, enfocar: () => e.cab.querySelector('h1').focus({ preventScroll: true }) };
 }
 
 // ---------- Unidad: la mesa ----------
@@ -175,40 +173,50 @@ function buscar() {
 }
 S.buscar = buscar;
 
-// La cámara cruza la puerta una vez al día; el resto del día, solo el último paso. Nunca hace esperar (Sala.escenario, llegar).
+// Llegar: una vez al día la cámara baja desde lo alto del salón hasta tu mesa; el resto del día entra por la puerta. Nunca hace
+// esperar: cualquier toque, tecla o rueda la termina.
 function llegar() {
-  const hoy = new Date().toLocaleDateString('en-CA'); let ya = false;
+  if (plana()) return; const hoy = new Date().toLocaleDateString('en-CA'); let ya = false;
   try { ya = localStorage.getItem('sala-llegada') === hoy; localStorage.setItem('sala-llegada', hoy); } catch { /* sin almacenamiento */ }
-  e.llegar(ya);
+  const h = location.hash; abrirAula(ctx).then(async a => {
+    if (!a || S.quieto() || location.hash !== h) return; let fin = false; const QUE = ['pointerdown', 'keydown', 'wheel'], ver = () => location.hash === h && !fin;
+    const cortar = () => { fin = true; QUE.forEach(t => removeEventListener(t, cortar, true)); if (location.hash === h) a.ir({ tipo: 'mesa' }, { golpe: true }); }; QUE.forEach(t => addEventListener(t, cortar, { capture: true, passive: true }));
+    if (ya) { const m = a.camara; a.camara = Object.assign(m, { z: 0.6 }); a.ir({ tipo: 'mesa' }, { dura: 900 }); }
+    else { a.ir({ tipo: 'alto' }, { golpe: true }); await Promise.race([a.cargando, new Promise(r => setTimeout(r, 1800))]); if (ver()) a.ir({ tipo: 'mesa' }, { dura: 2800 }); }
+    setTimeout(() => { fin = true; QUE.forEach(t => removeEventListener(t, cortar, true)); }, ya ? 900 : 2900);
+  });
 }
 
 // ---------- Rutas ----------
 // Devuelve true si la sala pintó la ruta; si no, la pintó la pantalla de siempre dentro de la sala.
 function vista(x, ruta, partes, clasica) {
   ctx = x; const raiz = caja(); raiz.hidden = false;
-  if (!e) { e = S.escenario(raiz, {}); e.paralajeDe = n => pos => e.paralaje(-(pos - (n - 1) / 2) * Math.min(14, 60 / n));
+  if (!e) { e = S.escenario(raiz, {});
     e.cab.addEventListener('click', ev => { if (ev.target.closest('[data-lista]')) lista(); });
+    // Tocar el enlace de donde ya estás te devuelve a su sitio, por si caminaste a otro lado.
+    e.el.addEventListener('click', ev => { const a = ev.target.closest('a[href^="#"]'); if (a && casa && a.getAttribute('href') === (location.hash || '#/inicio')) { ev.preventDefault(); irAula(casa); } });
     // Dentro de una estación la cabecera se va con la página: el laboratorio necesita todo el alto. La consola se queda.
     addEventListener('scroll', () => { if (e) e.cab.style.setProperty('--sube', `${-Math.min(root.scrollY, 100)}px`); }, { passive: true }); }
   const id = decodeURIComponent(partes[0] || ''), sub = partes.slice(1).map(decodeURIComponent).join('/');
   const c = ruta === 'curso' ? x.cat.cursos.find(k => k.id === id) : ruta === 'unidad' ? x.cursoDeUnidad(id) : null, u = c && ruta === 'unidad' ? x.unidadPorId(id) : null;
   limpiar(); e.cab.style.removeProperty('--sube'); let nivel, v = null;
-  if (ruta === 'inicio' || ruta === 'cursos') { nivel = 'sala'; v = () => vSala(x); }
+  if (ruta === 'inicio' || ruta === 'cursos') { nivel = 'sala'; v = () => vSala(x, ruta === 'cursos' && !plana()); }
   else if (ruta === 'curso' && c) { nivel = 'curso'; v = () => vCurso(x, id); }
   else if (u && !sub && x.estado(c, id).abierta) { nivel = 'unidad'; v = () => vUnidad(x, c, u); }
   else nivel = 'dentro';
-  const primera = antes === null, dir = primera ? 0 : Math.sign(NIVEL[nivel] - NIVEL[antes]); antes = nivel;
+  const primera = antes === null; antes = nivel; if (plana()) cerrarAula(); else abrirAula(x);
   document.body.dataset.sala = nivel;
   if (v) {
-    x.$app.innerHTML = ''; const y = v(); e.pasar(dir, y.pintar);
-    if (dir) y.enfocar(); else if (primera && nivel === 'sala') llegar(); return true;
+    x.$app.innerHTML = ''; const y = v(); e.pasar(y.pintar);
+    casa = nivel === 'sala' ? { tipo: ruta === 'cursos' ? 'alto' : 'mesa' } : { tipo: nivel === 'curso' ? 'curso' : 'holo', curso: c.id }; irAula(casa); if (nivel === 'unidad') alLlegar = quedarse;
+    if (!primera) y.enfocar(); else if (ruta === 'inicio' || !ruta) llegar(); return true;
   }
   // Dentro: una pieza nueva si alguien la registró; si no, la pantalla de siempre entre el cielo y la consola.
   e.nivel('dentro'); const deCurso = c || x.cursoDeRuta(); if (deCurso) e.curso(deCurso.id); else e.curso('');
   const uu = u || x.unidadDeRuta();
-  e.pasar(dir, () => { e.piso.innerHTML = ''; });
+  casa = null; irAula(ruta === 'progreso' ? { tipo: 'pizarra' } : { tipo: 'holo', curso: deCurso && deCurso.id }); alLlegar = quedarse; e.pasar(() => { e.piso.innerHTML = ''; });
   if (uu) { cabecera({ volver: `#/unidad/${E(uu.id)}${u ? '' : '/ejercicios'}`, aVolver: u ? `Volver a ${uu.nombre}` : `Volver a los ejercicios de ${uu.nombre}`, ruta: deCurso ? deCurso.nombre : '', titulo: uu.nombre }); consola(estaciones(uu), estacionDe(u ? sub : 'ejercicios'), 'Estaciones del tema'); }
-  else { cabecera({ volver: deCurso ? `#/curso/${E(deCurso.id)}` : '#/inicio', aVolver: deCurso ? `Volver a ${deCurso.nombre}` : 'Volver a la sala', ruta: deCurso ? deCurso.nombre : '', titulo: { progreso: 'Tu avance', perfil: 'Perfil', cierre: 'Terminar por hoy', repaso: 'Repaso de hoy', otro: 'Otro alumno' }[ruta] || (deCurso ? 'Práctica' : 'Mesa de Estudios') });
+  else { cabecera({ volver: deCurso ? `#/curso/${E(deCurso.id)}` : '#/inicio', aVolver: deCurso ? `Volver a ${deCurso.nombre}` : 'Volver a tu mesa', ruta: deCurso ? deCurso.nombre : '', titulo: { progreso: 'Tu avance', perfil: 'Perfil', cierre: 'Terminar por hoy', repaso: 'Repaso de hoy', otro: 'Otro alumno' }[ruta] || (deCurso ? 'Práctica' : 'Mesa de Estudios') });
     consola(PRINCIPAL, ruta, 'Secciones'); }
   if (u && ruta === 'unidad' && x.estado(c, id).abierta) {
     const P = Object.values(root.SalaPiezas || {}).find(p => { try { return p.sirve({ c, u, sub }); } catch { return false; } });
@@ -217,6 +225,8 @@ function vista(x, ruta, partes, clasica) {
   if (root.SalaEstaciones) SalaEstaciones.mirar(x);
   clasica(); return false;
 }
-function apagar() { limpiar(); if (root.SalaEstaciones) SalaEstaciones.apagar(); const r = document.getElementById('sala'); if (r) r.remove(); e = null; antes = null; delete document.body.dataset.sala; delete document.documentElement.dataset.salaCurso; }
-root.SalaApp = { vista, apagar };
+// Detrás de una lección el aula queda quieta: una sola imagen, sin gastar batería.
+const quedarse = d => { if (aula && !aula.viajando && (d.tipo === 'holo' || d.tipo === 'pizarra' || d.tipo === 'lista')) aula.quieta(true); };
+function apagar() { limpiar(); cerrarAula(); if (root.SalaEstaciones) SalaEstaciones.apagar(); const r = document.getElementById('sala'); if (r) r.remove(); e = null; antes = null; delete document.body.dataset.sala; delete document.documentElement.dataset.salaCurso; }
+root.SalaApp = { vista, apagar, aula: () => aula };
 })(window);

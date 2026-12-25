@@ -24,6 +24,12 @@ for i, n in enumerate(nombres):
     d = {f: open(f, encoding='utf8').read() for f in sorted(paq[n])}
     json.dump(d, open(f'{sal}/paquetes/{n}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     for f in d: donde.setdefault(f, []).append(i)
+# Las mallas del aula son binarias: van en base64 en su propio paquete, con sus fichas.
+import base64
+d = {f: 'base64,' + base64.b64encode(open(f, 'rb').read()).decode() if f.endswith('.bin') else open(f, encoding='utf8').read() for f in sorted(glob.glob('app/sala/aula/*.bin') + glob.glob('app/sala/aula/*.json'))}
+for k in {re.split(r'[.]', os.path.basename(f))[0] for f in d}:
+    y = {f: t for f, t in d.items() if os.path.basename(f).startswith(k + '.')}; nombres.append('aula-' + k); json.dump(y, open(f'{sal}/paquetes/aula-{k}.json', 'w'), separators=(',', ':'))
+    for f in y: donde.setdefault(f, []).append(len(nombres) - 1)
 for f in glob.glob('app/sala/**/*.webp', recursive=True) + glob.glob('app/sala/fuentes/*.woff2') + ['app/iconos/icono.svg']:
     os.makedirs(os.path.dirname(f'{sal}/{f}'), exist_ok=True); shutil.copy(f, f'{sal}/{f}')
 html = open('app/index.html', encoding='utf8').read()
@@ -35,7 +41,7 @@ shutil.copy('herramientas/sala3d/vista.js', f'{sal}/vista.js')
 css = open('app/estilos.css', encoding='utf8').read() + open('nucleo/mascota.css', encoding='utf8').read()
 open(f'{sal}/index.html', 'w').write(f'''<!DOCTYPE html>
 <html lang="es" data-theme="dark"><head><meta charset="utf-8"><title>Mesa en 3D</title>
-<meta name="claude:search" content="Prueba privada de una interfaz espacial para una app de estudio: una sala oscura con ocho cursos en arco, cada uno con un objeto 3D que se gira. Se entra a un curso, se elige un tema y se trabaja sobre una mesa con teoría, ejemplos, laboratorio y ejercicios.">
+<meta name="claude:search" content="Prueba privada de una interfaz espacial para una app de estudio: un salón de clases en 3D por donde se camina, con un módulo por curso. Cada tema es un objeto de su módulo y la lección se abre como holograma sobre la mesa.">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#14110f">
 <style>{css}
 html,body{{background:#14110f}}.vista-carga{{position:fixed;inset:0;display:grid;place-items:center;margin:0;color:#f4eee6;font:18px/1.4 system-ui,sans-serif}}

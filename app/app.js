@@ -108,11 +108,14 @@ function aplicarTema() {
 // Es oscura siempre, y su hoja de estilos se carga solo si está encendida.
 { const v = new URLSearchParams(location.search).get('sala'); if (v !== null) { est.prefs = Object.assign({}, est.prefs, { sala: v !== '0' }); guardar(); } }
 const salaOn = () => !!(est.prefs && est.prefs.sala);
+let sinAula = false, gl = null;
+const hayGL = () => { if (gl === null) try { const c = document.createElement('canvas').getContext('webgl2'); gl = !!c; const x = c && c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch { gl = false; } return gl; };
 function aplicarSala() {
   const raiz = document.documentElement, antes = raiz.dataset.interfaz === 'sala', on = salaOn();
   // Movimiento: manda lo que se eligió en Perfil; si no se eligió, lo que pide el equipo (prefers-reduced-motion).
   const mov = (est.prefs || {}).movimiento, quieta = on && (mov === 'no' || (mov !== 'si' && matchMedia('(prefers-reduced-motion: reduce)').matches));
   if (quieta) raiz.dataset.quieto = '1'; else delete raiz.dataset.quieto;
+  if (on) raiz.dataset.aula = (est.prefs || {}).aula === 'plana' || sinAula || !hayGL() ? 'plana' : 'viva'; else delete raiz.dataset.aula;
   if (on) { raiz.dataset.interfaz = 'sala'; raiz.dataset.theme = 'dark';
     if (!document.getElementById('css-sala')) document.head.append(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/plano.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/estaciones.css' })); }
   else { delete raiz.dataset.interfaz; if (window.SalaApp) SalaApp.apagar(); }
@@ -125,6 +128,9 @@ const ctxSala = () => ({ $app, cat, est, esc, guardar, registrar, marcarDia, rac
   unidadDeRuta: () => { const [, r, a, b] = location.hash.split('/').map(x => decodeURIComponent(x)); const suya = ((cat.plantillas[a] || {}).unidades || [])[0]; return unidadPorId(r === 'practica' ? b || suya || '' : r === 'papel' || r === 'lectura' ? suya || '' : a || ''); },
   seguir: () => { const d = [est.proximo, est.ultima].find(x => x && diasDesde(x.fecha) <= 21 && tituloRuta(x.hash)); const c = d && cursoDeRuta(d.hash); return d ? { hash: d.hash, titulo: tituloRuta(d.hash), curso: c && c.id } : null; },
   dibujos: c => cargarDibujos(c.id),
+  // El aula en 3D o en modo plano. `solo`: el equipo no pudo con ella; no se guarda como elección.
+  aula: (v, solo) => { if (!solo) { est.prefs = Object.assign({}, est.prefs, { aula: v }); guardar(); } sinAula = !!(solo && v === 'plana'); aplicarSala(); render(); },
+  tres: () => (window.THREE ? Promise.resolve() : script('/app/vendor/three/three-mesa.min.js')),
   mover: v => { est.prefs = Object.assign({}, est.prefs, { movimiento: v }); guardar(); aplicarSala(); },
   visitar: u => { sessionStorage.setItem('ultima-unidad', u.id); if (!est.vistas[u.id]) { est.vistas[u.id] = hoy(); guardar(); } },
   marcar: u => { est.marcadas = est.marcadas || {}; const on = !est.marcadas[u.id]; if (on) { est.marcadas[u.id] = hoy(); marcarDia(); } else delete est.marcadas[u.id]; ixAvance = null; guardar(); return on; },
@@ -982,7 +988,8 @@ function vPerfil() {
     ${cu ? '' : `<h2>Código del colegio</h2><input type="text" id="colegio" maxlength="20" value="${esc(est.colegio)}" placeholder="Lo da tu profesor" autocapitalize="characters">`}
     <h2>Interfaz</h2><div class="chips">
       <button class="chip${!salaOn() ? ' on' : ''}" data-pref="sala" data-v="">La de siempre</button>
-      <button class="chip${salaOn() ? ' on' : ''}" data-pref="sala" data-v="1">Sala 3D, en prueba</button></div>
+      <button class="chip${salaOn() ? ' on' : ''}" data-pref="sala" data-v="1">Aula 3D, en prueba</button></div>
+    ${salaOn() ? `<h2>Aula</h2><div class="chips">${[['', 'En 3D'], ['plana', 'Pantalla plana']].map(([v, t]) => `<button class="chip${((est.prefs || {}).aula || '') === v ? ' on' : ''}" data-pref="aula" data-v="${v}">${t}</button>`).join('')}</div>` : ''}
     ${salaOn() ? `<h2>Movimiento</h2><div class="chips">${[['', 'Como en este equipo'], ['si', 'Completo'], ['no', 'Poco']].map(([v, t]) => `<button class="chip${((est.prefs || {}).movimiento || '') === v ? ' on' : ''}" data-pref="movimiento" data-v="${v}">${t}</button>`).join('')}</div>` : ''}
     ${salaOn() ? '' : `<h2>Apariencia</h2><div class="chips">${temas}</div>`}
     <h2>Tu compañero</h2><div class="chips">
@@ -1401,7 +1408,7 @@ async function vPapel(id) {
 // cargan sus scripts al entrar a su ruta. Todos están en la CASCARA de sw.js, así que sin conexión salen de la caché.
 const MODULOS = {
   // Interfaz de sala (docs/sala.md): solo se carga si está encendida.
-  sala: ['/app/sala/sala.js', '/app/sala/mesa3d-sala.js', '/app/sala/plano.js', '/app/sala/plano-sala.js', '/app/sala/estaciones.js', '/app/sala/cascara.js'],
+  sala: ['/app/sala/sala.js', '/app/sala/aula.js', '/app/sala/aula-modulo.js', '/app/sala/mesa3d-sala.js', '/app/sala/plano.js', '/app/sala/plano-sala.js', '/app/sala/estaciones.js', '/app/sala/cascara.js'],
   prueba: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/app/prueba.js'],
   practica: ['/nucleo/azar.js', '/nucleo/predicciones.js', '/nucleo/convencion.js', '/app/practica.js'],
   lectura: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/nucleo/lectura.js', '/app/prueba.js', '/app/lectura.js'],
