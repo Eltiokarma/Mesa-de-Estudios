@@ -134,3 +134,4 @@ def armar():
     periodica(); matraz_gigante(1.68, -1.08, .98); mesa_curso('laboratorio')
     foco((-.4, -.7, 2.95), (0, .9, 1.6), 34, 'effff6', 1.4); foco((1.2, -1.5, 2.9), (1.5, -.9, .8), 14, 'dcffee', .8)
 APARTAR = {'burbuja-%d' % k: (0, 0, .5) for k in range(5)}
+SUBE = .36

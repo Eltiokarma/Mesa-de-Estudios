@@ -101,3 +101,4 @@ def armar():
     foco((-.3, -1.4, 2.95), (-.32, .6, 1.5), 34, 'ffe3cc', 1.2); foco((1.7, -1.3, 2.9), (1.5, .3, 1.4), 18, 'ffd7b4', .8)
 CAMARAS = {r: _cam(r) for r in range(5)}
 APARTAR = {'radio': (0, -.4, 0), 'bolita': (0, -.4, 0)}      # al hornear se alejan un poco para no dejar su sombra pegada donde ya no van a estar
+SUBE = .06

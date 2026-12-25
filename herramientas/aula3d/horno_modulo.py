@@ -7,7 +7,7 @@ Usa la luz del aula (plano.ambiente) y la curva del horno común. Salida, por cu
   .webp       color con la luz horneada, y -lejos.webp de 512 px para verlo desde la puerta
   .json       medidas, partes móviles, temas con su volumen de toque y cámaras; ejes de three.js (y arriba, frente +z)
 """
-import sys, os, json, argparse, importlib, time, gzip
+import sys, os, json, math, argparse, importlib, time, gzip
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, numpy as np
 from mathutils import Vector
@@ -83,6 +83,18 @@ def desplegar(o, lado, factor):
     w = np.where(t > 0, factor, 1.)[:, None]; me.vertices.foreach_set('co', (co * w).ravel()); me.update()
     horno.desplegar(o, lado); me.vertices.foreach_set('co', co.ravel()); me.update()
 
+def camaras_ramas(temas, m):
+    """Una vista por rama, armada para un celular vertical (66° de alto, unos 37° de ancho): de frente a sus objetos y tan cerca como quepan, entre 1,45 y 2,7 m.
+    MIRA(x, y) del módulo dice hacia dónde da el frente en ese punto (por defecto, al pasillo). Ejes de three.js."""
+    r = []
+    for k in range(max(t['rama'] for t in temas) + 1):
+        T = [t for t in temas if t['rama'] == k]; a = np.min([np.array(t['centro']) - np.array(t['medida']) / 2 for t in T], 0); b = np.max([np.array(t['centro']) + np.array(t['medida']) / 2 for t in T], 0); c = np.mean([t['centro'] for t in T], 0)
+        x, y = getattr(m, 'MIRA', lambda x, y: (0, -1))(float(c[0]), float(-c[2])); l = math.hypot(x, y); d = np.array([x / l, 0, -y / l]); lado = np.array([d[2], 0, -d[0]])
+        q = [abs(float(np.dot(np.array(t['centro']) - c, lado))) + .17 for t in T]; dist = min(2.7, max(1.45, max(q) / math.tan(math.radians(18)), (b[1] - a[1]) / 2 / math.tan(math.radians(22)))); sube = getattr(m, 'SUBE', .32)
+        c[1] = (a[1] + b[1]) / 2; de = c + d * dist * math.cos(sube) + np.array([0, dist * math.sin(sube), 0]); de[1] = min(de[1], 2.3)
+        r.append({'de': [round(float(v), 3) for v in de], 'a': [round(float(v), 3) for v in c]})
+    return r
+
 def comprimir(cols):
     """Columnas de enteros → diferencias con el anterior, byte alto y byte bajo por separado, y gzip."""
     b = bytearray()
@@ -111,14 +123,16 @@ def exportar(o, vid, sal, foto, camaras, curso, extra):
     U = unidades(curso); temas = []
     for i, (n, r) in enumerate(U):
         s = np.concatenate([P[tl.ravel()][(T[de[tl.ravel()]] == i + 1)]] + ([vid[0][vid[2] == i + 1]] if vid is not None else [])); a, b = s.min(0), s.max(0); temas.append({'i': i, 'id': n, 'rama': r, 'centro': [round(float(x), 3) for x in (a + b) / 2], 'radio': round(max(.14, float(np.linalg.norm(b - a) / 2 * .85)), 3), 'medida': [round(float(x), 3) for x in b - a]})
-    json.dump({'v': 1, 'min': [round(float(x), 5) for x in mn], 'esc': esc, 'vertices': len(u), 'indices': len(idx), 'opaco': iv, 'partes': [{'n': n, 'eje': a_three(p), 'dir': a_three(e)} for n, p, e in MOV], 'temas': temas, 'camaras': camaras, **extra}, open(f + '.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'v': 1, 'min': [round(float(x), 5) for x in mn], 'esc': esc, 'vertices': len(u), 'indices': len(idx), 'opaco': iv, 'partes': [{'n': n, 'eje': a_three(p), 'dir': a_three(e)} for n, p, e in MOV], 'temas': temas, 'camaras': {**camaras, 'ramas': camaras_ramas(temas, extra.pop('_m'))}, **extra}, open(f + '.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     kb = lambda x: round(os.path.getsize(f + x) / 1024, 1); return dict(triangulos=len(idx) // 3, vertices=len(u), bin=kb('.bin'), webp=kb('.webp'), lejos=kb('-lejos.webp'), json=kb('.json'))
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('curso'); a.add_argument('sal'); a.add_argument('--lado', type=int, default=1024); a.add_argument('--muestras', type=int, default=128); a.add_argument('--rapido', action='store_true'); q = a.parse_args(); os.makedirs(q.sal, exist_ok=True)
+    a = argparse.ArgumentParser(); a.add_argument('curso'); a.add_argument('sal'); a.add_argument('--lado', type=int, default=1024); a.add_argument('--muestras', type=int, default=128); a.add_argument('--rapido', action='store_true'); a.add_argument('--camaras', action='store_true'); q = a.parse_args(); os.makedirs(q.sal, exist_ok=True)
     if q.rapido: q.muestras = 24
+    if q.camaras:      # solo rehace las vistas, sin hornear
+        m = importlib.import_module('modulos.' + q.curso.replace('-', '_')); f = os.path.join(q.sal, q.curso + '.json'); d = json.load(open(f)); d['camaras']['ramas'] = camaras_ramas(d['temas'], m); json.dump(d, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); sys.exit()
     limpiar(); t0 = time.time(); m = importlib.import_module('modulos.' + q.curso.replace('-', '_')); m.armar(); s = horno.escena(q.muestras); s.render.compositor_device = s.render.compositor_denoise_device = 'CPU'; objs = [o for o in s.objects if o.type == 'MESH']; objs, vid = apartar_vidrio(objs)
     o, antes = juntar(objs); t1 = time.time(); cam = plano.ambiente(kit, q.curso); desplegar(o, q.lado, getattr(m, 'DETALLE', 1.7)); ap = getattr(m, 'APARTAR', {}); mover_partes(o, ap, 1); t2 = time.time(); f = horno.hornear(o, q.lado, cam); mover_partes(o, ap, -1); t3 = time.time(); f = horno.alisar(f)
     cv = lambda d: {'de': a_three(d[0]), 'a': a_three(d[1])}
-    r = exportar(o, vid, q.sal, horno.curva(f[..., :3]), {'curso': cv(getattr(m, 'CURSO', ((0, -4.6, 1.6), (0, .4, 1.15)))), 'ramas': [cv(m.CAMARAS[k]) for k in sorted(m.CAMARAS)]}, q.curso, {'rutas': {k: dict(t=v['t'], p=[a_three(x) for x in v['p']], pausa=v['pausa']) for k, v in m.RUTAS.items()}} if getattr(m, 'RUTAS', None) else {})
+    r = exportar(o, vid, q.sal, horno.curva(f[..., :3]), {'curso': cv(getattr(m, 'CURSO', ((0, -4.6, 1.6), (0, .4, 1.15))))}, q.curso, {'_m': m, **({'rutas': {k: dict(t=v['t'], p=[a_three(x) for x in v['p']], pausa=v['pausa']) for k, v in m.RUTAS.items()}} if getattr(m, 'RUTAS', None) else {})})
     print(json.dumps(dict(curso=q.curso, antes=antes, **r, vidrio=0 if vid is None else len(vid[0]) // 3, juntar=round(t1 - t0), uv=round(t2 - t1), horno=round(t3 - t2), total=round(time.time() - t0))))
