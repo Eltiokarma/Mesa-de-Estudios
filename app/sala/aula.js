@@ -37,9 +37,11 @@ Aula.enCamino = (pts, t) => {
   const en = s => { s = lim(s, 0, T); let i = 0; while (i < L.length - 1 && s > L[i]) { s -= L[i]; i++; } const u = L[i] ? s / L[i] : 1; return pts[i].map((v, k) => v + (pts[i + 1][k] - v) * u); };
   const s = t * T, r = Math.min(1.1, s, T - s), a = en(s - r), b = en(s + r), m = en(s); return m.map((v, k) => v * 0.5 + (a[k] + b[k]) * 0.25);
 };
-Aula.dura = largo => lim(520 + 125 * largo, 520, 2600);
+// Un viaje corto toma segundo y medio; el más largo, menos de cinco. Un toque lo termina al instante.
+Aula.dura = largo => lim(500 + 920 * Math.sqrt(largo), 900, 4800);
 const suave = t => t * t * t * (t * (6 * t - 15) + 10);
 Aula.suave = suave;
+const paseo = t => suave(Math.pow(t, 0.86));      // arranca más rápido de lo que frena
 
 Aula.puede = () => { try { const c = document.createElement('canvas'), g = c.getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!g) return false; const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch { return false; } };
 
@@ -129,7 +131,8 @@ async function armar(caja, op) {
   const vista = (de, a, f) => Object.assign({ x: de[0], y: de[1], z: de[2], campo: campo(f), corre: libre() }, Aula.mira(de, a));
   const local = (id, p) => Aula.alSalon(plano.modulos[id].sitio, p);
   const sitio = d => {
-    if (d.tipo === 'mesa') return vertical() ? vista([0, 2.15, -0.85], [0, 1.02, -7.2], 74) : vista([0, 1.95, -0.7], [0, 0.6, -8], 64);
+    // Tu mesa se mira en diagonal: así el pasillo y la luz de las ventanas llevan hasta la pizarra.
+    if (d.tipo === 'mesa') return vertical() ? vista([0.8, 2.1, -0.75], [-0.42, 1.02, -7.2], 74) : vista([1.35, 2, -0.75], [-1, 0.66, -8], 64);
     if (d.tipo === 'alto') return vertical() ? vista([0, 21, 7.5], [0, 0, -12.9], 66) : vista([0, 13.5, 6.5], [0, 0, -11.6], 74);
     if (d.tipo === 'pizarra') return vista([0, 1.75, vertical() ? -L + 7.4 : -L + 4.6], [0, 1.95, -L], 62);
     if (d.tipo === 'libre') return { x: d.x, y: OJO, z: d.z, giro: d.giro === undefined ? c.giro : d.giro, alza: -0.06, campo: campo(68), corre: libre() };
@@ -146,15 +149,15 @@ async function armar(caja, op) {
     const tan = Math.tan(f * R / 2), giro = -g + Math.atan((1 - 2 * dx) * tan * w / h);
     return { x: p[0] + Math.sin(g) * le, y: p[1] + sube, z: p[2] + Math.cos(g) * le, giro, alza: Math.atan((2 * dy - 1) * tan) - Math.atan(sube / le), campo: f, corre: 0 };
   };
-  let viaje = null, vel = { giro: 0, alza: 0 }, tecla = {};
+  let viaje = null, vel = { giro: 0, alza: 0 }, tecla = {}; const paso = { v: 0, g: 0, t: 0 };
   const ir = (d, opc = {}) => {
     const s = sitio(d); donde = d; Object.entries(proy).forEach(([k, p]) => { p.visible = k === 'mesa' || k === d.curso; p.haz.visible = (d.tipo === 'mesa' && k === 'mesa' && !!op.hayLeccion()) || (d.tipo === 'holo' && k === (d.curso || 'mesa')); });
-    vel.giro = vel.alza = 0; if (d.curso) acercar(d.curso); ubicarProyector(s);
+    vel.giro = vel.alza = paso.v = paso.g = 0; if (d.curso) acercar(d.curso); ubicarProyector(s);
     if (quieto() || opc.golpe || soltado) { Object.assign(c, s); viaje = null; llego(); return pedir(); }
     const a = [c.x, c.y, c.z], b = [s.x, s.y, s.z], vuela = c.y > 3 || s.y > 3, pts = vuela ? [a, b] : Aula.camino(a, b, plano), largo = pts.slice(1).reduce((t, p, i) => t + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1], p[2] - pts[i][2]), 0), g1 = corto(c.giro, s.giro);
     // Al caminar lejos se mira hacia donde se va, y al final hacia lo que se vino a ver.
     const m = pts[Math.min(pts.length - 1, 2)], hacia = !vuela && largo > 4 ? corto(c.giro, Math.atan2(m[0] - a[0], -(m[2] - a[2]))) : null;
-    viaje = { t0: 0, d: opc.dura || (vuela ? 1500 : Aula.dura(largo + Math.abs(g1 - c.giro) * 1.2)), pts, de: Object.assign({}, c), s, g1, hacia }; pedir();
+    viaje = { t0: 0, d: opc.dura || (vuela ? 2200 : Aula.dura(largo + Math.abs(g1 - c.giro) * 1.2)), pts, de: Object.assign({}, c), s, g1, hacia }; pedir();
   };
   const llego = () => { hojas.dataset.listo = '1'; ubicarProyector(); if (op.lugar) op.lugar(donde); };
   // Dónde quedó el disco del proyector en la pantalla: de ahí nace el holograma (docs/aula-plano.md).
@@ -168,11 +171,13 @@ async function armar(caja, op) {
   const pedir = () => { sucio = true; if (!raf && activa && !soltado) { raf = requestAnimationFrame(bucle); } };
   const mover = dt => {
     let vivo = false;
-    if (viaje) { viaje.t0 += dt; const t = lim(viaje.t0 / viaje.d, 0, 1), e = suave(t), p = Aula.enCamino(viaje.pts, e), q = viaje; c.x = p[0]; c.y = p[1]; c.z = p[2]; c.alza = q.de.alza + (q.s.alza - q.de.alza) * e; c.campo = q.de.campo + (q.s.campo - q.de.campo) * e; c.corre = q.de.corre + (q.s.corre - q.de.corre) * e;
+    if (viaje) { viaje.t0 += dt; const t = lim(viaje.t0 / viaje.d, 0, 1), e = paseo(t), p = Aula.enCamino(viaje.pts, e), q = viaje; c.x = p[0]; c.y = p[1]; c.z = p[2]; c.alza = q.de.alza + (q.s.alza - q.de.alza) * e; c.campo = q.de.campo + (q.s.campo - q.de.campo) * e; c.corre = q.de.corre + (q.s.corre - q.de.corre) * e;
       if (q.hacia === null) c.giro = q.de.giro + (q.g1 - q.de.giro) * e; else { const u = suave(lim(t / 0.42, 0, 1)), v = suave(lim((t - 0.45) / 0.55, 0, 1)); c.giro = q.de.giro + (q.hacia - q.de.giro) * u; c.giro += (corto(c.giro, q.s.giro) - c.giro) * v; }
       if (t >= 1) { Object.assign(c, q.s); viaje = null; llego(); } vivo = true; }
-    const gi = (tecla.der ? 1 : 0) - (tecla.izq ? 1 : 0), av = (tecla.ade ? 1 : 0) - (tecla.atr ? 1 : 0);
-    if (gi || av) { viaje = null; if (gi) c.giro += gi * dt * 0.0016; if (av) andar(av * dt * 0.0032); if (donde.tipo !== 'libre') { donde = { tipo: 'libre', x: c.x, z: c.z }; if (op.lugar) op.lugar(donde); } vivo = true; }
+    // A pie: 1,4 m/s, y si se mantiene la tecla se apura hasta 2,8. Al soltar frena en una décima de segundo.
+    const gi = (tecla.der ? 1 : 0) - (tecla.izq ? 1 : 0), av = (tecla.ade ? 1 : 0) - (tecla.atr ? 1 : 0), k = 1 - Math.exp(-dt / (gi || av ? 160 : 45)); paso.t = av ? paso.t + dt : 0;
+    paso.g += (gi * 0.00125 - paso.g) * k; paso.v += (av * (0.0014 + 0.0014 * suave(lim((paso.t - 900) / 1200, 0, 1))) - paso.v) * k;
+    if (gi || av || Math.abs(paso.v) > 5e-5 || Math.abs(paso.g) > 5e-5) { viaje = null; c.giro += paso.g * dt; andar(paso.v * dt); if (donde.tipo !== 'libre') { donde = { tipo: 'libre', x: c.x, z: c.z }; if (op.lugar) op.lugar(donde); } vivo = true; } else paso.g = paso.v = 0;
     if (Math.abs(vel.giro) + Math.abs(vel.alza) > 2e-5) { c.giro += vel.giro * dt; c.alza = lim(c.alza + vel.alza * dt, -1.2, 0.9); const f = Math.exp(-dt / 170); vel.giro *= f; vel.alza *= f; vivo = true; }
     return vivo;
   };
@@ -188,6 +193,7 @@ async function armar(caja, op) {
   }
   const medir = () => { const b = el.getBoundingClientRect(); w = Math.max(1, b.width); h = Math.max(1, b.height); r.setPixelRatio(dpr); r.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, 0, Math.round(c.corre * h), w, h); };
   const ro = new ResizeObserver(() => { const a = [w, h]; medir(); if (a[0] !== w || a[1] !== h) { if (!viaje && donde.tipo !== 'libre') Object.assign(c, sitio(donde)); poner(); ubicarProyector(); } pedir(); });
+  const llegar = () => { if (!viaje) return false; Object.assign(c, viaje.s); viaje = null; llego(); pedir(); return true; };
 
   // ---------- Módulos: primero con la textura de lejos; la buena baja al acercarse ----------
   const orden = Object.values(mods).filter(m => m.k).sort((a, b) => b.g.position.z - a.g.position.z);
@@ -220,7 +226,7 @@ async function armar(caja, op) {
     if (!g.m && Math.hypot(e.clientX - g.x0, e.clientY - g.y0) < 7) return; if (!g.m) { g.m = true; viaje = null; cv.style.cursor = 'grabbing'; }
     const k = DEG() * 1.15, dx = e.clientX - g.x, dy = e.clientY - g.y; c.giro -= dx * k; c.alza = lim(c.alza + dy * k * 0.8, -1.2, 0.9); g.h.push([e.timeStamp, dx * k, dy * k * 0.8]); g.h = g.h.filter(q => e.timeStamp - q[0] < 100); g.x = e.clientX; g.y = e.clientY; pedir(); });
   const soltar = e => { if (!g || g.id !== e.pointerId) return; const q = g; g = null; cv.style.cursor = 'grab'; if (q.m) { const T0 = q.h.length ? Math.max(16, e.timeStamp - q.h[0][0]) : 0; if (T0 && !quieto() && e.type === 'pointerup') { vel.giro = lim(-q.h.reduce((s, z) => s + z[1], 0) / T0, -0.004, 0.004); vel.alza = lim(q.h.reduce((s, z) => s + z[2], 0) / T0, -0.002, 0.002); pedir(); } return; }
-    if (e.type !== 'pointerup') return; const z = que(e.clientX, e.clientY); if (z) op.tocar(z); };
+    if (e.type !== 'pointerup' || llegar()) return; const z = que(e.clientX, e.clientY); if (z) op.tocar(z); };
   cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
   cv.addEventListener('wheel', e => { if (e.ctrlKey || donde.tipo === 'holo') return; e.preventDefault(); if (donde.tipo === 'alto') return; viaje = null; andar(-Math.sign(e.deltaY) * Math.min(0.5, Math.abs(e.deltaY) * 0.006)); if (donde.tipo !== 'libre') { donde = { tipo: 'libre' }; if (op.lugar) op.lugar(donde); } pedir(); }, { passive: false });
   const MANDO = { ArrowUp: 'ade', w: 'ade', W: 'ade', ArrowDown: 'atr', s: 'atr', S: 'atr', ArrowLeft: 'izq', a: 'izq', A: 'izq', ArrowRight: 'der', d: 'der', D: 'der' };
