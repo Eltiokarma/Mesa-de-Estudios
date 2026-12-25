@@ -4,32 +4,39 @@
 
 ## Cómo se navega
 
-Un solo espacio con tres distancias. Entrar es acercarse y volver es alejarse por el mismo camino.
+Un salón de clases en 3D por donde se camina (25 dic 2026; reemplaza a las cartas en arco, que Gerson rechazó). Medidas, sitios, paleta y formato: `docs/aula-plano.md`.
 
-| Distancia | Ruta | Qué se ve |
-| --- | --- | --- |
-| Sala | `#/inicio`, `#/cursos` | Tu mesa de estudios: al centro «Tu lección» con Continuar, y a los lados los ocho cursos en arco. El cuarto del fondo es el del curso que está al centro |
-| Curso | `#/curso/<id>` | Sus unidades en arco, en el orden de sus ramas |
-| Unidad | `#/unidad/<id>` | La mesa: el tema al centro y sus estaciones en la barra de abajo |
-| Dentro | `#/unidad/<id>/…` | La estación abierta (Ideas, Ejemplos, Laboratorio, Ejercicios, Glosario) |
+| Lugar | Ruta | Qué se ve | Qué se toca |
+| --- | --- | --- | --- |
+| Tu mesa | `#/inicio` | Tu escritorio a la entrada, con el dibujo de tu última lección hecho de luz, y el salón adelante | «Continuar» y un acceso directo a cada curso |
+| Todo el salón | `#/cursos` | El aula desde arriba, sin techo | Cualquier módulo |
+| Curso | `#/curso/<id>` | Su módulo: muebles, objetos y luz propios. Cada tema es un objeto | Un objeto, una rama, o anterior y siguiente |
+| Tema | `#/unidad/<id>` | La mesa del curso, con el proyector abajo al centro | Las estaciones del tema |
+| Dentro | `#/unidad/<id>/…` | La estación abierta (Ideas, Ejemplos, Laboratorio, Ejercicios, Glosario); el aula queda quieta detrás | |
 
 Las rutas son las de siempre: el botón atrás, los enlaces y la recarga siguen funcionando.
 
-**La llegada.** Al abrir la app, la cámara cruza la puerta y llega a la mesa (1,3 s). Se salta con cualquier toque, tecla o rueda, y pasa una vez al día (`localStorage['sala-llegada']`): quien vuelve no espera. Con «reducir movimiento» no hay cruce. Código: `llegar` en `sala.js` y en `cascara.js`.
+**Caminar.** Tocar un módulo, la pizarra, tu mesa o el piso lleva hasta ahí; arrastrar mira alrededor; la rueda avanza; en PC, flechas o WASD. El camino va siempre por el pasillo (`Aula.camino`) y dura de 0,5 a 2,6 s. La pantalla de destino ya se puede usar mientras la cámara llega. Nadie está obligado a caminar: los accesos directos, la lista y el buscador siguen a la mano.
+
+**La llegada.** Una vez al día la cámara baja desde lo alto del salón hasta tu mesa (2,8 s); el resto del día entra por la puerta (0,9 s). Cualquier toque, tecla o rueda la termina. Con «reducir movimiento» se aparece en la mesa.
 
 **Qué se ofrece primero.** `leccion(x)` en `cascara.js` busca dónde quedó el alumno. El que empieza de cero no ve «Continuar», ve «Elige tu primer curso».
 
+**La pizarra** del fondo lleva el avance de verdad, escrito con tiza (`tiza` en `cascara.js`); tocarla abre Avance.
+
+## Modo plano
+
+`html[data-aula="plana"]`: lo mismo en listas, sin lienzo 3D. Se elige en Perfil → Aula. Entra solo, sin guardarse como elección, si no hay WebGL 2 o si el equipo no llega a 20 cuadros por segundo después de bajar la resolución.
+
 ## Base común
 
-`app/sala/sala.css` (tokens y piezas) y `app/sala/sala.js` (`window.Sala`), sin dependencias.
+- `app/sala/aula.js` (`window.Aula`): el salón, la cámara, los toques, los letreros HTML pegados a un punto del aula y el disco del proyector. Solo dibuja cuando algo se mueve.
+- `app/sala/aula-modulo.js` (`window.Modulo`): carga los módulos horneados.
+- `app/sala/sala.js` (`window.Sala`) y `sala.css`: tokens, escenario, consola y dibujos con cuerpo.
+- `app/sala/cascara.js` (`window.SalaApp`): qué va en cada ruta.
+- `herramientas/aula3d/`: `horno.py` arma y hornea en Blender (paquete `bpy`), `plano.py` tiene los números y la luz común, `kit.py` las piezas y `mirar.py` enseña lo horneado como lo verá la app, sin navegador.
 
-```js
-const e = Sala.escenario(raiz, { curso: 'fisica', nivel: 'curso' }); // { cab, piso, consola, curso(id), nivel(n), pasar(dir, pintar), decir(t) }
-const a = Sala.arco(el, [{ id, href, titulo, detalle, figura, abre }], { k: 0, nombre, alCambiar }); // { k, ir(k), soltar() }
-const o = Sala.objeto(el, { quieta, src, cuadros: 24, alt }); // objeto renderizado que se gira, sin WebGL
-```
-
-Clases: `.s-panel` (superficie), `.s-btn`, `.s-btn.pri` (una sola por vista), `.s-btn.s-red` (redondo de 44 px), `.mesa` con `.mesa-escena` (el centro), `.mesa-lado` (indicadores) y `.mesa-mando` (controles).
+Clases: `.muelle` (lo que sigue, a la mano), `.atajos` (acceso directo a cada curso), `.cartel` (letrero pegado a un objeto), `.s-panel`, `.s-btn`, `.s-btn.pri` (una sola por vista), `.s-btn.s-red` (redondo de 44 px).
 
 Tokens: tinta `--s-tinta`, `--s-tinta-2`, `--s-tinta-3`; superficies `--s-panel`, `--s-panel-2`, `--s-hueco`; luz del curso `--luz` con `--luz-tinta` encima; tiempos `--s-micro` 120, `--s-corto` 200, `--s-medio` 320, `--s-largo` 480.
 
@@ -51,16 +58,17 @@ SalaPiezas.mesa3d = {           // app/sala/mesa3d.js: cursos 3D
 
 ## Reglas
 
-1. El texto que se lee está de frente y quieto. La profundidad separa capas; nunca inclina una lectura.
-2. Un panel es casi opaco: el contraste no depende del cuarto.
-3. WebGL solo en el laboratorio, con `nucleo/kit/vivo3d.js`, y un lienzo por pantalla. Los objetos de la sala van renderizados.
-4. Con «reducir movimiento» (`html[data-quieto]`, ver abajo) no hay acercamientos ni paralaje: los niveles cambian de golpe y el arco salta al panel.
-5. Todo lo que se arrastra tiene botón y teclado.
-6. Fluidez: en cada cuadro solo cambian `transform` y `opacity`. Nada de filtros, sombras animadas ni capas a pantalla completa superpuestas; el degradado que apaga el cuarto va pintado en el mismo fondo.
+1. El texto que se lee está de frente y quieto. La profundidad separa partes o pasos; nunca inclina una lectura.
+2. Lo que se lee va sobre una superficie casi opaca: el contraste no depende del aula.
+3. Un solo lienzo 3D trabajando a la vez: el aula, o el laboratorio de una lección. Al entrar a un tema el aula queda en una imagen quieta (`quieta(true)`). (Antes: «WebGL solo en el laboratorio»; caminar pide tiempo real.)
+4. La luz del aula va horneada en las texturas. Nada de luces ni sombras en vivo.
+5. Con «reducir movimiento» (`html[data-quieto]`) no hay caminata: se aparece en el lugar. Mirar arrastrando sigue al dedo.
+6. Todo lo que se toca en el aula tiene su botón en HTML, para teclado y lector de pantalla.
+7. Nada flota sin apoyo: un objeto está sobre un mueble y un holograma sale de un proyector.
 
 ## Movimiento
 
-`app/app.js` decide una sola vez y pone `html[data-quieto]`: manda Perfil → Movimiento (`est.prefs.movimiento`: `'si'`, `'no'` o `''` para seguir al equipo) y, si no hay elección, `prefers-reduced-motion`. Las piezas leen ese atributo, no la consulta del navegador. Si el equipo pide calma y nadie eligió, la sala arranca quieta y lo avisa sobre la mesa: «Activar» enciende el movimiento y repite la llegada; «Dejar así» quita el aviso. Las dos se cambian en Perfil. Se agregó porque un equipo con «reducir movimiento» activado apagaba las animaciones sin avisar y la mesa parecía trabada.
+`app/app.js` decide una sola vez y pone `html[data-quieto]`: manda Perfil → Movimiento (`est.prefs.movimiento`: `'si'`, `'no'` o `''` para seguir al equipo) y, si no hay elección, `prefers-reduced-motion`. Las piezas leen ese atributo, no la consulta del navegador. Si el equipo pide calma y nadie eligió, el aula arranca quieta y lo avisa sobre los accesos: «Activar» enciende el movimiento y repite la llegada; «Dejar así» quita el aviso. Las dos se cambian en Perfil. Se agregó porque un equipo con «reducir movimiento» activado apagaba las animaciones sin avisar y la pantalla parecía trabada.
 
 ## El holograma
 
@@ -68,7 +76,7 @@ Lo que se aprende sale de un proyector sobre la mesa del curso: `app/sala/holo.j
 
 ## Hoja y teclas: las estaciones de siempre sobre la mesa
 
-Desde el 25 dic es el aspecto del modo plano (`html[data-aula="plana"]`) y de las pantallas que no son de un tema.
+Desde el 25 dic es el aspecto del modo plano (`html[data-pantalla="plana"]`) y de las pantallas que no son de un tema.
 
 `app/sala/estaciones.js` y `estaciones.css` acomodan en el espacio lo que pintan `app/practica.js`, `app/app.js`, `app/lectura.js` y `app/teoria.js`. Esos archivos no cambian: un oyente mira los hijos de `#app` y reparte la pantalla antes del primer cuadro.
 
@@ -76,12 +84,13 @@ Desde el 25 dic es el aspecto del modo plano (`html[data-aula="plana"]`) y de la
 - **Teclas:** las respuestas sobresalen y bajan al apretarlas. Al corregir, la correcta queda arriba con su rótulo, la elegida mal queda hundida y las demás bajan al ras. El color nunca va solo.
 - En PC, la hoja va a la izquierda y las teclas a la derecha, a la vista mientras se lee; si la figura empuja la pregunta fuera de la pantalla, se repite sobre las teclas (oculta para el lector de pantalla).
 - «Comprobar» y «Otro problema» quedan a la mano, encima de la barra; si hay solución escrita, «Otro problema» va después de ella.
-- **Mazos:** la lista de ejercicios, con cuántos resolviste en cada uno. **Fichas:** el glosario; en celular giran como el arco. **Repisa:** Avance, con el objeto de cada curso, apagado si no empezaste.
+- **Mazos:** la lista de ejercicios, con cuántos resolviste en cada uno. **Fichas:** el glosario; en celular se ve una a la vez. **Repisa:** Avance, con el objeto de cada curso, apagado si no empezaste.
 - «Volver» de un ejercicio regresa a la lista de ejercicios de su tema.
 
 ## Imágenes y vista previa
 
-- Objetos, cuartos y puerta salen de Blender: `herramientas/sala3d/{objetos,cuartos,puerta}.py` y `empacar.sh`.
+- El aula y los módulos: `python3 herramientas/aula3d/horno.py <aula|mesa|curso> <carpeta>`; lo que sale se copia a `app/sala/aula/`.
+- Los objetos de la repisa de Avance: `herramientas/sala3d/objetos.py` y `empacar.sh`.
 - `python3 herramientas/sala3d/vista.py <carpeta nueva>` empaqueta la app entera como página privada, con todas las unidades abiertas y un alumno de prueba. No guarda avance ni habla con el servidor.
 
 ## Archivos con dueño que se tocaron

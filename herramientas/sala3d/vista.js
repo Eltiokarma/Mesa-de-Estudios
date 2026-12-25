@@ -49,7 +49,7 @@
   Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, get() { return isrc.get.call(this); }, set(u) { const k = clave(u); isrc.set.call(this, k ? real(k) : u); } });
   window.fetch = async (u, o) => {
     const k = typeof u === 'string' ? clave(u) : null; if (!k) return pedir(u, o);
-    try { return new Response(await texto(k), { status: 200 }); } catch { return IX.donde[k] ? Promise.reject(new TypeError('sin red')) : new Response('', { status: 404 }); }
+    try { const t = await texto(k); return new Response(t.startsWith('base64,') ? Uint8Array.from(atob(t.slice(7)), c => c.charCodeAt(0)) : t, { status: 200 }); } catch { return IX.donde[k] ? Promise.reject(new TypeError('sin red')) : new Response('', { status: 404 }); }
   };
   window.confirm = () => false; window.Sala = { BASE: real('app/sala/') }; window.MESA_API = '';
   // La página que la muestra puede cambiar data-theme: con la sala encendida, el tema es el oscuro.

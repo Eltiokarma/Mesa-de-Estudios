@@ -14,7 +14,8 @@ html[data-quieto] #holo .h-luz{transition:none}
 html[data-interfaz][data-holo-vista="pc"] #holo::after{background:linear-gradient(180deg,rgba(6,8,12,.8) 0,transparent 130px),linear-gradient(0deg,rgba(6,8,12,.86) 0,transparent 170px),linear-gradient(90deg,transparent calc(var(--h-texto-x) - var(--h-velo,170px)),rgba(7,9,13,.80) calc(var(--h-texto-x) + 10px),rgba(7,9,13,.88) 100%)}
 
 html[data-interfaz][data-holo],html[data-interfaz][data-holo] body{background:#07080a!important;overflow:hidden;height:100%}
-html[data-interfaz][data-holo] .sala-cielo{display:none}
+html[data-interfaz][data-holo-listo] .sala-cielo{visibility:hidden}
+html[data-holo]:not([data-quieto]) #holo{animation:h-funde 480ms cubic-bezier(.4,0,.2,1)}@keyframes h-funde{from{opacity:0}}
 html[data-interfaz][data-holo] body[data-sala] .sala{z-index:3;background:none}
 html[data-interfaz][data-holo] body[data-sala] :is(.sala-cab,.consola){background:none!important;border:0!important;transform:none!important}
 html[data-interfaz][data-holo] body[data-sala] .sala-cab{min-height:60px;gap:6px;padding-inline:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}

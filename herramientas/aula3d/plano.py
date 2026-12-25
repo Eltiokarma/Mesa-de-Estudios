@@ -30,7 +30,7 @@ def al_mundo(c, p):
 def ambiente(k, que):
     """Lo que rodea a un módulo mientras se hornea: piso, pared, techo, la luz del salón y la cámara de la vista del curso. No se exporta."""
     import bpy
-    w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = k.lin('7f86b8'); w.node_tree.nodes['Background'].inputs[1].default_value = .22
+    w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = k.lin('7f86b8'); w.node_tree.nodes['Background'].inputs[1].default_value = .12 if que == 'aula' else .22
     def luz(tipo, p, e, col, tam=1., hacia=None, nombre='l'):
         d = bpy.data.lights.new(nombre, tipo); d.energy = e; d.color = k.lin(col)[:3]
         if tipo == 'AREA': d.size = tam
@@ -38,10 +38,10 @@ def ambiente(k, que):
         o = bpy.data.objects.new(nombre, d); o.location = p; bpy.context.scene.collection.objects.link(o)
         if hacia is not None: o.rotation_euler = (k.Vector(hacia) - k.Vector(p)).to_track_quat('-Z', 'Y').to_euler()
         return o
-    if que in PALETA:
-        P = PALETA[que]
+    if que != 'aula':
+        P = PALETA.get(que, PALETA['aritmetica'])
         k.caja((12, 9, .1), (0, 0, -.05), k.mat('amb-piso', '8a5a34', 0, .4), 0); k.caja((12, .1, 5), (0, 2.7, 2.5), k.mat('amb-pared', 'b59a7c', 0, .9), 0); k.caja((12, 9, .1), (0, 0, ALTO + .05), k.mat('amb-techo', '6b5a4a', 0, .9), 0)
-        luz('AREA', (-.4, -2.4, 4.2), 150, 'ffe2bd', 1.6, (0, .3, .9)); luz('AREA', (2.4, -1.2, 3.9), 55, P['luz'], 1.0, (0, .6, 1.2)); luz('AREA', (-3.4, -1.6, 3.2), 40, 'a9b6ff', 1.8, (0, 0, 1))
+        luz('AREA', (-.4, -2.6, 4.3), 190, 'ffeed8', 1.8, (0, .3, .9)); luz('AREA', (2.4, -1.2, 3.9), 50, P['luz'], 1.0, (0, .6, 1.2)); luz('AREA', (-3.6, -2.2, 3.2), 85, 'b4c2ff', 2.2, (0, 0, 1))
     c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); bpy.context.scene.collection.objects.link(c); c.data.lens = 26
     c.location = (0, -4.6, 1.6); c.rotation_euler = (k.Vector((0, .4, 1.15)) - c.location).to_track_quat('-Z', 'Y').to_euler(); return c
 

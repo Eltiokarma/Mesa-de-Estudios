@@ -63,18 +63,16 @@ def hornear(o, lado, camara=None):
     bpy.ops.object.bake(type='COMBINED'); a = np.empty(lado * lado * 4, np.float32); im.pixels.foreach_get(a); return a.reshape(lado, lado, 4)
 
 def alisar(a):
-    """Quita el ruido con el filtro OIDN de Blender, por el compositor."""
-    try:
-        import tempfile
-        s = bpy.context.scene; h = a.shape[0]; i = bpy.data.images.new('ruido', h, h, float_buffer=True, alpha=True); i.colorspace_settings.name = 'Non-Color'; b = a.copy(); b[..., 3] = 1; i.pixels.foreach_set(b.ravel()); i.update()
-        t = bpy.data.node_groups.new('alisar', 'CompositorNodeTree'); t.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
-        q = t.nodes.new('CompositorNodeImage'); q.image = i; d = t.nodes.new('CompositorNodeDenoise'); g = t.nodes.new('NodeGroupOutput'); t.links.new(q.outputs[0], d.inputs[0]); t.links.new(d.outputs[0], g.inputs[0])
-        s.compositing_node_group = t; antes = (s.render.engine, s.render.resolution_x, s.render.resolution_y); s.render.use_compositing = True; s.cycles.samples = 1
-        if not s.camera: s.camera = bpy.data.objects.new('cam0', bpy.data.cameras.new('cam0')); s.collection.objects.link(s.camera)
-        s.render.resolution_x = s.render.resolution_y = h; s.render.resolution_percentage = 100; s.render.image_settings.file_format = 'OPEN_EXR'; s.render.image_settings.color_depth = '32'
-        f = tempfile.mktemp(suffix='.exr'); s.render.filepath = f; bpy.ops.render.render(write_still=True); r = bpy.data.images.load(f); r.colorspace_settings.name = 'Non-Color'; c = np.empty(h * h * 4, np.float32); r.pixels.foreach_get(c); s.compositing_node_group = None
-        return c.reshape(h, h, 4)
-    except Exception as e: print('sin alisar:', e); return a
+    """Quita el ruido con el filtro de Cycles (OIDN): la textura se pone como luz en un plano y se vuelve a mirar de frente."""
+    import tempfile
+    h = a.shape[0]; esc = bpy.data.scenes.new('alisar'); i = bpy.data.images.new('ruido', h, h, float_buffer=True, alpha=True); i.colorspace_settings.name = 'Non-Color'; b = a.copy(); b[..., 3] = 1; i.pixels.foreach_set(b.ravel()); i.update()
+    me = bpy.data.meshes.new('p'); me.from_pydata([(-.5, -.5, 0), (.5, -.5, 0), (.5, .5, 0), (-.5, .5, 0)], [], [(0, 1, 2, 3)]); u = me.uv_layers.new(); u.data.foreach_set('uv', [0, 0, 1, 0, 1, 1, 0, 1]); o = bpy.data.objects.new('p', me); esc.collection.objects.link(o)
+    m = bpy.data.materials.new('p'); m.use_nodes = True; t = m.node_tree; t.nodes.clear(); q = t.nodes.new('ShaderNodeTexImage'); q.image = i; q.interpolation = 'Closest'; e = t.nodes.new('ShaderNodeEmission'); g = t.nodes.new('ShaderNodeOutputMaterial'); t.links.new(q.outputs[0], e.inputs[0]); t.links.new(e.outputs[0], g.inputs[0]); me.materials.append(m)
+    c = bpy.data.cameras.new('p'); c.type = 'ORTHO'; c.ortho_scale = 1; co = bpy.data.objects.new('c', c); co.location = (0, 0, 1); esc.collection.objects.link(co); esc.camera = co
+    r = esc.render; r.engine = 'CYCLES'; r.resolution_x = r.resolution_y = h; r.resolution_percentage = 100; r.filter_size = .01; esc.cycles.samples = 1; esc.cycles.use_denoising = True; esc.cycles.denoiser = 'OPENIMAGEDENOISE'; esc.cycles.denoising_input_passes = 'RGB'; esc.cycles.pixel_filter_type = 'BOX'
+    r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_depth = '32'; f = tempfile.mktemp(suffix='.exr'); r.filepath = f
+    with bpy.context.temp_override(scene=esc): bpy.ops.render.render(write_still=True, scene=esc.name)
+    z = bpy.data.images.load(f); z.colorspace_settings.name = 'Non-Color'; d = np.empty(h * h * 4, np.float32); z.pixels.foreach_get(d); os.remove(f); return d.reshape(h, h, 4)
 
 def exportar(o, piezas, foto, base, calidad=80):
     me = o.data; me.calc_loop_triangles(); nl = len(me.loops); nt = len(me.loop_triangles)
@@ -96,16 +94,33 @@ def exportar(o, piezas, foto, base, calidad=80):
     json.dump({'min': [round(float(x), 5) for x in mn], 'esc': esc, 'v': len(V), 'i': len(I), 'corto': corto, 'partes': partes}, open(base + '.json', 'w'), separators=(',', ':'))
     return len(I) // 3, len(V)
 
+def hornear_piso(o, a):
+    """El piso va aparte: aquí solo su luz y su tono (textura estirada); la veta la pone la app con una loseta que se repite."""
+    me = o.data
+    while me.uv_layers: me.uv_layers.remove(me.uv_layers[0])
+    u = me.uv_layers.new(name='luz'); xs = [v.co.x for v in me.vertices]; ys = [v.co.y for v in me.vertices]
+    for l in me.loops: v = me.vertices[l.vertex_index].co; u.data[l.index].uv = ((v.x - min(xs)) / (max(xs) - min(xs)), (v.y - min(ys)) / (max(ys) - min(ys)))
+    for p in me.polygons:   # solo la cara de arriba recibe textura
+        if p.normal.z < .5:
+            for i in p.loop_indices: u.data[i].uv = (0, 0)
+    lado = max(512, a.lado // 2); f = alisar(hornear(o, lado)); from PIL import Image
+    Image.fromarray((np.clip(curva(f[::-1, :, :3]), 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(a.sal, a.que + '-piso.webp'), quality=82, method=6)
+
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('que'); p.add_argument('sal'); p.add_argument('--lado', type=int, default=1024); p.add_argument('--muestras', type=int, default=96); p.add_argument('--rapido', action='store_true'); p.add_argument('--foto', action='store_true')
+    p = argparse.ArgumentParser(); p.add_argument('que'); p.add_argument('sal'); p.add_argument('--lado', type=int, default=1024); p.add_argument('--muestras', type=int, default=96); p.add_argument('--rapido', action='store_true'); p.add_argument('--foto', action='store_true'); p.add_argument('--ojo', help='x,y,z,ax,ay,az,campo vertical'); p.add_argument('--ancho', type=int, default=900); p.add_argument('--altof', type=int, default=900)
     a = p.parse_args(sys.argv[1:]); os.makedirs(a.sal, exist_ok=True); t0 = time.time()
     if a.rapido: a.lado, a.muestras = 512, 16
     limpiar(); s = escena(a.muestras); m = importlib.import_module(f'modulos.{a.que}')
     m.armar(kit); objs = list(s.objects); suyos = [o for o in objs if o.type not in ('LIGHT', 'CAMERA')]
+    if hasattr(m, 'bultos'): m.bultos(kit)
     cam = plano.ambiente(kit, a.que)          # el salón alrededor: su piso, su pared y sus luces, para que la luz sea la del aula
     if a.foto:
-        s.camera = cam; s.render.resolution_x, s.render.resolution_y = 900, 900; s.cycles.use_denoising = True; s.render.filepath = os.path.join(a.sal, a.que + '-foto.png'); s.view_settings.view_transform = 'AgX'; bpy.ops.render.render(write_still=True); print('foto', round(time.time() - t0), 's'); return
-    o, piezas = unir(suyos); desplegar(o, a.lado); t1 = time.time(); f = hornear(o, a.lado, cam); t2 = time.time(); f = alisar(f); base = os.path.join(a.sal, a.que)
+        s.camera = cam; s.render.resolution_x, s.render.resolution_y = a.ancho, a.altof
+        if a.ojo: v = [float(x) for x in a.ojo.split(',')]; cam.location = v[:3]; cam.rotation_euler = (kit.Vector(v[3:6]) - cam.location).to_track_quat('-Z', 'Y').to_euler(); cam.data.sensor_fit = 'VERTICAL'; cam.data.angle = math.radians(v[6])
+        s.cycles.use_denoising = True; s.render.filepath = os.path.join(a.sal, a.que + '-foto' + (str(a.ancho) if a.ojo else '') + '.png'); s.view_settings.view_transform = 'AgX'; bpy.ops.render.render(write_still=True); print('foto', round(time.time() - t0), 's'); return
+    piso = [q for q in suyos if q.get('piso')]; suyos = [q for q in suyos if not q.get('piso')]
+    if piso: hornear_piso(piso[0], a)
+    o, piezas = unir(suyos); desplegar(o, a.lado); t1 = time.time(); f = hornear(o, a.lado, cam); t2 = time.time(); np.save('/tmp/crudo.npy', f) if a.rapido else 0; f = alisar(f); base = os.path.join(a.sal, a.que)
     nt, nv = exportar(o, piezas, curva(f[..., :3]), base); kb = lambda x: round(os.path.getsize(base + x) / 1024)
     print(json.dumps({'que': a.que, 'triangulos': nt, 'vertices': nv, 'bin_kb': kb('.bin'), 'webp_kb': kb('.webp'), 'piezas': [q['n'] for q in piezas if q['n']], 'armar_s': round(t1 - t0), 'hornear_s': round(t2 - t1), 'total_s': round(time.time() - t0)}, ensure_ascii=False))
 if __name__ == '__main__': main()
