@@ -125,6 +125,9 @@
       const tono = osc
         ? { piso: '#5d5466', linea: '#a79cb3', pared: '#7a6f86', edificio: '#6e6379', ventana: '#4c6178', lanzador: '#c9bfd6', boca: '#2a2233', fondo: '#433a4d', agua: '#4f7fae', borde: '#8b8096', aro: '#e7e0ee', tablero: '#d9d2e0', bola: '#f4efe6', franja: '#e0a92a' }
         : { piso: '#e4d8c6', linea: '#fbf7f0', pared: '#f2e8d8', edificio: '#eadfcf', ventana: '#9fb4c6', lanzador: '#4b3f63', boca: '#231b30', fondo: '#eee3d6', agua: '#6f9fcf', borde: '#f5efe6', aro: '#3a3046', tablero: '#fbf8f3', bola: '#3a2f4c', franja: '#f0b93a' };
+      // En la mesa nueva (h.estudio) el cuarto ya da la noche: el patio se aclara para que la pelota y las sombras se lean, y
+      // no lleva telón de cielo, que ahí era un rectángulo morado de media pantalla.
+      if (h.estudio && osc) Object.assign(tono, { piso: '#a79bb0', linea: '#fbf7f0', pared: '#8f849b', edificio: '#8b8096' });
       const mat = (cl, o) => h.material(cl, o);
       const tocables = [];
       const nombrar = (o, nombre) => { o.userData.nombre = nombre; tocables.push(o); return o; };
@@ -162,7 +165,7 @@
       // Da lugar y luz; va lejos y en tonos suaves, para no competir con la pelota.
       const q = new T.Object3D();
       const telonAlto = alto + 9, telon = new T.Mesh(new T.PlaneGeometry(largo * 2.4, telonAlto), new T.MeshBasicMaterial({ map: cielo(T, osc, c.id), depthWrite: false }));
-      telon.position.set(0, -m.baja - 0.1 + telonAlto / 2, -FONDO - 0.6); telon.renderOrder = -2; grupo.add(telon);
+      telon.position.set(0, -m.baja - 0.1 + telonAlto / 2, -FONDO - 0.6); telon.renderOrder = -2; if (h.estudio) telon.visible = false; grupo.add(telon);
 
       // Plataforma de salida: azotea (edificio), balcón (edificio con losa y baranda) o trípode (canasta).
       if (c.y0 > 0 && c.id !== 'canasta') {
@@ -223,7 +226,7 @@
       lan.add(canon); grupo.add(nombrar(lan, 'lanzador'));
 
       // La pelota (con una franja que gira) y la gemela.
-      const R = Math.max(0.16, 0.12 * k);
+      const R = Math.max(0.16, 0.12 * k) * (h.estudio ? 1.35 : 1);
       const bola = new T.Group();
       bola.add(new T.Mesh(new T.SphereGeometry(R, h.SEG, Math.max(8, h.SEG / 2)), mat(tono.bola, { shininess: 60 })));
       const franja = new T.Mesh(new T.TorusGeometry(R * 1.005, R * 0.16, 6, h.SEG), mat(tono.franja));

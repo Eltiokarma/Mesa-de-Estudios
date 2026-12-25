@@ -208,7 +208,11 @@
           if (op1 <= 0.01) return;
           const luz = m.type !== 'MeshBasicMaterial';
           o.castShadow = luz && op1 >= 0.75; o.receiveShadow = luz && op1 >= 0.75;
-          if (o.isInstancedMesh) return;                 // sus copias se mueven: no definen la mesa
+          if (o.isInstancedMesh) {                       // sus copias se mueven: no definen la mesa, salvo que la pieza diga que sí
+            if (!(spec.mesa && spec.mesa.copias)) return;
+            uno.setFromObject(o); if (uno.isEmpty() || guardada(uno)) return;
+            b3.union(uno); r = Math.max(r, Math.abs(uno.min.x), Math.abs(uno.max.x), Math.abs(uno.min.z), Math.abs(uno.max.z)); return;
+          }
           uno.setFromObject(o); if (guardada(uno)) return;
           b3.union(uno); r = Math.max(r, lejania(T, o, punto));
         });
@@ -266,7 +270,7 @@
         },
         envolver(s) {
           const e = base.envolver(s), d = Object.create(e);
-          d.distancia = x => { inst.datos = x; const D = typeof e.distancia === 'function' ? e.distancia(x) : (e.distancia || 7.2); return D * AIRE; };
+          d.distancia = x => { inst.datos = x; const D = typeof e.distancia === 'function' ? e.distancia(x) : (e.distancia || 7.2); return D * AIRE * ((s.mesa && s.mesa.cerca) || 1); };
           return d;
         },
         leer: ctx.leer, fijar: ctx.fijar, pedir: ctx.pedir,

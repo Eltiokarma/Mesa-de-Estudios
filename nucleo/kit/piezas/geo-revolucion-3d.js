@@ -65,6 +65,7 @@
     vista: d => vistaDe(d),
     clave: d => JSON.stringify([d.vista || null]),
     distancia: 9, distMin: 5, distMax: 15,
+    mesa: { cerca: 0.74 },   // en la mesa nueva abre más de cerca (app/sala/mesa3d-luz.js)
     construir(T, grupo, d, e, h) {
       const g = figura(d), R = g.R;
       const carmin = h.varCss('--c-h', '#c02a5c'), violeta = h.varCss('--c-f', '#6b3dbd'), tinta = h.varCss('--ink', '#2d2340');
