@@ -9,9 +9,9 @@ Un salón de clases en 3D por donde se camina (25 dic 2026; reemplaza a las cart
 | Lugar | Ruta | Qué se ve | Qué se toca |
 | --- | --- | --- | --- |
 | Tu mesa | `#/inicio` | Tu escritorio a la entrada, con el dibujo de tu última lección hecho de luz, y el salón adelante | «Continuar» y un acceso directo a cada curso |
-| Todo el salón | `#/cursos` | El aula desde arriba, sin techo | Cualquier módulo |
+| Todo el salón | `#/cursos` | El aula desde arriba, sin techo, con el nombre de cada curso sobre su módulo | Cualquier módulo o su nombre |
 | Curso | `#/curso/<id>` | Su módulo: muebles, objetos y luz propios. Cada tema es un objeto | Un objeto, una rama, o anterior y siguiente |
-| Tema | `#/unidad/<id>` | La mesa del curso, con el proyector abajo al centro | Las estaciones del tema |
+| Tema | `#/unidad/<id>` | La mesa del curso: el dibujo del tema de pie en la luz del proyector y sus ideas debajo (`Holo.tema`) | La idea que sigue, las estaciones, la prueba y el simulacro |
 | Dentro | `#/unidad/<id>/…` | La estación abierta (Ideas, Ejemplos, Laboratorio, Ejercicios, Glosario); el aula queda quieta detrás | |
 
 Las rutas son las de siempre: el botón atrás, los enlaces y la recarga siguen funcionando.
@@ -26,7 +26,12 @@ Las rutas son las de siempre: el botón atrás, los enlaces y la recarga siguen 
 
 ## Modo plano
 
-`html[data-aula="plana"]`: lo mismo en listas, sin lienzo 3D. Se elige en Perfil → Aula. Entra solo, sin guardarse como elección, si no hay WebGL 2 o si el equipo no llega a 20 cuadros por segundo después de bajar la resolución.
+Son dos atributos, porque el salón pide WebGL y el holograma no:
+
+- `html[data-pantalla="plana"]`: el alumno la eligió en Perfil → Aula. Ni salón ni holograma: listas y las pantallas de siempre.
+- `html[data-aula="plana"]`: solo el salón va en listas; las lecciones siguen saliendo del proyector. Entra solo, sin guardarse como elección, si no hay WebGL 2 o si el equipo no llega a 20 cuadros por segundo después de bajar la resolución.
+
+**Dónde cae lo que se mira.** La cáscara le dice al aula cuánto ocupan la cabecera y los mandos (`aula.margen`), y la cámara centra su tema en lo que queda libre. La parada frente al proyector usa la cámara de `CAMARAS` (`app/sala/holo.js`): el salón se funde en la mesa del curso cuando su imagen ya cargó.
 
 ## Base común
 
@@ -90,6 +95,7 @@ Desde el 25 dic es el aspecto del modo plano (`html[data-pantalla="plana"]`) y d
 ## Imágenes y vista previa
 
 - El aula y los módulos: `python3 herramientas/aula3d/horno.py <aula|mesa|curso> <carpeta>`; lo que sale se copia a `app/sala/aula/`.
+- Las dos fotos del salón que se ven mientras carga: `sh herramientas/aula3d/portadas.sh`. Se rehacen cuando cambia el horneado.
 - Los objetos de la repisa de Avance: `herramientas/sala3d/objetos.py` y `empacar.sh`.
 - `python3 herramientas/sala3d/vista.py <carpeta nueva>` empaqueta la app entera como página privada, con todas las unidades abiertas y un alumno de prueba. No guarda avance ni habla con el servidor.
 
@@ -107,4 +113,5 @@ Son enganches mínimos y solo actúan con la sala encendida, salvo el ajuste de 
 - «Ver el camino», la prueba de entrada, el perfil y los momentos de Ideas usan los colores de la sala, pero conservan su distribución de siempre.
 - Solo la balanza y la familia de parábolas tienen escena propia; las demás figuras se paran en la luz como están.
 - Solo hay versión oscura.
+- El salón completo, con los ocho módulos, no se ha visto en un navegador real: falta medir su fluidez.
 - Sin probar: celular real de gama baja, lector de pantalla y los barridos `barrer.js`.
