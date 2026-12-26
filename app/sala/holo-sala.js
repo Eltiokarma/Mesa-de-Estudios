@@ -125,7 +125,7 @@
     agarrar(fig); return true;
   };
   // Un cuento (holo-cuento.js) pone sus propias escenas: aquí se pintan y se dejan girar.
-  H.enCuento = (fig, es) => { if (!encendido() || !e) return; fig._propia = true; fig._toque = null; fig.style.touchAction = 'none'; if (e.cam && e.cam.vista !== 'pc' && e.altura !== 0.46) { e.altura = 0.46; medir(); } poner(es); agarrar(fig); };
+  H.enCuento = (fig, es, chica) => { if (!encendido() || !e) return; fig._propia = true; fig._toque = null; fig.style.touchAction = 'none'; if (e.cam && e.cam.vista !== 'pc' && e.altura !== (chica && !es.leer ? 0.36 : 0.46)) { e.altura = chica && !es.leer ? 0.36 : 0.46; medir(); } poner(es); agarrar(fig); };
   // Con escena propia, la figura gana sitio en los momentos en que se mira y se mueve.
   function altoDe(m) { if (!e.cam || e.cam.vista === 'pc') return; const a = m === 'mira' ? 0.47 : m === 'juega' ? 0.45 : 0.405; if (e.altura !== a) { e.altura = a; medir(); } }
   H.enMira = (fig, zona, P, m, i, html, q) => { const p = m.pasos[i - 1]; return H.enTeoria(fig, P, m.datos, Object.assign({}, m.base || {}, p.estado || {}), Object.assign({ paso: i - 1 }, q)); };

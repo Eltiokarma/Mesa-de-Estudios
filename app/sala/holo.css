@@ -427,11 +427,15 @@ html[data-interfaz][data-holo] #app .hc-frase>.hc-luego{opacity:0}
 html[data-interfaz][data-holo] #app .hc-ops{display:grid;gap:8px}
 html[data-interfaz][data-holo] #app .hc-ops:empty{display:none}
 html[data-interfaz][data-holo] #app .hc-op{min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid rgba(var(--s-linea),.55);background:rgba(var(--s-velo),.9);color:var(--s-tinta);font:inherit;font-size:16.5px;font-weight:600;text-align:left;box-shadow:none}
-html[data-interfaz][data-holo] #app .hc-op[aria-pressed]{border-width:3px;padding:9px 15px}
-html[data-interfaz][data-holo] #app .hc-op.no::after{content:"  Todavía no";font-weight:500;opacity:.85}
-html[data-interfaz][data-holo] #app .hc-op.si{border-color:var(--luz)}
-html[data-interfaz][data-holo] #app .hc-op.si::after{content:"  ✓"}
-html[data-interfaz][data-holo] #app .hc-op:disabled{opacity:1}
-html[data-interfaz][data-holo] #app .hc-op:disabled:not(.si){opacity:.62}
+html[data-interfaz][data-holo] #app .hc-ops.dos{grid-template-columns:1fr 1fr}
+html[data-interfaz][data-holo] #app .hc-op:active{border-color:var(--luz)}
+html[data-interfaz][data-holo] #app .hc-accion .te-sig[hidden]{display:none}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-texto{gap:10px}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-accion{left:auto;right:6px;top:calc(var(--h-texto-y) - 6px);bottom:auto;padding:0}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-texto{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:28px}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-parte{padding-right:56px}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-dice{grid-template-columns:64px minmax(0,1fr)}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-dice>.mascota{width:64px;height:64px}
 html[data-interfaz][data-holo] #app .hc-op:focus-visible{outline:3px solid var(--s-tinta);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){html[data-interfaz][data-holo] #app .hc-frase>span{transition:none}}
+html[data-interfaz][data-holo] #app .hc-accion .te-atras{min-width:48px}

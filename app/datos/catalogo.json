@@ -8613,7 +8613,8 @@
        "/nucleo/rutas3d.js",
        "/nucleo/kit/piezas/rm-rutas-3d.js",
        "/contenido/cuentos/razonamiento-matematico/traslados-y-puntos-cardinales.guion.js",
-       "/contenido/cuentos/razonamiento-matematico/traslados-y-puntos-cardinales.js"
+       "/contenido/cuentos/razonamiento-matematico/traslados-y-puntos-cardinales.js",
+       "/contenido/escenas/razonamiento-matematico/traslados-y-puntos-cardinales.js"
       ],
       "ideas": 3,
       "titulos": {
@@ -9960,7 +9961,8 @@
        "/nucleo/kit/piezas/rv-escalera.js",
        "/nucleo/kit/piezas/rv-arbol.js",
        "/contenido/cuentos/razonamiento-verbal/tema-e-idea-principal.guion.js",
-       "/contenido/cuentos/razonamiento-verbal/tema-e-idea-principal.js"
+       "/contenido/cuentos/razonamiento-verbal/tema-e-idea-principal.js",
+       "/contenido/escenas/razonamiento-verbal/tema-e-idea-principal.js"
       ],
       "ideas": 4,
       "titulos": {

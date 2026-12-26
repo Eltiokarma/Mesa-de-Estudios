@@ -566,6 +566,8 @@
       coincide: 'Coincide: la vendedora abre y cierra el cartel, pero todas las oraciones tratan de la etiqueta.',
     },
     mira: {
+      haz: ['Prueba con «los alimentos»', 'Prueba con «la imprenta»', 'Prueba con «la etiqueta»', 'Haz la prueba final'],
+      busca: { 2: { pregunta: '¿Cuántas oraciones cubre la imprenta?', opciones: [{ id: 'cuatro', texto: 'Las 4', no: 'Lee la 1, la 2 y la 3: ninguna habla de la imprenta.' }, { id: 'una', texto: 'Solo 1', si: true }] } },
       pieza: 'rv-escalera',
       datos: figCartel,
       pasos: [
@@ -1060,6 +1062,8 @@
       coincide: 'Coincide: ninguna oración la dice sola; la idea se arma uniendo las cuatro.',
     },
     mira: {
+      haz: ['Suma la oración 3', 'Suma la oración 4', 'Arma la idea con las cuatro', 'Haz la prueba final'],
+      busca: { 3: { pregunta: '¿Alguna oración dice sola la idea de todas?', opciones: [{ id: 'cuatro', texto: 'Sí, la 4', no: 'La 4 habla de los fideos. ¿Y los 87 °C de la 1?' }, { id: 'no', texto: 'Ninguna', si: true }] } },
       pieza: 'rv-soporte',
       datos: APUNTES_IDEA,
       pasos: [
@@ -1563,6 +1567,8 @@
       coincide: 'Coincide: la 1 es lo que el texto corrige; la 3 y la 4 le responden a la 2.',
     },
     mira: {
+      haz: ['Busca la que manda', 'Cuelga la oración 3', 'Cuelga la oración 4', 'Cuelga la oración 1', 'Quita la oración 2'],
+      busca: { 5: { pregunta: 'Si quitas la 2, ¿qué les pasa a las demás?', opciones: [{ id: 'igual', texto: 'Se entienden igual', no: 'Lee la 3 sola: ¿para qué se venden los cuyes?' }, { id: 'sueltas', texto: 'Quedan sueltas', si: true }] } },
       pieza: 'rv-arbol',
       datos: ARBOL_CUY,
       pasos: [
@@ -2023,6 +2029,8 @@
       coincide: 'Coincide: el título tiene la medida del texto y del gráfico, sin decir más que ellos.',
     },
     mira: {
+      haz: ['Mide la alternativa A', 'Mide la alternativa D', 'Mide la alternativa C', 'Mide la alternativa B'],
+      busca: { 3: { pregunta: 'Según el gráfico, ¿se acabaron las tardanzas?', opciones: [{ id: 'si', texto: 'Sí, todas', no: 'Mira la barra de después: todavía tiene altura.' }, { id: 'no', texto: 'No, quedaron 15', si: true }] } },
       pieza: 'rv-soporte',
       datos: CAMINO,
       pasos: [
@@ -2208,7 +2216,7 @@
     // mesa del laboratorio.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-texto.js', '/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-escalera.js', '/nucleo/kit/piezas/rv-arbol.js', '/contenido/cuentos/razonamiento-verbal/tema-e-idea-principal.guion.js', '/contenido/cuentos/razonamiento-verbal/tema-e-idea-principal.js'],
+    requiere: ['/nucleo/kit/piezas/rv-texto.js', '/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-escalera.js', '/nucleo/kit/piezas/rv-arbol.js', '/contenido/cuentos/razonamiento-verbal/tema-e-idea-principal.guion.js', '/contenido/cuentos/razonamiento-verbal/tema-e-idea-principal.js', '/contenido/escenas/razonamiento-verbal/tema-e-idea-principal.js'],
     historia: {
       texto: 'Entre 1977 y 1980, van Dijk llamó macroestructura al contenido global de un texto: lo que queda cuando se entiende el conjunto y no solo cada oración. El tema puede estar anunciado o tener que construirse. No todo texto tiene una oración que se pueda copiar como su idea principal.',
       pregunta: '¿Dónde está la idea principal si ninguna oración la dice?',

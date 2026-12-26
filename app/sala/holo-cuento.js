@@ -43,11 +43,13 @@
       <div class="h-texto hc-texto"><p class="hc-parte"></p><div class="hc-dice"><div class="mascota" data-mascota data-curso="${esc(op.curso)}" aria-hidden="true"></div><p class="hc-frase" aria-live="polite" tabindex="-1"></p></div><div class="hc-ops" role="group" aria-label="Opciones"></div></div>
       <div class="te-accion hc-accion"><button type="button" class="btn borde te-atras" aria-label="Volver a la frase anterior">‹</button><button type="button" class="btn morado ancho te-sig"></button></div></section>`);
     const n = $app.lastElementChild, q = s => n.querySelector(s), fig = q('.hc-fig'), par = q('.hc-frase'), ops = q('.hc-ops'), sig = q('.te-sig'), atras = q('.te-atras'), masc = q('.mascota');
-    let k = 0, turno = 0, reloj = 0, corriendo = null, voz = false, resp = null, libre = true;
+    let k = 0, turno = 0, reloj = 0, corriendo = null, voz = false, resp = null;
     try { const v = +root.sessionStorage.getItem(CL); if (v > 0 && v < fs.length) k = v; } catch { /* sin almacenamiento */ }
-    const pinta = (id, fase) => { const s = estado(g, c, id, fase), es = c.escena(s, H.taller); H.enCuento(fig, es); };
+    const aqui = () => n.isConnected;   // la pantalla ya cambió: este cuento no vuelve a tocar la mesa
+    const pinta = (id, fase) => { if (!aqui()) return; const s = estado(g, c, id, fase), es = c.escena(s, H.taller); H.enCuento(fig, es, !!ops.firstChild); };
     const cara = f => { const [x, p] = CARA[f.c] || CARA.calma; masc.dataset.expresion = x; try { if (root.Mascota) root.Mascota.pose(op.sinFestejo && p === 'celebra' ? 'reposo' : p); } catch { /* el cuento no espera a la mascota */ } };
-    const boton = () => { const f = fs[k], falta = f.o && !(resp && opcion(resp.o).si); sig.hidden = !!(falta && !corriendo); sig.textContent = k === fs.length - 1 && !corriendo ? 'Terminar' : 'Seguir'; atras.disabled = k === 0; };
+    const falta = () => fs[k].o && !resp, otra = () => !!resp && !resp.si;
+    const boton = () => { sig.hidden = !!(falta() && !corriendo); sig.textContent = corriendo ? 'Seguir' : otra() ? 'Elegir otra vez' : k === fs.length - 1 ? 'Terminar' : 'Seguir'; atras.disabled = k === 0 && !resp; };
     // La frase aparece por trozos. Cada trozo trae su señal: primero se mueve la mesa y se lee a la par.
     function decir(f, alFinal) {
       const zs = trozos(f.t), t = ++turno; root.clearTimeout(reloj); voz = false; cara(f); par.innerHTML = zs.map((z, i) => `<span${i ? ' class="hc-luego"' : ''}>${letra(z.texto)}</span>`).join(' ');
@@ -55,25 +57,30 @@
       let i = 0; const acaba = () => { if (t !== turno) return; root.clearTimeout(reloj); [...par.children].forEach(x => x.classList.remove('hc-luego')); if (i < zs.length - 1) pinta(f.i, 9); i = zs.length - 1; corriendo = null; if (alFinal) alFinal(); boton(); };
       corriendo = { acaba, senal: m => { const j = zs.findIndex(z => z.marca === m); if (t === turno && j > i) { i = j; pon(i); } } }; pon(0); boton();
       n.dispatchEvent(new root.CustomEvent('cuento:frase', { detail: { unidad, i: f.i, cara: f.c, voz: zs.map(z => z.voz).join(' '), marcas: zs.map(z => z.marca).filter(Boolean), conVoz: () => { voz = true; root.clearTimeout(reloj); } } }));
-      const paso = () => { if (t !== turno || voz) return; if (i >= zs.length - 1) return acaba(); i++; pon(i); reloj = root.setTimeout(paso, espera(zs[i])); };
+      const paso = () => { if (t !== turno || voz || !aqui()) return; if (i >= zs.length - 1) return acaba(); i++; pon(i); reloj = root.setTimeout(paso, espera(zs[i])); };
       if (!voz) reloj = root.setTimeout(paso, zs.length > 1 ? espera(zs[0]) : 0);
     }
     const espera = z => Math.min(4200, 700 + z.texto.length * 26 + z.pausa * 500);
-    function frase(i) {
-      k = i; resp = null; ops.innerHTML = ''; const f = fs[k]; try { root.sessionStorage.setItem(CL, k); } catch { /* sin almacenamiento */ }
-      q('.hc-parte').innerHTML = `<b>${f.p + 1} de ${g.partes.length}</b> ${esc(g.partes[f.p])}`; q('.hc-texto').scrollTop = 0;
-      decir(f, () => { if (!f.o) return; ops.innerHTML = f.o.map((o, j) => `<button type="button" class="hc-op" data-j="${j}">${esc(opcion(o).texto)}</button>`).join(''); });
+    const letrero = t => { q('.hc-parte').innerHTML = `<b>${fs[k].p + 1} de ${g.partes.length}</b> ${esc(t)}`; q('.hc-texto').scrollTop = 0; };
+    // La pregunta deja solo la frase y sus opciones; la respuesta, solo lo que dice el compañero y lo que pasa en la mesa.
+    function opciones() {
+      const f = fs[k]; ops.innerHTML = f.o.map((o, j) => `<button type="button" class="hc-op" data-j="${j}">${esc(opcion(o).texto)}</button>`).join(''); ops.classList.toggle('dos', f.o.every(o => opcion(o).texto.length <= 15)); n.classList.add('hc-pregunta'); pinta(f.i, 9); boton();
+    }
+    const cierra = () => { ops.innerHTML = ''; n.classList.remove('hc-pregunta'); };
+    function frase(i, ya) {
+      k = i; resp = null; cierra(); const f = fs[k]; try { root.sessionStorage.setItem(CL, k); } catch { /* sin almacenamiento */ }
+      letrero(g.partes[f.p]); decir(f, () => { if (f.o) opciones(); }); if (ya && corriendo) corriendo.acaba();
     }
     ops.addEventListener('click', ev => {
-      const b = ev.target.closest('.hc-op'); if (!b || b.disabled) return; const f = fs[k], o = f.o[+b.dataset.j], x = opcion(o), r = respuestas(g, f).find(y => y.m === x.texto); resp = { o };
-      ops.querySelectorAll('.hc-op').forEach(z => { z.removeAttribute('aria-pressed'); }); b.setAttribute('aria-pressed', 'true'); b.classList.add(x.si ? 'si' : 'no'); if (x.si) ops.querySelectorAll('.hc-op').forEach(z => { z.disabled = true; });
-      if (r) decir(r); else boton(); par.focus({ preventScroll: true });
+      const b = ev.target.closest('.hc-op'); if (!b) return; const f = fs[k], x = opcion(f.o[+b.dataset.j]), r = respuestas(g, f).find(y => y.m === x.texto); resp = { si: x.si };
+      cierra(); letrero(`Elegiste: ${x.texto}`); if (r) decir(r); else { pinta(f.i, 9); boton(); } par.focus({ preventScroll: true });
     });
-    const sigue = () => { if (corriendo) return corriendo.acaba(); if (k < fs.length - 1) return frase(k + 1); try { root.sessionStorage.removeItem(CL); } catch { /* nada */ } libre = false; op.alAcabar(); };
-    sig.onclick = sigue; atras.onclick = () => frase(Math.max(0, k - 1));
-    vivo = { senal: m => corriendo && corriendo.senal(m), dicho: () => corriendo && corriendo.acaba() }; n._sigue = () => libre && n.isConnected;
+    const sigue = () => { if (corriendo) return corriendo.acaba(); if (otra()) return frase(k, true); if (k < fs.length - 1) return frase(k + 1); try { root.sessionStorage.removeItem(CL); } catch { /* nada */ } op.alAcabar(); };
+    sig.onclick = sigue; atras.onclick = () => (resp ? frase(k, true) : frase(Math.max(0, k - 1), true));
+    vivo = { senal: m => corriendo && corriendo.senal(m), dicho: () => corriendo && corriendo.acaba(), va: id => { const i = fs.findIndex(f => f.i === id); if (i >= 0) frase(i); } };
     frase(k); return n;
   };
   api.senal = m => vivo && vivo.senal(m); api.dicho = () => vivo && vivo.dicho();
+  api.va = id => vivo && vivo.va(id);   // salta a una frase del guion
   return api;
 });

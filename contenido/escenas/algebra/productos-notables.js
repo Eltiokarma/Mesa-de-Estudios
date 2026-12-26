@@ -35,7 +35,7 @@
       if (fase === 2) out.push(l('dos', [x + a, y + r + 1, C.h + 1.6 * C.H], [{ t: '2 veces', c: 'i' }], { ancla: 'izq', dx: 9, tam: 16 }));
       if (fase === 3) out.push(l('uno', [x + a + 1.45, y + r + 1, C.H], [{ t: '+4', c: 'i' }], { dy: -16, tam: 18 }));
       if (fase === 0) out.push(l('ta', [0, y, 0], [{ t: '7 m', c: 'o' }], { dy: 14 })); else if (fase >= 3) out.push(l('ta', [x + r / 2, y, 0], [{ t: '5 m', c: 'o' }], { dy: 14 }));
-      if (q.real && q.apuesta && q.apuesta !== 'c') out.push(M.apuesta([x + a / 2, y, 0], { esquina: '21 m²', una: '35 m²' }[q.apuesta], { dy: 34 }));
+      if (q.real && q.apuesta && q.apuesta !== 'c') out.push(M.apuesta([x + a / 2, y, 0], { al8: '45 m²', esquina: '21 m²', una: '35 m²' }[q.apuesta], { dy: 34 }));
     }
     return { cuerpos: M.corre(out, -1.0), caja: [4.9, 3.9, 3.0], ancho: 4.4, alto: 3.4, vuelca: 0.62, dura: q.momento === 'mira' || q.real ? DURA : 0, aire: 8 };
   }
@@ -69,7 +69,7 @@
   // ---------- el taco ----------
   if (d.objeto === 'taco') {
     const e = Object.assign({}, d, (d.pasos || [])[(q.estado || {}).paso || 0]), { a, b: k } = e, L = a + k, out = [], ab = e.abrir ? L * 0.16 : 0, ent = e.cortes === false && !e.abrir, juego = q.momento === 'juega';
-    const tr = i => (i ? [a - L / 2 + ab / 2, L / 2 + ab / 2] : [-L / 2 - ab / 2, a - L / 2 - ab / 2]), ap = { c: 133, suma: 313, tres: 273, entero: 343 }[q.apuesta];
+    const tr = i => (i ? [a - L / 2 + ab / 2, L / 2 + ab / 2] : [-L / 2 - ab / 2, a - L / 2 - ab / 2]), ap = { c: 133, suma: 313, tres: 273, entero: 343, al11: 343 }[q.apuesta];
     if (q.momento === 'predice' && !q.real && ap) {   // la apuesta: del taco de 343 se saca un bocado de ese tamaño
       const X = -L / 2, bl = { 313: [2, 5, 3], 273: [2, 5, 7], 343: null }[ap];
       if (ap === 133) out.push(b('p000', X, X, 0, X + a, X + a, a, 'o'), b('p111', X + a, X + a, a, X + L, X + L, L, 'i'), b('todo', X, X, 0, X + L, X + L, L, 'f', { hueco: true, op: 0.6 }));

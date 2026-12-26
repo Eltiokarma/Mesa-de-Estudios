@@ -213,7 +213,9 @@
         tocar(c, [[q[0] - 14, q[1] - 14], [q[0] + 14, q[1] - 14], [q[0] + 14, q[1] + 14], [q[0] - 14, q[1] + 14]]);
       }
     }
-    for (const c of cuerpos) if (c.t === 'letra' && op(c) > 0.01) { const q = (c.fija ? quieto : pr)(c.p); letras.push({ x: q[0] + (c.dx || 0), y: q[1] + (c.dy || 0), tam: c.tam || 16, partes: c.partes, ancla: c.ancla, a: op(c), peso: c.peso, dentro: true, sola: !!o.orden }); }
+    // Un texto escrito sobre una hoja acostada (`cabe`: cuánto mide su renglón en la escena) crece y se achica con la hoja.
+    const renglon = (c, q) => { const r = pr([c.p[0], c.p[1] + c.cabe, c.p[2]]); return Math.min(1.35, Math.max(0.74, (q[1] - r[1]) / (c.salto || 17))); };
+    for (const c of cuerpos) if (c.t === 'letra' && op(c) > 0.01) { const q = (c.fija ? quieto : pr)(c.p); const f = c.cabe ? renglon(c, q) : 1; letras.push({ x: q[0] + (c.dx || 0), y: q[1] + (c.dy || 0) * f, tam: (c.tam || 16) * f, partes: c.partes, ancla: c.ancla, a: op(c), peso: c.peso, dentro: true, sola: !!o.orden }); }
     // Las asas: un anillo claro con dos puntas, en la dirección en que se puede jalar.
     const asas = []; for (const c of cuerpos) if (c.t === 'asa') {
       const q = pr(c.p), ejes = (c.mueve || []).map(m => { const r = pr(c.p.map((v, i) => v + m.dir[i])); return { control: m.control, dx: r[0] - q[0], dy: r[1] - q[1] }; }); asas.push({ x: q[0], y: q[1], ejes }); ti = tinta(c);

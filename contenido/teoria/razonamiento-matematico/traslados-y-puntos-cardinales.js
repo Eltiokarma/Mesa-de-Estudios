@@ -278,6 +278,8 @@
       noCoincide: 'Mira el dibujo: el final quedó en la misma calle de la salida.',
     },
     mira: {
+      haz: ['Vuelve 3 al oeste', 'Resta los rumbos contrarios', 'Traza la línea recta'],
+      busca: { 2: { pregunta: 'De las 6 cuadras al este, ¿cuántas quedan?', opciones: [{ id: 'nueve', texto: '9', no: 'Al oeste no avanza más al este: desanda lo que ya había avanzado.' }, { id: 'seis', texto: '6', no: 'Eso avanzó al inicio. El tramo al oeste deshace una parte.' }, { id: 'tres', texto: '3', si: true }] } },
       pieza: PZ,
       datos: calles(MIRA1, { ancho: 9, alto: 6, porPasos: true, netos: true, rotNetos: ['x = 3', 'y = 4'], desdeNetos: 4, desdeRecta: 5, rotRecta: 'd' }).datos,
       voz: 'Mira qué tramo deshace a otro.',
@@ -535,6 +537,8 @@
       noCoincide: 'Cuenta por partes: antes del grande, el grande y después del grande.',
     },
     mira: {
+      haz: ['Muda los 5 de encima', 'Pasa el disco grande', 'Vuelve a mudar los 5'],
+      busca: { 3: { pregunta: 'Falta pasar los 5 de B a C. ¿Cuántos movimientos más?', opciones: [{ id: 'uno', texto: '1', no: 'Se mueve un disco por vez, y son 5 discos.' }, { id: 'cinco', texto: '5', no: 'Con uno por disco quedarían los grandes sobre los chicos, y eso no vale.' }, { id: 'todos', texto: '31', si: true }] } },
       pieza: PZ,
       datos: torre([], 6, { tope: 6, palos: undefined, versiones: [
         { palos: [enTorre(6), [], []] }, { palos: [[6], enTorre(5), []] }, { palos: [[], enTorre(5), [6]], mueve: [0, 2] }, { palos: [[], [], enTorre(6)] }] }).datos,
@@ -804,6 +808,8 @@
       noCoincide: 'Mira las dos sumas a la vez: una baja y la otra sube.',
     },
     mira: {
+      haz: ['Prueba con la carta 2', 'Busca la carta que iguala'],
+      busca: { 1: { pregunta: 'Si Ana pasa la 2, ¿cuánto baja la diferencia?', opciones: [{ id: 'dos', texto: '2', no: 'Ana baja 2. Pero Beto también cambia: sube 2.' }, { id: 'cuatro', texto: '4', si: true }] } },
       pieza: PZ,
       datos: cartas(ANA_P, BETO_P, { versiones: [{}, { pasa: [2] }, { pasa: [4] }] }).datos,
       voz: 'Una suma baja y la otra sube.',
@@ -1149,7 +1155,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-traslados.js', '/nucleo/rutas3d.js', '/nucleo/kit/piezas/rm-rutas-3d.js', '/contenido/cuentos/razonamiento-matematico/traslados-y-puntos-cardinales.guion.js', '/contenido/cuentos/razonamiento-matematico/traslados-y-puntos-cardinales.js'],
+    requiere: ['/nucleo/kit/piezas/rm-traslados.js', '/nucleo/rutas3d.js', '/nucleo/kit/piezas/rm-rutas-3d.js', '/contenido/cuentos/razonamiento-matematico/traslados-y-puntos-cardinales.guion.js', '/contenido/cuentos/razonamiento-matematico/traslados-y-puntos-cardinales.js', '/contenido/escenas/razonamiento-matematico/traslados-y-puntos-cardinales.js'],
     // Las letras de la unidad (docs/teoria.md §5): una magnitud por letra, siempre con el mismo color.
     letras: {
       L: 'lo recorrido: la suma de todos los tramos',
