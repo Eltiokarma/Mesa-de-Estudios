@@ -53,6 +53,7 @@ const actor = Personaje.actor(ficha), d = PersonajeGuion.director(actor, {
   alumno: () => [x, y, z],                        // a dónde mira cuando le habla al alumno
   punto: (x, y, que) => [X, Y, Z],                // del dibujo al salón; que === 'cuaderno' cuando se anota algo
   lado: () => 'I',                                // de qué lado suyo queda el dibujo
+  gestos: () => cerca ? { abre: 'ofrece', espera: 'ofrece' } : {},   // si se le ve de la cintura arriba
   quieto: () => reducido });
 d.frase(frase, SENAS[frase.id]);                  // al empezar cada frase
 d.en(audio.currentTime); actor.paso(dt);          // en cada cuadro

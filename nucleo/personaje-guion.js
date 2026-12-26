@@ -4,6 +4,7 @@
  *
  *   const d = PersonajeGuion.director(actor, { alumno, punto, mirada, lado, quieto })
  *      alumno() y punto(x, y, que) dicen dónde está cada cosa en metros; mirada, si va, es a dónde gira la cabeza (por defecto, punto)
+ *      gestos: { abre: 'ofrece' } cambia un gesto por otro; sirve si se le ve de cerca y las manos quedarían fuera del cuadro
  *   d.frase(frase, senas)    empieza una frase:  { cara, sub, dur, boca, cues }  y sus señas  [[segundo, x, y, que, marco…], …]
  *   d.en(t)                  en qué segundo del audio va; se llama en cada cuadro. Pausar, repetir o saltar funciona solo
  *   d.espera(cara)           terminó de hablar y es el turno del alumno;   d.calla() cierra la boca (pausa)
@@ -55,12 +56,13 @@ function plan(f, senas = []) {
 function director(actor, op = {}) {
   const alumno = op.alumno || (() => [0, 1.3, 3]), punto = op.punto || ((x, y) => [x, y, 0]), mirada = op.mirada || punto, llama = v => (typeof v === 'function' ? v() : v), quieto = () => !!llama(op.quieto), planes = new Map();
   let f = null, l = [], k = 0, antes = 0, dedo = null, sigo = false, fijo = false;
+  const cual = g => (llama(op.gestos) || {})[g] || g;
   const suelta = () => { dedo = null; fijo = false; actor.soltar(); };
   const mira = a => { if (a.a === 'alumno') actor.mirar(alumno()); else if (a.a === 'aparte') { const p = alumno(), s = llama(op.lado) === 'I' ? 1 : -1; actor.mirar([p[0] + s * 1.5, p[1] + 1.1, p[2]]); } else actor.mirar(mirada(a.x, a.y, a.que)); };
   function haz(a) {
     if (a.haz === 'cara') actor.expresion(a.cara); else if (a.haz === 'mira') mira(a); else if (a.haz === 'suelta') suelta();
     else if (a.haz === 'senala') { dedo = a; fijo = false; actor.apunta(punto(a.x, a.y, a.que)); }
-    else if (!quieto() || a.sostiene) { fijo = !!a.sostiene; actor.gesto(a.gesto, { sostiene: a.sostiene, lado: llama(op.lado) === 'D' ? 'I' : 'D' }); }      // las manos que acompañan, del lado contrario al dibujo
+    else if (!quieto() || a.sostiene) { fijo = !!a.sostiene; actor.gesto(cual(a.gesto), { sostiene: a.sostiene, lado: llama(op.lado) === 'D' ? 'I' : 'D' }); }      // las manos que acompañan, del lado contrario al dibujo
   }
   function frase(g, senas) { f = g; sigo = false; const c = planes.get(g); l = c || plan(g, senas); planes.set(g, l); k = 0; antes = 0; if (dedo || fijo) suelta(); actor.mirar(alumno()); en(0); }
   function en(t) {
@@ -72,7 +74,7 @@ function director(actor, op = {}) {
   }
   return {
     frase, en, calla() { actor.hablar(null); },
-    espera(cara) { f = null; sigo = false; actor.hablar(null); if (dedo) suelta(); if (cara) actor.expresion((CARAS[cara] || CARAS.calma)[0]); actor.mirar(alumno()); if (!fijo) { fijo = true; actor.gesto('espera', { sostiene: true, lado: llama(op.lado) === 'D' ? 'I' : 'D' }); } },
+    espera(cara) { f = null; sigo = false; actor.hablar(null); if (dedo) suelta(); if (cara) actor.expresion((CARAS[cara] || CARAS.calma)[0]); actor.mirar(alumno()); if (!fijo) { fijo = true; actor.gesto(cual('espera'), { sostiene: true, lado: llama(op.lado) === 'D' ? 'I' : 'D' }); } },
     cara(c, gesto) { f = null; actor.hablar(null); if (dedo || fijo) suelta(); actor.expresion((CARAS[c] || CARAS.calma)[0]); actor.mirar(alumno()); if (gesto) actor.gesto(gesto); },
     sigue(x, y, que) { if (x === undefined) { if (sigo) { sigo = false; actor.mirar(alumno()); } return; } if (!sigo) { sigo = true; f = null; actor.hablar(null); if (dedo || fijo) suelta(); actor.expresion('E1'); } actor.mirar(mirada(x, y, que)); },
     get senala() { return dedo && { x: dedo.x, y: dedo.y, que: dedo.que, marco: dedo.marco }; }, get plan() { return l; },

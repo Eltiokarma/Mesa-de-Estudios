@@ -72,7 +72,8 @@ const GESTOS = {
   hito: [[0, { cy: -.045, pi: 9, hi: 7, est: -.08 }], [.15, Object.assign({}, arriba, { cy: .03, pi: -7, hi: -9, est: .09, aDx: .42, aDy: .78, aIx: -.42, aIy: .78, aIz: .3, dD: 0 })], [.5, { est: 0, cy: 0, pi: -3, hi: -3 }], [1.3, Object.assign({ pi: 0, hi: 0 }, DOS)]],
   asiente: [[0, { hi: 9 }], [.17, { hi: -3 }], [.34, { hi: 6 }], [.52, { hi: 0 }]],
   abre: [[0, { aDx: .36, aDy: -.5, aDz: .5, rD: 30, pg: 3 }], [.13, { aDx: .56, aDy: -.3, aDz: .6, rD: 78, fD: -12, pg: -4, hl: -2 }], [.62, { aDy: -.36, fD: -4 }], [1.35, Object.assign({ pg: 0, hl: 0 }, LADO)]],                           // al hablar: una palma que ofrece
-  enmarca: [[0, { aDx: .2, aDy: -.4, aDz: .55, aIx: -.2, aIy: -.4, aIz: .55, rD: 20, rI: -20 }], [.14, { aDx: .4, aDy: -.2, aDz: .7, aIx: -.4, aIy: -.2, aIz: .7, rD: 10, rI: -10, pi: 2 }], [.7, { aDx: .33, aIx: -.33 }], [1.4, Object.assign({ pi: 0 }, DOS)]],   // al hablar: algo entre las dos manos
+  ofrece: [[0, { aDx: .2, aDy: -.3, aDz: .6, rD: 30 }], [.14, { aDx: .34, aDy: .02, aDz: .72, rD: 74, fD: -14, eD: 12, hl: -2 }], [.7, { aDy: -.05, fD: -6 }], [1.4, Object.assign({ hl: 0 }, LADO)]],                          // como «abre», más alto y más junto: para cuando se le ve de la cintura arriba
+  enmarca: [[0, { aDx: .2, aDy: -.4, aDz: .55, aIx: -.2, aIy: -.4, aIz: .55, rD: 20, rI: -20 }], [.14, { aDx: .38, aDy: -.06, aDz: .72, aIx: -.38, aIy: -.06, aIz: .72, rD: 10, rI: -10, pi: 2 }], [.7, { aDx: .33, aIx: -.33 }], [1.4, Object.assign({ pi: 0 }, DOS)]],   // al hablar: algo entre las dos manos
   respira: [[0, { pi: -3, cy: .008, est: .015 }], [.55, { pi: 3, cy: -.008, est: -.01 }], [1.1, { pi: 0, cy: 0, est: 0 }]],
 };
 // La boca al hablar, por forma de sonido: abierta (bo) y ancha (an, −1 redonda a 1 estirada). Son las ocho de la voz de Tilo ya grabada.
