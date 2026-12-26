@@ -110,7 +110,7 @@
     const n = l.length, faltan = new Array(n).fill(0), tapa = Array.from({ length: n }, () => []), E = 1e-6;
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
       const a = l[i], b = l[j]; let s = 0;
-      for (let k = 0; k < 3 && !s; k++) { if (a.bb[k + 3] <= b.bb[k] + E) s = ojo[k] > (a.bb[k + 3] + b.bb[k]) / 2 ? 1 : -1; else if (b.bb[k + 3] <= a.bb[k] + E) s = ojo[k] > (b.bb[k + 3] + a.bb[k]) / 2 ? -1 : 1; }
+      for (let k = 0; k < 3; k++) { const d = a.bb[k + 3] <= b.bb[k] + E ? (ojo[k] > (a.bb[k + 3] + b.bb[k]) / 2 ? 1 : -1) : b.bb[k + 3] <= a.bb[k] + E ? (ojo[k] > (b.bb[k + 3] + a.bb[k]) / 2 ? -1 : 1) : 0; if (d && s && d !== s) { s = 0; break; } s = s || d; }   // si dos planos dicen lo contrario, ninguno tapa al otro
       if (s > 0) { tapa[i].push(j); faltan[j]++; } else if (s < 0) { tapa[j].push(i); faltan[i]++; }
     }
     const ya = new Array(n).fill(false), out = [];

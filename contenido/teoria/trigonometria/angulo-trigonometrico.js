@@ -651,6 +651,8 @@
       noCoincide: 'Revisemos el recorrido paso a paso: primero a la izquierda, después a la derecha.',
     },
     mira: {
+      haz: ['Gira 150° a la izquierda', 'Gira 240° a la derecha', 'Suma con sus signos', 'Mira solo el resultado', 'Compáralo con 270°'],
+      busca: { 2: { pregunta: 'Desde ahí gira 240° a la derecha. ¿Dónde termina la cinta?', opciones: [{ id: 'derecha', texto: 'A la derecha', si: true }, { id: 'izquierda', texto: 'A la izquierda', no: '150° los usa solo en regresar arriba. Todavía le quedan 90° hacia la derecha.' }, { id: 'arriba', texto: 'Arriba, donde empezó', no: 'Para volver arriba le bastan 150°. Gira 240°: le sobran 90°.' }] } },
       pieza: OB,
       datos: { objeto: 'timon',
         giros: [{ mide: 150, texto: '+150°', r: 116, en: 'medio', desde: 1, hasta: 3 }, { mide: -240, texto: '−240°', en: -55, desde: 2, hasta: 3 }, { mide: -90, total: true, texto: '−90°', desde: 4 }],
@@ -991,6 +993,8 @@
       noCoincide: 'Revisemos en el transportador: el ángulo recto está en 100ᵍ, no en 90ᵍ.',
     },
     mira: {
+      haz: ['Parte el recto en 55ᵍ y el resto', 'Pasa el resto a grados', 'Hazlo por el otro camino'],
+      busca: { 2: { pregunta: '45ᵍ, en grados sexagesimales, ¿será un número mayor o menor que 45?', opciones: [{ id: 'menor', texto: 'Menor', si: true }, { id: 'mayor', texto: 'Mayor', no: 'La vuelta tiene 360° y 400ᵍ. Mira el recto: 100ᵍ son solo 90°.' }] } },
       pieza: OB,
       datos: { objeto: 'transportador', giros: [{ mide: 90, de: 0, desde: 0, hasta: 0 }, { mide: 49.5, de: 0, texto: '55ᵍ', colorTexto: 'i', en: 25, desde: 1 },
         { mide: 40.5, de: 49.5, texto: '45ᵍ', colorTexto: 'i', r: 50, en: 70, desde: 1, hasta: 1 }, { mide: 40.5, de: 49.5, texto: '40,5°', r: 50, en: 70, desde: 2 }], pos: 90 },
@@ -1329,6 +1333,8 @@
       noCoincide: 'Revisemos con la lupa: debajo está el grado centesimal, partido en 100.',
     },
     mira: {
+      haz: ['Pasa a grados centesimales', 'Parte el grado en 100', 'Cuenta los minutos llenos', 'Compara los dos números'],
+      busca: { 2: { pregunta: '¿Qué parte del grado centesimal quedó llena?', opciones: [{ id: 'mitad', texto: 'La mitad', si: true }, { id: 'menos', texto: 'Menos de la mitad', no: 'Eso pasa en la regla de adelante, con 27 de 60. La de atrás es más corta: compara el pedazo lleno con el que falta.' }] } },
       pieza: MD,
       datos: { objeto: 'lupa', desde: 0, min: 27, rotulo: '27′', cen: [{ v: false }, { v: true, paso: 2 }], rotuloCen: [{ t: '' }, { t: '50ᵐ', paso: 3 }] },
       voz: 'De minutos a grados, y de un grado al otro.',
@@ -1666,6 +1672,8 @@
       noCoincide: 'Revisemos: el borde mide 2 · π radios, y cada pita, un radio.',
     },
     mira: {
+      haz: ['Desenrolla el borde en el piso', 'Enrolla media vuelta', 'Enrolla la vuelta entera', 'Mide un radián en grados'],
+      busca: { 2: { pregunta: 'Si la vuelta son 2π pitas, ¿cuántas entran en media vuelta?', opciones: [{ id: 'pi', texto: 'π', si: true }, { id: 'dospi', texto: '2π', no: '2π es la vuelta entera. Divídela en dos.' }, { id: 'tres', texto: '3 justas', no: 'Casi. Con 3 pitas todavía falta un pedazo para llegar al otro lado.' }] } },
       pieza: MD,
       datos: { objeto: 'rueda', radio: 30, cuenta: true, pitas: [{ v: 1 }, { v: 3.1416, paso: 2 }, { v: 6.283, paso: 3 }], rotulo: [{ t: '1 rad' }, { t: 'π rad', paso: 2 }, { t: '2π rad', paso: 3 }] },
       voz: 'Cuenta las pitas a lo largo de la llanta.',
@@ -1960,6 +1968,8 @@
       noCoincide: 'Revisemos: los dos números tienen que ser del mismo ángulo, como 9 y 10.',
     },
     mira: {
+      haz: ['Reparte los 57 entre las tablas', 'Lee cada número', 'Saca R de la misma k'],
+      busca: { 1: { pregunta: 'S y C suman 57. ¿Entre cuántas tablas iguales se reparten?', opciones: [{ id: 'diecinueve', texto: '19', si: true }, { id: 'dos', texto: '2', no: 'Dos son los muros, y no miden lo mismo de ancho. Cuenta las tablas de los dos.' }, { id: 'diez', texto: '10', no: 'Esas son solo las de C. Faltan las 9 de S.' }] } },
       pieza: MD,
       datos: { objeto: 'calculadora', modos: [{ nombre: 'DEG', valor: [{ t: '?' }, { t: '27', paso: 2 }], color: 'h' }, { nombre: 'GRA', valor: [{ t: '?' }, { t: '30', paso: 2 }], color: 'i' }, { nombre: 'RAD', valor: [{ t: '' }, { t: '3π/20', paso: 3 }], color: 'f' }] },
       voz: 'Una sola letra, k, para S y C; después, para R.',
@@ -2065,7 +2075,7 @@
     // Las cinco ideas pasaron el lector en frío y el auditor (19 nov): calidad 2, y el validador común lo exige.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-giro.js', '/nucleo/kit/piezas/trig-medida.js', '/nucleo/giro3d.js', '/nucleo/kit/piezas/trig-giro-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-giro.js', '/nucleo/kit/piezas/trig-medida.js', '/nucleo/giro3d.js', '/nucleo/kit/piezas/trig-giro-3d.js', '/contenido/escenas/trigonometria/angulo-trigonometrico.js'],
     // Glosario del tema (docs/teoria.md §4d): las palabras que el curso estrena aquí. Las demás unidades las heredan.
     // Tabla de letras de la unidad (regla letras-datos del validador): cada letra, un solo significado. S, C y R están
     // en el glosario, con su símbolo.
