@@ -38,6 +38,14 @@ Aula.enCamino = (pts, t) => {
   const s = t * T, r = Math.min(1.1, s, T - s), a = en(s - r), b = en(s + r), m = en(s); return m.map((v, k) => v * 0.5 + (a[k] + b[k]) * 0.25);
 };
 // Un viaje corto toma segundo y medio; el más largo, menos de cinco. Un toque lo termina al instante.
+// Lo que piden las teclas apretadas, sumado. En diagonal no se va más rápido.
+Aula.mando = t => { const n = (a, b) => (t[a] ? 1 : 0) - (t[b] ? 1 : 0), ade = n('ade', 'atr'), lado = n('lder', 'lizq'), d = ade && lado ? Math.SQRT1_2 : 1, giro = n('der', 'izq'), alza = n('arr', 'aba'); return { ade: ade * d, lado: lado * d, giro, alza, pide: !!(ade || lado || giro || alza) }; };
+// Un paso: `d` hacia donde se mira y `l` de costado. No atraviesa paredes ni tu mesa: si caminas contra ella, la rodeas.
+Aula.pisar = (c, d, l, largo, mesa) => {
+  let x = lim(c.x + Math.sin(c.giro) * d + Math.cos(c.giro) * l, -1.9, 1.9), z = lim(c.z - Math.cos(c.giro) * d + Math.sin(c.giro) * l, -largo + 2, -0.6);
+  if (Math.abs(x) < 1.3 && Math.abs(z + mesa) < 1.15) { if (Math.abs(c.x) >= 1.3) x = Math.sign(c.x) * 1.3; else { const va = Math.abs(z - c.z); z = c.z; if (Math.abs(x - c.x) < va) x = lim(c.x + (c.x < 0 ? -1 : 1) * va, -1.3, 1.3); } }
+  return { x, z };
+};
 Aula.dura = largo => lim(420 + 330 * Math.sqrt(largo), 520, 1200);
 const suave = t => t * t * t * (t * (6 * t - 15) + 10);
 Aula.suave = suave;
@@ -185,10 +193,10 @@ async function armar(caja, op) {
     const v = ancha ? 'pc' : 'celular', k = H.CAMARAS[v], m = H.camara(v, w, h, y), F = k.foco * k.al * m.s, co = Math.cos(k.incl), si = Math.sin(k.incl), dy = -k.pos[1], dz = H.LENTE.z - k.pos[2], Z = dy * co - dz * si, Y = dy * si + dz * co;
     return { x: p[0] + Math.sin(g) * dy, y: p[1] + 0.022 + k.pos[2], z: p[2] + Math.cos(g) * dy, giro: -g, alza: -k.incl, campo: 2 * Math.atan(h / 2 / F) / R, corre: (h / 2 - F * Y / Z - m.lente[1]) / h, lado: (w / 2 - (d.curso ? m.lente[0] : w / 2)) / w };
   };
-  let viaje = null, vel = { giro: 0, alza: 0 }, tecla = {}; const paso = { v: 0, g: 0, t: 0 };
+  let viaje = null, vel = { giro: 0, alza: 0 }, tecla = {}; const paso = { v: 0, l: 0, g: 0, a: 0, t: 0 };
   const ir = (d, opc = {}) => {
     const s = sitio(d); donde = d; Object.entries(proy).forEach(([k, p]) => { p.visible = k === 'mesa' || k === d.curso; p.haz.visible = (d.tipo === 'mesa' && k === 'mesa' && !!op.hayLeccion()) || (d.tipo === 'holo' && k === 'mesa' && !d.curso); });
-    vel.giro = vel.alza = paso.v = paso.g = 0; if (d.curso) acercar(d.curso); ubicarProyector(s);
+    vel.giro = vel.alza = paso.v = paso.l = paso.g = paso.a = 0; if (d.curso) acercar(d.curso); ubicarProyector(s);
     const cambia = Math.hypot(c.x - s.x, c.y - s.y, c.z - s.z) + Math.abs(corto(c.giro, s.giro)) > 0.05;
     // Con el movimiento reducido no se viaja: la imagen de antes se disuelve sobre la nueva, sin que nada se desplace.
     if (quieto() || opc.golpe || soltado) { if (cambia && !opc.golpe && !soltado) disolver(320); Object.assign(c, s); viaje = null; poner(); llego(); return pedir(); }
@@ -227,13 +235,14 @@ async function armar(caja, op) {
       if (q.hacia === null) c.giro = q.de.giro + (q.g1 - q.de.giro) * e; else { const u = suave(lim(t / 0.42, 0, 1)), v = suave(lim((t - 0.45) / 0.55, 0, 1)); c.giro = q.de.giro + (q.hacia - q.de.giro) * u; c.giro += (corto(c.giro, q.s.giro) - c.giro) * v; }
       if (t >= 1) { Object.assign(c, q.s); if (q.luego) { disolver(300); viaje = q.luego; Object.assign(c, viaje.de); } else { viaje = null; llego(); } } vivo = true; }
     // A pie: 1,4 m/s, y si se mantiene la tecla se apura hasta 2,8. Al soltar frena en una décima de segundo.
-    const gi = (tecla.der ? 1 : 0) - (tecla.izq ? 1 : 0), av = (tecla.ade ? 1 : 0) - (tecla.atr ? 1 : 0), k = 1 - Math.exp(-dt / (gi || av ? 160 : 45)); paso.t = av ? paso.t + dt : 0;
-    paso.g += (gi * 0.00125 - paso.g) * k; paso.v += (av * (0.0014 + 0.0014 * suave(lim((paso.t - 900) / 1200, 0, 1))) - paso.v) * k;
-    if (gi || av || Math.abs(paso.v) > 5e-5 || Math.abs(paso.g) > 5e-5) { viaje = null; c.giro += paso.g * dt; andar(paso.v * dt); if (donde.tipo !== 'libre') { donde = { tipo: 'libre', x: c.x, z: c.z }; if (op.lugar) op.lugar(donde); } vivo = true; } else paso.g = paso.v = 0;
+    // Las dos manos a la vez: WASD desplaza (de costado también, sin girar) y las flechas mueven la vista sobre el propio eje.
+    const t = Aula.mando(tecla), k = 1 - Math.exp(-dt / (t.pide ? 160 : 45)), va = 0.0014 + 0.0014 * suave(lim((paso.t - 900) / 1200, 0, 1)); paso.t = t.ade || t.lado ? paso.t + dt : 0;
+    paso.g += (t.giro * 0.00125 - paso.g) * k; paso.a += (t.alza * 0.0008 - paso.a) * k; paso.v += (t.ade * va - paso.v) * k; paso.l += (t.lado * va - paso.l) * k;
+    if (t.pide || Math.abs(paso.v) + Math.abs(paso.l) + Math.abs(paso.g) + Math.abs(paso.a) > 5e-5) { viaje = null; c.giro += paso.g * dt; c.alza = lim(c.alza + paso.a * dt, -0.9, 0.7); andar(paso.v * dt, paso.l * dt); if (donde.tipo !== 'libre') { donde = { tipo: 'libre', x: c.x, z: c.z }; if (op.lugar) op.lugar(donde); } vivo = true; } else paso.g = paso.v = paso.l = paso.a = 0;
     if (Math.abs(vel.giro) + Math.abs(vel.alza) > 2e-5) { c.giro += vel.giro * dt; c.alza = lim(c.alza + vel.alza * dt, -1.2, 0.9); const f = Math.exp(-dt / 170); vel.giro *= f; vel.alza *= f; vivo = true; }
     return vivo;
   };
-  const andar = d => { let x = c.x + Math.sin(c.giro) * d, z = c.z - Math.cos(c.giro) * d; x = lim(x, -1.9, 1.9); z = lim(z, -L + 2, -0.6); if (Math.abs(x) < 1.3 && Math.abs(z + plano.mesa[1]) < 1.15) { if (Math.abs(c.x) < 1.3) z = c.z; else x = Math.sign(c.x) * 1.3; } c.x = x; c.z = z; c.y += (OJO - c.y) * 0.12; };
+  const andar = (d, l = 0) => { if (!d && !l) return; Object.assign(c, Aula.pisar(c, d, l, L, plano.mesa[1])); c.y += (OJO - c.y) * 0.12; };
   function bucle(t) {
     raf = 0; if (soltado || !activa) return; const dt = antes && t - antes < 200 ? t - antes : 16; const seguido = antes && t - antes < 200; antes = t;
     const vivo = mover(dt), cerca = donde.curso && mods[donde.curso], late = !quieto() && donde.tipo !== 'holo' && (cerca ? !!cerca.pieza : t < vida); if (late) for (const m of cerca ? [cerca] : Object.values(mods)) if (m.pieza) m.pieza.mover(t / 1000);
@@ -285,8 +294,9 @@ async function armar(caja, op) {
     if (e.type !== 'pointerup' || llegar()) return; const z = que(e.clientX, e.clientY); if (z) op.tocar(z); };
   cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
   cv.addEventListener('wheel', e => { if (e.ctrlKey || donde.tipo === 'holo') return; e.preventDefault(); if (donde.tipo === 'alto') return; viaje = null; andar(-Math.sign(e.deltaY) * Math.min(0.5, Math.abs(e.deltaY) * 0.006)); if (donde.tipo !== 'libre') { donde = { tipo: 'libre' }; if (op.lugar) op.lugar(donde); } pedir(); }, { passive: false });
-  const MANDO = { ArrowUp: 'ade', w: 'ade', W: 'ade', ArrowDown: 'atr', s: 'atr', S: 'atr', ArrowLeft: 'izq', a: 'izq', A: 'izq', ArrowRight: 'der', d: 'der', D: 'der' };
-  const alTeclear = e => { const k = MANDO[e.key]; if (!k || e.altKey || e.ctrlKey || e.metaKey || !activa || donde.tipo === 'holo' || donde.tipo === 'alto') return; if (e.target !== document.body && !el.contains(e.target) && !(e.target.matches && e.target.matches('h1'))) return; if (e.type === 'keydown') { e.preventDefault(); if (!tecla[k]) { tecla[k] = true; pedir(); } } else delete tecla[k]; };
+  const MANDO = { w: 'ade', s: 'atr', a: 'lizq', d: 'lder', arrowleft: 'izq', arrowright: 'der', arrowup: 'arr', arrowdown: 'aba' };
+  const rueda = n => { for (; n && n !== document.body && n.nodeType === 1; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return true; return false; };      // una lista con más contenido se sigue recorriendo con ↑ ↓
+  const alTeclear = e => { const k = MANDO[String(e.key).toLowerCase()]; if (e.type === 'keyup' && k) return void delete tecla[k]; if (!k || e.altKey || e.ctrlKey || e.metaKey || !activa || donde.tipo === 'holo' || donde.tipo === 'alto') return; if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable],[role=slider],[role=tab],[role=radio],[role=option],dialog,#app')) return; if ((k === 'arr' || k === 'aba') && rueda(e.target)) return; e.preventDefault(); if (!tecla[k]) { tecla[k] = true; if (op.tecla) op.tecla(k); pedir(); } };
   document.addEventListener('keydown', alTeclear); document.addEventListener('keyup', alTeclear); root.addEventListener('blur', () => { tecla = {}; });
   cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (op.lenta) op.lenta(0); });
 

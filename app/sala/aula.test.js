@@ -32,6 +32,17 @@ test('caminar de un curso a otro pasa por el pasillo y no cruza ningún módulo 
     for (let t = 0; t <= 1; t += 0.02) { const p = Aula.enCamino(c, t); for (const id of ids) assert.ok(!dentro(id, p), `${id} en ${p.map(v => v.toFixed(2))}`); assert.ok(!(Math.abs(p[0]) < 0.95 && Math.abs(p[2] + plano.mesa[1]) < 0.5), `la mesa en ${p.map(v => v.toFixed(2))}`); } }
 });
 test('ir de un sitio a otro se nota y no hace esperar: entre medio segundo y poco más de uno', () => { assert.ok(Aula.dura(0) >= 500); for (const l of [1, 5, 12, 60]) assert.ok(Aula.dura(l) <= 1200, `${l} m`); for (const l of [1, 3, 4.5]) assert.ok(l / Aula.dura(l) * 1000 < 4.2, `${l} m a ${(l / Aula.dura(l) * 1000).toFixed(1)} m/s`); assert.ok(Aula.suave(0) === 0 && Aula.suave(1) === 1 && Math.abs(Aula.suave(0.5) - 0.5) < 1e-9); });
+test('WASD desplaza y las flechas giran: las dos cosas a la vez, sin mezclarse, y en diagonal no se corre', () => {
+  const m = (...k) => Aula.mando(Object.fromEntries(k.map(x => [x, true])));
+  assert.deepEqual(m('lizq'), { ade: 0, lado: -1, giro: 0, alza: 0, pide: true }); assert.deepEqual(m('izq'), { ade: 0, lado: 0, giro: -1, alza: 0, pide: true }); assert.equal(m('arr').ade, 0); assert.equal(m('arr').alza, 1);
+  const a = m('ade', 'lder', 'der'); assert.equal(a.giro, 1); assert.ok(Math.abs(Math.hypot(a.ade, a.lado) - 1) < 1e-9); assert.equal(m('ade', 'atr').pide, false); assert.equal(m().pide, false);
+});
+test('caminar de frente contra tu mesa la rodea, y A y D no cambian hacia dónde miras', () => {
+  const mesa = 4, largo = 20; let c = { x: 0, z: -mesa + 1, giro: 0 }; for (let i = 0; i < 400; i++) Object.assign(c, Aula.pisar(c, 0.02, 0, largo, mesa));
+  assert.ok(c.z < -mesa - 1.15, `se quedó en ${c.z}`); assert.ok(Math.abs(c.x) <= 1.31);
+  c = { x: 0, z: -10, giro: 0 }; Object.assign(c, Aula.pisar(c, 0, 0.5, largo, mesa)); assert.deepEqual([c.x, c.z, c.giro], [0.5, -10, 0]);
+  c = { x: 0, z: -10, giro: Math.PI / 2 }; Object.assign(c, Aula.pisar(c, 0, 0.5, largo, mesa)); assert.ok(Math.abs(c.x) < 1e-9 && c.z > -10); for (let i = 0; i < 900; i++) Object.assign(c, Aula.pisar(c, 0, 0.1, largo, mesa)); assert.ok(c.z <= -0.6);
+});
 test('cada personaje tiene su sitio: junto a su módulo, fuera del pasillo y sin tapar el proyector', () => {
   for (const [id, m] of Object.entries(plano.modulos)) { const [x, y] = m.personaje, p = Aula.alSalon(m.sitio, [plano.proyector[0], 0, -plano.proyector[1]]); assert.ok(Math.abs(x) >= 1.9 && Math.abs(x) < plano.ancho / 2 - 0.4, `${id}: ${x}`); assert.ok(Math.hypot(x - m.sitio[0], y - m.sitio[1]) < 3.2, id); assert.ok(Math.hypot(x - p[0], -y - p[2]) > 0.95, `${id} tapa el proyector`); }
 });
