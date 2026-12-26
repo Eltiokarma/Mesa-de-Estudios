@@ -617,6 +617,8 @@
       coincide: 'Coincide: los dos quedan a 300 m de la plaza, pero cada uno donde lo llevó su rumbo.',
     },
     mira: {
+      haz: ['Lanza otro dron: 300 m al NO', 'Borra el rumbo y deja «300 m»', 'Devuélvele el rumbo', 'Nombra las partes de la flecha', 'Une la salida con la llegada'],
+      busca: { 2: { pregunta: 'Si solo te dicen «300 m», ¿dónde puede estar el dron?', opciones: [{ id: 'dos', texto: 'En uno de esos dos lugares', no: 'También pudo volar al sur, al este o a cualquier otro lado. ¿Qué forman todos los puntos a 300 m?' }, { id: 'circulo', texto: 'En cualquier punto de un círculo', si: true }] } },
       datos: { vistas: VISTAS_V },
       pasos: [
         { estado: { vista: 0 }, texto: 'Un dron vuela 300 m hacia el noreste y aterriza en el colegio.' },
@@ -962,6 +964,8 @@
       coincide: 'Coincide: A, B y R forman un triángulo rectángulo de lados 3, 4 y 5.',
     },
     mira: {
+      haz: ['Pon B en la punta de A', 'Une el inicio con el final', 'Calcula cuánto mide'],
+      busca: { 2: { pregunta: '¿Desde dónde hasta dónde va la suma?', opciones: [{ id: 'extremos', texto: 'Del inicio de A a la punta de B', si: true }, { id: 'vuelta', texto: 'De la punta de B al inicio de A', no: 'Esa flecha cierra el triángulo, pero apunta al revés: deshace el camino.' }] } },
       datos: colaPunta(6, 4, 60, { circulo: false, pasoB: 1, pasoR: 2 }).datos,
       pasos: [
         { estado: { paso: 0 }, texto: [vA, ' es un vector: se dibuja con su largo, 6 unidades.'], ecuacion: [A, ' = 6'] },
@@ -1318,6 +1322,8 @@
       coincide: ['Coincide: ', A, ' = 10, y cada componente se divide entre 10.'],
     },
     mira: {
+      haz: ['Mide lo que avanza en cada eje', 'Arma un cuadrado en cada lado', 'Parte la flecha en 5 pedazos', 'Usa el ángulo'],
+      busca: { 3: { pregunta: 'La flecha mide 5. ¿Qué haces para que mida 1 sin girarla?', opciones: [{ id: 'divide', texto: 'Divides las dos componentes entre 5', si: true }, { id: 'unos', texto: 'Pones 1 en cada componente', no: 'î + ĵ mide √2 y apunta a 45°: cambió el largo y también el rumbo.' }] } },
       datos: compA(3, 4, { unitario: true, pasoG: 1, pasoU: 3, textos: true }).datos,
       pasos: [
         { estado: { paso: 0 }, texto: [vA, ' va del origen al punto (3; 4).'], ecuacion: [vA, ' = 3î + 4ĵ'] },
@@ -1724,6 +1730,8 @@
       coincide: 'Coincide: 3 por la sombra de A sobre B, que mide 2, también da 6. El orden no cambia el producto escalar.',
     },
     mira: {
+      haz: ['Deja caer la sombra de B', 'Multiplica A por la sombra', 'Completa el paralelogramo', 'Levanta la flecha del plano', 'Multiplica con componentes', 'Multiplica en cruz'],
+      busca: { 4: { pregunta: 'A × B es perpendicular a A y también a B. ¿Hacia dónde puede apuntar?', opciones: [{ id: 'fuera', texto: 'Fuera de la mesa', si: true }, { id: 'entre', texto: 'Entre A y B', no: 'Una flecha entre A y B sigue echada en la mesa, y no hace 90° con las dos.' }] } },
       datos: prod(4, 3, 60, { circulo: false, pasoS: 1, pasoP: 3, pasoK: 4 }).datos,
       pasos: [
         { estado: { paso: 0 }, texto: [vA, ' mide 4, ', vB, ' mide 3 y forman 60°.'], ecuacion: [A, ' = 4,  ', B, ' = 3,  ', th, ' = 60°'] },
@@ -2004,7 +2012,7 @@
     // del Resumen y 3 ejemplos por término; las cuatro ideas, con lector en frío (rutinas/frio/fisica.vectores.md).
     calidad: 2,
     requiere: ['/nucleo/kit/piezas/fis-dron.js', '/nucleo/kit/piezas/flechas.js', '/nucleo/kit/piezas/fis-fuerzas.js', '/plantillas/vectores/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js',
-      '/nucleo/vectores3d.js', '/nucleo/kit/piezas/fis-vectores-3d.js'],
+      '/nucleo/vectores3d.js', '/nucleo/kit/piezas/fis-vectores-3d.js', '/contenido/escenas/fisica/vectores.js'],
     glosario: [
       { termino: 'magnitud escalar', formas: ['magnitud escalar', 'magnitudes escalares', 'escalar', 'escalares'],
         simple: 'Queda dicha con un número y su unidad: 5 kg, 20 °C, 45 min.',
