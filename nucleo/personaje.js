@@ -177,18 +177,25 @@ function actor(f, op = {}) {
     gest = {}; if (quieto()) { const q = {}; if (l.length < 3 || o.sostiene) l.forEach(s => Object.assign(q, s[1])); gest = o.sostiene || l.length < 3 ? q : Object.assign({}, l[1][1], { est: 0 }); cola = []; apuntar(); return true; }
     cola = l.map(([t, q]) => ({ t: reloj + t, q })); if (o.sostiene) cola = cola.slice(0, 2); avanzar(); return true;
   }
+  /** Señala de verdad un punto del salón, con el brazo que le queda de ese lado. Devuelve el lado. */
+  function apunta(q, tarda = 0) {
+    const g = lugar.g, C = cos(g), S = sin(g), dx = q[0] - lugar.x, dz = q[2] - lugar.z, x = dx * C - dz * S, z = dx * S + dz * C, l = x < 0 ? 'I' : 'D', s = l === 'I' ? -1 : 1, h = f.j['bra' + l], u = uni([x - h[0], q[1] - h[1], max(-.45 * abs(x - h[0]), z - h[2])]);
+    if (u[0] * s < .1) u[0] = .1 * s; const v = uni(u), n = 'a' + l, fin = { [n + 'x']: v[0] * .97, [n + 'y']: v[1] * .97, [n + 'z']: v[2] * .97, ['d' + l]: 1, ['r' + l]: -20 * s, pg: 9 * s, cx: .01 * s };
+    gest = {}; if (quieto()) { gest = fin; cola = []; apuntar(); return l; }
+    cola = [{ t: reloj + tarda, q: { [n + 'x']: v[0] * .45, [n + 'y']: -.5, [n + 'z']: .45, pg: -4 * s, cx: -.008 * s } }, { t: reloj + tarda + .15 / (car.brio || 1), q: fin }]; avanzar(); return l;
+  }
   const avanzar = () => { let hubo = false; while (cola.length && cola[0].t <= reloj) { Object.assign(gest, cola.shift().q); hubo = true; } if (hubo) apuntar(); };
   const soltar = () => { gest = {}; cola = []; apuntar(); };
 
-  /* El paso: primero se decide dónde y cuándo pisa cada pie, y el cuerpo va entre los dos. `puntos` son [x, z] del salón. */
+  /* El paso: primero se decide dónde y cuándo pisa cada pie, y el cuerpo va entre los dos. `puntos` son [x, z] del salón. Con `frente` da pasitos de costado o hacia atrás sin dejar de mirar. */
   function andar(puntos, o = {}) {
     const P = [[lugar.x, lugar.z], ...puntos], ls = P.slice(1).map((p, i) => hypot(p[0] - P[i][0], p[1] - P[i][1])), T = ls.reduce((a, b) => a + b, 0), gf = o.giro; if (quieto() || T < .02 && gf === undefined) { const p = P[P.length - 1]; lugar.x = p[0]; lugar.z = p[1]; if (gf !== undefined) lugar.g = gf; else if (T > .02) { const q = P[P.length - 2]; lugar.g = atan2(p[0] - q[0], p[1] - q[1]); } plantar(); anda = null; sigue = true; if (o.al) o.al(); return; }
     const en = s => { s = lim(s, 0, T); let i = 0; while (i < ls.length - 1 && s > ls[i]) { s -= ls[i]; i++; } const u = ls[i] ? s / ls[i] : 0; return [mez(P[i][0], P[i + 1][0], u), mez(P[i][1], P[i + 1][1], u)]; }, rumbo = s => { const a = en(max(0, s - .16)), b = en(min(T, s + .16)); return atan2(b[0] - a[0], b[1] - a[1]); };
-    const D = car.paso || .44, L = min(car.largo || .3, (E.L.mus + E.L.can) * .8), sep = abs(f.j.pieD[0]) * (car.ancho || .8), corto = (a, b) => a + atan2(sin(b - a), cos(b - a)), g0 = lugar.g, g1 = T > .02 ? corto(g0, rumbo(0)) : g0, vuelta0 = Math.ceil(abs(g1 - g0) / (62 * G)), n = T > .02 ? max(1, Math.round(T / L)) : 0, gn = T > .02 ? corto(g1, rumbo(T)) : g0, g2 = gf === undefined ? gn : corto(gn, gf), vuelta1 = Math.ceil(abs(g2 - gn) / (62 * G));
+    const D = car.paso || .44, L = min(car.largo || .3, (E.L.mus + E.L.can) * .8) * (o.frente ? .6 : 1), sep = abs(f.j.pieD[0]) * (car.ancho || .8), corto = (a, b) => a + atan2(sin(b - a), cos(b - a)), g0 = lugar.g, g1 = T > .02 && !o.frente ? corto(g0, rumbo(0)) : g0, vuelta0 = Math.ceil(abs(g1 - g0) / (62 * G)), n = T > .02 ? max(1, Math.round(T / L)) : 0, gn = T > .02 ? (o.frente ? (gf === undefined ? g0 : corto(g0, gf)) : corto(g1, rumbo(T))) : g0, g2 = gf === undefined ? gn : corto(gn, gf), vuelta1 = Math.ceil(abs(g2 - gn) / (62 * G));
     // Lista de pisadas: girar en el sitio, caminar, girar para quedar de frente y juntar los pies.
     const pis = []; let l = g1 >= g0 ? 'D' : 'I', t = reloj + .22; const pone = (x, z, g, s, dur) => { const k = l === 'I' ? -1 : 1; pis.push({ l, t, x: x + cos(g) * sep * k, z: z - sin(g) * sep * k, g: g + k * 5 * G, s, giro: g, cx: x, cz: z, dur }); l = l === 'I' ? 'D' : 'I'; t += dur; };
     for (let i = 1; i <= vuelta0; i++) pone(P[0][0], P[0][1], mez(g0, g1, i / vuelta0), 0, D * .82);
-    let g = g1; for (let i = 1; i <= n; i++) { const s = T * i / n, q = en(s), c = en(s - T / n * .44); g = corto(g, rumbo(s)); pone(q[0], q[1], g, s, D * (i >= n - 1 ? 1.12 : 1)); const w = pis[pis.length - 1]; w.cx = c[0]; w.cz = c[1]; }   // el pie cae delante del cuerpo
+    let g = g1; for (let i = 1; i <= n; i++) { const s = T * i / n, q = en(s), c = en(s - T / n * .44); g = o.frente ? mez(g0, gn, i / n) : corto(g, rumbo(s)); pone(q[0], q[1], g, s, D * (i >= n - 1 ? 1.12 : 1)); const w = pis[pis.length - 1]; w.cx = c[0]; w.cz = c[1]; }   // el pie cae delante del cuerpo
     const q = P[P.length - 1]; for (let i = 1; i <= vuelta1; i++) pone(q[0], q[1], mez(g, g2, i / vuelta1), T, D * .82);
     for (let i = 0; i < 2; i++) { const k = l === 'I' ? -1 : 1, j = f.j['pie' + l]; const gg = g2; pis.push({ l, t, x: q[0] + cos(gg) * j[0] + sin(gg) * j[2], z: q[1] - sin(gg) * j[0] + cos(gg) * j[2], g: gg + k * (car.punta === undefined ? 9 : car.punta) * G, s: T, giro: gg, cx: q[0], cz: q[1], dur: D * .8 }); l = l === 'I' ? 'D' : 'I'; t += D * .8; }
     anda = { pis, i: 0, t0: reloj, D, ini: { x: lugar.x, z: lugar.z, g: g0 }, al: o.al, T, L }; sigue = true;
@@ -210,12 +217,13 @@ function actor(f, op = {}) {
   /** Avanza el reloj. Devuelve true si algo se movió o va a moverse. */
   function paso(dt) {
     const q = quieto(); dt = lim(dt, 0, .05); reloj += dt; avanzar(); let vivo = false;
+    // Los resortes se resuelven hacia atrás y en pasos cortos: así no revientan cuando un celular lento da pocos cuadros por segundo.
     const y = Object.assign({}, meta); if (!q) for (const k of LLAVES) if (reloj < desde[k] + PARTE[k].tarde) y[k] = prev[k];
     // La mirada: primero los ojos, enseguida la cabeza y un poco el pecho. Nunca por la espalda.
     const an = anda && !q ? caminar() : null; let mg = 0, mi = 0;
-    if (mira) { const p = enCuerpo(mira[0], mira[2]), cb = f.j.cabeza, al = f.ojos.c[1]; let g = atan2(p[0], p[1]) / G - (y.cg + y.pg) * .8, i = -atan2(mira[1] - al, hypot(p[0], p[1])) / G; const fr = abs(g) > 105 ? 0 : 1; g = lim(g, -78, 78) * fr; i = lim(i, -28, 34); mg = lim(g * .72, -58, 58); mi = i * .62; y.ox = lim((g - (c.hg - 0)) / 25, -1, 1); y.oy = lim(-(i - (c.hi)) / 21, -1, 1) * .9; y.hg += mg * (anda ? .6 : 1); y.hi += mi; y.pg += lim(g * .16, -14, 14); y.hl += mg * .06; void cb; }
+    if (mira) { const p = enCuerpo(mira[0], mira[2]), cb = f.j.cabeza, al = f.ojos.c[1]; let g = atan2(p[0], p[1]) / G - (y.cg + y.pg) * .8, i = -atan2(mira[1] - al, hypot(p[0], p[1])) / G; const fr = abs(g) > 105 ? 0 : 1; g = lim(g, -78, 78) * fr; i = lim(i, -28, 34); mg = lim(g * .72, -46, 46); mi = i * .62; y.ox = lim((g - (c.hg - 0)) / 25, -1, 1); y.oy = lim(-(i - (c.hi)) / 21, -1, 1) * .9; y.hg += mg * (anda ? .6 : 1); y.hi += mi; y.pg += lim(g * .16, -14, 14); y.hl += mg * .06; void cb; }
     if (vis) { y.bo = max(vis[0], .0); y.an = vis[1]; y.son = max(y.son, .25); } if (son && !vis) y.bo = max(y.bo, 0);
-    for (const k of LLAVES) { const P = PARTE[k]; if (q) { c[k] = y[k]; v[k] = 0; continue; } const w = P.w * (car.brio || 1), a = w * w * (y[k] - c[k]) - 2 * P.z * w * v[k]; v[k] += a * dt; c[k] += v[k] * dt; if (abs(v[k]) > 1e-3 * (/^(c[xyz]|h[xz]|est)$/.test(k) ? .02 : 1) || abs(y[k] - c[k]) > 1e-3) vivo = true; }
+    for (const k of LLAVES) { const P = PARTE[k]; if (q) { c[k] = y[k]; v[k] = 0; continue; } const w = P.w * (car.brio || 1), n = Math.ceil(dt / .009), h = dt / n, d = 1 / (1 + 2 * P.z * w * h + w * w * h * h); for (let j = 0; j < n; j++) { v[k] = (v[k] + w * w * h * (y[k] - c[k])) * d; c[k] += v[k] * h; } if (abs(v[k]) > 1e-3 * (/^(c[xyz]|h[xz]|est)$/.test(k) ? .02 : 1) || abs(y[k] - c[k]) > 1e-3) vivo = true; }
     const p = Object.assign({}, c), J = f.j; let va = null;
     if (!q) {
       // Vivo aunque no haga nada: respira, cambia de pierna cada tanto y parpadea.
@@ -224,20 +232,20 @@ function actor(f, op = {}) {
       if (reloj > parp + .17) parp = reloj + 2.6 + 3.4 * azar() * (azar() < .16 ? .1 : 1); const d = reloj - parp; if (d > 0 && d < .17) p.ab = mez(p.ab, -.02, 1 - (abs(d - .075) / .095) ** 2 * (d < .17 ? 1 : 0));
       if (an) { const m = an.mas; for (const k in m) if (k !== 'brazo') p[k] += m[k]; const b = m.brazo * .34, z = hypot(...Object.keys(gest)) ? 1 : 1; void z; if (!('aDx' in gest)) { p.aDz += b; p.aDy += abs(b) * .15; } if (!('aIx' in gest)) { p.aIz -= b; p.aIy += abs(b) * .15; } va = an.va; }
     }
-    if (p.ab < 0) p.ab = 0;
+    if (p.ab > .2) p.ab += lim(c.oy, -1, 1) * (c.oy > 0 ? .16 : .12); if (p.ab < 0) p.ab = 0;   // el párpado sigue a la mirada
     // Los pies se quedan donde pisaron: si el cuerpo se mueve, la rodilla cede.
     const pa = {}; for (const l of ['I', 'D']) { const w = va ? va[l] : [pisa[l].x, pisa[l].z, 0, pisa[l].g, 0, 0], e = enCuerpo(w[0], w[1]); pa[l] = [e[0], J['pie' + l][1] + w[2], e[1], (w[3] - lugar.g) / G, w[4], w[5]]; }
     // Lo que cuelga llega tarde: siente cuánto se acelera el cuerpo.
     if (!q && dt > 0) { const h = E.info.cabeza ? enSalon(p.cx, p.cz) : [lugar.x, lugar.z], now = [h[0], h[1], p.pi * G]; if (xAntes) { const ve = now.map((x, i) => (x - xAntes[i]) / dt), ac = ve.map((x, i) => lim((x - vAntes[i]) / dt, -9, 9)); vAntes = ve; const C = cos(lugar.g), S = sin(lugar.g), az2 = ac[0] * S + ac[1] * C, ax = ac[0] * C - ac[1] * S; golpeT = [az2 * .5 - ac[2] * .02, -ax * .5]; } xAntes = now;
       for (let i = 0; i < 2; i++) { const a = -78 * tela[i] - 5.4 * vt[i] + golpeT[i] * 6; vt[i] += a * dt; tela[i] = lim(tela[i] + vt[i] * dt, i ? -.4 : -.5, i ? .4 : .12); } p.qg += lim(-tela[1] * 60, -20, 20); p.oIr += tela[1] * 14; p.oDr -= tela[1] * 14; p.oIa -= tela[0] * 16; p.oDa -= tela[0] * 16; }
-    E.poner(p, pa, [tela[0] + max(0, p.pi) * -.35 * G, tela[1]]); sigue = false; return vivo || !!anda || !!cola.length || !q;
+    E.poner(p, pa, [tela[0] + max(0, p.pi) * -.35 * G, tela[1]]); sigue = false; calma = !vivo && !anda && !cola.length && !(reloj > parp && reloj < parp + .17); return !calma || !q;
   }
-  let posa = 0; apuntar(); for (const k of LLAVES) { c[k] = meta[k]; desde[k] = -9; }
+  let posa = 0, calma = false; apuntar(); for (const k of LLAVES) { c[k] = meta[k]; desde[k] = -9; }
   return {
-    ficha: f, huesos: E.H, boca: E.B, info: E.info, lugar, paso, expresion, gesto, soltar, andar,
+    ficha: f, huesos: E.H, boca: E.B, info: E.info, lugar, paso, expresion, gesto, apunta, soltar, andar,
     mirar(p) { mira = p; sigue = true; }, hablar(n) { vis = n === null || n === undefined ? null : SONIDO[n] || SONIDO[0]; sigue = true; },
     poner(x, z, g) { lugar.x = x; lugar.z = z; lugar.g = g; anda = null; xAntes = null; plantar(); sigue = true; }, parar() { if (anda) { anda = null; plantar(); } },
-    get pose() { return Object.assign({}, c); }, get cara() { return expr; }, get andando() { return !!anda; }, get pendiente() { return sigue; }, get gestando() { return cola.length > 0; }, get reloj() { return reloj; },
+    get pose() { return Object.assign({}, c); }, get cara() { return expr; }, get andando() { return !!anda; }, get pendiente() { return sigue; }, get asentado() { return calma && !sigue; }, parpadea() { parp = reloj; }, get gestando() { return cola.length > 0; }, get reloj() { return reloj; },
     asentar(s = 2) { const n = Math.ceil(s / .02); for (let i = 0; i < n; i++) paso(.02); },
   };
 }
