@@ -48,7 +48,8 @@
 .aula-letrero{position:absolute;left:0;top:0;will-change:transform}
 /* Arriba y abajo se apaga el lugar para que el título y la consola se lean, sin tapar el centro. */
 .sala-cielo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(var(--s-velo),.9),rgba(var(--s-velo),.55) 70px,rgba(var(--s-velo),0) 132px)}
-:is([data-nivel="unidad"],[data-nivel="dentro"])>.sala-cielo::after{background:rgba(var(--s-velo),.62)}
+[data-nivel="unidad"]>.sala-cielo::after{background:rgba(var(--s-velo),.62)}
+[data-nivel="dentro"]>.sala-cielo::after{background:rgba(var(--s-velo),.9)}
 /* Mirar y caminar pasan por la sala hasta el lienzo; lo que se toca, lo dice cada pieza. */
 html[data-aula="viva"] :is([data-nivel="sala"],[data-nivel="salon"],[data-nivel="curso"])>.sala{pointer-events:none}
 html[data-aula="viva"] :is([data-nivel="sala"],[data-nivel="salon"],[data-nivel="curso"])>.sala :is(.s-btn,a,button,.muelle,.calma,.atajos,.ramas-s,.pendientes,.barra-s){pointer-events:auto}

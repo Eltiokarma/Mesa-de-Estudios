@@ -83,11 +83,14 @@ function letrero(T, nombre, p) {
   return g;
 }
 function proyector(T, luz) {
-  const g = new T.Group(), base = new T.Mesh(new T.CylinderGeometry(0.17, 0.19, 0.035, 32), new T.MeshBasicMaterial({ color: 0x4b4640 })), col = new T.Color('#' + luz);
+  const g = new T.Group(), base = new T.Mesh(new T.CylinderGeometry(0.158, 0.172, 0.03, 64), [0, 1, 1].map(tapa => new T.MeshBasicMaterial(tapa ? { color: 0xf3ecdf } : { map: textura(T, lienzo(8, 64, c => { const d = c.createLinearGradient(0, 0, 0, 64); d.addColorStop(0, '#fffaf0'); d.addColorStop(.18, '#e6dccb'); d.addColorStop(.8, '#b9ab95'); d.addColorStop(1, '#7d6f5c'); c.fillStyle = d; c.fillRect(0, 0, 8, 64); })) }))), col = new T.Color('#' + luz);
   const aro = new T.Mesh(new T.TorusGeometry(0.142, 0.008, 8, 40), new T.MeshBasicMaterial({ color: col })), lente = new T.Mesh(new T.CircleGeometry(0.12, 32), new T.MeshBasicMaterial({ map: textura(T, lienzo(64, 64, (c) => { const d = c.createRadialGradient(32, 32, 2, 32, 32, 32); d.addColorStop(0, '#ffffff'); d.addColorStop(.45, '#fffaf0'); d.addColorStop(1, '#' + luz); c.fillStyle = d; c.fillRect(0, 0, 64, 64); })) }));
-  aro.rotation.x = lente.rotation.x = -Math.PI / 2; base.position.y = 0.0175; aro.position.y = 0.036; lente.position.y = 0.0365;
+  aro.rotation.x = lente.rotation.x = -Math.PI / 2; base.position.y = 0.015; aro.position.y = 0.031; lente.position.y = 0.0315;
   const haz = new T.Mesh(new T.CylinderGeometry(0.3, 0.12, 0.5, 40, 1, true), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, side: T.DoubleSide, map: textura(T, lienzo(4, 128, (c) => { const d = c.createLinearGradient(0, 128, 0, 0); d.addColorStop(0, 'rgba(255,255,255,.5)'); d.addColorStop(.45, 'rgba(255,255,255,.2)'); d.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = d; c.fillRect(0, 0, 4, 128); })) }));
-  haz.position.y = 0.29; haz.visible = false; g.add(base, aro, lente, haz); g.haz = haz; return g;
+  // La sombra con que se apoya en la mesa: sin ella parecía recortado encima.
+  const sombra = new T.Mesh(new T.CircleGeometry(0.25, 40), new T.MeshBasicMaterial({ transparent: true, depthWrite: false, map: textura(T, lienzo(128, 128, c => { const d = c.createRadialGradient(64, 64, 40, 64, 64, 64); d.addColorStop(0, 'rgba(74,48,26,.5)'); d.addColorStop(.5, 'rgba(74,48,26,.16)'); d.addColorStop(1, 'rgba(74,48,26,0)'); c.fillStyle = d; c.fillRect(0, 0, 128, 128); })) }));
+  sombra.rotation.x = -Math.PI / 2; sombra.position.set(0.02, 0.002, 0.012);
+  haz.position.y = 0.29; haz.visible = false; g.add(sombra, base, aro, lente, haz); g.haz = haz; return g;
 }
 
 // ---------- Lo que no se puede hornear: el brillo del piso y el aire ----------
@@ -258,7 +261,7 @@ async function armar(caja, op) {
   let etiquetas = [];
   const letreros = l => { hojas.textContent = ''; etiquetas = l.map(q => { const n = q.nodo; n.classList.add('aula-letrero'); hojas.appendChild(n); return Object.assign({}, q); }); pedir(); };
   const punto = q => (q.curso ? local(q.curso, q.p) : q.p);
-  const rotular = () => { for (const q of etiquetas) { const s = enPantalla(punto(q)), ve = s.delante && s.x > -80 && s.x < w + 80 && s.y > 0 && s.y < h; if (q.ve !== ve) { q.ve = ve; q.nodo.style.visibility = ve ? '' : 'hidden'; } if (ve) q.nodo.style.transform = `translate3d(${lim(s.x, q.borde || 0, w - (q.borde || 0)).toFixed(1)}px,${s.y.toFixed(1)}px,0) translate(-50%,-100%)`; } };
+  const rotular = () => { for (const q of etiquetas) { const s = enPantalla(punto(q)), ve = s.delante && s.x > -80 && s.x < w + 80 && s.y > margen[0] + 30 && s.y < h; if (q.ve !== ve) { q.ve = ve; q.nodo.style.visibility = ve ? '' : 'hidden'; } if (ve) q.nodo.style.transform = `translate3d(${lim(s.x, q.borde || 0, w - (q.borde || 0)).toFixed(1)}px,${s.y.toFixed(1)}px,0) translate(-50%,-100%)`; } };
 
   // ---------- Tocar ----------
   const rayo = new T.Raycaster(), caja3 = new T.Box3(), inv = new T.Matrix4(), ry = rayo.ray.clone(), pt = new T.Vector2(), piso = new T.Plane(new T.Vector3(0, 1, 0), 0);

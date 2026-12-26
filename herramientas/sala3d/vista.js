@@ -52,8 +52,8 @@
     try { const t = await texto(k); return new Response(t.startsWith('base64,') ? Uint8Array.from(atob(t.slice(7)), c => c.charCodeAt(0)) : t, { status: 200 }); } catch { return IX.donde[k] ? Promise.reject(new TypeError('sin red')) : new Response('', { status: 404 }); }
   };
   window.confirm = () => false; window.Sala = { BASE: real('app/sala/') }; window.MESA_API = '';
-  // La página que la muestra puede cambiar data-theme: con la sala encendida, el tema es el oscuro.
-  new MutationObserver(() => { const h = document.documentElement; if (h.dataset.interfaz === 'sala' && h.dataset.theme !== 'dark') h.dataset.theme = 'dark'; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  // La página que la muestra puede cambiar data-theme: con la sala encendida, el tema es el claro.
+  new MutationObserver(() => { const h = document.documentElement; if (h.dataset.interfaz === 'sala' && h.dataset.theme !== 'light') h.dataset.theme = 'light'; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   const avisar = t => { let a = document.getElementById('vista-aviso'); if (!a) { a = document.createElement('p'); a.id = 'vista-aviso'; a.setAttribute('role', 'status'); document.body.appendChild(a); } a.textContent = t; a.hidden = false; clearTimeout(a.t); a.t = setTimeout(() => { a.hidden = true; }, 5000); };
   window.addEventListener('click', ev => {
     const a = ev.target.closest && ev.target.closest('a[href]'); if (!a || ev.defaultPrevented) return; const h = a.getAttribute('href');
