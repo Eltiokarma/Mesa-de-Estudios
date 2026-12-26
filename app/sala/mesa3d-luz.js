@@ -72,14 +72,14 @@
     if (cuartoTex) return cuartoTex;
     const [c, g] = lienzo(512, 256);
     const f = g.createLinearGradient(0, 0, 0, 256);
-    f.addColorStop(0, '#3d3733'); f.addColorStop(0.48, '#26211e'); f.addColorStop(0.52, '#3a2a22'); f.addColorStop(1, '#1a120e');
+    f.addColorStop(0, '#8d8780'); f.addColorStop(0.48, '#77706a'); f.addColorStop(0.52, '#6d5a49'); f.addColorStop(1, '#4a3b2e');      // más claro lavaría el color de las piezas
     g.fillStyle = f; g.fillRect(0, 0, 512, 256);
     const ventana = (x, y, w, h, color, borde) => {
       g.save(); g.filter = `blur(${borde}px)`; g.fillStyle = color; g.fillRect(x, y, w, h); g.restore();
     };
-    ventana(300, 26, 92, 62, '#fff1de', 7);       // la ventana cálida, arriba a la derecha
+    ventana(300, 26, 92, 62, '#ffffff', 7);       // la ventana del sol, arriba a la derecha
     ventana(344, 26, 5, 62, '#6a5a50', 1);        // su travesaño
-    ventana(96, 54, 34, 84, '#b9c6ea', 9);        // la fría, a la izquierda
+    ventana(96, 54, 34, 84, '#dfeaf6', 9);        // la del cielo, a la izquierda
     ventana(0, 8, 512, 9, '#8d8299', 6);          // el cielo raso
     cuartoTex = new T.CanvasTexture(c); cuartoTex.mapping = EQUIRECT; cuartoTex.colorSpace = T.SRGBColorSpace;
     return cuartoTex;
@@ -88,20 +88,17 @@
     if (tablaTex) return tablaTex;
     const N = 1024, [c, g] = lienzo(N);
     let q = 9; const r = () => { q = (q * 1664525 + 1013904223) >>> 0; return q / 4294967296; };
-    g.fillStyle = '#6b4a38'; g.fillRect(0, 0, N, N);
+    g.fillStyle = '#c4a57e'; g.fillRect(0, 0, N, N);
     const alto = N / 7;
     for (let i = 0; i < 7; i++) {
-      g.fillStyle = `rgba(${r() < 0.5 ? '30,16,10' : '190,130,95'},${0.05 + r() * 0.12})`; g.fillRect(0, i * alto, N, alto);
+      g.fillStyle = `rgba(${r() < 0.5 ? '150,104,62' : '240,208,164'},${0.05 + r() * 0.12})`; g.fillRect(0, i * alto, N, alto);
       for (let k = 0; k < 34; k++) {
         const y = i * alto + r() * alto, a = 1 + r() * 5, w = 0.004 + r() * 0.01, x0 = r() * 7;
-        g.strokeStyle = `rgba(${r() < 0.7 ? '38,20,12' : '214,160,120'},${0.05 + r() * 0.16})`; g.lineWidth = 0.6 + r() * 1.8;
+        g.strokeStyle = `rgba(${r() < 0.7 ? '140,94,54' : '246,220,180'},${0.05 + r() * 0.16})`; g.lineWidth = 0.6 + r() * 1.8;
         g.beginPath(); for (let x = 0; x <= N; x += 16) g.lineTo(x, y + a * Math.sin(x * w + x0)); g.stroke();
       }
-      g.fillStyle = 'rgba(18,9,6,.55)'; g.fillRect(0, i * alto - 1.5, N, 3);
+      g.fillStyle = 'rgba(120,80,44,.4)'; g.fillRect(0, i * alto - 1.5, N, 3);
     }
-    const p = g.createRadialGradient(N / 2, N / 2, N * 0.05, N / 2, N / 2, N * 0.42);      // la luz cae sobre el plato y se apaga hacia los bordes
-    p.addColorStop(0, 'rgba(14,9,6,0)'); p.addColorStop(0.35, 'rgba(14,9,6,.32)'); p.addColorStop(0.7, 'rgba(14,9,6,.68)'); p.addColorStop(1, 'rgba(14,9,6,.86)');
-    g.fillStyle = p; g.fillRect(0, 0, N, N);
     g.globalCompositeOperation = 'destination-in';
     const m = g.createRadialGradient(N / 2, N / 2, N * 0.16, N / 2, N / 2, N / 2);
     m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.45, 'rgba(0,0,0,.82)'); m.addColorStop(0.75, 'rgba(0,0,0,.3)'); m.addColorStop(1, 'rgba(0,0,0,0)');
@@ -112,7 +109,7 @@
   function mancha(T) {
     if (sombraTex) return sombraTex;
     const [c, g] = lienzo(128), s = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-    s.addColorStop(0, 'rgba(8,4,10,.85)'); s.addColorStop(0.5, 'rgba(8,4,10,.5)'); s.addColorStop(1, 'rgba(8,4,10,0)');
+    s.addColorStop(0, 'rgba(74,48,26,.55)'); s.addColorStop(0.5, 'rgba(74,48,26,.28)'); s.addColorStop(1, 'rgba(74,48,26,0)');
     g.fillStyle = s; g.fillRect(0, 0, 128, 128);
     sombraTex = new T.CanvasTexture(c); sombraTex.colorSpace = T.SRGBColorSpace;
     return sombraTex;
@@ -146,30 +143,30 @@
 
       // Luces. El pivote se inclina con la figura (lo que hace el dedo al subir o bajar es mover la cámara, no la mesa).
       const piv = new T.Group(); piv.name = 'm3-mesa';
-      const cielo = new T.HemisphereLight(new T.Color('#cfc8ea'), new T.Color('#5a3d2e'), ah ? 1.5 : 0.7);
-      const llave = new T.DirectionalLight(new T.Color('#ffe9cf'), ah ? 2.4 : 2.75);
-      const relleno = new T.DirectionalLight(new T.Color('#aebcf0'), 0.7); relleno.position.set(-6, 2.5, 3);
+      const cielo = new T.HemisphereLight(new T.Color('#eef4ff'), new T.Color('#c9a57a'), ah ? 1.9 : 1.35);
+      const llave = new T.DirectionalLight(new T.Color('#fff1da'), ah ? 2.1 : 2.3);
+      const relleno = new T.DirectionalLight(new T.Color('#dfe9ff'), 0.7); relleno.position.set(-6, 2.5, 3);
       const contra = new T.DirectionalLight(new T.Color('#fff6ea'), 1.7); contra.position.set(-3, 5, -7);
       piv.add(cielo, llave, llave.target);
       if (!ah) piv.add(relleno, contra);
       escena.add(piv);
 
       // La mesa y el plato. Medidas unitarias: se escalan con el asiento de la figura.
-      const tablero = new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshPhongMaterial({ map: tabla(T), transparent: true, shininess: 22, specular: new T.Color('#4a3428'), depthWrite: false }));
+      const tablero = new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshPhongMaterial({ map: tabla(T), transparent: true, shininess: 22, specular: new T.Color('#3a2c1e'), depthWrite: false }));
       tablero.rotation.x = -Math.PI / 2; tablero.renderOrder = -6; tablero.receiveShadow = true;
       const huella = new T.Mesh(new T.PlaneGeometry(2, 2), new T.MeshBasicMaterial({ map: mancha(T), transparent: true, depthWrite: false }));
       huella.rotation.x = -Math.PI / 2; huella.renderOrder = -5;
       const plato = new T.Group();
-      const disco = new T.Mesh(new T.CylinderGeometry(1, 1.02, 1, ah ? 32 : 72), material('#3a332f', { shininess: 40 }));
+      const disco = new T.Mesh(new T.CylinderGeometry(1, 1.02, 1, ah ? 32 : 72), material('#d9d0c0', { shininess: 30 }));
       disco.receiveShadow = true;
-      const canto = new T.Mesh(new T.TorusGeometry(1, 0.012, 6, ah ? 32 : 72), material('#d9b98c', { shininess: 90 }));
+      const canto = new T.Mesh(new T.TorusGeometry(1, 0.012, 6, ah ? 32 : 72), material('#c08a4a', { shininess: 90 }));
       canto.rotation.x = Math.PI / 2; canto.position.y = 0.5;
       const pts = [];
       for (let k = 0; k < 36; k++) {
         const a = rad(k * 10), r0 = k % 9 === 0 ? 0.86 : 0.92;
         pts.push(new T.Vector3(r0 * Math.sin(a), 0.52, r0 * Math.cos(a)), new T.Vector3(0.965 * Math.sin(a), 0.52, 0.965 * Math.cos(a)));
       }
-      const marcas = new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: new T.Color('#e8cfa8'), transparent: true, opacity: 0.55 }));
+      const marcas = new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: new T.Color('#8a6a45'), transparent: true, opacity: 0.7 }));
       plato.add(disco, canto, marcas);
       piv.add(tablero, huella, plato);
       piv.traverse(o => { o.raycast = () => {}; });
