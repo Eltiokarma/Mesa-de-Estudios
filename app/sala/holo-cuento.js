@@ -35,7 +35,7 @@
   const letra = t => esc(t).replace(/₍([₀-₉]+)₎/g, (m, x) => `<sub>(${[...x].map(z => '₀₁₂₃₄₅₆₇₈₉'.indexOf(z)).join('')})</sub>`);
   let vivo = null;
   // Una línea en la lista de ideas: el cuento va primero.
-  api.puerta = (u, compa, hecho) => (api.tiene(u.id) && root.Holo.encendido && root.Holo.encendido() ? `<a class="hc-puerta" href="#/unidad/${esc(u.id)}/teoria/cuento"><span class="mascota" data-mascota data-curso="${esc(u.id.split('.')[0])}" aria-hidden="true"></span><span><b>${esc(root.GuionesDe[u.id].titulo)}</b><span>${hecho ? 'Vuelve a oír' : 'Que te lo cuente'}${hecho ? ' a' : ''} ${esc(compa)}, en ${root.GuionesDe[u.id].partes.length} partes</span></span></a>` : '');
+  api.puerta = (u, compa, hecho) => (api.tiene(u.id) && root.Holo.encendido && root.Holo.encendido() ? `<a class="hc-puerta" href="#/unidad/${esc(u.id)}/teoria/cuento"><span class="mascota" data-mascota data-curso="${esc(u.id.split('.')[0])}" aria-hidden="true"></span><span><b>${esc(root.GuionesDe[u.id].titulo)}</b><span>${hecho ? 'Repásalo con' : 'Que te lo cuente'} ${esc(compa)}, en ${root.GuionesDe[u.id].partes.length} partes</span></span></a>` : '');
   /** Pinta el cuento en $app. op: { curso, compa, alAcabar, discreto, sinFestejo } */
   api.abrir = ($app, unidad, op) => {
     const g = root.GuionesDe[unidad], c = root.CuentosDe[unidad], fs = tronco(g), H = root.Holo, CL = `cuento:${unidad}`;

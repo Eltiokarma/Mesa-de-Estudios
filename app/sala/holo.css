@@ -437,5 +437,6 @@ html[data-interfaz][data-holo] #app .hc-pregunta .hc-parte{padding-right:56px}
 html[data-interfaz][data-holo] #app .hc-pregunta .hc-dice{grid-template-columns:64px minmax(0,1fr)}
 html[data-interfaz][data-holo] #app .hc-pregunta .hc-dice>.mascota{width:64px;height:64px}
 html[data-interfaz][data-holo] #app .hc-op:focus-visible{outline:3px solid var(--s-tinta);outline-offset:2px}
+@media (max-height:700px) and (max-width:700px){html[data-interfaz][data-holo] #app .hc-dice{grid-template-columns:60px minmax(0,1fr);gap:10px}html[data-interfaz][data-holo] #app .hc-dice>.mascota{width:60px;height:60px}html[data-interfaz][data-holo] #app .hc-frase{font-size:16px;line-height:1.36}html[data-interfaz][data-holo] #app .hc-texto{gap:6px;padding-top:4px;padding-bottom:24px}}
 @media (prefers-reduced-motion:reduce){html[data-interfaz][data-holo] #app .hc-frase>span{transition:none}}
 html[data-interfaz][data-holo] #app .hc-accion .te-atras{min-width:48px}

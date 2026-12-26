@@ -14,7 +14,7 @@
 
 Esos tres archivos de la app siguen llevando contenido, avance, medición y glosario. Aquí no se escribe contenido ni se calcula ninguna respuesta.
 
-El lienzo solo se repinta cuando algo cambia. Con `html[data-quieto]` los estados cambian de golpe.
+El lienzo solo se repinta cuando algo cambia. Con `html[data-quieto]` nada se traslada: lo que cambia se funde en su sitio.
 
 ## Dónde explica la profundidad
 
@@ -28,22 +28,54 @@ Una escena se hace solo si la profundidad dice algo que el dibujo plano no podí
 
 Antes de responder, `familia` solo muestra el corte k = 0, que ya está en el enunciado (`holo.test.js` lo revisa).
 
-### Agregar una escena
+### El molde
 
-En `app/sala/holo-escenas.js`, con el id de la pieza del kit:
+Hay dos maneras de poner una figura en la luz:
 
-```js
-E['id-de-la-pieza'] = {
-  sirve: datos => true | false,                       // si no, se usa la figura de siempre
-  cuerpos(datos, estado, pieza) { return { cuerpos: [{ k, t, p, c, txt }], alto, ancho, dice }; },
-  toque: (id, valores) => ({ control: valor }),        // opcional: tocar un cuerpo cambia un control
-};
-```
+- **Escena de una pieza** (`app/sala/holo-escenas.js`, `E['id-de-la-pieza'] = { sirve, cuerpos, toque }`): vale para cualquier unidad que use esa pieza. Así están `balanza` y `familia`.
+- **Escena propia de una unidad** (`contenido/escenas/<curso>/<unidad>.js`, puesta en el `requiere` de la teoría): la que se usa desde el 26 dic. Una función `(q, M) => escena | null`; con `null` queda la figura de siempre.
 
-- `k` es la clave del cuerpo: si se repite entre dos estados, viaja de uno a otro; si aparece o desaparece, se funde.
-- `t`: `caja`, `cil`, `barra`, `linea`, `lamina`, `punto` o `letra`. Medidas en metros; x a la derecha, y hacia el fondo, z arriba; el origen es la lente.
+`q` trae `{ idea, momento, pieza, datos, estado, valores, apuesta, real, paso }`: los números y los textos salen de ahí o de la unidad, nunca se inventan en la escena. `M` es el taller (`app/sala/holo-taller.js`): cajas, varas, flechas, sólidos, cotas, letras. La escena devuelve `{ cuerpos, caja: [medio ancho, medio fondo, alto], ancho, alto, vuelca, giro, dura, aire, libre, toque, dice }` en sus propias unidades (metros del terreno, cuadros, newtons); `holo.js` la encuadra.
+
+Una explicación tiene cuatro golpes, y cada uno es algo que pasa:
+
+1. **Juega.** El alumno jala la escena (`M.asa`) o mueve los controles.
+2. **Apuesta.** Al elegir una opción, la escena muestra qué está diciendo esa opción, sin decir si está bien.
+3. **Pasa de verdad.** El resultado ocurre encima, y la apuesta queda escrita (`M.apuesta`) para comparar.
+4. **Mira.** El botón no dice «Siguiente»: dice lo que va a pasar (`mira.haz`, un texto de hasta 32 caracteres por cada paso que viene). En el paso que lleva la idea central se pregunta antes de mostrar (`mira.busca: { '<paso>': { pregunta, opciones: [{ id, texto, si | no }] } }`).
+
+Reglas:
+
+- `k` es la clave del cuerpo y no se repite. Si está en dos estados, viaja de uno a otro. El mismo objeto conserva su `k` en toda la idea: así se ve que la pieza que sobra es la misma que se quitó.
+- `t`: `caja`, `cil`, `barra`, `linea`, `lamina`, `punto`, `letra`, `poli`, `esfera`, `capsula`, `flecha`, `helice` o `asa`.
 - `c` es el color de la variable (`o i h d f`) o `t` para lo neutro. El color del curso nunca entra a una escena.
-- `dice`: lo que ya se lee en el aire. La lectura de abajo queda para el lector de pantalla.
+- Las letras van de frente. Con `fija: true` una letra no gira con la escena (rótulos al pie). Con `cabe` crece y se achica con la hoja en que está escrita.
+- `viene`, `arco`, `cuando` y `sale` dicen por dónde y en qué tramo se mueve un cuerpo. Con movimiento reducido no se traslada nada: lo que cambia se apaga y aparece en su sitio. El estado final se entiende solo.
+
+Qué dice la profundidad en cada unidad hecha:
+
+| Unidad | Qué dice la profundidad |
+| --- | --- |
+| Álgebra, productos notables | El área y el volumen que falta contar: las franjas y la esquina son piezas que se separan |
+| Aritmética, numeración | Juntar: sueltos en bolsas, bolsas en cajas. La cifra cuenta lo que quedó fuera |
+| Geometría, poliedros | Lo que el papel tapa: el sólido se abre, se corta y se mide por dentro |
+| Trigonometría, ángulo trigonométrico | Las vueltas suben como una rampa: dos ángulos con el mismo lado final quedan a distinta altura |
+| Física, vectores | El plano se acuesta y el producto vectorial sale de él |
+| Química, geometría molecular | La molécula deja el papel: los ángulos reales solo caben en el espacio |
+| Razonamiento matemático, traslados | Lo que se deshace: el tramo contrario se monta sobre el que anula |
+| Razonamiento verbal, tema e idea principal | Qué sostiene a qué: la frase se posa sobre el texto y se ve si le queda chica o grande |
+
+### El cuento
+
+El compañero del curso cuenta un ejercicio completo, frase por frase, y cada frase mueve algo en la mesa. Está en `#/unidad/<u>/teoria/cuento` y se entra por la primera línea de la lista de ideas. Solo existe en el holograma.
+
+- `contenido/cuentos/<curso>/<unidad>.guion.js`: el guion. Se trae con `node herramientas/cuentos/traer.mjs <carpeta de guiones> <curso.unidad>` y **no se edita a mano**: si la escena no calza, cambia la escena.
+- `contenido/cuentos/<curso>/<unidad>.js`: la puesta en escena, `{ pasos, escena }`. `pasos[idFrase]` es una lista de cambios de estado: el primero al empezar la frase y los demás en las señales `[a]`, `[b]`… del guion. `escena(s, M)` dibuja el estado. El estado se acumula, así que ir y volver da siempre el mismo dibujo; las respuestas a una opción lo cambian solo mientras se leen.
+- En pantalla hay una frase a la vez. En una pregunta quedan la frase y sus opciones; al elegir, queda lo que responde el compañero y lo que pasa en la mesa. Si no era, el botón dice «Elegir otra vez».
+- **El sitio del compañero** es `.hc-dice > .mascota[data-mascota][data-curso]`, con `data-expresion` y `Mascota.pose` puestos según el campo `c` del guion. Quien lo anime no toca nada más.
+- **La voz** (todavía no hay audio): cada frase lanza `cuento:frase` en `.hc` con `{ unidad, i, cara, voz, marcas, conVoz }`. Quien la reproduzca llama `ev.detail.conVoz()` y después `Holo.cuento.senal('a')` en cada marca y `Holo.cuento.dicho()` al terminar. Sin eso, la frase avanza por tiempo de lectura.
+
+`app/sala/holo-cuento.test.js` recorre todas las frases, señales, apuestas, resultados y pasos: sin claves repetidas, sin textos vacíos y con al menos nueve de cada diez frases moviendo algo.
 
 ## Dónde va cada estación
 

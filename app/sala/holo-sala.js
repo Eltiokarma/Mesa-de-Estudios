@@ -119,16 +119,16 @@
     fig._propia = !!propia; fig.style.touchAction = propia ? 'none' : ''; if (!bien) { solo(); fig._toque = null; return false; }
     fig.innerHTML = P.dibujar(datos, estado || {}); fig._svg = fig.firstElementChild; const es = propia || E.cuerpos(datos, estado || {}, P); fig._toque = propia ? es.toque : E.toque; fig._dice = propia ? es.dice : E.dice; fig._q = q;
     if (caja) caja.classList.toggle('ya-dice', !!es.dicho || (!propia && !!es.dice)); cont.classList.toggle('h-ya-dice', !!es.dicho || (!propia && !!es.dice));
-    if (propia) altoDe(q.momento); if (cont._mueve) cont._mueve();
+    if (propia) altoDe(q.busca ? 'busca' : q.momento); if (cont._mueve) cont._mueve();
     // Primero se mira y después se lee: mientras los cuerpos viajan, el texto del paso espera (nunca con movimiento reducido).
     if (es.dura > DURA && !quieto()) { cont.classList.add('h-mueve'); const ya = () => { clearTimeout(tope); cont.classList.remove('h-mueve'); cont._mueve = null; }, tope = setTimeout(ya, es.dura + 400); cont._mueve = ya; poner(es, ya); } else poner(es);
     agarrar(fig); return true;
   };
   // Un cuento (holo-cuento.js) pone sus propias escenas: aquí se pintan y se dejan girar.
-  H.enCuento = (fig, es, chica) => { if (!encendido() || !e) return; fig._propia = true; fig._toque = null; fig.style.touchAction = 'none'; if (e.cam && e.cam.vista !== 'pc' && e.altura !== (chica && !es.leer ? 0.36 : 0.46)) { e.altura = chica && !es.leer ? 0.36 : 0.46; medir(); } poner(es); agarrar(fig); };
+  H.enCuento = (fig, es, chica) => { if (!encendido() || !e) return; fig._propia = true; fig._toque = null; fig.style.touchAction = 'none'; const h = es.leer ? 0.46 : chica ? 0.36 : root.innerHeight < 700 ? 0.4 : 0.46; if (e.cam && e.cam.vista !== 'pc' && e.altura !== h) { e.altura = h; medir(); } poner(es); agarrar(fig); };
   // Con escena propia, la figura gana sitio en los momentos en que se mira y se mueve.
-  function altoDe(m) { if (!e.cam || e.cam.vista === 'pc') return; const a = m === 'mira' ? 0.47 : m === 'juega' ? 0.45 : 0.405; if (e.altura !== a) { e.altura = a; medir(); } }
-  H.enMira = (fig, zona, P, m, i, html, q) => { const p = m.pasos[i - 1]; return H.enTeoria(fig, P, m.datos, Object.assign({}, m.base || {}, p.estado || {}), Object.assign({ paso: i - 1 }, q)); };
+  function altoDe(m) { if (!e.cam || e.cam.vista === 'pc') return; const a = m === 'busca' ? 0.36 : m === 'mira' ? 0.47 : m === 'juega' ? 0.45 : 0.405; if (e.altura !== a) { e.altura = a; medir(); } }
+  H.enMira = (fig, zona, P, m, i, html, q) => { const p = m.pasos[i - 1]; return H.enTeoria(fig, P, m.datos, Object.assign({}, m.base || {}, p.estado || {}), Object.assign({ paso: i - 1, busca: !!(m.busca && m.busca[i]) }, q)); };
   // ---------- una figura que no es escena: cabe en la luz o sale del proyector como una hoja ----------
   // Una figura alta baja el disco para tener más aire (hasta la mitad de la pantalla). Si ni así su letra llegaría a leerse
   // (una hoja de lectura, una lista larga), deja de estar de pie sobre la lente: corre con el texto, a todo el ancho.
