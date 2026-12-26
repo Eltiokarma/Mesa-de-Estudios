@@ -606,10 +606,12 @@
     const pieza = nombre => Kit.piezas[nombre || idea.pieza];
     // Un dibujo puede traer su propia pieza (dib.pieza): manda sobre la del momento (lector en frío y auditoría de
     // Estructura atómica y MRU, 18 nov: «Así se resuelve» del Ni²⁺ salía con el hueso de la idea 1).
-    const dibujar = (dib, nombre) => {
+    // Dónde está el alumno, para la escena propia de la unidad (contenido/escenas/, docs/holograma.md).
+    const sitio = extra => Object.assign({ unidad: u.id, idea: idea.id, momento: si.momento }, extra);
+    const dibujar = (dib, nombre, extra) => {
       const P = pieza((dib && dib.pieza) || nombre);
       // Interfaz de sala: los cursos 2D pintan la figura con app/sala/holo-sala.js (docs/holograma.md); si no aplica, como siempre.
-      if (!(window.Holo && Holo.enTeoria && Holo.enTeoria(fig, P, dib.datos, dib.estado || {}))) fig.innerHTML = P.dibujar(dib.datos, dib.estado || {});
+      if (!(window.Holo && Holo.enTeoria && Holo.enTeoria(fig, P, dib.datos, dib.estado || {}, sitio(extra)))) fig.innerHTML = P.dibujar(dib.datos, dib.estado || {});
       $('#te-alt').textContent = P.alt(dib.datos);
     };
     // Preferencias del alumno (Perfil): compañero discreto (habla solo para ayudar) y sin festejos (no celebra).
@@ -771,7 +773,7 @@
     function juega() {
       const j = idea.juega;
       actuar('consigna', j.voz || T.plano(j.consigna));
-      juego = montarJuego(j, { fig, zona, lectura, alt: $('#te-alt'), piezaPorDefecto: idea.pieza, alTocar: () => actuar('juego'), minimo: j.minimo, laboratorio: true,
+      juego = montarJuego(j, { fig, zona, lectura, alt: $('#te-alt'), piezaPorDefecto: idea.pieza, sitio: sitio(), alTocar: () => actuar('juego'), minimo: j.minimo, laboratorio: true,
         alMision: () => evento('mision', {}) });
       rotuloSig('Predice');
       sig.onclick = () => {
@@ -821,11 +823,13 @@
       // simulacro en verbal: si se barajan, la «B» de la pregunta no es la «B» de la hoja que se ve en Mira).
       const opsP = p.orden === 'fijo' ? p.opciones : T.barajar(p.opciones, [...`${idea.id}|${ctx.est.alumno || ''}`].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7));
       zona.innerHTML = `<h3 class="te-preg" tabindex="-1">${E.html(p.pregunta)}</h3>${datosHTML(E, p.datos)}${opcionesHTML(opsP)}<p class="te-fb" aria-live="polite"></p>`;
-      const cual = elegir();
+      // La apuesta: con escena propia, la opción elegida se dibuja tal como quedaría, sin decir si acierta. Al comprobar, lo
+      // que pasa de verdad ocurre encima de ella y la diferencia queda a la vista (docs/holograma.md, «El molde»).
+      const cual = elegir(id => { if (fig._propia) dibujar(p.dibujo, p.pieza, { apuesta: id }); });
       const resolver = elegida => {
         const o = p.opciones.find(x => x.id === elegida);
         marcar(p.opciones, elegida);
-        dibujar(p.revelar, p.pieza);
+        dibujar(p.revelar, p.pieza, { apuesta: elegida, real: true });
         if (!ya) { fig.classList.remove('te-revela'); void fig.offsetWidth; fig.classList.add('te-revela'); }
         const fb = zona.querySelector('.te-fb');
         if (o.correcta) { fb.innerHTML = E.html(p.coincide || 'Coincide con lo que pasa.'); actuar('coincide', voz('coincide')); }
@@ -847,23 +851,41 @@
     }
 
     // 3. Mira: la explicación es una línea de tiempo de la figura (la del kit, la misma de la práctica).
+    // El alumno la hace avanzar (docs/holograma.md, «El molde»): `haz` dice en el botón lo que va a pasar («Quita la franja
+    // del costado ›») y `busca` le pide elegir antes de verlo. Nunca bloquea: el botón grande siempre lo muestra (regla 3).
     function mira() {
       const m = idea.mira;
       actuar('mira', m.voz || voz('mira'));
-      zona.innerHTML = `<h3 class="lector" tabindex="-1">Mira</h3><div class="te-tiempo"></div><div class="te-paso" aria-live="polite"></div>`;
+      zona.innerHTML = `<h3 class="lector" tabindex="-1">Mira</h3><div class="te-tiempo"></div><div class="te-paso" aria-live="polite"></div><div class="te-busca"></div>`;
       const P = pieza(m.pieza);
       $('#te-alt').textContent = P.alt(m.datos);
-      const n = m.pasos.length;
+      let tocadoMira = false;
+      const n = m.pasos.length, buscaEl = zona.querySelector('.te-busca');
       lt = Kit.lineaTiempo.montar(zona.querySelector('.te-tiempo'), {
         pieza: P, datos: m.datos, pasos: m.pasos, base: m.base, figura: fig, pie: zona.querySelector('.te-paso'), inicio: 1,
         textoPaso: paso => `<p>${E.html(paso.texto)}</p>${paso.ecuacion ? `<p class="te-ec">${E.html(paso.ecuacion)}</p>` : ''}`,
-        alCambiar: i => { pintarSigMira(i); enSala(i); const pie = zona.querySelector('.te-paso'); if (pie && i > 1) mostrar(pie); },
+        alCambiar: i => { pintarSigMira(i); enSala(i); pintarBusca(i); const pie = zona.querySelector('.te-paso'); if (pie && i > 1) mostrar(pie); },
       });
       // El botón grande avanza paso por paso (lector en frío, 16 nov: con «Siguiente: La regla» desde el paso 1, el alumno
       // se saltaba la explicación). En el último paso, recién lleva a la regla.
-      function pintarSigMira(i) { if (i < n) sig.textContent = `Paso ${i + 1} de ${n} ›`; else rotuloSig('La regla'); }
-      function enSala(i) { if (window.Holo && Holo.enMira) Holo.enMira(fig, zona, P, m, i, x => E.html(x)); }
-      pintarSigMira(lt.actual()); enSala(lt.actual());
+      function pintarSigMira(i) { if (i >= n) return rotuloSig('La regla'); const h = m.haz && m.haz[i - 1]; sig.innerHTML = h ? `<span class="lector">Paso ${i + 1} de ${n}: </span>${esc(h)} ›` : `Paso ${i + 1} de ${n} ›`; }
+      function enSala(i) { if (window.Holo && Holo.enMira) Holo.enMira(fig, zona, P, m, i, x => E.html(x), sitio()); }
+      function avanzar() { tocadoMira = true; lt.pausar(); lt.ir(lt.actual() + 1, true); }
+      // Lo que se busca para el paso que viene: se responde tocando la figura (si su escena lo permite) o una opción.
+      function pintarBusca(i) {
+        const q = (i < n && m.busca && m.busca[i]) || null; if (!q) { buscaEl.innerHTML = ''; return; }
+        buscaEl.innerHTML = `<p class="te-busca-p">${E.html(q.pregunta)}</p><div class="te-busca-o" role="group" aria-label="Elige una">${q.opciones.map(o => `<button type="button" class="te-busca-b" data-busca="${esc(o.id)}">${E.html(o.texto)}</button>`).join('')}</div><p class="te-busca-fb" role="status"></p>`;
+      }
+      function responder(id) {
+        const i = lt ? lt.actual() : n, q = i < n && m.busca && m.busca[i], o = q && q.opciones.find(x => x.id === id); if (!o) return false;
+        evento('mira', { busca: i + 1, opcion: id, correcta: !!o.si });
+        if (o.si) { avanzar(); return true; }
+        buscaEl.querySelectorAll('[data-busca]').forEach(b => { if (b.dataset.busca === id) b.disabled = true; }); buscaEl.querySelector('.te-busca-fb').innerHTML = E.html(o.no); mostrar(buscaEl); return true;
+      }
+      buscaEl.addEventListener('click', e => { const b = e.target.closest('[data-busca]'); if (b && !b.disabled) responder(b.dataset.busca); });
+      const alTocarFig = e => { if (si.momento !== 'mira' || !lt || !zona.contains(buscaEl)) return; if (!responder(e.detail.id) && e.detail.id === 'sigue' && lt.actual() < n) avanzar(); };
+      fig.addEventListener('holo:toca', alTocarFig);
+      pintarSigMira(lt.actual()); enSala(lt.actual()); pintarBusca(lt.actual());
       // El texto del paso (y el rótulo del botón, que en el último paso ocupa dos renglones) cambian de alto después de
       // avisar: cuando crecen, el dibujo cede si hace falta y el paso vuelve a quedar a la vista sobre la barra de acción.
       if (typeof ResizeObserver === 'function') {
@@ -871,8 +893,7 @@
         roMira = new ResizeObserver(() => { if (!lt) return; if (bancoI) bancoI.caber(pie); if (lt.actual() > 1) mostrar(pie); else if (!tocadoMira) subirTarjeta(); });
         roMira.observe(pie); roMira.observe($('.te-accion'));
       }
-      let tocadoMira = false;
-      sig.onclick = () => { tocadoMira = true; const i = lt.actual(); if (i < n) { lt.pausar(); lt.ir(i + 1, true); pintarSigMira(i + 1); } else ir('regla'); };
+      sig.onclick = () => { if (lt.actual() < n) avanzar(); else { fig.removeEventListener('holo:toca', alTocarFig); ir('regla'); } };
     }
 
     // 4. La regla: texto corto, ecuación con el hilo de color y la condición que la hace verdadera.
@@ -1565,10 +1586,11 @@
         T.acotar(ctr, vals);      // un control con tope (su máximo depende de otro) nunca lo pasa
         const P = Kit.piezas[j.pieza || o.piezaPorDefecto], dib = j.dibujo(vals);
         // Pieza viva (montar, como quim-molecula-3d): se monta una vez y después solo se actualiza; las demás, SVG.
-        if (P.montar) {
+        const enSitio = o.sitio && Object.assign({ valores: Object.assign({}, vals), mano: arr.length > 0 }, o.sitio);
+        if (P.montar && !(enSitio && window.Holo && Holo.tienePropia && Holo.tienePropia(P, dib.datos, dib.estado, enSitio))) {
           if (!f._vivo || f._vivo.P !== P) { soltarVivos(f); f._vivo = { P, c: P.montar(f) }; vivos.add(f); }
           f._vivo.c.actualizar(dib.datos, dib.estado || {});
-        } else { soltarVivos(f); if (!(window.Holo && Holo.enTeoria && Holo.enTeoria(f, P, dib.datos, dib.estado || {}, { mano: arr.length > 0 }))) f.innerHTML = P.dibujar(dib.datos, dib.estado || {}); }
+        } else { soltarVivos(f); if (!(window.Holo && Holo.enTeoria && Holo.enTeoria(f, P, dib.datos, dib.estado || {}, enSitio || { mano: arr.length > 0 }))) f.innerHTML = P.dibujar(dib.datos, dib.estado || {}); }
         if (o.alt) o.alt.textContent = P.alt(dib.datos);
         f.classList.toggle('con-manijas', arr.length > 0);
         f.classList.toggle('sin-tocar', arr.length > 0 && !arrastrado);

@@ -7,6 +7,7 @@
  *   Holo.enTeoria(fig, P, datos, estado) → true si la figura la pinta el holograma (la plana queda debajo, para la lupa)
  *   Holo.mirar(ctx)     lo llama la cáscara al entrar a una estación;   Holo.apagar()  al salir
  *   Holo.poner(escena)  { cuerpos, alto, ancho }: pinta una escena;     Holo.solo()    solo el haz (la figura es un SVG)
+ *   EscenasDe[unidad]   la explicación propia de una unidad (contenido/escenas/): manda sobre las escenas por pieza
  */
 (function (root) {
   'use strict';
@@ -15,7 +16,7 @@
   const quieto = () => 'quieto' in raiz.dataset || root.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Cada curso tiene su mesa (herramientas/holograma/mesa.py); uno nuevo usa la de Álgebra hasta tener la suya.
   const CON_MESA = ['aritmetica', 'algebra', 'razonamiento-matematico', 'razonamiento-verbal', 'geometria', 'trigonometria', 'fisica', 'quimica'];
-  const ANCHA = '(min-width:900px)', DURA = 480;
+  const ANCHA = '(min-width:900px)', DURA = 480, dia = () => raiz.dataset.luz === 'dia';
   const BASE = () => (root.Sala && root.Sala.BASE) || '/app/sala/';
   let e = null, x = null, mira = null;
 
@@ -66,26 +67,28 @@
   // ---------- pintar ----------
   const ahora = () => root.performance.now();
   function pedir() { if (e && !e.raf) e.raf = root.requestAnimationFrame(cuadro); }
+  // Con el movimiento reducido nada se traslada: lo que cambia se apaga y aparece en su sitio (docs/holograma.md).
+  const duraDe = a => (quieto() ? 260 : (a && a.dura) || DURA), modoDe = a => (quieto() ? 'fundido' : a && a.dura ? 'guion' : ''), pasa = (a, u) => (modoDe(a) ? u : H.suave(u));
   function cuadro(t) {
     e.raf = 0; if (!e.cam) return;
-    const k = quieto() ? 1 : Math.min(1, (t - e.t0) / DURA), en = quieto() ? 1 : Math.min(1, (t - e.p0) / 900);
+    const k = Math.min(1, (t - e.t0) / duraDe(e.a)), en = quieto() ? 1 : Math.min(1, (t - e.p0) / 900);
     const c = e.ctx, { an, al } = e.cam, y0 = e.cam.lente[1];
     c.setTransform(e.dpr, 0, 0, e.dpr, 0, 0); c.clearRect(0, 0, an, al);
     if (e.modo) {
       const esc = e.a ? escala(e.a) : 1, alto = (e.a ? e.a.alto : e.altoFig || 0.25) * esc, luz = H.suave(en / 0.5);
-      e.luz.style.opacity = String(luz); H.haz(c, e.cam, alto + 0.03, (e.a ? e.a.ancho : 0.15) * esc, luz);
+      e.luz.style.opacity = String(luz); if (dia() && e.a) H.sombra(c, e.cam, e.a.ancho * esc, (e.a.caja ? e.a.caja[1] + 0.2 * e.a.ancho : e.a.ancho) * esc, luz); H.haz(c, e.cam, alto + 0.03, (e.a ? e.a.ancho : 0.15) * esc, luz, dia());
       if (e.a) {
-        const lista = H.entre(e.de, e.a.cuerpos, H.suave(k)), o = { giro: e.giro, esc, alza: H.LENTE.z + 0.022 };
+        const v0 = e.vu === undefined ? e.a.vuelca || 0 : e.vu, lista = H.entre(e.de, e.a.cuerpos, pasa(e.a, k), modoDe(e.a)), vu = v0 + ((e.a.vuelca || 0) - v0) * (quieto() ? 1 : H.suave(k)), o = { giro: (e.a.giro || 0) + e.giro, vuelca: vu + (e.alzado || 0), esc, alza: e.a.caja ? e.alza : H.LENTE.z + 0.022, dia: dia(), orden: !!e.a.caja };
         // Se prende de abajo hacia arriba, desde la lente.
         const top = y0 + 60 - (y0 + 60 - 40) * H.suave((en - 0.2) / 0.8);
         c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); }
-        const r = H.pintar(c, e.cam, lista, o); c.restore(); e.toques = r.toques;
-        resplandor(c, an, al);
+        const r = H.pintar(c, e.cam, lista, o); c.restore(); e.toques = r.toques; e.asas = r.asas;
+        if (!dia()) resplandor(c, an, al);
         if (en < 1) { const g = c.createLinearGradient(0, top - 14, 0, top + 14); g.addColorStop(0, 'rgba(176,210,255,0)'); g.addColorStop(0.5, 'rgba(214,232,255,.5)'); g.addColorStop(1, 'rgba(176,210,255,0)'); c.fillStyle = g; c.fillRect(e.cam.lente[0] - 170 * esc, top - 14, 340 * esc, 28); }
-        c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); } H.escribir(c, r.letras, e.cam.vista === 'pc' ? e.cam.lente[0] * 2 : an, 'Archivo, system-ui, sans-serif'); c.restore();
+        c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); } H.escribir(c, r.letras, e.cam.vista === 'pc' ? e.cam.lente[0] * 2 : an, 'Archivo, system-ui, sans-serif', dia(), e.a.caja ? 88 : 0); c.restore();
       }
     } else e.luz.style.opacity = '0';
-    if (k < 1 || en < 1) pedir(); else e.de = e.a && e.a.cuerpos;
+    if (k < 1 || en < 1) pedir(); else { e.de = e.a && e.a.cuerpos; e.vu = e.a && e.a.vuelca; } if (k >= 1 && e.fin) { const f = e.fin; e.fin = null; f(); }
   }
   // El resplandor: el mismo dibujo, reducido a un octavo y vuelto a poner encima. Barato y sin filtros.
   function resplandor(c, an, al) {
@@ -93,14 +96,16 @@
     b.imageSmoothingQuality = 'high'; b.drawImage(e.lz, 0, 0, w, h);
     c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.34; c.imageSmoothingQuality = 'high'; c.drawImage(e.br, 0, 0, an, al); c.restore();
   }
-  function poner(escena) {
+  function poner(escena, fin) {
     montar(); delete raiz.dataset.holoPlana; if (!e.cam) medir();
-    const t = ahora(), medio = e.a && e.modo === 'escena' && !quieto() && t - e.t0 < DURA ? H.entre(e.de, e.a.cuerpos, H.suave((t - e.t0) / DURA)) : e.a && e.modo === 'escena' ? e.a.cuerpos : null;
+    const t = ahora(), medio = e.a && e.modo === 'escena' && !quieto() && t - e.t0 < duraDe(e.a) ? H.entre(e.de, e.a.cuerpos, pasa(e.a, (t - e.t0) / duraDe(e.a)), modoDe(e.a)) : e.a && e.modo === 'escena' ? e.a.cuerpos : null;
+    if (e.fin) { const f = e.fin; e.fin = null; f(); } e.fin = fin || null; if (!medio) e.vu = undefined;
     e.de = medio && medio.map(H.clon); if (!e.modo) e.p0 = t; e.modo = 'escena'; e.t0 = t;
     e.a = Object.assign({}, escena); pedir();
   }
   // La escena se agranda hasta llenar el sitio que tiene, sin pasarse.
   function escala(a) {
+    if (a.caja) { const r = H.encuadrar(e.cam, a, { w: ANCHO_FIG() - 8, techo: (e.cam.vista === 'pc' ? 96 : 88) + (a.aire || 0), pie: 4 }); e.alza = r.alza; const v = Math.min(r.esc, a.tope || Infinity); return v; }
     const pc = e.cam.vista === 'pc', ancho = (pc ? ANCHO_FIG() / 2 - 6 : e.cam.an / 2 - 10) / e.cam.pxm, alto = (e.cam.lente[1] - 86) / e.cam.pxm / 0.98;
     return a.esc || Math.min(1.45, ancho / a.ancho, alto / (a.alto + 0.02));
   }
@@ -108,15 +113,25 @@
   function nada() { if (!e) return; e.modo = ''; e.a = e.de = null; e.toques = []; pedir(); }
 
   // ---------- la teoría ----------
-  H.enTeoria = (fig, P, datos, estado) => {
+  // extra: { unidad, idea, momento, valores, apuesta, real, paso }: dónde está el alumno y qué eligió.
+  const guionDe = q => (q && root.EscenasDe && root.EscenasDe[q.unidad]) || null;
+  function escenaPropia(P, datos, estado, q) { const G = guionDe(q); if (!G || !H.taller) return null; try { return G(Object.assign({ pieza: P.id, datos, estado: estado || {} }, q), H.taller) || null; } catch (err) { if (root.console) console.error('escena', q.unidad, q.idea, err); return null; } }
+  H.tienePropia = (P, datos, estado, q) => encendido() && !!escenaPropia(P, datos, estado, q);
+  H.enTeoria = (fig, P, datos, estado, q) => {
     if (!encendido() || !fig.closest('.te-idea,.te-labo')) return false;
-    const E = H.Escenas[P.id]; let bien = false; try { bien = !!(E && E.sirve(datos)); } catch { bien = false; }
-    const caja = fig.closest('.te-figcaja'); if (caja) { caja.classList.toggle('en-luz', bien); if (!bien) { caja.classList.remove('ya-dice'); fig.closest('.te-idea,.te-labo').classList.remove('h-ya-dice'); } }
-    if (P.montar || !bien) { solo(); fig._toque = null; return false; }
-    fig.innerHTML = P.dibujar(datos, estado || {}); fig._svg = fig.firstElementChild; fig._toque = E.toque; fig._dice = E.dice;
-    const es = E.cuerpos(datos, estado || {}, P); if (caja) caja.classList.toggle('ya-dice', !!es.dice); fig.closest('.te-idea,.te-labo').classList.toggle('h-ya-dice', !!es.dice); poner(es); agarrar(fig); return true;
+    const E = H.Escenas[P.id], propia = escenaPropia(P, datos, estado, q); let bien = !!propia; if (!bien) try { bien = !P.montar && !!(E && E.sirve(datos)); } catch { bien = false; }
+    const caja = fig.closest('.te-figcaja'), cont = fig.closest('.te-idea,.te-labo'); if (caja) { caja.classList.toggle('en-luz', bien); if (!bien) { caja.classList.remove('ya-dice'); cont.classList.remove('h-ya-dice'); } }
+    fig._propia = !!propia; fig.style.touchAction = propia ? 'none' : ''; if (!bien) { solo(); fig._toque = null; return false; }
+    fig.innerHTML = P.dibujar(datos, estado || {}); fig._svg = fig.firstElementChild; const es = propia || E.cuerpos(datos, estado || {}, P); fig._toque = propia ? es.toque : E.toque; fig._dice = propia ? es.dice : E.dice; fig._q = q;
+    if (caja) caja.classList.toggle('ya-dice', !!es.dicho || (!propia && !!es.dice)); cont.classList.toggle('h-ya-dice', !!es.dicho || (!propia && !!es.dice));
+    if (propia) altoDe(q.momento); if (cont._mueve) cont._mueve();
+    // Primero se mira y después se lee: mientras los cuerpos viajan, el texto del paso espera (nunca con movimiento reducido).
+    if (es.dura > DURA && !quieto()) { cont.classList.add('h-mueve'); const ya = () => { clearTimeout(tope); cont.classList.remove('h-mueve'); cont._mueve = null; }, tope = setTimeout(ya, es.dura + 400); cont._mueve = ya; poner(es, ya); } else poner(es);
+    agarrar(fig); return true;
   };
-  H.enMira = () => {};
+  // Con escena propia, la figura gana sitio en los momentos en que se mira y se mueve.
+  function altoDe(m) { if (!e.cam || e.cam.vista === 'pc') return; const a = m === 'mira' ? 0.47 : m === 'juega' ? 0.45 : 0.405; if (e.altura !== a) { e.altura = a; medir(); } }
+  H.enMira = (fig, zona, P, m, i, html, q) => { const p = m.pasos[i - 1]; return H.enTeoria(fig, P, m.datos, Object.assign({}, m.base || {}, p.estado || {}), Object.assign({ paso: i - 1 }, q)); };
   // ---------- una figura que no es escena: cabe en la luz o sale del proyector como una hoja ----------
   // Una figura alta baja el disco para tener más aire (hasta la mitad de la pantalla). Si ni así su letra llegaría a leerse
   // (una hoja de lectura, una lista larga), deja de estar de pie sobre la lente: corre con el texto, a todo el ancho.
@@ -136,7 +151,7 @@
   }
   function revisar(cont, nuevo) {
     const f = cont.querySelector('.te-fig'), z = f && f.closest('.te-figcaja'), t = cont.querySelector(':scope>.h-texto'); if (!f || !t || !e) return;
-    if (f._svg && f._svg === f.firstElementChild && z.classList.contains('en-luz')) { largar(z, t, false); if (nuevo) { e.altura = 0; medir(); } return; }
+    if (f._svg && f._svg === f.firstElementChild && z.classList.contains('en-luz')) { largar(z, t, false); if (nuevo && !f._propia) { e.altura = 0; medir(); } return; }
     if (!f.firstElementChild) return; if (e.modo !== 'figura') solo(); z.classList.remove('en-luz', 'ya-dice'); cont.classList.remove('h-ya-dice');
     if (f.querySelector('.kit-3d')) { largar(z, t, false); e.altura = 0.47; return medir(); }
     if (nuevo && !e.larga) e.altura = 0; const si = caber(f.querySelector('svg'), !!e.larga); largar(z, t, si); if (!si) caber(f.querySelector('svg'));
@@ -147,16 +162,22 @@
     new ResizeObserver(() => { if (l.isConnected) raiz.style.setProperty('--h-lec', `${l.offsetHeight > 4 ? l.offsetHeight + 2 : 0}px`); }).observe(l);
   }
   const vigilar = (cont, f) => { if (f) new MutationObserver(() => revisar(cont)).observe(f, { childList: true }); lecturaDe(cont); revisar(cont, true); };
-  // Girar con el dedo (±32°, y vuelve sola a mirar de frente) y tocar un cuerpo.
+  // Girar con el dedo (±32°, y vuelve sola a mirar de frente; un sólido o una molécula giran libres y se quedan), jalar un asa
+  // y tocar un cuerpo.
   function agarrar(fig) {
     if (fig._agarra) return; fig._agarra = 1; let g = null;
-    const volver = () => { const g0 = e.giro, t0 = ahora(); if (quieto()) { e.giro = 0; return pedir(); } const paso = t => { if (g) return; const k = Math.min(1, (t - t0) / 420); e.giro = g0 * (1 - H.suave(k)); pedir(); if (k < 1) root.requestAnimationFrame(paso); }; root.requestAnimationFrame(paso); };
-    fig.addEventListener('pointerdown', ev => { if (!e || e.modo !== 'escena') return; g = { x: ev.clientX, y: ev.clientY, giro: e.giro, m: 0 }; });
-    fig.addEventListener('pointermove', ev => { if (!g) return; const dx = ev.clientX - g.x; if (Math.abs(dx) > 6 && !g.m) { g.m = 1; try { fig.setPointerCapture(ev.pointerId); } catch { /* sin captura */ } } if (g.m) { e.giro = Math.max(-0.56, Math.min(0.56, g.giro + dx / 260)); pedir(); } else fig.style.cursor = ''; });
-    const soltar = ev => { if (!g) return; const m = g.m; g = null; if (m) return volver(); if (ev.type !== 'pointerup' || !fig._toque) return;
-      const id = H.tocado(e.toques, ev.clientX, ev.clientY); if (!id) return;
-      const z = fig.closest('.te-idea,.te-labo').querySelector('.te-zona'), v = {}; z.querySelectorAll('.te-control[data-c] input').forEach(i => { v[i.closest('[data-c]').dataset.c] = +i.value; });
-      const cambio = fig._toque(id, v); if (cambio) fig.dispatchEvent(new CustomEvent('kit3d:arrastra', { detail: { id, cambio, fin: true } })); };
+    const volver = () => { const g0 = e.giro, a0 = e.alzado || 0, t0 = ahora(); if (quieto()) { e.giro = e.alzado = 0; return pedir(); } const paso = t => { if (g) return; const k = Math.min(1, (t - t0) / 420); e.giro = g0 * (1 - H.suave(k)); e.alzado = a0 * (1 - H.suave(k)); pedir(); if (k < 1) root.requestAnimationFrame(paso); }; root.requestAnimationFrame(paso); };
+    const manda = det => fig.dispatchEvent(new CustomEvent('kit3d:arrastra', { detail: det }));
+    fig.addEventListener('pointerdown', ev => { if (!e || e.modo !== 'escena') return; const asa = (e.asas || []).find(a => Math.hypot(a.x - ev.clientX, a.y - ev.clientY) < 26);
+      g = { x: ev.clientX, y: ev.clientY, giro: e.giro, alz: e.alzado || 0, m: 0, asa, v: Object.assign({}, (fig._q && fig._q.valores) || {}) }; if (asa) { ev.preventDefault(); g.m = 1; try { fig.setPointerCapture(ev.pointerId); } catch { /* sin captura */ } } });
+    fig.addEventListener('pointermove', ev => { if (!g) return; const dx = ev.clientX - g.x, dy = ev.clientY - g.y;
+      if (g.asa) { const c = {}; for (const m of g.asa.ejes) { const l = m.dx * m.dx + m.dy * m.dy; if (l > 1) c[m.control] = g.v[m.control] + (dx * m.dx + dy * m.dy) / l; } g.c = c; return manda({ id: 'asa', cambio: c }); }
+      if (Math.abs(dx) > 6 && !g.m) { g.m = 1; try { fig.setPointerCapture(ev.pointerId); } catch { /* sin captura */ } } if (!g.m) { fig.style.cursor = ''; return; }
+      const libre = e.a && e.a.libre; e.giro = libre ? g.giro + dx / 130 : Math.max(-0.56, Math.min(0.56, g.giro + dx / 260)); if (e.a && e.a.caja) e.alzado = Math.max(-(e.a.vuelca || 0), Math.min(libre ? 1.1 : 0.5, g.alz + dy / 260)); pedir(); });
+    const soltar = ev => { if (!g) return; const { m, asa, c } = g; g = null; if (asa) return c && manda({ id: 'asa', cambio: c, fin: true }); if (m) return e.a && e.a.libre ? undefined : volver(); if (ev.type !== 'pointerup') return;
+      const id = H.tocado(e.toques, ev.clientX, ev.clientY); if (!id) return; if (fig._propia) fig.dispatchEvent(new CustomEvent('holo:toca', { detail: { id } })); if (!fig._toque) return;
+      const z = fig.closest('.te-idea,.te-labo').querySelector('.te-zona'), v = Object.assign({}, (fig._q && fig._q.valores) || {}); z.querySelectorAll('.te-control[data-c] input').forEach(i => { v[i.closest('[data-c]').dataset.c] = +i.value; });
+      const cambio = fig._toque(id, v); if (cambio) manda({ id, cambio, fin: true }); };
     fig.addEventListener('pointerup', soltar); fig.addEventListener('pointercancel', soltar);
   }
 
@@ -174,7 +195,7 @@
       idea.dataset.holo = '1';
       const q = s => idea.querySelector(`:scope>${s}`), t = envolver(idea, ['.te-consigna-arriba', '.te-mision', '#te-alt', '.te-lectura', '.te-zona', '.te-voz', '.te-aviso'].map(q).filter(Boolean), 'h-texto');
       idea.append(q('.te-accion') || ''); titular(q('h2').textContent, app.querySelector('.te-ideas'));
-      const alMomento = () => { t.scrollTop = 0; revisar(idea, true); base = LARGOS.has(idea.dataset.m) ? 36 : 0; subir(0); mandos(idea); };
+      const alMomento = () => { t.scrollTop = 0; e.giro = e.alzado = 0; revisar(idea, true); base = LARGOS.has(idea.dataset.m) ? 36 : 0; subir(0); mandos(idea); };
       new MutationObserver(alMomento).observe(idea, { attributes: true, attributeFilter: ['data-m'] }); vigilar(idea, idea.querySelector('.te-fig')); alMomento();
       new MutationObserver(() => mandos(idea)).observe(idea, { childList: true });
       t.addEventListener('scroll', () => subir(t.scrollTop), { passive: true });

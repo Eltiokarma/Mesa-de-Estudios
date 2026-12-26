@@ -406,3 +406,10 @@ html[data-interfaz][data-holo] #app .te-accion a.te-sig{display:inline-flex;alig
 /* Mientras abre una estación: una línea sobre la luz, no una lámina. */
 html[data-interfaz][data-holo] #app>:is(.te-cargando,.vacio){position:fixed;left:0;right:0;top:calc(var(--h-texto-y) + 8px);margin:0;padding:0 20px;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink);font-size:17px;text-align:center}
 html[data-interfaz][data-holo-vista="pc"] #app>:is(.te-cargando,.vacio){left:var(--h-texto-x);text-align:left}
+
+/* ---------- La explicación que pasa (docs/holograma.md, «El molde») ---------- */
+/* Mientras los cuerpos viajan, el texto del paso espera en su sitio: primero se mira y después se lee. */
+html[data-interfaz][data-holo] #app .te-idea :is(.te-paso,.te-busca,.te-fb){transition:opacity 220ms linear}
+html[data-interfaz][data-holo] #app .te-idea.h-mueve :is(.te-paso,.te-busca,.te-fb){opacity:0;transition:none}
+html[data-interfaz][data-holo] #app .te-busca-b{background:none;border:1.5px solid rgba(210,226,255,.6);color:var(--ink)}
+html[data-interfaz][data-holo] #app .te-busca-p{font-size:17px}

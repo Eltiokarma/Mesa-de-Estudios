@@ -535,6 +535,18 @@
       if (!m || !Array.isArray(m.pasos) || m.pasos.length < 2) mal(d, 'mira con 2 pasos o más');
       else {
         if (m.pasos.length > 7) mal(d, `mira con ${m.pasos.length} pasos (tope 7)`);
+        // haz[i]: lo que dice el botón que lleva del paso i + 1 al siguiente; busca[i]: lo que se elige antes de verlo
+        // (docs/holograma.md, «El molde»). Van juntos en `mira`, uno por paso que viene.
+        if (m.haz && m.haz.length !== m.pasos.length - 1) mal(d, `mira.haz lleva ${m.pasos.length - 1} botones (uno por cada paso que viene) y trae ${m.haz.length}`);
+        for (const h of m.haz || []) if (typeof h !== 'string' || !h.trim() || h.length > 32 || /[.:›]$/.test(h)) mal(d, `mira.haz va en el botón: texto de hasta 32 letras, sin punto final («${h}», ${String(h).length})`);
+        for (const [k, q] of Object.entries(m.busca || {})) {
+          const dd = `${d} mira busca ${k}`, ops = (q && q.opciones) || [];
+          if (!m.pasos[+k]) mal(dd, 'la clave es el paso (desde 1) en que se pregunta, y ese paso tiene que tener otro después');
+          if (+k < 1 || +k >= m.pasos.length) mal(dd, `no hay un paso después del ${k}`);
+          if (!q.pregunta) mal(dd, 'sin pregunta'); else tope(dd, 'paso', q.pregunta);
+          if (ops.length < 2 || ops.length > 4 || ops.filter(x => x.si).length !== 1 || new Set(ops.map(x => x.id)).size !== ops.length) mal(dd, 'de 2 a 4 opciones, una sola con si: true y sin ids repetidos');
+          for (const x of ops) { if (!x.texto) mal(dd, `la opción «${x.id}» no tiene texto`); if (!x.si && !x.no) mal(dd, `la opción «${x.id}» no dice por qué no (no)`); else if (x.no) tope(`${dd} «${x.id}»`, 'paso', x.no); }
+        }
         for (const [i, paso] of m.pasos.entries()) {
           const dd = `${d} mira paso ${i + 1}`;
           if (!paso.texto) mal(dd, 'sin texto'); else tope(dd, 'paso', paso.texto);
