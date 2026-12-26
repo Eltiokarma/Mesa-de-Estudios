@@ -8,7 +8,7 @@
 
 | Plano | Qué es | Archivo |
 | --- | --- | --- |
-| La mesa | Dos renders de Blender por curso y por pantalla: la mesa a oscuras y la luz que el holograma deja en lo que toca. El segundo se suma al primero cuando se prende | `app/sala/holo/<curso>-<celular o pc>[-luz].webp` |
+| La mesa | El aula de verdad, quieta, vista desde la cámara de `CAMARAS`. Mientras baja, o si no hay WebGL, una foto de esa misma vista | `aula.js` (parada `holo`) y `app/sala/holo/<curso>-<celular o pc>.webp` |
 | La luz | Un lienzo 2D con un motor 3D propio (sin WebGL), que usa la misma cámara del render: el haz, los cuerpos y sus letras, siempre de frente | `app/sala/holo.js` |
 | El texto | El HTML de siempre de `app/teoria.js`, `app/practica.js` y `app/lectura.js`, vestido por `app/sala/holo-sala.js` y `holo.css` | |
 
@@ -66,19 +66,15 @@ E['id-de-la-pieza'] = {
 
 ## La mesa de cada curso
 
-`herramientas/holograma/mesa.py` la hace en Blender: madera, mampara y acento salen de `docs/aula-plano.md`, y cada curso tiene su objeto (ábaco, pesas, peones, libro, sólidos, globo, cuna de Newton, matraces).
+Es la del salón: el proyector está sobre la mesa de su módulo y detrás se ven sus objetos. `aula.js` corre el encuadre (no la perspectiva) para que la lente caiga donde `Holo.camara` la pide, así que la figura queda de pie sobre el disco y no hay dos imágenes que casar. **Si cambia `CAMARAS`, cambia sola la parada del salón**; las fotos se rehacen con `xvfb-run -a sh herramientas/aula3d/fotos.sh`.
 
-```sh
-python herramientas/holograma/mesa.py celular quimica base salida.png 48     # y otra vez con «luz»
-```
-
-La base se aclara con gama 0,86 y las dos se guardan en webp a calidad 82. **La cámara del script y `CAMARAS` de `holo.js` son la misma:** si cambia una, cambia la otra.
+De día la figura es tinta de color sobre un haz blanco. Los colores son los de variable del tema claro y todos pasan 4,5:1 sobre el haz (`holo.test.js`).
 
 ## Con el salón
 
 - `Holo.mirar(ctx, curso)` al entrar a `unidad`, `practica`, `lectura` o `camino`; `Holo.apagar()` al salir. Los llama `app/sala/cascara.js`.
-- Al llegar a una estación, la cámara del salón debería terminar frente al disco: en celular, centrado y al 40 % del alto; en PC, al 37 % del ancho y 72 % del alto. Ahí funde a esta mesa. `docs/aula-plano.md` lo pone hoy cerca del borde de abajo.
-- Al entrar, el holograma se funde en 480 ms sobre lo que haya detrás, mientras la cámara del salón todavía llega. El texto se puede leer desde el primer cuadro.
+- La cámara termina frente al disco: en celular, centrado y al 40 % del alto; en PC, al 37 % del ancho y 72 % del alto. Cuando llega, la cáscara llama a `Holo.llego()` y recién ahí se prende la figura. El texto se puede leer desde antes.
+- Si la figura pide el disco más arriba o más abajo, `aula.disco(y)` corre el salón con ella.
 - La posición del disco queda en `--h-x`, `--h-y` y `--h-r`.
 
 ## Modo plano

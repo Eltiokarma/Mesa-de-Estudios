@@ -42,10 +42,10 @@ css = open('app/estilos.css', encoding='utf8').read() + open('nucleo/mascota.css
 open(f'{sal}/index.html', 'w').write(f'''<!DOCTYPE html>
 <html lang="es" data-theme="dark"><head><meta charset="utf-8"><title>Mesa en 3D</title>
 <meta name="claude:search" content="Prueba privada de una interfaz espacial para una app de estudio: un salón de clases en 3D por donde se camina, con un módulo por curso. Cada tema es un objeto de su módulo y la lección se abre como holograma sobre la mesa.">
-<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#14110f">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5eddf">
 <style>{css}
-html,body{{background:#14110f}}.vista-carga{{position:fixed;inset:0;display:grid;place-items:center;margin:0;color:#f4eee6;font:18px/1.4 system-ui,sans-serif}}
-#vista-aviso{{position:fixed;left:16px;right:16px;bottom:112px;z-index:99;margin:0 auto;max-width:420px;padding:12px 16px;border-radius:16px;background:#2b2622;color:#f4eee6;border:1px solid #6b6057;font:16px/1.4 system-ui,sans-serif}}#vista-aviso[hidden]{{display:none}}</style></head>
+html,body{{background:#f5eddf}}.vista-carga{{position:fixed;inset:0;display:grid;place-items:center;margin:0;color:#2a211a;font:18px/1.4 system-ui,sans-serif}}
+#vista-aviso{{position:fixed;left:16px;right:16px;bottom:112px;z-index:99;margin:0 auto;max-width:420px;padding:12px 16px;border-radius:16px;background:#fffaf2;color:#2a211a;border:1px solid #a08a70;font:16px/1.4 system-ui,sans-serif}}#vista-aviso[hidden]{{display:none}}</style></head>
 <body>{cuerpo}<script src="indice.js"></script><script src="vista.js"></script></body></html>''')
 n = [os.path.join(a, f) for a, _, fs in os.walk(sal) for f in fs]
 print(len(n), 'archivos', round(sum(map(os.path.getsize, n)) / 1e6, 1), 'MB; base', round(os.path.getsize(f'{sal}/paquetes/base.json') / 1e6, 2), 'MB; índice', round(os.path.getsize(f'{sal}/indice.js') / 1e3), 'KB; mayor', sorted((round(os.path.getsize(f) / 1e6, 2), os.path.basename(f)) for f in n)[-4:])

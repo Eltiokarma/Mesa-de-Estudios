@@ -48,7 +48,8 @@
 .aula-letrero{position:absolute;left:0;top:0;will-change:transform}
 /* Arriba y abajo se apaga el lugar para que el título y la consola se lean, sin tapar el centro. */
 .sala-cielo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(var(--s-velo),.9),rgba(var(--s-velo),.55) 70px,rgba(var(--s-velo),0) 132px)}
-:is([data-nivel="unidad"],[data-nivel="dentro"])>.sala-cielo::after{background:rgba(var(--s-velo),.62)}
+[data-nivel="unidad"]>.sala-cielo::after{background:rgba(var(--s-velo),.62)}
+[data-nivel="dentro"]>.sala-cielo::after{background:rgba(var(--s-velo),.9)}
 /* Mirar y caminar pasan por la sala hasta el lienzo; lo que se toca, lo dice cada pieza. */
 html[data-aula="viva"] :is([data-nivel="sala"],[data-nivel="salon"],[data-nivel="curso"])>.sala{pointer-events:none}
 html[data-aula="viva"] :is([data-nivel="sala"],[data-nivel="salon"],[data-nivel="curso"])>.sala :is(.s-btn,a,button,.muelle,.calma,.atajos,.ramas-s,.pendientes,.barra-s){pointer-events:auto}
@@ -162,8 +163,8 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(var(--s-velo),.9)}
 .sala-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .sala-seguir{display:flex;align-items:center;gap:8px;min-height:44px;max-width:min(100%,440px);padding:0 16px;border-radius:999px;background:var(--s-panel);border:1px solid var(--s-filo);text-decoration:none;font-size:14px;flex:none}
-.calma{display:grid;grid-template-columns:auto auto;gap:12px 8px;justify-content:start;width:min(100%,560px);padding:16px;border-radius:var(--s-r3);background:var(--s-panel);border:2px solid var(--luz);box-shadow:0 12px 32px rgba(var(--s-sombra),.18)}
-.calma>div{grid-column:1/3}.calma h2{margin:0;font-size:18px;line-height:1.2}.calma p{margin:4px 0 0;font-size:15px;color:var(--s-tinta-2)}
+.calma{display:flex;flex-wrap:wrap;gap:12px 8px;width:min(100%,560px);padding:16px;border-radius:var(--s-r3);background:var(--s-panel);border:2px solid var(--luz);box-shadow:0 12px 32px rgba(var(--s-sombra),.18)}
+.calma>div{flex:1 0 100%}.calma h2{margin:0;font-size:18px;line-height:1.2}.calma p{margin:4px 0 0;font-size:15px;color:var(--s-tinta-2)}
 .calma .s-btn{padding:0 16px;font-size:15px}.consola:has(.calma) .atajos{display:none}
 .pista-s{margin:0;padding:8px 16px;border-radius:999px;background:var(--s-tinta);color:#fffaf2;font-size:14px;text-align:center;pointer-events:none}
 .sobre-s{position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap}
