@@ -174,6 +174,6 @@ function abrir(op) {
     soltar() { suelto = true; clearTimeout(siesta); for (const G of lista) { G.niveles.forEach(g => g && g.dispose()); G.nodo.material.dispose(); esc.remove(G.nodo); } som.nodo.geometry.dispose(); som.nodo.material.dispose(); esc.remove(som.nodo); },
   };
 }
-const api = { abrir, DE, ESCALA, LUZ, NIVELES, material, geometria };
+const api = { abrir, DE, ESCALA, LUZ, NIVELES, material, geometria, sombras };
 root.AulaPersonajes = api; if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
