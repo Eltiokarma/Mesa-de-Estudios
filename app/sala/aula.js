@@ -188,7 +188,7 @@ async function armar(caja, op) {
     vel.giro = vel.alza = paso.v = paso.g = 0; if (d.curso) acercar(d.curso); ubicarProyector(s);
     const cambia = Math.hypot(c.x - s.x, c.y - s.y, c.z - s.z) + Math.abs(corto(c.giro, s.giro)) > 0.05;
     // Con el movimiento reducido no se viaja: la imagen de antes se disuelve sobre la nueva, sin que nada se desplace.
-    if (quieto() || opc.golpe || soltado) { if (cambia && !opc.golpe && !soltado) disolver(320); Object.assign(c, s); viaje = null; llego(); return pedir(); }
+    if (quieto() || opc.golpe || soltado) { if (cambia && !opc.golpe && !soltado) disolver(320); Object.assign(c, s); viaje = null; poner(); llego(); return pedir(); }
     const a = [c.x, c.y, c.z], b = [s.x, s.y, s.z], vuela = c.y > 3 || s.y > 3, pts = vuela ? [a, b] : Aula.camino(a, b, plano), largo = pts.slice(1).reduce((t, p, i) => t + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1], p[2] - pts[i][2]), 0), g1 = corto(c.giro, s.giro);
     // Al caminar lejos se mira hacia donde se va, y al final hacia lo que se vino a ver.
     const m = pts[Math.min(pts.length - 1, 2)], hacia = !vuela && largo > 4 ? corto(c.giro, Math.atan2(m[0] - a[0], -(m[2] - a[2]))) : null;

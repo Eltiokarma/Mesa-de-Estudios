@@ -41,6 +41,9 @@ const camino = h => [...linaje(ctx, h).map(z => z.h), h];
 const anotar = (modo, pila) => history[modo]({ mesa: pila }, '', pila[pila.length - 1]);
 Rumbo.pasos = (base, pushed, D) => { let m = 0; while (m < base.length && m < D.length && base[m] === D[m]) m++; const meta = Math.min(m, D.length - 1), p = pushed ? base.length : base.length - 1; return { meta: Math.min(meta, p), ir: Math.min(meta, p) - p }; };
 Rumbo.iniciar = h => { try { const g = guardada(); if (g && g[g.length - 1] === h) { Rumbo.pila = g; return; } const D = camino(h); D.forEach((_, i) => anotar(i ? 'pushState' : 'replaceState', D.slice(0, i + 1))); Rumbo.pila = D; } catch { Rumbo.sirve = false; } };
+// Chrome salta con «atrás» las entradas donde nadie tocó nada: al abrir tu lección desde la mesa, volvería de golpe a la mesa. Si el
+// salto fue de más de un nivel, se vuelve a armar el nivel que tocaba.
+Rumbo.saltado = () => { const g = guardada(), P = Rumbo.pila; if (!Rumbo.sirve || !g || !P || g.length >= P.length - 1 || !g.every((z, i) => P[i] === z)) return; try { for (let i = g.length; i < P.length - 1; i++) anotar('pushState', P.slice(0, i + 1)); } catch { Rumbo.sirve = false; } };
 Rumbo.ordenar = async h => {
   if (!Rumbo.sirve || !Rumbo.pila) return;
   try {
@@ -73,7 +76,7 @@ function entrar(de) {
 }
 if (typeof addEventListener === 'function') addEventListener('hashchange', async ev => {
   if (!e || !ctx || ev.mesa) return; ev.stopImmediatePropagation(); if (Rumbo.moviendo) return;
-  const t = ++turno, h = norma(location.hash), de = (e.cab.querySelector('h1') || {}).textContent || ''; sentido = hacia(h);
+  Rumbo.saltado(); const t = ++turno, h = norma(location.hash), de = (e.cab.querySelector('h1') || {}).textContent || ''; sentido = hacia(h);
   await Promise.all([Rumbo.ordenar(h), salir()]); if (t !== turno) return;
   const z = new Event('hashchange'); z.mesa = true; dispatchEvent(z); entrar(de);
 }, true);
@@ -299,7 +302,8 @@ function vista(x, ruta, partes, clasica) {
   e.nivel('dentro'); const deCurso = c || x.cursoDeRuta() || (ruta === 'camino' && (x.cursoDeUnidad(id) || x.cat.cursos.find(k => k.id === id))) || null; if (deCurso) e.curso(deCurso.id); else e.curso('');
   const uu = u || x.unidadDeRuta() || (ruta === 'camino' && x.unidadPorId(id)) || null;
   casa = null; irAula(ruta === 'progreso' ? { tipo: 'pizarra' } : { tipo: 'holo', curso: deCurso && deCurso.id }); alLlegar = quedarse; e.pasar(() => { e.piso.innerHTML = ''; });
-  if (uu) { cabecera({ padre: padreDe(x), titulo: uu.nombre }); consola(estaciones(uu), estacionDe(u ? sub : 'ejercicios'), 'Estaciones del tema'); }
+  // El tema ya lo dice el botón de volver; el título dice en qué parte del tema estás.
+  if (uu) { const est = estacionDe(u ? sub : 'ejercicios'), t = (estaciones(uu).find(z => z.id === est) || {}).texto || { entrada: 'Prueba del tema', examen: 'Simulacro', pregunta: 'Preguntar al profesor' }[partes[1]] || uu.nombre; cabecera({ padre: padreDe(x), titulo: t }); consola(estaciones(uu), estacionDe(u ? sub : 'ejercicios'), 'Estaciones del tema'); }
   else { cabecera({ padre: padreDe(x) || MESA, titulo: { progreso: 'Tu avance', perfil: 'Perfil', cierre: 'Terminar por hoy', repaso: 'Repaso de hoy', otro: 'Otro alumno' }[ruta] || (deCurso ? 'Práctica' : 'Mesa de Estudios') });
     consola(PRINCIPAL, ruta, 'Secciones'); }
   if (u && ruta === 'unidad' && x.estado(c, id).abierta) {
