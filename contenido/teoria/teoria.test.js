@@ -30,7 +30,7 @@ for (const [curso, archivo] of archivos) {
       // módulo 3D de nucleo/ que termina en «3d» (ronda 4: nucleo/fisica3d.js, nucleo/solidos3d.js, nucleo/geometria3d.js).
       // app/teoria.js carga los requiere en orden (async = false), así que el motor va antes que la pieza que lo usa.
       assert.match(r, /^\/(nucleo\/kit\/piezas\/[a-z0-9-]+|plantillas\/[a-z0-9-]+\/motor|nucleo\/elementos|nucleo\/[a-z0-9-]+3d|contenido\/escenas\/[a-z0-9-]+\/[a-z0-9-]+|contenido\/cuentos\/[a-z0-9-]+\/[a-z0-9-]+(\.guion)?)\.js$/,
-        `requiere solo piezas del kit, motores de plantilla, nucleo/elementos.js, un módulo 3D de nucleo/ la escena o el cuento de la unidad: ${r}`);
+        `requiere solo piezas del kit, motores de plantilla, nucleo/elementos.js, un módulo 3D de nucleo/, la escena o el cuento de la unidad: ${r}`);
       require(path.join(RAIZ, r));
     }
     // Con calidad: 2 corren además las reglas de nucleo/teoria-reglas.js (docs/metodo/unidad/reglas-validador.md).
