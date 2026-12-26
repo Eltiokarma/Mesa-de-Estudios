@@ -1,48 +1,45 @@
 /* El holograma (docs/holograma.md). Todo cuelga de html[data-interfaz][data-holo]: con el modo plano, o sin la sala, no cambia nada.
    Tres planos: la mesa (render), la luz (lienzo) y el texto. Lo que se lee va de frente, quieto, sin caja y sobre la
    parte oscura de la mesa o del salón. El color del curso (--luz) queda en los mandos; en la figura mandan las variables. */
-#holo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#07080a;pointer-events:none}
+#holo{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--cuarto);pointer-events:none}
+#holo.en-aula{background:none}#holo.en-aula .h-mesa{opacity:0}
 #holo img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
-#holo .h-mesa{position:absolute;inset:0;-webkit-mask:linear-gradient(180deg,transparent var(--h-oy,0px),#000 calc(var(--h-oy,0px)*2),#000 calc(var(--h-ab,200vh) - 150px),transparent var(--h-ab,200vh));mask:linear-gradient(180deg,transparent var(--h-oy,0px),#000 calc(var(--h-oy,0px)*2),#000 calc(var(--h-ab,200vh) - 150px),transparent var(--h-ab,200vh))}
-#holo .h-luz{mix-blend-mode:screen;opacity:0;transition:opacity 320ms linear}
-html[data-quieto] #holo .h-luz{transition:none}
-/* Una figura de líneas finas pide un fondo más callado que una escena. */
-#holo .h-base{transition:opacity 320ms linear}html[data-holo-plana] #holo .h-base{opacity:.34}
+#holo .h-mesa{position:absolute;z-index:-2;inset:0;transition:opacity 320ms linear;-webkit-mask:linear-gradient(180deg,transparent var(--h-oy,0px),#000 calc(var(--h-oy,0px)*2),#000 calc(var(--h-ab,200vh) - 150px),transparent var(--h-ab,200vh));mask:linear-gradient(180deg,transparent var(--h-oy,0px),#000 calc(var(--h-oy,0px)*2),#000 calc(var(--h-ab,200vh) - 150px),transparent var(--h-ab,200vh))}
 #holo canvas{position:absolute;inset:0;width:100%;height:100%}
-/* Lo que está detrás del texto se apaga por zonas, sin borde: no es una caja. */
-#holo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,12,.86) 0,rgba(6,8,12,.5) 60px,transparent 120px),linear-gradient(180deg,transparent calc(var(--h-texto-y) - 70px),rgba(6,8,12,.74) calc(var(--h-texto-y) + 4px),rgba(6,8,12,.94) calc(var(--h-texto-y) + 60px))}
-html[data-interfaz][data-holo-vista="pc"] #holo::after{background:linear-gradient(180deg,rgba(6,8,12,.8) 0,transparent 130px),linear-gradient(0deg,rgba(6,8,12,.86) 0,transparent 170px),linear-gradient(90deg,transparent calc(var(--h-texto-x) - var(--h-velo,80px)),rgba(7,9,13,.80) calc(var(--h-texto-x) + 10px),rgba(7,9,13,.88) 100%)}
+/* Lo que está detrás del texto se aclara por zonas, sin borde: no es una caja. Y detrás de la figura, una nube de luz. */
+#holo::after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(calc(var(--h-fig-w)*.62) calc(var(--h-fig-h)*.62) at var(--h-x) calc(var(--h-tope) + var(--h-fig-h)*.5),rgba(var(--s-velo),.86) 0,rgba(var(--s-velo),.7) 55%,transparent 100%),linear-gradient(180deg,rgba(var(--s-velo),.94) 0,rgba(var(--s-velo),.8) 62px,rgba(var(--s-velo),.28) 124px),linear-gradient(180deg,transparent calc(var(--h-texto-y) - 70px),rgba(var(--s-velo),.86) calc(var(--h-texto-y) + 4px),rgba(var(--s-velo),.97) calc(var(--h-texto-y) + 60px))}
+#holo[data-vista="pc"]::after{background:radial-gradient(calc(var(--h-fig-w)*.6) calc(var(--h-fig-h)*.62) at var(--h-x) calc(var(--h-tope) + var(--h-fig-h)*.5),rgba(var(--s-velo),.82) 0,rgba(var(--s-velo),.62) 55%,transparent 100%),linear-gradient(180deg,rgba(var(--s-velo),.94) 0,rgba(var(--s-velo),.7) 66px,transparent 136px),linear-gradient(0deg,rgba(var(--s-velo),.92) 0,rgba(var(--s-velo),.7) 70px,transparent 170px),linear-gradient(90deg,transparent calc(var(--h-texto-x) - var(--h-velo,80px)),rgba(var(--s-velo),.93) calc(var(--h-texto-x) + 10px),rgba(var(--s-velo),.97) 100%)}
+#holo{animation:h-abre 320ms linear}@keyframes h-abre{from{opacity:0}}
+/* La figura aparece cuando la cámara llegó frente al proyector. */
+html[data-interfaz][data-holo] #app :is(.te-figcaja,.h-figura){transition:opacity 320ms linear}
+html[data-interfaz][data-holo]:not([data-holo-listo]) #app :is(.te-figcaja,.h-figura){opacity:0}
 
-html[data-interfaz][data-holo],html[data-interfaz][data-holo] body{background:#07080a!important;overflow:hidden;height:100%}
-/* El salón se funde con la mesa del curso cuando su imagen ya está; con el movimiento reducido, cambia de golpe. */
-html[data-interfaz][data-holo] .sala-cielo{pointer-events:none}html[data-interfaz][data-holo] .sala-cielo::after{background:rgba(6,8,12,.72)}
-html[data-interfaz][data-holo-listo] .sala-cielo{visibility:hidden;opacity:0;transition:opacity 480ms linear,visibility 0s 480ms}
-html[data-quieto][data-interfaz][data-holo-listo] .sala-cielo{transition:none}
+html[data-interfaz][data-holo],html[data-interfaz][data-holo] body{background:var(--cuarto)!important;overflow:hidden;height:100%}
+html[data-interfaz][data-holo] .sala-cielo{pointer-events:none}html[data-interfaz][data-holo] .sala-cielo::after{background:none}
 html[data-interfaz][data-holo] body[data-sala] .sala{z-index:3;background:none}
 html[data-interfaz][data-holo] body[data-sala] :is(.sala-cab,.consola){background:none!important;border:0!important;transform:none!important}
-html[data-interfaz][data-holo] body[data-sala] .sala-cab{min-height:60px;gap:6px;padding-inline:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
-html[data-interfaz][data-holo] body[data-sala][data-sala] .sala-cab h1{display:block;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;-webkit-line-clamp:1;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-html[data-interfaz][data-holo] body[data-sala] .sala-cab .ruta{font-size:13px;color:#d9dfe8;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-html[data-interfaz][data-holo] .sala-cab .s-red{background:none;border-color:transparent}
-.h-ideas{flex:none;min-height:44px;padding:0 6px 0 12px;border:0;background:none;font-size:15px!important;font-weight:700!important;color:var(--luz)!important;white-space:nowrap}
-.h-ideas span,.h-ideas small{font-size:14px;font-weight:400;color:#d9dfe8}
+html[data-interfaz][data-holo] body[data-sala] .sala-cab{min-height:60px;gap:8px;padding-inline:16px 12px;padding-top:calc(6px + env(safe-area-inset-top))}
+html[data-interfaz][data-holo] body[data-sala][data-sala] .sala-cab h1{display:block;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;-webkit-line-clamp:1;text-shadow:0 1px 6px rgba(var(--s-velo),.95)}
+html[data-interfaz][data-holo] body[data-sala] .sala-cab .ruta{font-size:13px;color:var(--s-tinta-2);text-shadow:0 1px 6px rgba(var(--s-velo),.95)}
+.h-ideas{flex:none;min-height:44px;margin:-11px 0;padding:0 6px 0 4px;pointer-events:auto;border:0;background:none;font-size:15px!important;font-weight:700!important;color:var(--luz)!important;white-space:nowrap}
+.h-ideas span,.h-ideas small{font-size:14px;font-weight:400;color:var(--s-tinta-2)}
 .h-ideas::after{content:"";display:inline-block;width:7px;height:7px;margin:0 4px 3px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 /* La barra de estaciones, más baja y sin panel. */
 html[data-interfaz][data-holo] .consola{padding:0 8px calc(4px + env(safe-area-inset-bottom));gap:0}
 html[data-interfaz][data-holo] .consola .barra-s{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
-html[data-interfaz][data-holo] .consola .barra-s a{min-height:50px;gap:2px;font-size:12px;color:#c9d1dc;text-shadow:0 1px 4px #000}
+html[data-interfaz][data-holo] .consola .barra-s a{min-height:50px;gap:2px;font-size:12px;color:var(--s-tinta-2);text-shadow:0 1px 4px rgba(var(--s-velo),.95)}
 html[data-interfaz][data-holo] .consola .barra-s a svg{width:20px;height:20px}
 html[data-interfaz][data-holo] .consola .barra-s [aria-current]{background:none;color:var(--luz)}
 
 /* ---------- La página sobre la luz ---------- */
-html[data-interfaz][data-holo] body[data-sala="dentro"] #app{position:fixed;inset:0;z-index:4;padding:0!important;margin:0;max-width:none;pointer-events:none;--card:transparent;--bg:transparent;--ink:#f3f6fb;--muted:#c3ccd8;--line:rgba(200,220,255,.26);--borde:rgba(200,220,255,.4)}
+html[data-interfaz][data-holo] body[data-sala="dentro"] #app{position:fixed;inset:0;z-index:4;padding:0!important;margin:0;max-width:none;pointer-events:none;--card:transparent;--bg:transparent;--ink:var(--s-tinta);--muted:var(--s-tinta-2);--line:rgba(var(--s-linea),.26);--borde:rgba(var(--s-linea),.4)}
 html[data-interfaz][data-holo] #app>*{pointer-events:auto}
 html[data-interfaz][data-holo] body[data-sala="dentro"] .sala{pointer-events:none}
-html[data-interfaz][data-holo] #app .te-ideas{position:fixed;z-index:9;inset:64px 0 0 0;margin:0;padding:16px 16px 90px!important;display:none;flex-direction:column;overflow:auto;background:rgba(6,8,12,.94);gap:0}
+html[data-interfaz][data-holo] #app .te-ideas{position:fixed;z-index:9;inset:64px 0 0 0;margin:0;padding:16px 16px 90px!important;display:none;flex-direction:column;overflow:auto;background:rgba(var(--s-velo),.94);gap:0}
 html[data-interfaz][data-holo] body.h-ideas-abiertas #app .te-ideas{display:flex}
 html[data-interfaz][data-holo] #app .te-ideas .te-chip{max-width:none;width:min(100%,560px);margin:0 auto;border:0;border-radius:0;background:none;box-shadow:none;min-height:56px;padding:6px 4px;font-size:17px;flex:none}
 html[data-interfaz][data-holo] #app .te-ideas .te-chip>*{display:block;overflow:visible;clip:auto;position:static}
-html[data-interfaz][data-holo] #app .te-ideas .te-num{display:grid;background:none;border-color:rgba(200,220,255,.5);margin-right:8px}
+html[data-interfaz][data-holo] #app .te-ideas .te-num{display:grid;background:none;border-color:rgba(var(--s-linea),.5);margin-right:8px}
 html[data-interfaz][data-holo] #app .te-ideas .on{color:var(--luz)}html[data-interfaz][data-holo] #app .te-ideas .on .te-num{border-color:var(--luz);color:var(--luz)}
 html[data-interfaz][data-holo] #app .te-historia{display:none}
 
@@ -51,7 +48,7 @@ html[data-interfaz][data-holo] #app .te-idea::before{display:none}
 html[data-interfaz][data-holo] #app .te-idea>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Los momentos: una línea de luz con el nombre del actual. */
 html[data-interfaz][data-holo] #app .te-momentos{position:fixed;z-index:2;left:16px;right:16px;top:calc(62px + env(safe-area-inset-top));display:flex;gap:4px;height:22px;align-items:start;font-size:13px}
-html[data-interfaz][data-holo] #app .te-momentos li{flex:1 1 0;padding:0;border:0;height:3px;border-radius:2px;background:rgba(200,220,255,.28);font-size:0;overflow:visible;position:relative}
+html[data-interfaz][data-holo] #app .te-momentos li{flex:1 1 0;padding:0;border:0;height:3px;border-radius:2px;background:rgba(var(--s-linea),.28);font-size:0;overflow:visible;position:relative}
 html[data-interfaz][data-holo] #app .te-momentos li.pasado{background:color-mix(in srgb,var(--luz) 60%,transparent);cursor:pointer}
 html[data-interfaz][data-holo] #app .te-momentos li.pasado::after{content:"";position:absolute;inset:-12px 0}
 html[data-interfaz][data-holo] #app .te-momentos li.on{background:var(--luz);box-shadow:0 0 10px var(--luz);flex-grow:1.4}
@@ -62,13 +59,13 @@ html[data-interfaz][data-holo] #app .te-fig{position:absolute;inset:0;min-height
 html[data-interfaz][data-holo] #app .te-fig:empty{display:none}
 html[data-interfaz][data-holo] #app .en-luz .te-fig{cursor:grab}
 html[data-interfaz][data-holo] #app .en-luz .te-fig>svg{opacity:0;pointer-events:none}
-html[data-interfaz][data-holo] #app .te-fig>svg{width:var(--fw,100%);height:var(--fh,100%);max-width:none;max-height:none;color:#e8f1ff;overflow:visible;filter:drop-shadow(0 0 5px rgba(150,195,255,.55))}
+html[data-interfaz][data-holo] #app .te-fig>svg{width:var(--fw,100%);height:var(--fh,100%);max-width:none;max-height:none;color:var(--s-tinta);overflow:visible;filter:drop-shadow(0 0 5px rgba(var(--s-velo),.55))}
 html[data-interfaz][data-holo] #app .te-figbarra{position:absolute;right:-6px;top:auto;bottom:-46px;margin:0;height:44px}
-html[data-interfaz][data-holo] #app .te-zoom{border:0;background:none;color:#d9e4f5}
-html[data-interfaz][data-holo] #app .te-figcaja>.te-lectura{position:fixed;z-index:2;left:var(--h-texto-x);right:0;top:calc(var(--h-texto-y));min-height:0;padding:0 16px;font-size:18px;line-height:1.35;text-wrap:balance;text-align:center;text-shadow:0 1px 6px #000}
+html[data-interfaz][data-holo] #app .te-zoom{border:0;background:none;color:var(--s-tinta-2)}
+html[data-interfaz][data-holo] #app .te-figcaja>.te-lectura{position:fixed;z-index:2;left:var(--h-texto-x);right:0;top:calc(var(--h-texto-y));min-height:0;padding:0 16px;font-size:18px;line-height:1.35;text-wrap:balance;text-align:center;text-shadow:0 1px 6px rgba(var(--s-velo),.95)}
 
 /* Los rótulos de una figura traían su orilla en papel blanco: en la luz, la orilla es la noche. */
-html[data-interfaz][data-holo] #app :is(.te-fig,.h-figura,.te-ej-fig) svg text[stroke]:not([stroke="none"]){stroke:#0a0e16;stroke-opacity:.85}
+html[data-interfaz][data-holo] #app :is(.te-fig,.h-figura,.te-ej-fig) svg text[stroke]:not([stroke="none"]){stroke:#fffaf2;stroke-opacity:.85}
 /* Una hoja larga no se para sobre la lente: sale del proyector y corre con el texto, a su tamaño. */
 html[data-interfaz][data-holo][data-holo] #app .h-texto>.h-larga{position:static;width:100%;height:auto;order:-1}
 html[data-interfaz][data-holo][data-holo] #app .h-texto>.h-larga :is(.te-fig,.fig-gen,.kit-escena,.kit-lienzo){position:static;display:block;height:auto}
@@ -127,7 +124,7 @@ html[data-interfaz][data-holo] #app .te-control.corto output{text-align:center;f
 html[data-interfaz][data-holo] #app .te-controles{gap:2px}
 html[data-interfaz][data-holo] #app .te-control .te-etq{font-size:16px;font-weight:400}
 html[data-interfaz][data-holo] #app .te-mm{border:0;background:none;color:var(--ink);font-size:26px;font-weight:400;box-shadow:none}
-html[data-interfaz][data-holo] #app input[type=range]{-webkit-appearance:none;appearance:none;background:none;height:44px;min-height:44px;--t:var(--cv,#dbe8ff)}
+html[data-interfaz][data-holo] #app input[type=range]{-webkit-appearance:none;appearance:none;background:none;height:44px;min-height:44px;--t:var(--cv,#6b4a28)}
 html[data-interfaz][data-holo] #app input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:color-mix(in srgb,var(--t) 55%,transparent);box-shadow:0 0 8px color-mix(in srgb,var(--t) 40%,transparent)}
 html[data-interfaz][data-holo] #app input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:color-mix(in srgb,var(--t) 55%,transparent)}
 html[data-interfaz][data-holo] #app input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:50%;background:color-mix(in srgb,var(--t) 60%,#fff);box-shadow:0 0 14px var(--t)}
@@ -135,15 +132,15 @@ html[data-interfaz][data-holo] #app input[type=range]::-moz-range-thumb{width:22
 /* Opciones de un mando y botones menores: letras de luz; la elegida va llena de color y subrayada. */
 html[data-interfaz][data-holo] #app .te-opc{gap:4px 18px;border:0;padding:0;background:none}
 html[data-interfaz][data-holo] #app .te-opc button,html[data-interfaz][data-holo] #app :is(.te-play,.te-ritmo,.te-ritmo button){background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0 2px;min-height:44px;min-width:44px;color:var(--muted);font-size:17px;font-weight:400}
-html[data-interfaz][data-holo] #app .te-opc button[aria-pressed="true"]{color:#fff;font-weight:700;text-decoration:underline 3px var(--luz);text-underline-offset:8px}
+html[data-interfaz][data-holo] #app .te-opc button[aria-pressed="true"]{color:var(--s-tinta);font-weight:700;text-decoration:underline 3px var(--luz);text-underline-offset:8px}
 html[data-interfaz][data-holo] #app :is(.te-play,.te-ritmo){color:var(--luz)}
 /* Alternativas: un aro con su letra y el texto. Elegida, se llena de luz; correcta o no, lo dice con palabras. */
 html[data-interfaz][data-holo] #app .alts{display:grid;gap:4px;grid-template-columns:1fr}
 html[data-interfaz][data-holo] #app .alt,html[data-interfaz][data-holo] #app .alt:is(.on,.elegida,.ok,.mal,:disabled){position:relative;min-height:48px;padding:6px 0;gap:14px;border:0;background:none!important;box-shadow:none!important;transform:none!important;color:var(--ink);font-size:17px;font-weight:400;line-height:1.35}
-html[data-interfaz][data-holo] #app .alt .letra{width:34px;height:34px;border:1.5px solid rgba(210,226,255,.7);background:none;color:var(--ink);font-size:15px;font-weight:700}
+html[data-interfaz][data-holo] #app .alt .letra{width:34px;height:34px;border:1.5px solid rgba(var(--s-linea),.7);background:none;color:var(--ink);font-size:15px;font-weight:700}
 html[data-interfaz][data-holo] #app .alt:is(.on,.elegida){font-weight:700}
 html[data-interfaz][data-holo] #app .alt:is(.on,.elegida) .letra{background:var(--luz);border-color:var(--luz);color:var(--luz-tinta);box-shadow:0 0 16px color-mix(in srgb,var(--luz) 60%,transparent)}
-html[data-interfaz][data-holo] #app .alt.ok .letra{background:var(--s-bien);border-color:var(--s-bien);color:#0c2416;box-shadow:0 0 16px color-mix(in srgb,var(--s-bien) 55%,transparent)}
+html[data-interfaz][data-holo] #app .alt.ok .letra{background:var(--s-bien);border-color:var(--s-bien);color:var(--s-sobre);box-shadow:0 0 16px color-mix(in srgb,var(--s-bien) 55%,transparent)}
 html[data-interfaz][data-holo] #app .alt.mal .letra{background:none;border-color:var(--s-mal);color:var(--s-mal)}
 html[data-interfaz][data-holo] #app .alt.ok{font-weight:700}
 html[data-interfaz][data-holo] #app .alt:is(.ok,.mal)::after{content:"Correcta"!important;position:static!important;margin-left:auto;padding:0!important;background:none!important;color:var(--s-bien)!important;font-size:14px!important;font-weight:700}
@@ -157,11 +154,11 @@ html[data-interfaz][data-holo] #app .te-dice{background:none;border:0;padding:0;
 /* La acción: un solo botón lleno; lo demás, letras. */
 html[data-interfaz][data-holo] #app .te-accion{position:fixed;z-index:3;left:var(--h-texto-x);right:0;bottom:calc(60px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:0 20px;background:none}
 html[data-interfaz][data-holo] #app .btn{border:0;box-shadow:none!important;border-radius:999px;min-height:52px}
-html[data-interfaz][data-holo] #app .btn.borde{background:none;color:var(--ink);font-weight:400;box-shadow:inset 0 0 0 1.5px rgba(210,226,255,.45)!important}
+html[data-interfaz][data-holo] #app .btn.borde{background:none;color:var(--ink);font-weight:400;box-shadow:inset 0 0 0 1.5px rgba(var(--s-linea),.45)!important}
 html[data-interfaz][data-holo] #app .te-accion .te-atras{min-width:0;padding:0 14px;box-shadow:none!important}
 html[data-interfaz][data-holo] #app .te-accion .te-sig{flex:1;font-size:17px;box-shadow:0 0 26px color-mix(in srgb,var(--luz) 38%,transparent)!important}
 html[data-interfaz][data-holo] #app .kit-play{border:0;box-shadow:0 0 16px color-mix(in srgb,var(--luz) 45%,transparent)}
-html[data-interfaz][data-holo] #app .te-term{text-decoration-color:rgba(210,226,255,.55)}
+html[data-interfaz][data-holo] #app .te-term{text-decoration-color:rgba(var(--s-linea),.55)}
 
 /* ---------- El ejercicio ---------- */
 html[data-interfaz][data-holo] #app .practica{display:block;position:static;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
@@ -169,11 +166,11 @@ html[data-interfaz][data-holo] #app .practica::before{display:none!important}
 html[data-interfaz][data-holo] #app .h-figura{position:fixed;z-index:1;top:var(--h-tope);left:calc(var(--h-x) - var(--h-fig-w)/2);width:var(--h-fig-w);height:var(--h-fig-h);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:end center;touch-action:pan-y}
 html[data-interfaz][data-holo] #app .h-figura.en-luz{cursor:grab}
 html[data-interfaz][data-holo] #app .h-figura>:is(.fig-gen,.kit-escena){position:absolute;inset:0;margin:0;padding:0;background:none;border:0;box-shadow:none;display:grid;place-items:end center;max-width:none}
-html[data-interfaz][data-holo] #app .h-figura svg{width:var(--fw,100%);height:var(--fh,100%);max-width:none;max-height:none;overflow:visible;color:#e8f1ff;filter:drop-shadow(0 0 5px rgba(150,195,255,.55))}
+html[data-interfaz][data-holo] #app .h-figura svg{width:var(--fw,100%);height:var(--fh,100%);max-width:none;max-height:none;overflow:visible;color:var(--s-tinta);filter:drop-shadow(0 0 5px rgba(var(--s-velo),.55))}
 html[data-interfaz][data-holo] #app .h-figura .kit-lienzo{width:var(--fw,100%);height:var(--fh,100%);max-width:none;margin:0;border-radius:0;background:none;border:0}
 /* Sin figura, en la luz va el enunciado: letras de frente, de pie sobre la lente. */
 html[data-interfaz][data-holo] #app .h-figura.dicho{padding:0 14px 34px;place-items:center}
-html[data-interfaz][data-holo] #app .h-figura.dicho .enun{margin:0;font-size:20px;line-height:1.45;font-weight:600;text-align:center;text-wrap:balance;text-shadow:0 0 18px rgba(150,195,255,.6),0 1px 5px #000}
+html[data-interfaz][data-holo] #app .h-figura.dicho .enun{margin:0;font-size:20px;line-height:1.45;font-weight:600;text-align:center;text-wrap:balance;text-shadow:0 0 18px rgba(var(--s-velo),.6),0 1px 5px rgba(var(--s-velo),.95)}
 html[data-interfaz][data-holo] #app .h-figura.dicho.menor .enun{font-size:18px;line-height:1.38}
 html[data-interfaz][data-holo][data-holo] #app .practica .h-texto>.h-larga{order:0}
 html[data-interfaz][data-holo] #app .practica .h-texto{gap:10px}
@@ -213,7 +210,7 @@ html[data-interfaz][data-holo] #app>:is(.volver,h1,p.sub){display:none}
 @keyframes h-llega{from{opacity:0;translate:0 14px}}
 html[data-interfaz][data-holo] #app .h-lista{bottom:calc(54px + env(safe-area-inset-bottom));gap:0}
 html[data-interfaz][data-holo][data-holo] #app .h-lista.h-lista :is(.card,.te-ej,.te-fic,.ej,.glo-carta,.glo-top){background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:0;margin:0;color:var(--ink)!important;
-  --card:transparent;--ink:#f3f6fb;--muted:#c3ccd8;--line:rgba(200,220,255,.26);--bg:transparent;--c-o:#f0a04a;--c-i:#3dcdc3;--c-h:#f17384;--c-d:#a3d65e;--c-f:#ab8cf2;color-scheme:dark}
+  --card:transparent;--ink:var(--s-tinta);--muted:var(--s-tinta-2);--line:rgba(var(--s-linea),.26);--bg:transparent;--c-o:#a95300;--c-i:#07746e;--c-h:#c02a5c;--c-d:#3d6b0c;--c-f:#6b3dbd;color-scheme:light}
 html[data-interfaz][data-holo] #app :is(.te-fichas,.lista.ejercicios){display:block;margin:0;padding:0;list-style:none}
 html[data-interfaz][data-holo] #app .h-lista :is(.te-fic,.te-ej,.ej){display:block;padding:14px 0 26px!important;opacity:.62;transition:opacity 200ms linear}
 html[data-interfaz][data-holo] #app .h-lista :is(.te-fic,.te-ej,.ej).h-aqui,html[data-interfaz][data-holo] #app .h-lista :is(.te-fic,.te-ej,.ej):focus-within,html[data-interfaz][data-holo] #app .h-mazos .ej{opacity:1}
@@ -252,11 +249,11 @@ html[data-interfaz][data-holo] #app .lab-lista{position:static;margin:6px 0 10px
 html[data-interfaz][data-holo] #app .lab-item{background:none;border:0;border-radius:0;box-shadow:none;min-height:46px;padding:4px 0}
 html[data-interfaz][data-holo] #app .lab-item[aria-current="true"]{color:var(--luz);font-weight:700}
 /* Glosario: la palabra, en la luz. */
-html[data-interfaz][data-holo] #app .h-palabra{text-align:center;padding:0 10px;text-shadow:0 0 20px rgba(150,195,255,.6),0 1px 5px #000}
+html[data-interfaz][data-holo] #app .h-palabra{text-align:center;padding:0 10px;text-shadow:0 0 20px rgba(var(--s-velo),.6),0 1px 5px rgba(var(--s-velo),.95)}
 html[data-interfaz][data-holo] #app .h-palabra p{margin:0 0 6px;font-size:30px;font-weight:700;line-height:1.15}
 html[data-interfaz][data-holo] #app .h-palabra span{font-size:18px;line-height:1.4;display:block;text-wrap:balance}
 html[data-interfaz][data-holo] #app .glo-top{display:grid;gap:8px}html[data-interfaz][data-holo] #app .glo-top :is(h2,.sub){display:none}
-html[data-interfaz][data-holo] #app .glo-top .te-glo-q{width:100%;min-height:46px;border:0!important;border-bottom:1.5px solid rgba(210,226,255,.55)!important;border-radius:0!important;background:none!important;color:var(--ink);font-size:17px;padding:0 2px}
+html[data-interfaz][data-holo] #app .glo-top .te-glo-q{width:100%;min-height:46px;border:0!important;border-bottom:1.5px solid rgba(var(--s-linea),.55)!important;border-radius:0!important;background:none!important;color:var(--ink);font-size:17px;padding:0 2px}
 html[data-interfaz][data-holo] #app .glo-resumen{display:flex;align-items:center;justify-content:space-between;font-size:15px}
 html[data-interfaz][data-holo] #app .glo-resumen .btn{background:none!important;color:var(--luz)!important;padding:0;min-height:44px;font-weight:700}
 html[data-interfaz][data-holo] #app .glo-mazo{margin:14px 0 0;padding:0;background:none;border:0}
@@ -294,8 +291,8 @@ html[data-interfaz][data-holo] #app .ex-puntos{display:flex;gap:6px;justify-cont
 html[data-interfaz][data-holo] #app .te-calib{list-style:none;margin:0;padding:0;display:grid;gap:10px}html[data-interfaz][data-holo] #app .te-calib li{background:none;border:0;padding:0}
 html[data-interfaz][data-holo] #app .cm-lienzo{position:static;border:0;background:none;overflow:visible;margin:0}
 html[data-interfaz][data-holo] #app .h-figura>.cm-lienzo{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:end center}
-html[data-interfaz][data-holo] #app .cm-lienzo .cm-fig{max-height:none}html[data-interfaz][data-holo] #app .cm-fig text{stroke:#0a0e16}
-html[data-interfaz][data-holo] #app .h-figura .cm-expr{font-size:27px;align-self:center;padding:0;text-shadow:0 0 18px rgba(150,195,255,.6),0 1px 5px #000}
+html[data-interfaz][data-holo] #app .cm-lienzo .cm-fig{max-height:none}html[data-interfaz][data-holo] #app .cm-fig text{stroke:#fffaf2}
+html[data-interfaz][data-holo] #app .h-figura .cm-expr{font-size:27px;align-self:center;padding:0;text-shadow:0 0 18px rgba(var(--s-velo),.6),0 1px 5px rgba(var(--s-velo),.95)}
 html[data-interfaz][data-holo] #app .cm .h-texto{gap:8px}html[data-interfaz][data-holo] #app .cm-nombre{font-size:20px;margin:0}
 html[data-interfaz][data-holo] #app :is(.cm-senal,.cm-porque){background:none;padding:0;margin:0}html[data-interfaz][data-holo] #app .cm-porque{color:var(--s-aviso)}
 html[data-interfaz][data-holo] #app .te-accion :is(#cm-paso,#cm-listo){flex:1;justify-content:center;margin:0}html[data-interfaz][data-holo] #app .te-accion #cm-listo[hidden]{display:none}
@@ -306,7 +303,7 @@ html[data-interfaz][data-holo] #app .aviso{background:none;border:0;padding:0;ma
 html[data-interfaz][data-holo] #app .te-labo{display:block;position:static;background:none!important;border:0!important;box-shadow:none!important;padding:0;margin:0}
 html[data-interfaz][data-holo] #app :is(.lab-banco,.lab-vista,.lab-guia,.lab-panel){display:block;position:static;background:none;border:0;box-shadow:none;padding:0;margin:0}
 html[data-interfaz][data-holo] #app .te-labo .h-texto{top:calc(var(--h-texto-y) + var(--h-lec,30px));bottom:calc(54px + env(safe-area-inset-bottom))}
-html[data-interfaz][data-holo] #app .te-labo .lab-vista>.te-lectura{position:fixed;z-index:2;left:var(--h-texto-x);right:0;top:var(--h-texto-y);padding:0 16px;min-height:0;text-align:center;font-size:18px;text-shadow:0 1px 6px #000}
+html[data-interfaz][data-holo] #app .te-labo .lab-vista>.te-lectura{position:fixed;z-index:2;left:var(--h-texto-x);right:0;top:var(--h-texto-y);padding:0 16px;min-height:0;text-align:center;font-size:18px;text-shadow:0 1px 6px rgba(var(--s-velo),.95)}
 html[data-interfaz][data-holo] #app .te-labo .te-figcaja{top:calc(var(--h-tope) - 10px)}
 html[data-interfaz][data-holo] #app .te-fig>.kit-3d,html[data-interfaz][data-holo] #app .h-figura .kit-3d{position:absolute;inset:0;display:flex;flex-direction:column;background:none;border:0}
 html[data-interfaz][data-holo] #app .kit-3d-lienzo{flex:1;min-height:0;width:100%;background:none!important;border-radius:0}
@@ -314,7 +311,7 @@ html[data-interfaz][data-holo] #app .kit-3d svg{width:100%;height:100%;max-heigh
 html[data-interfaz][data-holo] #app .kit-3d-pie{position:absolute;left:0;right:0;bottom:-30px;justify-content:center}
 html[data-interfaz][data-holo] #app .kit-3d-inicio{background:none;border:0;color:var(--luz);font-weight:400}
 html[data-interfaz][data-holo] #app .kit-3d-nota{font-size:14px;color:var(--muted);text-align:center!important}
-html[data-interfaz][data-holo] #app .kit-3d-etq{background:rgba(8,12,20,.72);box-shadow:none}
+html[data-interfaz][data-holo] #app .kit-3d-etq{background:rgba(var(--s-velo),.72);box-shadow:none}
 html[data-interfaz][data-holo] #app .te-invita{padding:0!important;color:var(--ink)}
 html[data-interfaz][data-holo] #app .te-labo-acc{display:flex;flex-wrap:wrap;gap:10px}
 html[data-interfaz][data-holo] #app .te-caso{background:none;border:0;padding:0}
@@ -323,16 +320,16 @@ html[data-interfaz][data-holo] #app .te-caso{background:none;border:0;padding:0}
 html[data-interfaz][data-holo] #app .lectura .lec-cab{display:none}
 html[data-interfaz][data-holo] #app .lec-cols{display:block;margin:0;padding:0}
 html[data-interfaz][data-holo] #app .lec-velo{display:none}
-html[data-interfaz][data-holo] #app .lectura .lec-texto.lec-texto{position:fixed;z-index:2;left:0;right:0;top:60px;bottom:calc(100dvh - var(--h-y) + 62px);height:auto;max-height:none;margin:0;padding:22px 22px 60px;background:none!important;border:0;border-radius:0;box-shadow:none!important;color:var(--ink);overflow:auto;scrollbar-width:none;transform:none;visibility:hidden;transition:none;color-scheme:dark;
-  --ink:#f6f3ec;--muted:#c9c3b8;--c-o:#ffb05c;--c-i:#4ddecf;--c-f:#bea3ff;
+html[data-interfaz][data-holo] #app .lectura .lec-texto.lec-texto{position:fixed;z-index:2;left:0;right:0;top:60px;bottom:calc(100dvh - var(--h-y) + 62px);height:auto;max-height:none;margin:0;padding:22px 22px 60px;background:none!important;border:0;border-radius:0;box-shadow:none!important;color:var(--ink);overflow:auto;scrollbar-width:none;transform:none;visibility:hidden;transition:none;color-scheme:light;
+  --ink:var(--s-tinta);--muted:var(--s-tinta-2);--c-o:#a95300;--c-i:#07746e;--c-f:#6b3dbd;
   -webkit-mask:linear-gradient(180deg,transparent 0,#000 26px,#000 calc(100% - 84px),transparent);mask:linear-gradient(180deg,transparent 0,#000 26px,#000 calc(100% - 84px),transparent)}
 html[data-interfaz][data-holo-fase="leer"] #app .lec-texto{visibility:visible!important}
-html[data-interfaz][data-holo] #app .lec-cuerpo{font-size:18px;line-height:1.62;margin:0 auto;text-shadow:0 0 14px rgba(255,238,205,.28),0 1px 4px rgba(0,0,0,.9)}
-html[data-interfaz][data-holo] #app .lec-cuerpo:has([class*="pinta-"]) .o:not([class*="pinta-"]){color:#b9b3a8}
-html[data-interfaz][data-holo] #app .lec-cuerpo .o[class*="pinta-"]{color:#fff;text-shadow:0 0 16px rgba(255,244,220,.75)}
+html[data-interfaz][data-holo] #app .lec-cuerpo{font-size:18px;line-height:1.62;margin:0 auto;text-shadow:0 0 14px rgba(var(--s-velo),.28),0 1px 4px rgba(var(--s-velo),.95)}
+html[data-interfaz][data-holo] #app .lec-cuerpo:has([class*="pinta-"]) .o:not([class*="pinta-"]){color:#7a6b5c}
+html[data-interfaz][data-holo] #app .lec-cuerpo .o[class*="pinta-"]{color:var(--s-tinta);text-shadow:0 0 16px rgba(var(--s-velo),.75)}
 html[data-interfaz][data-holo] #app .lec-hoja-barra{position:static;display:none}
 html[data-interfaz][data-holo] #app .marcable{background:none;border:0;border-radius:0;padding:6px 0;box-shadow:none;color:var(--ink)}
-html[data-interfaz][data-holo] #app .marcable.sel{color:#fff;font-weight:700;box-shadow:inset 3px 0 0 var(--luz);padding-left:14px}
+html[data-interfaz][data-holo] #app .marcable.sel{color:var(--s-tinta);font-weight:700;box-shadow:inset 3px 0 0 var(--luz);padding-left:14px}
 html[data-interfaz][data-holo] #app .lec-panel{position:fixed;z-index:3;left:0;right:0;top:var(--h-texto-y);bottom:calc(56px + env(safe-area-inset-bottom));overflow:auto;scrollbar-width:none;padding:4px 20px 0}
 html[data-interfaz][data-holo] #app .lec-panel>.etq-p{margin:0 0 6px;font-size:14px;text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400}
 html[data-interfaz][data-holo] #app .lec-panel :is(.card,.practica,.previo){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;display:flex;flex-direction:column;gap:12px;overflow:visible}
@@ -341,14 +338,14 @@ html[data-interfaz][data-holo] #app .lec-panel :is(.pide,.preg){font-size:18px;f
 html[data-interfaz][data-holo] #app .previo-hecho{font-size:15px;color:var(--muted);margin-bottom:10px}
 html[data-interfaz][data-holo] #app .opcs{display:grid;gap:2px}
 html[data-interfaz][data-holo] #app .opc{display:flex;gap:14px;align-items:center;min-height:48px;padding:6px 0;border:0;background:none;box-shadow:none;color:var(--ink);font-size:17px;font-weight:400;text-align:left}
-html[data-interfaz][data-holo] #app .opc .num{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(210,226,255,.7);background:none;color:var(--ink);font-weight:700;font-size:15px}
+html[data-interfaz][data-holo] #app .opc .num{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(var(--s-linea),.7);background:none;color:var(--ink);font-weight:700;font-size:15px}
 html[data-interfaz][data-holo] #app .opc.sel{font-weight:700}html[data-interfaz][data-holo] #app .opc.sel .num{background:var(--luz);border-color:var(--luz);color:var(--luz-tinta)}
 html[data-interfaz][data-holo] #app .alts-bloqueadas{background:none;border:0;padding:0;font-size:15px;color:var(--muted)}
 html[data-interfaz][data-holo] #app :is(.lec-confirmar,.lec-panel #otro,.lec-leido){position:sticky;bottom:0;z-index:2;margin:0;border:0;box-shadow:none!important}
-html[data-interfaz][data-holo] #app .lec-confirmar{position:sticky!important;padding:22px 0 8px;background:linear-gradient(180deg,transparent,#08090c 24px);border-radius:0;flex-wrap:nowrap}
+html[data-interfaz][data-holo] #app .lec-confirmar{position:sticky!important;padding:22px 0 8px;background:linear-gradient(180deg,transparent,var(--cuarto) 24px);border-radius:0;flex-wrap:nowrap}
 html[data-interfaz][data-holo] #app .lec-confirmar .btn{flex:none;padding:0 28px}
 html[data-interfaz][data-holo] #app .expl{display:grid;gap:10px}html[data-interfaz][data-holo] #app .expl p{margin:0}
-html[data-interfaz][data-holo] #app .expl .cita{padding-left:14px;border-left:2px solid rgba(200,220,255,.35)!important}
+html[data-interfaz][data-holo] #app .expl .cita{padding-left:14px;border-left:2px solid rgba(var(--s-linea),.35)!important}
 /* Leyendo: el panel es solo el botón. */
 html[data-interfaz][data-holo-fase="leer"] #app .lec-panel{top:auto;overflow:visible;padding:0 20px 6px}
 html[data-interfaz][data-holo-fase="leer"] #app .lec-leido .sub{display:none}
@@ -356,11 +353,11 @@ html[data-interfaz][data-holo-fase="leer"] #app .hoja-abierta .lec-panel{visibil
 html[data-interfaz][data-holo] #app .hoja-abierta .lec-franja{display:none}
 html[data-interfaz][data-holo] #app .hoja-abierta .lec-hoja-barra{display:block;position:sticky;top:0;z-index:2;margin:0 0 10px;padding:0;text-align:right;background:none}
 html[data-interfaz][data-holo] #app .hoja-abierta .lec-hoja-barra .asa{display:none}
-html[data-interfaz][data-holo-vista="celular"] #app .fase-preg .lec-franja{position:fixed;z-index:3;left:0;right:0;top:66px;width:auto;height:64px;margin:0;padding:0 24px;display:grid;justify-items:center;align-content:center;gap:2px;background:none;border:0;box-shadow:none;color:#fff;text-shadow:0 0 16px rgba(255,240,210,.6),0 1px 4px #000}
-html[data-interfaz][data-holo] #app .lec-franja b{display:none}html[data-interfaz][data-holo] #app .lec-franja span{font-size:17px;font-weight:700;color:#fff}
+html[data-interfaz][data-holo-vista="celular"] #app .fase-preg .lec-franja{position:fixed;z-index:3;left:0;right:0;top:66px;width:auto;height:64px;margin:0;padding:0 24px;display:grid;justify-items:center;align-content:center;gap:2px;background:none;border:0;box-shadow:none;color:var(--s-tinta);text-shadow:0 0 16px rgba(var(--s-velo),.6),0 1px 4px rgba(var(--s-velo),.95)}
+html[data-interfaz][data-holo] #app .lec-franja b{display:none}html[data-interfaz][data-holo] #app .lec-franja span{font-size:17px;font-weight:700;color:var(--s-tinta)}
 html[data-interfaz][data-holo] #app .lec-panel .te-datos{background:none;border:0;padding:0;margin:0}
-html[data-interfaz][data-holo] #app .sonda{margin:0;padding:0;border:0;background:none;box-shadow:none;font-size:19px;line-height:1.4;text-shadow:0 0 16px rgba(255,240,210,.45)}
-html[data-interfaz][data-holo-fase="leer"] #holo::after{background:linear-gradient(180deg,rgba(9,7,5,.90) 0,rgba(9,7,5,.80) calc(var(--h-y) - 190px),transparent calc(var(--h-y) - 40px)),linear-gradient(0deg,rgba(6,8,12,.92) 0,rgba(6,8,12,.7) 90px,transparent 150px)}
+html[data-interfaz][data-holo] #app .sonda{margin:0;padding:0;border:0;background:none;box-shadow:none;font-size:19px;line-height:1.4;text-shadow:0 0 16px rgba(var(--s-velo),.45)}
+html[data-interfaz][data-holo-fase="leer"] #holo::after{background:linear-gradient(180deg,rgba(var(--s-velo),.90) 0,rgba(var(--s-velo),.80) calc(var(--h-y) - 190px),transparent calc(var(--h-y) - 40px)),linear-gradient(0deg,rgba(var(--s-velo),.92) 0,rgba(var(--s-velo),.7) 90px,transparent 150px)}
 
 @media (min-width:900px){
   html[data-interfaz][data-holo-vista="pc"] #app .h-texto{padding:10px 56px 60px 0;font-size:18px;bottom:148px}
@@ -390,18 +387,18 @@ html[data-interfaz][data-holo-fase="leer"] #holo::after{background:linear-gradie
   html[data-interfaz][data-holo-vista="pc"] #app .lec-panel{left:var(--h-texto-x);right:56px;top:88px;bottom:80px;padding:0;overflow:auto}
   html[data-interfaz][data-holo-vista="pc"][data-holo-fase="leer"] #app .lec-panel{top:auto}
   html[data-interfaz][data-holo-vista="pc"][data-holo-fase="leer"] #app .lec-leido .sub{display:block;font-size:17px;color:var(--ink)}
-  html[data-interfaz][data-holo-vista="pc"][data-holo-fase] #holo::after{background:linear-gradient(90deg,transparent calc(var(--h-x) - 420px),rgba(9,7,5,.80) calc(var(--h-x) - 290px),rgba(9,7,5,.80) calc(var(--h-x) + 290px),rgba(8,8,10,.86) calc(var(--h-x) + 420px)) 0 0/100% calc(var(--h-y) - 40px) no-repeat,linear-gradient(90deg,transparent calc(var(--h-texto-x) - var(--h-velo,80px)),rgba(7,9,13,.86) calc(var(--h-texto-x) + 10px)),linear-gradient(0deg,rgba(6,8,12,.86) 0,transparent 150px)}
+  html[data-interfaz][data-holo-vista="pc"][data-holo-fase] #holo::after{background:linear-gradient(90deg,transparent calc(var(--h-x) - 420px),rgba(var(--s-velo),.80) calc(var(--h-x) - 290px),rgba(var(--s-velo),.80) calc(var(--h-x) + 290px),rgba(var(--s-velo),.86) calc(var(--h-x) + 420px)) 0 0/100% calc(var(--h-y) - 40px) no-repeat,linear-gradient(90deg,transparent calc(var(--h-texto-x) - var(--h-velo,80px)),rgba(var(--s-velo),.86) calc(var(--h-texto-x) + 10px)),linear-gradient(0deg,rgba(var(--s-velo),.86) 0,transparent 150px)}
 }
 
 /* ---------- La mesa de un tema ---------- */
-html[data-interfaz][data-holo] #app .h-tema h2{margin:0;font-size:20px;line-height:1.3;text-wrap:balance;text-shadow:0 1px 6px #000}
+html[data-interfaz][data-holo] #app .h-tema h2{margin:0;font-size:20px;line-height:1.3;text-wrap:balance;text-shadow:0 1px 6px rgba(var(--s-velo),.95)}
 html[data-interfaz][data-holo] #app .h-tema .ideas-s{margin:0;gap:0}
-html[data-interfaz][data-holo] #app .h-tema .ideas-s a{padding:4px 0;color:var(--ink);font-size:17px}html[data-interfaz][data-holo] #app .h-tema .ideas-s a:hover{background:rgba(200,220,255,.08)}
-html[data-interfaz][data-holo] #app .h-tema .ideas-s .n{border-color:rgba(200,220,255,.5)}
+html[data-interfaz][data-holo] #app .h-tema .ideas-s a{padding:4px 0;color:var(--ink);font-size:17px}html[data-interfaz][data-holo] #app .h-tema .ideas-s a:hover{background:rgba(var(--s-linea),.08)}
+html[data-interfaz][data-holo] #app .h-tema .ideas-s .n{border-color:rgba(var(--s-linea),.5)}
 html[data-interfaz][data-holo] #app .h-tema .ideas-s [aria-current]{font-weight:700}
 html[data-interfaz][data-holo] #app .h-tema .temas-s{color:var(--muted);font-size:15px;line-height:1.5}
 html[data-interfaz][data-holo] #app .h-tema .intro-s:not([hidden]){display:grid;gap:10px;justify-items:start}html[data-interfaz][data-holo] #app .h-tema .intro-s h2{font-size:17px}
-html[data-interfaz][data-holo] #app .h-tema .s-btn{background:none;border:0;box-shadow:inset 0 0 0 1.5px rgba(210,226,255,.4);color:var(--ink)}
+html[data-interfaz][data-holo] #app .h-tema .s-btn{background:none;border:0;box-shadow:inset 0 0 0 1.5px rgba(var(--s-linea),.4);color:var(--ink)}
 html[data-interfaz][data-holo] #app .te-accion a.te-sig{display:inline-flex;align-items:center;text-decoration:none;background:var(--luz);color:var(--luz-tinta);font-weight:700}
 /* Mientras abre una estación: una línea sobre la luz, no una lámina. */
 html[data-interfaz][data-holo] #app>:is(.te-cargando,.vacio){position:fixed;left:0;right:0;top:calc(var(--h-texto-y) + 8px);margin:0;padding:0 20px;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink);font-size:17px;text-align:center}

@@ -2,8 +2,8 @@
  * El holograma (docs/holograma.md): luz que sale de un proyector puesto sobre la mesa del módulo, dibujada en un lienzo 2D.
  * No usa WebGL: el único contexto queda libre para el salón y los laboratorios, y así también anda en un celular sin WebGL.
  *
- * El fondo (mesa, módulo, proyector) es un render de Blender con su cámara guardada en CAMARAS; aquí se proyecta con esa
- * misma cámara, así que un punto en (0, 0, 0.0145) cae siempre en el centro de la lente. Metros; x a la derecha, y hacia
+ * El fondo es el aula de verdad, quieta, vista con la cámara de CAMARAS (aula.js, sitio «holo»), o una foto suya hecha con la
+ * misma cámara mientras el aula llega o si el equipo no tiene WebGL; aquí se proyecta con ella, así que un punto en (0, 0, 0.0145) cae siempre en el centro de la lente. Metros; x a la derecha, y hacia
  * el fondo, z hacia arriba, con el origen en el centro del disco, a la altura de la mesa.
  *
  * Una escena es una lista de cuerpos { k, t, p, … }: k la identifica entre un estado y el siguiente, p son sus números. Al
@@ -25,8 +25,10 @@
     pc: { pos: [0, -1.27645, 0.439517], incl: 0.33161256, foco: 1.92857138, sx: 0.235, sy: 0.2, an: 1920, al: 1080 },
   };
   const LENTE = { z: 0.0145, r: 0.138 };
-  // Los colores de variable del tema oscuro (regla 4) en luz; «t» es la tinta.
-  const COLOR = { t: [232, 241, 255], o: [255, 176, 92], i: [77, 222, 212], h: [255, 134, 151], d: [176, 226, 108], f: [190, 163, 255], luz: [176, 210, 255] };
+  // Los colores de variable del tema claro (regla 4). De día la figura es tinta de color dentro de un haz blanco: «t» es la
+  // tinta, «papel» lo que tapa lo que queda detrás y «luz» el haz.
+  const COLOR = { t: [42, 33, 26], o: [169, 83, 0], i: [7, 116, 110], h: [192, 42, 92], d: [61, 107, 12], f: [107, 61, 189], luz: [255, 252, 244] };
+  const PAPEL = [255, 253, 248], TINTA = COLOR.t, papel = a => rgba(PAPEL, a);
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a < 0 ? 0 : a > 1 ? 1 : +a.toFixed(3)})`;
   const mezcla = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   const suave = t => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -70,7 +72,7 @@
     return p => cam.proyectar([esc * (p[0] * c - p[1] * s), esc * (p[0] * s + p[1] * c), alza + esc * p[2]]);
   }
   const CARAS = [[0, 1, 5, 4, 'frente'], [1, 2, 6, 5, 'lado'], [2, 3, 7, 6, 'fondo'], [3, 0, 4, 7, 'lado'], [4, 5, 6, 7, 'tapa'], [3, 2, 1, 0, 'base']];
-  const LUZ = { frente: 0.20, lado: 0.34, tapa: 0.46, fondo: 0.05, base: 0.30 };
+  const LUZ = { frente: 0.17, lado: 0.32, tapa: 0.07, fondo: 0.05, base: 0.30 };      // de día la tapa es la más clara
   const esquinas = ([x, y, z, w, d, h]) => [[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].map(e => [x + e[0] * w / 2, y + e[1] * d / 2, z + e[2] * h]);
   const barraPts = ([x1, z1, x2, z2, y, g]) => { const L = Math.hypot(x2 - x1, z2 - z1) || 1, nx = -(z2 - z1) / L * g / 2, nz = (x2 - x1) / L * g / 2, e = g * 0.7;
     return [[x1 - nx, y - e, z1 - nz], [x2 - nx, y - e, z2 - nz], [x2 - nx, y + e, z2 - nz], [x1 - nx, y + e, z1 - nz], [x1 + nx, y - e, z1 + nz], [x2 + nx, y - e, z2 + nz], [x2 + nx, y + e, z2 + nz], [x1 + nx, y + e, z1 + nz]]; };
@@ -86,13 +88,13 @@
     const pr = mundo(cam, o.giro || 0, o.esc || 1, o.alza === undefined ? LENTE.z : o.alza), W = cam.an, H = cam.al, toques = [];
     const camino = (q, cierra) => { ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); if (cierra) ctx.closePath(); };
     const vert = (q, c, a0, a1) => { let y0 = Infinity, y1 = -Infinity; for (const p of q) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } const g = ctx.createLinearGradient(0, y0, 0, y1 + 0.01); g.addColorStop(0, rgba(c, a0)); g.addColorStop(1, rgba(c, a1)); return g; };
-    const filo = (c, a, g) => { ctx.strokeStyle = rgba(mezcla(c, [255, 255, 255], 0.35), a); ctx.lineWidth = g; ctx.lineJoin = ctx.lineCap = 'round'; };
+    const filo = (c, a, g) => { ctx.strokeStyle = rgba(mezcla(c, TINTA, 0.12), a); ctx.lineWidth = g; ctx.lineJoin = ctx.lineCap = 'round'; };
     const caras = (pts, c, a, cu) => {
       const q = pts.map(pr), vis = CARAS.map(f => ({ q: [q[f[0]], q[f[1]], q[f[2]], q[f[3]]], n: f[4] })).map(f => Object.assign(f, { v: area(f.q) < 0 }));
       if (cu.hueco) { ctx.setLineDash([4, 4]); for (const f of vis) if (f.v) { camino(f.q, 1); ctx.fillStyle = rgba(c, 0.05 * a); ctx.fill(); filo(c, 0.75 * a, 1.3); ctx.stroke(); } ctx.setLineDash([]); return vis; }
       for (const f of vis) if (!f.v) { camino(f.q, 1); filo(c, 0.22 * a, 1); ctx.stroke(); }
       for (const f of vis) if (f.v) {
-        const l = LUZ[f.n]; camino(f.q, 1); ctx.fillStyle = `rgba(7,14,26,${0.62 * a})`; ctx.fill();
+        const l = LUZ[f.n]; camino(f.q, 1); ctx.fillStyle = papel(0.86 * a); ctx.fill();
         ctx.fillStyle = vert(f.q, c, l * 0.9 * a, l * 1.7 * a); ctx.fill(); filo(c, 0.95 * a, cu.g || 1.5); ctx.stroke();
       }
       return vis;
@@ -111,23 +113,23 @@
         let x0 = Infinity, x1 = -Infinity; for (const q of cs) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); }
         if (c.hueco) { ctx.setLineDash([4, 4]); camino(cs, 1); ctx.fillStyle = rgba(col, 0.05 * a); ctx.fill(); filo(col, 0.75 * a, 1.3); ctx.stroke(); camino(t, 1); ctx.stroke(); ctx.setLineDash([]); }
         else {
-          const g = ctx.createLinearGradient(x0, 0, x1, 0); [[0, 0.62], [0.16, 0.30], [0.5, 0.14], [0.84, 0.30], [1, 0.62]].forEach(([k, v]) => g.addColorStop(k, rgba(col, v * a * (c.lleno || 1))));
-          camino(cs, 1); ctx.fillStyle = `rgba(7,14,26,${(c.vidrio === undefined ? 0.62 : c.vidrio) * a})`; ctx.fill(); ctx.fillStyle = g; ctx.fill(); filo(col, 0.9 * a, c.g || 1.5); ctx.stroke();
-          camino(t, 1); ctx.fillStyle = rgba(col, 0.34 * a * (c.lleno || 1)); ctx.fill(); ctx.stroke();
+          const g = ctx.createLinearGradient(x0, 0, x1, 0); [[0, 0.52], [0.16, 0.26], [0.42, 0.08], [0.84, 0.28], [1, 0.5]].forEach(([k, v]) => g.addColorStop(k, rgba(col, v * a * (c.lleno || 1))));
+          camino(cs, 1); ctx.fillStyle = papel((c.vidrio === undefined ? 0.8 : c.vidrio) * a); ctx.fill(); ctx.fillStyle = g; ctx.fill(); filo(col, 0.9 * a, c.g || 1.5); ctx.stroke();
+          camino(t, 1); ctx.fillStyle = rgba(col, 0.2 * a * (c.lleno || 1)); ctx.fill(); ctx.stroke();
         }
         if (c.txt) { const m = pr([x, y - (r0 + r1) / 2, z + h * 0.48]); letras.push({ x: m[0], y: m[1], tam: c.tam || 14, partes: [{ t: c.txt, c: c.c }], a }); }
         if (c.toca) toques.push({ id: c.toca, q: cs, x: (x0 + x1) / 2, y: cs.reduce((s, r) => s + r[1], 0) / cs.length });
       } else if (c.t === 'linea') {
         const q = []; for (let i = 0; i < p.length; i += 3) q.push(pr([p[i], p[i + 1], p[i + 2]]));
         if (c.guion) ctx.setLineDash(c.guion); camino(q);
-        if (c.halo !== 0) { ctx.strokeStyle = rgba(col, 0.20 * a * (c.a || 1)); ctx.lineWidth = (c.g || 2) * 3.4; ctx.lineJoin = ctx.lineCap = 'round'; ctx.stroke(); }
-        ctx.strokeStyle = rgba(c.pura ? col : mezcla(col, [255, 255, 255], 0.25), a * (c.a === undefined ? 1 : c.a)); ctx.lineWidth = c.g || 2; ctx.lineJoin = ctx.lineCap = 'round'; ctx.stroke(); ctx.setLineDash([]);
+        if (c.halo !== 0) { ctx.strokeStyle = rgba(col, 0.16 * a * (c.a || 1)); ctx.lineWidth = (c.g || 2) * 3.4; ctx.lineJoin = ctx.lineCap = 'round'; ctx.stroke(); }
+        ctx.strokeStyle = rgba(c.pura ? col : mezcla(col, TINTA, 0.08), a * (c.a === undefined ? 1 : c.a)); ctx.lineWidth = c.g || 2; ctx.lineJoin = ctx.lineCap = 'round'; ctx.stroke(); ctx.setLineDash([]);
       } else if (c.t === 'lamina') {
         const q = []; for (let i = 0; i < p.length; i += 3) q.push(pr([p[i], p[i + 1], p[i + 2]]));
-        camino(q, 1); if (c.tapa) { ctx.fillStyle = `rgba(7,14,26,${c.tapa * a})`; ctx.fill(); } ctx.fillStyle = vert(q, col, (c.a0 === undefined ? c.a || 0.12 : c.a0) * a, (c.a || 0.12) * a); ctx.fill();
+        camino(q, 1); if (c.tapa) { ctx.fillStyle = papel(c.tapa * a); ctx.fill(); } ctx.fillStyle = vert(q, col, (c.a0 === undefined ? c.a || 0.12 : c.a0) * a, (c.a || 0.12) * a); ctx.fill();
         if (c.borde) { filo(col, c.borde * a, c.g || 1.2); ctx.stroke(); }
       } else if (c.t === 'punto') {
-        const q = pr(p); ctx.beginPath(); ctx.arc(q[0], q[1], p[3] * 2.4, 0, 7); ctx.fillStyle = rgba(col, 0.22 * a); ctx.fill(); ctx.beginPath(); ctx.arc(q[0], q[1], p[3], 0, 7); ctx.fillStyle = rgba(c.hueco ? [7, 14, 26] : mezcla(col, [255, 255, 255], 0.45), a); ctx.fill(); if (c.hueco) { ctx.strokeStyle = rgba(col, a); ctx.lineWidth = 2; ctx.stroke(); }
+        const q = pr(p); ctx.beginPath(); ctx.arc(q[0], q[1], p[3] * 2.4, 0, 7); ctx.fillStyle = rgba(col, 0.22 * a); ctx.fill(); ctx.beginPath(); ctx.arc(q[0], q[1], p[3], 0, 7); ctx.fillStyle = rgba(c.hueco ? PAPEL : col, a); ctx.fill(); if (c.hueco) { ctx.strokeStyle = rgba(col, a); ctx.lineWidth = 2; ctx.stroke(); }
       }
     }
     for (const c of cuerpos) if (c.t === 'letra' && op(c) > 0.01) { const q = pr(c.p); letras.push({ x: q[0] + (c.dx || 0), y: q[1] + (c.dy || 0), tam: c.tam || 16, partes: c.partes, ancla: c.ancla, a: op(c), peso: c.peso, dentro: true }); }
@@ -140,17 +142,17 @@
       const f = p => `${p.i ? 'italic ' : ''}${p.peso || l.peso || 700} ${l.tam.toFixed(1)}px ${fuente}`, an = l.partes.map(p => { ctx.font = f(p); return ctx.measureText(p.t).width; }), w = an.reduce((a, b) => a + b, 0);
       let x = l.ancla === 'izq' ? l.x : l.ancla === 'der' ? l.x - w : l.x - w / 2; if (l.dentro) x = Math.max(10, Math.min(W - 10 - w, x));
       ctx.globalAlpha = l.a;
-      l.partes.forEach((p, i) => { ctx.font = f(p); ctx.strokeStyle = 'rgba(5,11,20,.82)'; ctx.lineWidth = 5; ctx.strokeText(p.t, x, l.y); ctx.fillStyle = rgba(mezcla(COLOR[p.c || 't'] || COLOR.t, [255, 255, 255], p.c && p.c !== 't' ? 0.12 : 0), 1); ctx.fillText(p.t, x, l.y); x += an[i]; });
+      l.partes.forEach((p, i) => { ctx.font = f(p); ctx.strokeStyle = papel(0.9); ctx.lineWidth = 5; ctx.strokeText(p.t, x, l.y); ctx.fillStyle = rgba(COLOR[p.c || 't'] || COLOR.t, 1); ctx.fillText(p.t, x, l.y); x += an[i]; });
       ctx.globalAlpha = 1;
     }
   }
   // El haz: conos de luz que salen de la lente y se abren hasta lo que sostienen. Es lo que dice de dónde viene la figura.
   function haz(ctx, cam, alto, ancho, f) {
     const pr = cam.proyectar, el = (r, z) => Array.from({ length: 32 }, (_, i) => pr([r * Math.cos(i * Math.PI / 16), r * 0.8 * Math.sin(i * Math.PI / 16), z])), y0 = cam.lente[1];
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (const [k, a] of [[1, 0.05], [0.8, 0.05], [0.58, 0.06], [0.36, 0.07], [0.16, 0.08]]) {
+    ctx.save();
+    for (const [k, a] of [[1, 0.16], [0.8, 0.14], [0.58, 0.14], [0.36, 0.16], [0.16, 0.2]]) {
       const q = casco(el(LENTE.r * 0.94 * (0.25 + 0.75 * k), LENTE.z).concat(el(ancho * k, alto))), y1 = pr([0, 0, alto])[1], g = ctx.createLinearGradient(0, y0 + 8, 0, y1);
-      g.addColorStop(0, rgba(COLOR.luz, a * 2.1 * f)); g.addColorStop(0.35, rgba(COLOR.luz, a * 0.9 * f)); g.addColorStop(1, rgba(COLOR.luz, 0));
+      g.addColorStop(0, rgba(COLOR.luz, a * 2.2 * f)); g.addColorStop(0.35, rgba(COLOR.luz, a * 1.5 * f)); g.addColorStop(0.8, rgba(COLOR.luz, a * f)); g.addColorStop(1, rgba(COLOR.luz, 0));
       ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
     }
     ctx.restore();

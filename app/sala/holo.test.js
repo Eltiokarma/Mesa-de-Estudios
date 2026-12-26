@@ -21,6 +21,12 @@ test('la lente queda centrada en celular y a la altura pedida, en pantallas chic
   for (const [an, al] of [[1024, 768], [1366, 768], [1920, 1080]]) { const c = Holo.camara('pc', an, al, 0.72); assert.ok(c.lente[0] > 200 && c.lente[0] < an * 0.38, `${an}: ${c.lente[0]}`); }
 });
 
+test('la figura se lee sobre el haz claro: cada color de variable pasa 4,5:1, y es el del tema claro', () => {
+  const lin = c => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4), lum = c => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+  for (const k of ['t', 'o', 'i', 'h', 'd', 'f']) assert.ok((lum(Holo.COLOR.luz) + 0.05) / (lum(Holo.COLOR[k]) + 0.05) >= 4.5, k);
+  for (const k of ['o', 'i', 'h', 'd', 'f']) assert.ok(css.includes(`--c-${k}:#${Holo.COLOR[k].map(v => v.toString(16).padStart(2, '0')).join('')}`), k);
+});
+
 test('el paso entre dos estados empieza en uno y termina en el otro', () => {
   const a = [{ k: 'x', t: 'caja', p: [0, 0, 0, 1, 1, 1], c: 'f' }], b = [{ k: 'x', t: 'caja', p: [2, 0, 0, 1, 1, 1], c: 'f' }];
   assert.equal(Holo.entre(a, b, 0).find(c => c.k === 'x').p[0], 0); assert.equal(Holo.entre(a, b, 1).find(c => c.k === 'x').p[0], 2);
@@ -45,9 +51,9 @@ test('la familia de parábolas no muestra el k de la respuesta antes de responde
   assert.ok(!/\b36\b/.test(JSON.stringify(antes.cuerpos.map(c => [c.txt, c.partes]))), 'la respuesta estaba a la vista');
 });
 
-test('cada curso del catálogo tiene su mesa en celular y en pantalla ancha, y ninguna pesa más de 45 KB', () => {
-  for (const f of fs.readdirSync(path.join(RAIZ, 'catalogo', 'cursos')).filter(f => f.endsWith('.json'))) for (const v of ['celular', 'pc']) for (const p of ['', '-luz']) {
-    const a = path.join(__dirname, 'holo', `${f.replace('.json', '')}-${v}${p}.webp`); assert.ok(fs.existsSync(a), a); assert.ok(fs.statSync(a).size < 45000, `${a}: ${fs.statSync(a).size}`);
+test('cada curso tiene la foto de su mesa, para cuando el aula no está, y ninguna pesa más de 110 KB', () => {
+  for (const f of fs.readdirSync(path.join(RAIZ, 'catalogo', 'cursos')).filter(f => f.endsWith('.json'))) for (const v of ['celular', 'pc']) {
+    const a = path.join(__dirname, 'holo', `${f.replace('.json', '')}-${v}.webp`); assert.ok(fs.existsSync(a), a); assert.ok(fs.statSync(a).size < 110000, `${a}: ${fs.statSync(a).size}`);
   }
 });
 
