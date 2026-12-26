@@ -1,0 +1,34 @@
+/* Arma los compañeros en 3D: node herramientas/personajes3d/armar.js [id…]  → app/personajes/<id>.json y <id>-<nivel>.bin
+ * Tres niveles: 0 de cerca, 1 a unos metros y en la lección, 2 desde la puerta. El .bin va comprimido con gzip. */
+'use strict';
+const fs = require('fs'), path = require('path'), zlib = require('zlib'), F = require('./forma.js'), C = require('./cuerpo.js'), P = require('../../nucleo/personaje.js');
+const DEST = path.join(__dirname, '..', '..', 'app', 'personajes'), TOPES = [6000, 2100, 640], PASO = [1, 1.35, 1.7];
+const octa = n => { const s = Math.abs(n[0]) + Math.abs(n[1]) + Math.abs(n[2]); let x = n[0] / s, y = n[1] / s; if (n[2] < 0) { const t = x; x = (1 - Math.abs(y)) * (x < 0 ? -1 : 1); y = (1 - Math.abs(t)) * (y < 0 ? -1 : 1); } return [x, y].map(v => Math.max(-127, Math.min(127, Math.round(v * 127)))); };
+// Orden de los triángulos para que los índices se parezcan entre sí y compriman mejor.
+function ordenar(V, T) { const por = V.map(() => []); T.forEach((t, i) => t.forEach(v => por[v].push(i))); const hecho = new Uint8Array(T.length), sale = [], cola = []; for (let s = 0; s < T.length; s++) { if (hecho[s]) continue; cola.push(s); hecho[s] = 1; while (cola.length) { const i = cola.shift(); sale.push(T[i]); for (const v of T[i]) for (const j of por[v]) if (!hecho[j]) { hecho[j] = 1; cola.push(j); } } } const m = new Int32Array(V.length).fill(-1), W = []; const t2 = sale.map(t => t.map(v => { if (m[v] < 0) { m[v] = W.length; W.push(V[v]); } return m[v]; })); return [W, t2]; }
+
+function armar(id, niveles = [0, 1, 2], decir = console.log) {
+  delete require.cache[require.resolve('./elenco/' + id + '.js')]; const D = require('./elenco/' + id + '.js'), grupos = D.grupos.map(g => (g.d ? g : C.grupo(g))), J = D.J;
+  for (const g of grupos) if (g.pesosDe) g.pesos = grupos.find(q => q.n === g.pesosDe).pesos;
+  const colores = [], idx = {}, color = (c, b = 0) => { const k = c + '|' + b; if (!(k in idx)) { idx[k] = colores.length; colores.push(b ? [...C.hex(c), Math.round(b * 100)] : C.hex(c)); } return idx[k]; };
+  // Para la sombra de los rincones: la distancia al cuerpo entero, sin las piezas mínimas.
+  const cuerpos = grupos.filter(g => !g.sinSombra), junto = (x, y, z) => { let d = 1e9; for (const g of cuerpos) { const b = g.bb, l = Math.max(b[0][0] - x, x - b[1][0], b[0][1] - y, y - b[1][1], b[0][2] - z, z - b[1][2]); if (l < d) d = Math.min(d, g.d(x, y, z)); } return d; };
+  const ficha = Object.assign({ id, nombre: D.nombre, alto: D.alto, ancho: D.anchoTotal, j: J, ojos: D.ojos, boca: D.boca, suela: D.suela || .05, caracter: D.caracter, reposo: D.reposo, expresiones: D.expresiones, gestos: D.gestos, dedo: D.dedo, niveles: [] }), bins = [];
+  // La boca va pegada al hocico: se mide la piel en una cuadrícula de direcciones.
+  if (D.boca.w) { const b = D.boca, n = 13, m = 9, a = b.w * 1.35, v0 = b.y - b.h * .95 - .25, v1 = b.y + .35, d = [], piel = grupos.filter(g => (D.pielBoca || ['cabeza', 'mascara']).includes(g.n)); for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const u = (-1 + 2 * i / (n - 1)) * a, v = v0 + (v1 - v0) * j / (m - 1), q = [b.r[0] * Math.cos(v) * Math.sin(u), b.r[1] * Math.sin(v), b.r[2] * Math.cos(v) * Math.cos(u)], l = Math.hypot(...q); let k = 2.2; for (let t = 0; t < 200; t++) { const e = Math.min(...piel.map(g => g.d(b.c[0] + q[0] * k, b.c[1] + q[1] * k, b.c[2] + q[2] * k))); if (e < .0004) break; k -= Math.max(e * .7, .0003) / l; if (k < .3) break; } d.push(Math.round((k + .0022 / l) * 1000)); } ficha.boca = Object.assign({}, b, { piel: { a, v0, v1, n, m, d } }); }
+  for (const nv of niveles) {
+    const mallas = grupos.filter(g => nv < 2 || !g.cerca).filter(g => nv < 1 || !g.muyCerca).map(g => F.mallar(g, (g.paso || .009) * PASO[nv])), sueltas = [...C.ojos(D.m, D.colorOjos, nv), ...(D.sueltas ? D.sueltas(nv) : [])], bo = nv < 2 && D.boca.w ? C.boca(D.colorOjos) : null;
+    const fijo = sueltas.reduce((s, q) => s + q.T.length, 0) + (bo ? bo.T.length : 0), S = F.simplificar(mallas, Math.max(300, Math.round(TOPES[nv] * (D.tope || 1)) - fijo));
+    let V = S.W.map(w => { const g = w.g, c = typeof g.color === 'function' ? g.color(...w.p) : g.color; return { p: w.p, n: w.n, c: color(c, g.brillo || 0), s: g.sinSombra ? 1 : F.rincon(junto, w.p, w.n), h: g.pesos(...w.p), b: 0 }; }), T = S.F.slice();
+    for (const q of sueltas) { const b = V.length; q.V.forEach((p, i) => V.push({ p, n: q.N[i], c: color(q.color, q.brillo), s: q.sombra || .96, h: [[q.hueso, 1]], b: 0 })); q.T.forEach(t => T.push(t.map(v => v + b))); }
+    if (bo) { const b = V.length, B = D.boca; for (let i = 0; i < bo.n + bo.m; i++) V.push({ p: [B.c[0], B.c[1], B.c[2] + B.r[2]], n: [0, 0, 1], c: color(bo.colores[i < bo.n ? 0 : 1]), s: 1, h: [['cabeza', 1]], b: i + 1 }); bo.T.forEach(t => T.push(t.map(v => v + b))); }
+    [V, T] = ordenar(V, T); const n = V.length, m = T.length * 3, mn = [0, 1, 2].map(k => Math.min(...V.map(v => v.p[k]))), esc = Math.max(...[0, 1, 2].map(k => Math.max(...V.map(v => v.p[k])) - mn[k])) / 65535, B = Buffer.alloc(n * 19 + m * 2); let o = 0;
+    for (let k = 0; k < 3; k++) for (const v of V) o = B.writeUInt16LE(Math.round((v.p[k] - mn[k]) / esc), o); for (let k = 0; k < 2; k++) for (const v of V) o = B.writeInt8(octa(v.n)[k], o); for (const v of V) o = B.writeUInt8(v.c, o); for (const v of V) o = B.writeUInt8(Math.round(v.s * 255), o); for (const v of V) o = B.writeUInt8(v.b, o);
+    const pes = V.map(v => { const w = v.h.map(q => Math.round(q[1] * 255)), s = w.reduce((a, b) => a + b, 0); w[0] += 255 - s; return [v.h.map(q => P.N[q[0]]), w]; }); pes.forEach(q => q[0].forEach((h, i) => { if (h === undefined) throw new Error(id + ': hueso desconocido'); })); for (let e = 0; e < 2; e++) for (let k = 0; k < 4; k++) for (const q of pes) o = B.writeUInt8(q[e][k] || 0, o);
+    const l = []; let a = 0; for (const t of T) for (const v of t) { const d = v - a; a = v; l.push(d < 0 ? -2 * d - 1 : 2 * d); } l.forEach((v, i) => { B[o + i] = v & 255; B[o + m + i] = v >> 8; }); if (n > 65535) throw new Error('muchos vértices');
+    const z = zlib.gzipSync(B, { level: 9 }); ficha.niveles.push({ v: n, i: m, min: mn.map(x => +x.toFixed(5)), esc: +esc.toExponential(6) }); bins.push(z); decir(id, 'nivel', nv, T.length, 'triángulos', n, 'vértices', (z.length / 1024).toFixed(1), 'KB');
+  }
+  ficha.colores = colores; return { ficha: JSON.parse(JSON.stringify(ficha, (k, v) => (typeof v === 'number' ? +v.toFixed(8) : v))), bins };
+}
+module.exports = { armar, DEST };
+if (require.main === module) { const ids = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(path.join(__dirname, 'elenco')).map(f => f.replace('.js', '')); fs.mkdirSync(DEST, { recursive: true }); for (const id of ids) { const r = armar(id); fs.writeFileSync(path.join(DEST, id + '.json'), JSON.stringify(r.ficha)); r.bins.forEach((b, k) => fs.writeFileSync(path.join(DEST, `${id}-${k}.bin`), b)); } }
