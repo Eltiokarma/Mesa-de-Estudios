@@ -20,6 +20,14 @@ PALETA = {
     'fisica':                  dict(fondo='3f3a8a', madera='3a3530', acento='8f86f0', luz='b9b4ff'),
     'quimica':                 dict(fondo='1c6146', madera='3a3530', acento='45c48f', luz='93dcb8'),
 }
+# Dónde cabe un personaje, en ejes del módulo (x, y): junto a sus cosas, sin tapar el proyector ni meterse al pasillo. Medido sobre las
+# mallas: hay al menos 0,38 m de radio libre hasta 1,7 m de alto. Mira hacia quien visita el curso, que se para en (0, -5,2).
+PERSONAJE = {'aritmetica': (2.5, -1.4), 'algebra': (1.4, -1.8), 'razonamiento-matematico': (1.3, -1.9), 'razonamiento-verbal': (1.2, -1.9),
+             'geometria': (1.5, -1.9), 'trigonometria': (1.5, -1.9), 'fisica': (1.5, -2.0), 'quimica': (1.5, -2.2)}
+PERSONAJE_MESA = (1.45, 4.1, 0)       # en el salón: el que acompaña tu mesa; mira a la puerta, que es por donde se llega
+def personaje(c):
+    """(x, y, giro en grados) en el salón. Giro 0 mira a la puerta."""
+    x, y = PERSONAJE[c]; X, Y, _ = al_mundo(c, (x, y)); a, b, _ = al_mundo(c, (0, -5.2)); return (round(X, 2), round(Y, 2), round(math.degrees(math.atan2(a - X, Y - b)), 1))
 def sitio(c):
     """(x, y, giro en grados) del centro de la planta. Girado, el frente (-y del módulo) mira al pasillo."""
     for l, cs in ORDEN.items():
@@ -35,7 +43,7 @@ def ambiente(k, que):
     import luz; return luz.mundo(k, que)
 
 def ficha():
-    return dict(ancho=ANCHO, largo=LARGO, alto=ALTO, mesa=MESA, huella=HUELLA, proyector=PROYECTOR, orden=ORDEN, modulos={c: dict(sitio=sitio(c), **PALETA[c]) for c in PALETA})
+    return dict(ancho=ANCHO, largo=LARGO, alto=ALTO, mesa=MESA, huella=HUELLA, proyector=PROYECTOR, orden=ORDEN, personaje=PERSONAJE_MESA, modulos={c: dict(sitio=sitio(c), personaje=personaje(c), **PALETA[c]) for c in PALETA})
 if __name__ == '__main__':
     f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'app', 'sala', 'aula', 'plano.json'); os.makedirs(os.path.dirname(f), exist_ok=True)
     json.dump(ficha(), open(f, 'w'), indent=1, ensure_ascii=False); print(open(f).read())

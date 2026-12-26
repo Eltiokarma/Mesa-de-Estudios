@@ -1,15 +1,15 @@
 """La luz del aula: una sola para el salón, la mesa y los ocho cursos (docs/auditoria-sala.md).
 
-Son las cinco de la tarde. El sol entra bajo por las ventanas del oeste y deja la forma de cada ventana en el piso; cada curso
-tiene su foco, colgado de un tijeral y a la vista; el pasillo, sus campanas. Lo demás es sombra con el azul del cielo.
+Es media tarde, con el sol todavía alto. Entra por las ventanas del oeste y deja la forma de cada ventana en el pasillo; el cielo
+aclara todo lo demás, así que ninguna sombra llega a negra. Las campanas están apagadas: de día no hacen falta. Cada curso conserva
+su foco, colgado de un tijeral y a la vista, apenas más claro que lo que lo rodea.
 `mundo(k, que)` arma el salón entero alrededor de lo que se hornea, para que todo reciba la sombra de lo que de verdad tiene al lado.
 """
 import importlib, math
 import plano as P
 R = math.radians
-SOL = dict(alto=24, giro=26)                      # grados: sobre el horizonte, y cuánto viene del fondo hacia la puerta
+SOL = dict(alto=30, giro=26)                      # grados: sobre el horizonte, y cuánto viene del fondo hacia la puerta
 FOCO = ((-.55, -2.35, 4.42), (0, .45, .95))       # en el módulo: dónde cuelga su foco y a dónde apunta
-CAMPANAS = (3.6, 8.2, 13.6, 19, 24.4)
 def rayo():
     a, g = R(SOL['alto']), R(SOL['giro']); return (math.cos(a) * math.cos(g), -math.cos(a) * math.sin(g), -math.sin(a))
 
@@ -30,16 +30,15 @@ def lamparas(k, M):
         for n, v in op.items(): setattr(d, n, v)
         o = bpy.data.objects.new('luz', d); bpy.context.scene.collection.objects.link(o); q = (V(hacia) - V(p)).to_track_quat('-Z', 'Y').to_matrix().to_4x4() if hacia else k.Matrix(); q.translation = V(p); o.matrix_world = M @ q; return o
     L, h = P.LARGO, P.ANCHO / 2; s = rayo()
-    luz('SUN', (0, 0, 9), 9.5, 'ffc083', .55, (s[0], s[1], 9 + s[2]))
-    # El cielo, por las ventanas: frío y suave. El del este refleja la última luz.
-    for l, e, c in ((-1, 44, 'a2b0ff'), (1, 36, 'b0a4ff')):
+    luz('SUN', (0, 0, 9), 11, 'ffe7c2', .55, (s[0], s[1], 9 + s[2]))
+    # El cielo, por las ventanas de los dos lados: es lo que hace que sea de día.
+    for l, e, c in ((-1, 175, 'e2ecff'), (1, 158, 'e8f0ff')):
         for i in range(8): y = (i + .5) * L / 8; luz('AREA', (l * (h - .32), y, 3.5), e, c, 3, (l * 1.6, y, 0), shape='RECTANGLE', size_y=1.3)
-    for y in CAMPANAS: luz('SPOT', (0, y, 3.72), 210 if y == P.MESA[1] else 110, 'ffdcae', .1, (0, y, 0), spot_size=R(84), spot_blend=.9)
     for c, q in P.PALETA.items():
-        a, b = P.al_mundo(c, FOCO[0]), P.al_mundo(c, FOCO[1]); luz('SPOT', a, 880, 'ffe9cf', .11, b, spot_size=R(76), spot_blend=.75)
-        a = P.al_mundo(c, (1.9, -1.6, 3.0)); luz('AREA', a, 30, q['luz'], .9, b)                 # un relleno apenas teñido, del otro lado
-    x, y = P.MESA; luz('SPOT', (x + .55, y + .17, 1.25), 24, 'ffdba6', .04, (x, y - .1, .8), spot_size=R(110), spot_blend=.7)      # la lámpara del escritorio
-    for x in (-2.1, 2.1): luz('SPOT', (x, L - 1.7, 4.3), 330, 'ffe7c4', .06, (x * .75, L, 2.1), spot_size=R(88), spot_blend=.8)      # la pizarra, que es a donde se va
+        a, b = P.al_mundo(c, FOCO[0]), P.al_mundo(c, FOCO[1]); luz('SPOT', a, 380, 'fff3e2', .11, b, spot_size=R(76), spot_blend=.75)
+        a = P.al_mundo(c, (1.9, -1.6, 3.0)); luz('AREA', a, 26, 'fff6ea', .9, b)                 # un relleno del otro lado
+    x, y = P.MESA; luz('SPOT', (x + .55, y + .17, 1.25), 8, 'ffe9c8', .04, (x, y - .1, .8), spot_size=R(110), spot_blend=.7)      # la lámpara del escritorio
+    for x in (-2.1, 2.1): luz('SPOT', (x, L - 1.7, 4.3), 200, 'fff1dc', .06, (x * .75, L, 2.1), spot_size=R(88), spot_blend=.8)      # la pizarra, que es a donde se va
 
 def entorno():
     """El salón entero ya armado, en un .blend temporal que se rehace si cambia el código: armarlo toma dos minutos y leerlo, segundos."""
@@ -67,7 +66,7 @@ def mundo(k, que):
     """Todo lo que rodea a `que`. Devuelve la cámara de la vista del curso. Nada de esto se exporta."""
     import bpy
     s = bpy.context.scene; M = marco(que)
-    w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; f = w.node_tree.nodes['Background'].inputs; f[0].default_value = k.lin('8a86c8'); f[1].default_value = .2
+    w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; f = w.node_tree.nodes['Background'].inputs; f[0].default_value = k.lin('dfe8f5'); f[1].default_value = .56
     with bpy.data.libraries.load(entorno()) as (a, b): b.objects = a.objects
     for o in b.objects:
         if o.get('de') == que: bpy.data.objects.remove(o); continue
