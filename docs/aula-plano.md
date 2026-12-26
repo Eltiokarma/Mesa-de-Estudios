@@ -1,4 +1,4 @@
-# El plano del aula (versión 1, 25 dic 2026)
+# El plano del aula (versión 2, de día, 26 dic 2026)
 
 Lo que comparten el salón, los ocho módulos y el holograma. La fuente es `herramientas/aula3d/plano.py`; `python3 herramientas/aula3d/plano.py` escribe `app/sala/aula/plano.json`, que lee la app.
 
@@ -24,7 +24,7 @@ La izquierda va de los números al razonamiento; la derecha, de las figuras a la
 
 ## Paleta
 
-Son las cinco de la tarde. El sol entra bajo por las ventanas del oeste, a 24° de altura, y deja la forma de cada ventana en el pasillo; cada curso tiene su foco, a la vista en el tijeral; la pizarra del fondo es lo más claro, porque hacia allá se camina. En la sombra manda el azul del cielo. Todas las luces están en `herramientas/aula3d/luz.py`, con su razón.
+Es de día, a media tarde. El sol entra por las ventanas del oeste, a 30° de altura, y deja la forma de cada ventana en el pasillo; el cielo aclara todo lo demás por los dos lados, así que ninguna sombra llega a negra. Las campanas están apagadas; cada curso conserva su foco, a la vista en el tijeral, apenas más claro que lo que lo rodea. Todas las luces están en `herramientas/aula3d/luz.py`, con su razón.
 
 | Curso | Mampara | Mueble | Acento | Luz | Comparte |
 | --- | --- | --- | --- | --- | --- |
@@ -51,10 +51,26 @@ El color del curso vive en el mueble y en su lámpara; nunca entra a un dibujo q
 - **Cámaras** (en el `.json`, ejes locales): `curso` = `{ de, a }`, la vista completa desde unos 4,6 m; `ramas` = una `{ de, a }` por rama, a 1,3–2 m de sus objetos. Se arman para una pantalla vertical de 360 × 780 con 66° de campo vertical; en PC el salón las abre solo.
 - **Luz:** la misma para todos. `luz.mundo(kit, curso)` pone el salón entero alrededor, con los otros siete cursos, las lámparas y la cámara del horneado; `horno.curva(x)` pasa de luz lineal a color final. Metal y vidrio se hornean vistos desde la cámara `curso` (`bake.view_from = 'ACTIVE_CAMERA'`).
 
+## Personajes
+
+Lo que necesita un personaje para vivir en este salón sin que se note que llegó después.
+
+- **Dónde.** Los sitios están en `plano.json`: `modulos.<curso>.personaje` y, junto a tu mesa, `personaje`. Cada uno es `[x, y, giro]` en metros del salón (ejes de Blender; en la app es `(x, 0, −y)`), con el giro en grados: 0 mira a la puerta. Se midieron sobre las mallas: 0,38 m de radio libre como mínimo hasta 1,7 m de alto. No tapan el proyector ni los temas y quedan fuera del pasillo por donde se camina.
+- **Tamaño.** Entre 1,05 y 1,25 m de alto y hasta 0,70 m de ancho con los brazos quietos. El tablero de los cursos está a 0,90 m y los ojos del alumno a 1,65 m: así el personaje se ve entero sobre la mesa y mira un poco hacia arriba.
+- **Peso.** De cerca, 6 000 triángulos; de lejos, 1 500. Una llamada de dibujo cada uno, más una para su sombra. Textura WebP de 512 px y hasta 90 KB por personaje entre malla y textura. En total bajan 600 KB como máximo, después de los módulos. El tope a la vista sube a **88 000 triángulos** y 110 llamadas con los personajes puestos.
+- **Quién se mueve.** Solo el del curso donde estás y el de tu mesa, y solo mientras `mover(t)` corre. Detrás de una lección el salón es una imagen quieta: el personaje también. Con `html[data-quieto]` se queda en una pose que se entienda sola.
+- **Luz.** El salón va horneado, así que el personaje trae la suya calculada en su material, con estos números (ejes de la app):
+  - Sol: viaja en `(0,778; −0,500; 0,380)`, color `#ffe7c2`. Por el pasillo pega en el piso entre x = −4 y x = 3; junto a los módulos del este llega de frente, y los del oeste están a la sombra de su propia pared.
+  - Cielo, por las dos paredes: `#e5edff` desde arriba y los costados. Piso que rebota: `#d9b48a` desde abajo.
+  - Proporción de sol a cielo: 1,3 a 1 donde pega el sol; a la sombra, solo cielo. La parte más oscura del personaje no baja de 45 % de su color.
+  - Sombra de contacto en el piso: `rgba(74, 48, 26, .38)`, ovalada, un 15 % más ancha que los pies y sin borde.
+- **Niebla.** El aire se aclara hacia `#f4efe6` entre 12 y 120 m: el material tiene que obedecer `scene.fog`.
+
 ## Holograma
 
 - Siempre sale del disco de un proyector: el de la mesa del curso, o el de la mesa del alumno para «Tu lección».
-- En una unidad y dentro de ella, la cámara se queda frente a la mesa del curso y el salón deja de moverse: es una imagen quieta y apagada detrás del contenido. No hay dos lienzos 3D trabajando a la vez.
+- En una unidad y dentro de ella, la cámara se queda frente a la mesa del curso y el salón deja de moverse: es una imagen quieta detrás del contenido, y es también el fondo del holograma: `aula.js` para la cámara donde `Holo.camara` la pide, así la figura queda de pie sobre el disco de verdad. Las fotos de `app/sala/holo/` son esa misma vista y solo se usan mientras el aula baja o si no hay WebGL.
+- **Es de día también en la lección.** Los estilos claros están en `sala.css` (`--s-velo`, `--s-tinta`, `--s-linea`, `--luz` con letra blanca) y la figura es tinta de color sobre un haz blanco (`COLOR` de `holo.js`, los colores de variable del tema claro). No hay dos lienzos 3D trabajando a la vez.
 - El salón avisa dónde está el disco, en px de la pantalla: `--proy-x`, `--proy-y` y `--proy-r` (radio) en `:root`, y el evento `aula-proyector` en `window` cuando cambian. En celular queda centrado, a unos 128 px del borde de abajo (encima de la barra); en PC, centrado y a unos 120 px. El haz y la base del holograma se dibujan desde ahí.
 - La luz del curso está en `--luz` (y `--luz-tinta` para texto encima). `html[data-quieto]` manda sobre todo movimiento.
 - Contrato de montaje sin cambios: `SalaPiezas.<nombre> = { sirve, montar }` (`docs/sala.md`).

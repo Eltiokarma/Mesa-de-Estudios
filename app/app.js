@@ -105,7 +105,7 @@ function aplicarTema() {
   aplicarSala();
 }
 // Interfaz de sala (docs/sala.md), detrás de un interruptor: Perfil → Interfaz, o …/app/?sala=1 (y ?sala=0 para salir).
-// Es oscura siempre, y su hoja de estilos se carga solo si está encendida.
+// Es de día siempre, y su hoja de estilos se carga solo si está encendida.
 { const v = new URLSearchParams(location.search).get('sala'); if (v !== null) { est.prefs = Object.assign({}, est.prefs, { sala: v !== '0' }); guardar(); } }
 const salaOn = () => !!(est.prefs && est.prefs.sala);
 let sinAula = false, gl = null;
@@ -118,7 +118,7 @@ function aplicarSala() {
   if (on) raiz.dataset.aula = (est.prefs || {}).aula === 'plana' || sinAula || !hayGL() || typeof DecompressionStream !== 'function' ? 'plana' : 'viva'; else delete raiz.dataset.aula;
   // El holograma no usa WebGL: solo se apaga si el alumno elige la pantalla plana, no porque el equipo sea lento.
   if (on && (est.prefs || {}).aula === 'plana') raiz.dataset.pantalla = 'plana'; else delete raiz.dataset.pantalla;
-  if (on) { raiz.dataset.interfaz = 'sala'; raiz.dataset.theme = 'dark';
+  if (on) { raiz.dataset.interfaz = 'sala'; raiz.dataset.theme = 'light';
     if (!document.getElementById('css-sala')) document.head.append(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/estaciones.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/holo.css' })); }
   else { delete raiz.dataset.interfaz; if (window.SalaApp) SalaApp.apagar(); }
   if (on !== antes && cat) setTimeout(render);
@@ -126,8 +126,8 @@ function aplicarSala() {
 // Lo que la sala necesita de la app: datos, avance y las piezas que ya existen.
 const ctxSala = () => ({ $app, cat, est, esc, guardar, registrar, marcarDia, racha, avance, unidadesDe, unidadPorId, cursoDeUnidad, estudiada, dibujo,
   mapa: c => Mapa.armar(c, Object.assign(opcMapa(c), { incluir: u => unidadesDe(c, est.uni).includes(u) })), estado: estadoUnidad,
-  cursoDeRuta: () => cursoDeRuta(location.hash) || cat.cursos.find(c => c.id === decodeURIComponent(location.hash.split('/')[2] || '')) || null,
-  unidadDeRuta: () => { const [, r, a, b] = location.hash.split('/').map(x => decodeURIComponent(x)); const suya = ((cat.plantillas[a] || {}).unidades || [])[0]; return unidadPorId(r === 'practica' ? b || suya || '' : r === 'papel' || r === 'lectura' ? suya || '' : a || ''); },
+  cursoDeRuta: (h = location.hash) => cursoDeRuta(h) || cat.cursos.find(c => c.id === decodeURIComponent(h.split('/')[2] || '')) || null,
+  unidadDeRuta: (h = location.hash) => { const [, r, a, b] = h.split('/').map(x => decodeURIComponent(x)); const suya = ((cat.plantillas[a] || {}).unidades || [])[0]; return unidadPorId(r === 'practica' ? b || suya || '' : r === 'papel' || r === 'lectura' ? suya || '' : a || ''); },
   seguir: () => { const d = [est.proximo, est.ultima].find(x => x && diasDesde(x.fecha) <= 21 && tituloRuta(x.hash)); const c = d && cursoDeRuta(d.hash); return d ? { hash: d.hash, titulo: tituloRuta(d.hash), curso: c && c.id } : null; },
   dibujos: c => cargarDibujos(c.id),
   // El aula en 3D o en modo plano. `solo`: el equipo no pudo con ella; no se guarda como elección.

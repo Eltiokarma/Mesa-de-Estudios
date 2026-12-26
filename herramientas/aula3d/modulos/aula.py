@@ -13,7 +13,7 @@ class como:
         for o in set(bpy.data.objects) - s.a: o['pieza'] = s.n; o['eje'] = (0, 0, 0)
 def armar(k):
     random.seed(5)
-    crema = k.mat('crema', 'e9d9bd', 0, .85); zoc = k.mat('zocalo', '2f5f66', 0, .6); lista = k.madera('lista', 'a8713f', '6d4423', 2, .45); techo = k.mat('techo', 'd9c6a8', 0, .9); viga = k.madera('viga', 'b98a5a', '86603a', 1.2, .55)
+    crema = k.mat('crema', 'f6eddc', 0, .85); zoc = k.mat('zocalo', '78aba7', 0, .6); lista = k.madera('lista', 'c18a54', '94653a', 2, .45); techo = k.mat('techo', 'f2e9d8', 0, .9); viga = k.madera('viga', 'd3a874', 'ab7f50', 1.2, .55)
     hierro = k.mat('hierro', '3a3532', .6, .45); la = k.LATON()
     piso = k.caja((W, L, .1), (0, L / 2, -.05), tablado(k), 0); piso['piso'] = 1
     # Muros: zócalo, listón y pared hasta la ventana; las ventanas van en los paños, entre pilares.
@@ -46,9 +46,9 @@ def armar(k):
             y = i * paso; k.caja((W, .12, .2), (0, y, H - .05), viga, .01); k.caja((.12, .12, alto), (0, y, H + alto / 2), viga, .01)
             for s in (-1, 1): k.caja((math.hypot(h, alto), .12, .16), (s * h / 2, y, H + alto / 2 - .12), viga, 0, (0, s * ang, 0)); k.vara((s * h * .5, y, H), (s * .08, y, H + alto * .62), .045, viga, 6)
         # Lámparas de campana sobre el pasillo.
-        camp = k.mat('campana', '27464b', .2, .4, barniz=.4)
+        camp = k.mat('campana', '3f7378', .2, .4, barniz=.4)
         for y in (3.6, 8.2, 13.6, 19, 24.4):
-            k.vara((0, y, H + .6), (0, y, 4.05), .012, hierro, 5); k.torno([(.05, .3), (.09, .28), (.13, .18), (.36, .02), (.38, 0), (.34, .0), (.1, .16), (.04, .2)], camp, (0, y, 3.75), 20); k.esf(.085, (0, y, 3.82), k.mat('foco', 'ffe9c4', emi=14), 12)
+            k.vara((0, y, H + .6), (0, y, 4.05), .012, hierro, 5); k.torno([(.05, .3), (.09, .28), (.13, .18), (.36, .02), (.38, 0), (.34, .0), (.1, .16), (.04, .2)], camp, (0, y, 3.75), 20); k.esf(.085, (0, y, 3.82), k.mat('foco-apagado', 'f7f1e4', emi=.5), 12)
         reflectores(k, hierro)
         # Guirnaldas: el color dice qué curso viene; de cada lado, el del curso que está debajo, y papel crema al centro.
         for n, y in enumerate((5.9, 10.9, 16.3, 21.7, 26.6)):
@@ -58,7 +58,7 @@ def armar(k):
             k.curva(pts, .009, hierro)
             for i in range(1, N):
                 a, b, c = pts[i]
-                if i % 2: k.esf(.045, (a, b, c - .07), k.mat('chispa', 'ffd98f', emi=9), 8)
+                if i % 2: k.esf(.045, (a, b, c - .07), k.mat('chispa', 'fff0cf', emi=.9), 8)
                 else:
                     import bpy
                     me = bpy.data.meshes.new('band'); me.from_pydata([(a - .17, b, c - .01), (a + .17, b, c - .01), (a, b, c - .4), (a - .17, b + .012, c - .01), (a + .17, b + .012, c - .01), (a, b + .012, c - .4)], [], [(0, 2, 1), (3, 4, 5)]); o = bpy.data.objects.new('band', me); bpy.context.scene.collection.objects.link(o); q = 'efe2c8' if abs(a) < 2.6 or n > 3 or i % 4 == 0 else P.PALETA[P.ORDEN['o' if a < 0 else 'e'][n]]['acento']; k.pon(o, k.mat('b' + q, q, 0, .8), 0, False)
@@ -68,8 +68,8 @@ def cielo(k):
     m = bpy.data.materials.get('cielo')
     if m: return m
     m = k.mat('cielo', '6f7fd0', 0, 1, emi=1); t = m.node_tree; p = next(n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'); g = t.nodes.new('ShaderNodeNewGeometry'); s = t.nodes.new('ShaderNodeSeparateXYZ'); mr = t.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 2.8; mr.inputs['From Max'].default_value = 4.3; r = t.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
-    e[0].color = k.lin('ffb98a'); e[1].color = k.lin('5560b8'); x = e.new(.4); x.color = k.lin('c58fc0')
-    t.links.new(g.outputs['Position'], s.inputs[0]); t.links.new(s.outputs[2], mr.inputs[0]); t.links.new(mr.outputs[0], r.inputs[0]); t.links.new(r.outputs[0], p.inputs['Emission Color']); p.inputs['Base Color'].default_value = (0, 0, 0, 1); p.inputs['Emission Strength'].default_value = 1.5; return m
+    e[0].color = k.lin('e8f2f7'); e[1].color = k.lin('6fb0ea'); x = e.new(.4); x.color = k.lin('b3daf3')
+    t.links.new(g.outputs['Position'], s.inputs[0]); t.links.new(s.outputs[2], mr.inputs[0]); t.links.new(mr.outputs[0], r.inputs[0]); t.links.new(r.outputs[0], p.inputs['Emission Color']); p.inputs['Base Color'].default_value = (0, 0, 0, 1); p.inputs['Emission Strength'].default_value = 2.2; return m
 def pizarra(k, lista, hierro):
     y = L - .06; k.caja((7.2, .06, 2.0), (0, y, 2.25), k.mat('pizarra', '1f3d36', 0, .75), 0)
     for z in (1.2, 3.3): k.caja((7.44, .12, .12), (0, y - .02, z), lista, .015)
@@ -135,21 +135,21 @@ def trastos(k, lista, hierro):
             n = len(vs); vs += vs; fs += [tuple(v + n for v in f[::-1]) for f in fs]; me = bpy.data.meshes.new('hoja'); me.from_pydata(vs, [], fs); o = bpy.data.objects.new('hoja', me); bpy.context.scene.collection.objects.link(o); k.pon(o, hoja, 0)
 def tablado(k):
     """Madera de cancha con uso: más clara por donde se camina."""
-    m = k.mat('piso', '8a6a4c', 0, .5); t = m.node_tree; p = next(n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'); N = t.nodes.new; Lk = t.links.new
+    m = k.mat('piso', 'c0976d', 0, .5); t = m.node_tree; p = next(n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'); N = t.nodes.new; Lk = t.links.new
     g = N('ShaderNodeNewGeometry'); x = N('ShaderNodeSeparateXYZ'); a = N('ShaderNodeMath'); a.operation = 'ABSOLUTE'; r = N('ShaderNodeMapRange'); r.inputs['From Min'].default_value = 2.1; r.inputs['From Max'].default_value = .2; r.interpolation_type = 'SMOOTHSTEP'
-    n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = .55; n.inputs['Detail'].default_value = 4; mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; c = N('ShaderNodeValToRGB'); e = c.color_ramp.elements; e[0].color = k.lin('80604a'); e[1].color = k.lin('b0906c'); e[1].position = .62
+    n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = .55; n.inputs['Detail'].default_value = 4; mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; c = N('ShaderNodeValToRGB'); e = c.color_ramp.elements; e[0].color = k.lin('ae845c'); e[1].color = k.lin('d5b086'); e[1].position = .62
     Lk(g.outputs['Position'], n.inputs['Vector']); Lk(g.outputs['Position'], x.inputs[0]); Lk(x.outputs[0], a.inputs[0]); Lk(a.outputs[0], r.inputs[0]); Lk(r.outputs[0], mu.inputs[0]); Lk(n.outputs[0], mu.inputs[1]); Lk(mu.outputs[0], c.inputs[0]); Lk(c.outputs[0], p.inputs['Base Color']); return m
 def plancha(k, vs, m):
     """Un recorte plano. vs = [(x, y, z)…] en orden."""
     import bpy
     me = bpy.data.meshes.new('p'); me.from_pydata(vs, [], [tuple(range(len(vs)))]); o = bpy.data.objects.new('p', me); bpy.context.scene.collection.objects.link(o); return k.pon(o, m, 0, False)
 def afuera(k, paños, paso):
-    """Lo que se ve por las ventanas: el cerro y las azoteas del barrio, con sus fierros en espera y sus tanques. Al oeste, a contraluz;
-    al este, con el último sol. Es un barrio inventado del altiplano, no un sitio real."""
+    """Lo que se ve por las ventanas: el cerro y las azoteas del barrio, con sus fierros en espera y sus tanques. De día, con el sol
+    encima. Es un barrio inventado del altiplano, no un sitio real."""
     r = random.Random(11)
     for s in (-1, 1):
         w = lambda y, z, d: (s * (h + .076 - d * .002), y, z); q = (lambda *v: v[::-1]) if s < 0 else (lambda *v: v)
-        cerro = k.mat(f'cielo-cerro{s}', '7c64a0' if s < 0 else 'a986b4', 0, 1, emi=.8); casa = [k.mat(f'cielo-casa{s}{i}', c, 0, 1, emi=.8) for i, c in enumerate(('3d3157', '473a62', '34294d') if s < 0 else ('a5604f', '8f5560', 'bb7a58'))]; foco = k.mat('cielo-foco', 'ffd58c', 0, 1, emi=1.6)
+        cerro = k.mat(f'cielo-cerro{s}', 'b3a27c' if s < 0 else 'c2ad82', 0, 1, emi=1.3); casa = [k.mat(f'cielo-casa{s}{i}', c, 0, 1, emi=1.2) for i, c in enumerate(('a8694f', 'b98263', '9a5f4a') if s < 0 else ('c98a6a', 'b8745a', 'd9c3a0'))]; foco = k.mat('cielo-foco', 'dcecf6', 0, 1, emi=1.4)
         alto = lambda y: 3.22 + .3 * sin(y * .31 + s) + .11 * sin(y * .83 + 2 * s) + .035 * sin(y * 2.7)
         for i in range(paños):
             a, b = i * paso + .17, (i + 1) * paso - .17; n = 9; ys = [a + (b - a) * j / n for j in range(n + 1)]
@@ -166,4 +166,4 @@ def reflectores(k, hierro):
     import luz
     for c in P.PALETA:
         a, b = k.Vector(P.al_mundo(c, luz.FOCO[0])), k.Vector(P.al_mundo(c, luz.FOCO[1])); d = (b - a).normalized(); q = d.to_track_quat('Z', 'Y').to_euler()
-        k.vara(a - d * .2, (a.x, a.y, H + .55), .012, hierro, 5); k.cil(.075, .24, a - d * .15, hierro, q, 0, r2=.1, v=14); k.cil(.085, .006, a - d * .024, k.mat('foco', 'ffe9c4', emi=14), q, v=14)
+        k.vara(a - d * .2, (a.x, a.y, H + .55), .012, hierro, 5); k.cil(.075, .24, a - d * .15, hierro, q, 0, r2=.1, v=14); k.cil(.085, .006, a - d * .024, k.mat('foco', 'fff3dc', emi=4), q, v=14)

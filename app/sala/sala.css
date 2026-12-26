@@ -4,54 +4,56 @@
 @font-face{font-family:Archivo;src:url(fuentes/Archivo-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Archivo;src:url(fuentes/Archivo-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
-  /* Tinta y superficies. Los paneles son casi opacos: el texto no depende de lo que haya detrás (AA medido en sala.test.js). */
-  --s-tinta:#f4efe8; --s-tinta-2:#cdc5ba; --s-tinta-3:#aaa196;
-  --s-noche:#14110f; --s-panel:#231f1c; --s-panel-2:#2e2925; --s-hueco:#191614;
-  --s-filo:rgba(255,240,220,.16); --s-filo-2:rgba(255,240,220,.30);
-  --s-bien:#8fd6a4; --s-mal:#ff9c8f; --s-aviso:#f2c76b;
+  /* De día: papel claro, tinta oscura. Los paneles son casi opacos: el texto no depende de lo que haya detrás (AA medido en sala.test.js). */
+  --s-tinta:#2a211a; --s-tinta-2:#55483c; --s-tinta-3:#6b5d50;
+  --s-noche:#fffdf8; --s-panel:#fffaf2; --s-panel-2:#f5ecdd; --s-hueco:#eee3d1; --s-apretado:#e6d8c1;
+  --s-filo:rgba(84,60,36,.18); --s-filo-2:rgba(84,60,36,.42);
+  --s-bien:#1b6b3a; --s-mal:#ad2f27; --s-aviso:#7d4f00; --s-sobre:#ffffff;
+  /* La luz clara que se pone detrás de lo que se lee, y su sombra: se usan con color-mix o tal cual. */
+  --s-velo:255,250,241; --s-linea:84,60,36; --s-sombra:92,62,30;
   /* Escalas cerradas: espacio 4 8 12 16 24 32 48 64 · texto 12 14 16 18 20 24 30 36 48 · radio 8 12 20 píldora. */
   --s-r1:8px; --s-r2:12px; --s-r3:20px; --s-toque:44px;
   --s-micro:120ms; --s-corto:200ms; --s-medio:320ms; --s-largo:480ms;
   --s-llegar:cubic-bezier(0,0,.2,1); --s-irse:cubic-bezier(.4,0,1,1); --s-trasladar:cubic-bezier(.4,0,.2,1);
   --s-letra:Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  /* Luz del cuarto: neutra en la entrada, propia en cada curso. */
-  --luz:#f0cfa4; --luz-tinta:#231507; --cuarto:#1c1714;
+  /* El color del curso, en tinta: sirve de botón con letra blanca y de letra sobre papel. Neutro en la entrada. */
+  --luz:#7c4f1e; --luz-tinta:#ffffff; --cuarto:#f5eddf;
 }
-[data-sala-curso="fisica"]{--luz:#b9b4ff;--luz-tinta:#17123f;--cuarto:#181725}
-[data-sala-curso="quimica"]{--luz:#93dcb8;--luz-tinta:#07261a;--cuarto:#111f1a}
-[data-sala-curso="algebra"]{--luz:#9ccbff;--luz-tinta:#07213d;--cuarto:#121c28}
-[data-sala-curso="aritmetica"]{--luz:#f5c56f;--luz-tinta:#2b1a02;--cuarto:#231a10}
-[data-sala-curso="geometria"]{--luz:#ffb3bd;--luz-tinta:#3b0d16;--cuarto:#261719}
-[data-sala-curso="trigonometria"]{--luz:#ffb58a;--luz-tinta:#371603;--cuarto:#251812}
-[data-sala-curso="razonamiento-matematico"]{--luz:#e8dc7a;--luz-tinta:#262002;--cuarto:#201e10}
-[data-sala-curso="razonamiento-verbal"]{--luz:#86dbe0;--luz-tinta:#04272a;--cuarto:#0f2022}
+[data-sala-curso="fisica"]{--luz:#5043c4;--luz-tinta:#ffffff;--cuarto:#f0eefa}
+[data-sala-curso="quimica"]{--luz:#12694a;--luz-tinta:#ffffff;--cuarto:#eaf5ef}
+[data-sala-curso="algebra"]{--luz:#1b5cab;--luz-tinta:#ffffff;--cuarto:#eaf2fa}
+[data-sala-curso="aritmetica"]{--luz:#8f4a00;--luz-tinta:#ffffff;--cuarto:#fbf1de}
+[data-sala-curso="geometria"]{--luz:#a82a50;--luz-tinta:#ffffff;--cuarto:#fbedef}
+[data-sala-curso="trigonometria"]{--luz:#a23c12;--luz-tinta:#ffffff;--cuarto:#fbefe7}
+[data-sala-curso="razonamiento-matematico"]{--luz:#635900;--luz-tinta:#ffffff;--cuarto:#f6f3de}
+[data-sala-curso="razonamiento-verbal"]{--luz:#0a6468;--luz-tinta:#ffffff;--cuarto:#e7f4f4}
 
 /* ---------- Escenario ---------- */
-.sala{position:fixed;inset:0;z-index:2;overflow:hidden;color:var(--s-tinta);font:16px/1.45 var(--s-letra);color-scheme:dark;
+.sala{position:fixed;inset:0;z-index:2;overflow:hidden;color:var(--s-tinta);font:16px/1.45 var(--s-letra);color-scheme:light;
   display:grid;grid-template:auto minmax(0,1fr) auto / minmax(0,1fr);-webkit-tap-highlight-color:transparent}
 .sala *{box-sizing:border-box}
-.sala,.sala *{scrollbar-width:thin;scrollbar-color:#5a5149 transparent}
+.sala,.sala *{scrollbar-width:thin;scrollbar-color:#b7a48b transparent}
 .sala a{color:inherit}
 .sala button{font:inherit;color:inherit;cursor:pointer}
 .sala :focus-visible{outline:2px solid var(--s-tinta);outline-offset:3px;border-radius:var(--s-r1)}
-.sala-cielo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#171327 url(aula/portada.webp) center/cover no-repeat}
+.sala-cielo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#e9dcc6 url(aula/portada.webp) center/cover no-repeat}
 @media (orientation:portrait){.sala-cielo{background-image:url(aula/portada-v.webp)}}
 
 /* ---------- El aula: un lienzo 3D que acompaña a todas las pantallas ---------- */
 .aula,.aula-lienzo{position:absolute;inset:0;width:100%;height:100%;display:block}
 .aula-lienzo{touch-action:none;cursor:grab;outline:none}
+.aula-previa{pointer-events:none}
 .sala-raiz:not([data-lista]) .aula{visibility:hidden}
 .aula-letreros{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .aula-letrero{position:absolute;left:0;top:0;will-change:transform}
 /* Arriba y abajo se apaga el lugar para que el título y la consola se lean, sin tapar el centro. */
-.sala-cielo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,9,14,.78),rgba(12,9,14,0) 132px)}
-:is([data-nivel="unidad"],[data-nivel="dentro"])>.sala-cielo::after{background:rgba(12,9,14,.6)}
-[data-nivel="dentro"]>.sala-cielo::after{background:rgba(12,9,14,.74)}
+.sala-cielo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(var(--s-velo),.9),rgba(var(--s-velo),.55) 70px,rgba(var(--s-velo),0) 132px)}
+:is([data-nivel="unidad"],[data-nivel="dentro"])>.sala-cielo::after{background:rgba(var(--s-velo),.62)}
 /* Mirar y caminar pasan por la sala hasta el lienzo; lo que se toca, lo dice cada pieza. */
 html[data-aula="viva"] :is([data-nivel="sala"],[data-nivel="salon"],[data-nivel="curso"])>.sala{pointer-events:none}
-html[data-aula="viva"] :is([data-nivel="sala"],[data-nivel="salon"],[data-nivel="curso"])>.sala :is(.s-btn,a,button,.muelle,.atajos,.ramas-s,.pendientes,.barra-s){pointer-events:auto}
-.cartel{max-width:210px;padding:6px 12px;border:1px solid color-mix(in oklab,var(--luz) 55%,transparent);border-radius:8px;background:rgba(24,20,28,.92);color:var(--s-tinta);font:700 14px/1.2 var(--s-letra);text-align:center;text-wrap:balance}
-.cartel::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:7px;margin-left:-6px;background:rgba(24,20,28,.92);clip-path:polygon(0 0,100% 0,50% 100%)}
+html[data-aula="viva"] :is([data-nivel="sala"],[data-nivel="salon"],[data-nivel="curso"])>.sala :is(.s-btn,a,button,.muelle,.calma,.atajos,.ramas-s,.pendientes,.barra-s){pointer-events:auto}
+.cartel{max-width:210px;padding:6px 12px;border:1px solid color-mix(in oklab,var(--luz) 55%,transparent);border-radius:8px;background:rgba(var(--s-velo),.95);color:var(--s-tinta);font:700 14px/1.2 var(--s-letra);text-align:center;text-wrap:balance}
+.cartel::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:7px;margin-left:-6px;background:rgba(var(--s-velo),.95);clip-path:polygon(0 0,100% 0,50% 100%)}
 .cartel.rama{pointer-events:auto;cursor:pointer;min-height:36px}
 /* Visto desde lo alto, cada módulo lleva su nombre. */
 a.cartel{pointer-events:auto;display:inline-flex;align-items:center;min-height:36px;max-width:132px;text-decoration:none}a.cartel:hover{border-color:var(--luz)}
@@ -62,7 +64,7 @@ html:not([data-quieto]) .holo-mesa .relieve{animation:mece 7s ease-in-out infini
 @keyframes mece{from{transform:rotateY(-18deg)}to{transform:rotateY(18deg)}}
 
 /* ---------- El muelle: lo que sigue, a la mano ---------- */
-.muelle{display:flex;align-items:center;gap:12px;width:min(100%,560px);padding:12px 12px 12px 16px;border-radius:var(--s-r3);background:rgba(28,24,31,.95);border:1px solid var(--s-filo)}
+.muelle{display:flex;align-items:center;gap:12px;width:min(100%,560px);padding:12px 12px 12px 16px;border-radius:var(--s-r3);background:rgba(var(--s-velo),.97);border:1px solid var(--s-filo)}
 .muelle .tx{flex:1;min-width:0}
 .muelle p{margin:0;font-size:14px;line-height:1.3;color:var(--s-tinta-2)}
 .muelle h2{margin:0;font-size:18px;line-height:1.2;text-wrap:balance}
@@ -71,14 +73,14 @@ html:not([data-quieto]) .holo-mesa .relieve{animation:mece 7s ease-in-out infini
 @media (min-width:560px){.muelle.tema{grid-template-columns:48px minmax(0,1fr) 48px auto}.muelle.tema .pri{grid-area:1/4;min-width:112px}}
 .atajos{display:flex;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:0 4px;-webkit-mask:linear-gradient(90deg,transparent,#000 12px calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 12px calc(100% - 24px),transparent)}
 .atajos::-webkit-scrollbar{display:none}
-.atajos a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(28,24,31,.92);border:1px solid var(--s-filo);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.atajos a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(var(--s-velo),.95);border:1px solid var(--s-filo);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
 .atajos a:first-child{margin-left:8px}.atajos a:last-child{margin-right:16px}
 .atajos i{width:10px;height:10px;border-radius:50%;background:var(--luz)}
 .atajos a:hover{background:var(--s-panel-2)}
 @media (min-width:1100px){.atajos{-webkit-mask:none;mask:none}}
 
 /* ---------- Modo plano: lo mismo, en listas ---------- */
-html[data-aula="plana"] .sala-cielo::after{background:rgba(12,9,14,.82)}
+html[data-aula="plana"] .sala-cielo::after{background:rgba(var(--s-velo),.9)}
 .llano{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;padding:12px 16px 24px}
 .llano>*{max-width:880px;margin-inline:auto}
 .llano h2{margin-block:20px 8px;font-size:18px}
@@ -91,25 +93,35 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(12,9,14,.82)}
 .volver3d{margin-top:20px;text-align:center}
 @media (min-width:720px){.llano ul{grid-template-columns:1fr 1fr}}
 
-.sala-cab{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 0;min-height:68px}
-.sala-cab .tx{flex:1 1 0;min-width:0}
-.sala-cab .ruta{margin:0;font-size:14px;color:var(--s-tinta-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sala-cab{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 0;min-height:68px}
+.sala-cab .tx{flex:1 1 0;min-width:0;transform-origin:0 50%}
+/* Volver: una línea que dice a dónde. Ocupa 44 px de alto al tacto aunque se vea chica. */
+.sala-cab .sube-s{display:flex;align-items:center;gap:2px;width:fit-content;max-width:100%;min-height:44px;margin:-13px 0 -9px -6px;padding-right:12px;font-size:14px;font-weight:700;color:var(--luz);text-decoration:none;white-space:nowrap;pointer-events:auto}
+.sala-cab .sube-s svg{width:20px;height:20px;stroke-width:2.5}.sala-cab .sube-s span{overflow:hidden;text-overflow:ellipsis}
+.sala-cab .sube-s:hover span{text-decoration:underline;text-underline-offset:3px}
+.sala-cab .tit{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.sala-cab .ruta{margin:0;font-size:14px;color:var(--s-tinta-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sala-cab .ruta:empty{display:none}
 .sala-cab h1:focus{outline:none}
-.sala-cab h1{margin:0;font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.sala-cab h1{margin:0;font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.01em;text-wrap:balance;min-width:0}
+.sala-cab .s-cursos{flex:none;min-height:44px;padding:0 16px 0 12px;font-size:15px;background:rgba(var(--s-velo),.97);pointer-events:auto}
+.sala-cab .s-cursos svg{width:20px;height:20px;color:var(--luz)}
+/* Con el movimiento reducido, al cambiar de nivel se dice de dónde a dónde. */
+.rumbo-s{position:absolute;left:50%;top:84px;translate:-50% 0;z-index:9;display:flex;align-items:center;gap:6px;max-width:calc(100% - 32px);margin:0;padding:8px 16px;border-radius:999px;background:var(--s-tinta);color:#fffaf2;font-size:15px;white-space:nowrap;pointer-events:none}
+.rumbo-s :is(span,b){overflow:hidden;text-overflow:ellipsis}.rumbo-s svg{width:16px;height:16px;flex:none}
 .sala-piso{position:relative;min-height:0}
 
 /* ---------- Botones ---------- */
 .s-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--s-filo-2);
   background:var(--s-panel-2);color:var(--s-tinta);font-weight:700;text-decoration:none;transition:background var(--s-micro) linear}
-.s-btn:hover{background:#3a342f}.s-btn:active{background:#47403a}
+.s-btn:hover{background:var(--s-hueco)}.s-btn:active{background:var(--s-apretado)}
 .s-btn.pri{background:var(--luz);color:var(--luz-tinta);border-color:transparent}
-.s-btn.pri:hover{background:color-mix(in oklab,var(--luz) 88%,#fff)}.s-btn.pri:active{background:color-mix(in oklab,var(--luz) 86%,#000)}
+.s-btn.pri:hover{background:color-mix(in oklab,var(--luz) 90%,#000)}.s-btn.pri:active{background:color-mix(in oklab,var(--luz) 80%,#000)}
 .s-red{flex:none;width:var(--s-toque);height:var(--s-toque);min-height:0;padding:0;border-radius:50%}
 .s-red svg,.s-ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* ---------- Panel ---------- */
 .s-panel{background:linear-gradient(180deg,var(--s-panel-2),var(--s-panel) 40%);border:1px solid var(--s-filo);border-top-color:var(--s-filo-2);border-radius:var(--s-r3);
-  box-shadow:0 24px 48px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.4);color:var(--s-tinta)}
+  box-shadow:0 24px 48px rgba(var(--s-sombra),.18),0 2px 4px rgba(var(--s-sombra),.16);color:var(--s-tinta)}
 
 /* ---------- Consola: el mando de abajo ---------- */
 .consola{display:grid;gap:8px;justify-items:center;padding:8px 12px calc(12px + env(safe-area-inset-bottom))}
@@ -126,7 +138,7 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(12,9,14,.82)}
 /* En la PC los mandos van en una sola fila, para no tapar tu mesa. */
 @media (min-width:1100px){
   .consola{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:stretch}
-  .consola>:is(.pendientes,.atajos,.ramas-s){grid-column:1/3;order:-1}.consola>.muelle{grid-column:1/2;justify-self:end;width:min(100%,520px)}
+  .consola>:is(.pendientes,.atajos,.ramas-s,.calma,.pista-s){grid-column:1/3;order:-1}.consola>.pista-s{justify-self:center}.consola>.calma{order:-2;justify-self:center;width:min(100%,640px)}.consola>.muelle{grid-column:1/2;justify-self:end;width:min(100%,520px)}.consola:not(:has(>.barra-s))>.muelle{grid-column:1/3;justify-self:center;width:min(100%,640px)}
   .consola>.barra-s{grid-column:2/3;justify-self:start;width:min(100%,440px)}.consola:not(:has(>.muelle))>.barra-s{grid-column:1/3;justify-self:center}
 }
 
@@ -137,7 +149,7 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(12,9,14,.82)}
 .aro svg:first-child path{stroke:var(--luz);stroke-width:2.5}
 .aro-perilla{position:absolute;left:50%;top:19px;margin-left:-22px;width:44px;height:44px;border-radius:50%;border:1px solid var(--s-filo-2);background:var(--s-panel-2);color:var(--luz);
   display:grid;place-items:center;padding:0;pointer-events:auto;touch-action:none;cursor:grab}
-.aro-perilla:active{cursor:grabbing;background:#47403a}
+.aro-perilla:active{cursor:grabbing;background:var(--s-apretado)}
 
 /* ---------- Mesa: la escena al centro, los indicadores a los lados y los mandos al frente ---------- */
 .mesa{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;padding:12px 16px 16px;display:grid;gap:12px;align-content:start}
@@ -147,13 +159,14 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(12,9,14,.82)}
 @media (min-width:960px){.mesa{grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:16px 32px;max-width:1280px;margin:0 auto}
   .mesa-escena{grid-column:1;grid-row:1/span 2;min-height:420px}.mesa-lado,.mesa-mando{grid-column:2}}
 
-/* ---------- Lo que sale se apaga en su sitio ---------- */
-.sala-fantasma{position:absolute;inset:0;pointer-events:none;z-index:2}
 .sala-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .sala-seguir{display:flex;align-items:center;gap:8px;min-height:44px;max-width:min(100%,440px);padding:0 16px;border-radius:999px;background:var(--s-panel);border:1px solid var(--s-filo);text-decoration:none;font-size:14px;flex:none}
-.calma{padding:0 6px 0 16px;gap:2px}.calma span{margin-right:6px}
-.calma button{min-height:44px;padding:0 10px;border:0;background:none;color:var(--s-tinta);font-weight:600;font-size:14px}.calma button:first-of-type{color:var(--luz)}
+.calma{display:grid;grid-template-columns:auto auto;gap:12px 8px;justify-content:start;width:min(100%,560px);padding:16px;border-radius:var(--s-r3);background:var(--s-panel);border:2px solid var(--luz);box-shadow:0 12px 32px rgba(var(--s-sombra),.18)}
+.calma>div{grid-column:1/3}.calma h2{margin:0;font-size:18px;line-height:1.2}.calma p{margin:4px 0 0;font-size:15px;color:var(--s-tinta-2)}
+.calma .s-btn{padding:0 16px;font-size:15px}.consola:has(.calma) .atajos{display:none}
+.pista-s{margin:0;padding:8px 16px;border-radius:999px;background:var(--s-tinta);color:#fffaf2;font-size:14px;text-align:center;pointer-events:none}
+.sobre-s{position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap}
 .pendientes{display:flex;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:0 4px}
 .pendientes:empty{display:none}
 .pendientes::-webkit-scrollbar{display:none}
@@ -166,20 +179,21 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(12,9,14,.82)}
 .ramas-s{max-width:100%;display:flex;gap:8px;overflow-x:auto;padding:4px 16px;scrollbar-width:none;scroll-padding:16px}
 .ramas-s::-webkit-scrollbar{display:none}
 .ramas-s button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--s-filo);background:var(--s-panel);color:var(--s-tinta-2);font-size:14px;white-space:nowrap}
+.ramas-s .lista-s{display:inline-flex;align-items:center;gap:6px;color:var(--s-tinta);font-weight:700}.ramas-s .lista-s svg{width:18px;height:18px}
 .ramas-s button[aria-current]{background:var(--s-panel-2);border-color:var(--luz);color:var(--s-tinta);font-weight:700}
 @media (min-width:720px){.ramas-s{justify-content:center}}
 .relieve{position:relative;display:block;aspect-ratio:4/3;transform-style:preserve-3d}
 .relieve .capa{position:absolute;inset:0;transform:translateZ(var(--z,0))}
 .relieve .capa svg{display:block;width:100%;height:100%}
-.relieve .capa:not(.frente){--luz-o:color-mix(in oklab,var(--luz) 46%,#17110d)}
+.relieve .capa:not(.frente){--luz-o:color-mix(in oklab,var(--luz) 45%,#f1e6d4)}
 /* Los dibujos de unidad, hechos de luz: mismo trazo, tinta clara y un acento con la luz del curso. */
-.sala .dib,html[data-interfaz="sala"] .dib{stroke:#e9e2d8}
-.sala .dib .b,html[data-interfaz="sala"] .dib .b{fill:#3a342f}.sala .dib .a,html[data-interfaz="sala"] .dib .a{fill:var(--luz)}
-.sala .dib .m,html[data-interfaz="sala"] .dib .m{fill:color-mix(in oklab,var(--luz) 34%,#241f1c)}.sala .dib .tn,html[data-interfaz="sala"] .dib .tn{fill:#e9e2d8}
-.sala .dib .caja,html[data-interfaz="sala"] .dib .caja{stroke:#191614}.sala .dib .acl,html[data-interfaz="sala"] .dib .acl{stroke:var(--luz)}
-.sala .dib text,html[data-interfaz="sala"] .dib text{fill:#f4efe8;font-family:var(--s-letra)}
-.sala .relieve .capa:not(.frente) .dib{stroke:#7d7266}.sala .relieve .capa:not(.frente) .dib :is(.b,.m){fill:#1f1a17}.sala .relieve .capa:not(.frente) .dib .tn{fill:#7d7266}
-.sala .relieve .capa:not(.frente) .dib .a{fill:var(--luz-o)}.sala .relieve .capa:not(.frente) .dib .acl{stroke:var(--luz-o)}.sala .relieve .capa:not(.frente) .dib .caja{stroke:none}.sala .relieve .capa:not(.frente) .dib text{fill:#7d7266}
+.sala .dib,html[data-interfaz="sala"] .dib{stroke:#3b2f25}
+.sala .dib .b,html[data-interfaz="sala"] .dib .b{fill:#fffaf2}.sala .dib .a,html[data-interfaz="sala"] .dib .a{fill:var(--luz)}
+.sala .dib .m,html[data-interfaz="sala"] .dib .m{fill:color-mix(in oklab,var(--luz) 26%,#fffaf2)}.sala .dib .tn,html[data-interfaz="sala"] .dib .tn{fill:#3b2f25}
+.sala .dib .caja,html[data-interfaz="sala"] .dib .caja{stroke:#fffaf2}.sala .dib .acl,html[data-interfaz="sala"] .dib .acl{stroke:var(--luz)}
+.sala .dib text,html[data-interfaz="sala"] .dib text{fill:#2a211a;font-family:var(--s-letra)}
+.sala .relieve .capa:not(.frente) .dib{stroke:#c3b197}.sala .relieve .capa:not(.frente) .dib :is(.b,.m){fill:#efe4d1}.sala .relieve .capa:not(.frente) .dib .tn{fill:#c3b197}
+.sala .relieve .capa:not(.frente) .dib .a{fill:var(--luz-o)}.sala .relieve .capa:not(.frente) .dib .acl{stroke:var(--luz-o)}.sala .relieve .capa:not(.frente) .dib .caja{stroke:none}.sala .relieve .capa:not(.frente) .dib text{fill:#c3b197}
 
 /* ---------- Unidad: el tema sobre la mesa ---------- */
 .mesa-u .mesa-escena{min-height:264px;perspective:900px;display:grid;place-items:end center;padding-bottom:36px}
@@ -200,27 +214,39 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(12,9,14,.82)}
 }
 .ideas-s{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
 .ideas-s a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:center;min-height:48px;padding:4px 8px;border-radius:var(--s-r2);text-decoration:none}
-.ideas-s a:hover{background:#3a342f}
+.ideas-s a:hover{background:var(--s-panel-2)}
 .ideas-s .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--s-filo-2);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 .ideas-s .n svg{width:16px;height:16px}
-.ideas-s .hecha .n{background:var(--s-bien);color:#0c2415;border-color:transparent}
+.ideas-s .hecha .n{background:var(--s-bien);color:var(--s-sobre);border-color:transparent}
 .ideas-s [aria-current] .n{background:var(--luz);color:var(--luz-tinta);border-color:transparent}
 .mas-s{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mas-s .s-btn{padding:0 12px;font-size:14px;line-height:1.2;text-align:center}
 
 /* ---------- Lista y búsqueda ---------- */
-.sala-hoja{border:1px solid var(--s-filo-2);border-radius:var(--s-r3);background:var(--s-panel);color:var(--s-tinta);font:16px/1.45 var(--s-letra);color-scheme:dark;width:min(640px,calc(100vw - 24px));max-height:min(80dvh,760px);padding:0;overflow:hidden}
+.sala-hoja{border:1px solid var(--s-filo-2);border-radius:var(--s-r3);background:var(--s-panel);color:var(--s-tinta);font:16px/1.45 var(--s-letra);color-scheme:light;width:min(640px,calc(100vw - 24px));max-height:min(80dvh,760px);padding:0;overflow:hidden}
 .sala-hoja[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
-.sala-hoja::backdrop{background:rgba(12,10,9,.72)}
+.sala-hoja::backdrop{background:rgba(60,42,24,.5)}
 .sala-hoja header{display:flex;gap:12px;align-items:center;padding:12px 12px 12px 16px;border-bottom:1px solid var(--s-filo)}
 .sala-hoja header h2{flex:1;margin:0;font-size:20px}
-.sala-hoja input{flex:1;min-width:0;height:48px;border-radius:var(--s-r2);border:1px solid #8b8278;background:var(--s-hueco);color:var(--s-tinta);font:16px var(--s-letra);padding:0 12px}
+.sala-hoja input{flex:1;min-width:0;height:48px;border-radius:var(--s-r2);border:1px solid #85705a;background:var(--s-hueco);color:var(--s-tinta);font:16px var(--s-letra);padding:0 12px}
 .sala-hoja .cuerpo{overflow:auto;padding:8px 8px 16px}
 .sala-hoja h3{margin:16px 8px 4px;font-size:14px;font-weight:700;color:var(--s-tinta-2)}
 .sala-hoja ul{list-style:none;margin:0;padding:0}
 .sala-hoja li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:4px 8px;border-radius:var(--s-r2);text-decoration:none;color:inherit}
 .sala-hoja li a:hover,.sala-hoja li a:focus-visible{background:var(--s-panel-2)}
 .sala-hoja li small{color:var(--s-tinta-2);font-size:14px}
+/* «Cursos»: el plano del salón. */
+.sala-hoja .cursos-p{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.sala-hoja .cursos-p a{display:flex;gap:10px;min-height:80px;padding:8px;border:1px solid var(--s-filo);background:var(--cuarto)}
+.sala-hoja .cursos-p img{width:clamp(48px,15vw,64px);height:auto;aspect-ratio:1;object-fit:contain;flex:none}
+.sala-hoja .cursos-p b{display:block;line-height:1.2;color:var(--luz);overflow-wrap:break-word;hyphens:auto}.sala-hoja .cursos-p span{min-width:0}
+.sala-hoja [aria-current]{border-color:var(--luz)!important;box-shadow:inset 0 0 0 1px var(--luz)}.sala-hoja [aria-current] small{color:var(--luz);font-weight:700}
+.sala-hoja .fila-s{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 12px;margin:0 0 8px;border:1px solid var(--s-filo);border-radius:var(--s-r2);text-decoration:none;color:inherit}
+.sala-hoja .fila-s:hover{background:var(--s-panel-2)}.sala-hoja .fila-s svg{color:var(--luz)}.sala-hoja .fila-s :is(b,small){display:block}.sala-hoja .fila-s small{font-size:14px;color:var(--s-tinta-2)}
+@media (max-width:420px){.sala-hoja .cursos-p a{gap:8px;font-size:15px}}
+/* La hoja sube desde abajo al abrirse; con el movimiento reducido, solo aparece. */
+.sala-hoja,.sala-hoja::backdrop{opacity:1;transition:opacity 200ms linear,translate 240ms var(--s-llegar)}
+@starting-style{.sala-hoja[open],.sala-hoja[open]::backdrop{opacity:0}html:not([data-quieto]) .sala-hoja[open]{translate:0 24px}}
 .sala-hoja.lectura{width:min(760px,calc(100vw - 24px));max-height:min(88dvh,900px)}
 .sala-hoja.lectura .cuerpo{padding:8px 20px 24px}
 .sala-hoja.lectura .apertura{margin:0;padding:0;border:0;background:none;box-shadow:none}
@@ -231,9 +257,9 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(12,9,14,.82)}
 
 /* ---------- Piel: las pantallas de siempre dentro de la sala ----------
    La teoría, la práctica y el perfil todavía los pinta su código de siempre. Aquí pierden la pegatina (contorno grueso,
-   base de color, pastel) y toman las superficies de la sala. Los colores de variables no se tocan: son los del tema oscuro. */
-html[data-interfaz="sala"][data-theme="dark"]{--bg:var(--s-hueco);--card:var(--s-panel);--ink:var(--s-tinta);--muted:var(--s-tinta-2);--line:#4a433c;--brand:var(--luz);--brand-2:var(--luz);--brand-ink:var(--luz-tinta);--brand-soft:#3a342f;
-  --acento:var(--luz);--acento-ink:var(--luz-tinta);--ok:var(--s-bien);--warn:var(--s-mal);--borde:#4a433c;--plataforma:transparent;--cf:var(--s-hueco);--cb:var(--luz);--radius:20px;--radius-s:12px;--shadow:none;--font:var(--s-letra);--font-r:var(--s-letra);background:var(--cuarto)}
+   base de color, pastel) y toman las superficies de la sala. Los colores de variables no se tocan: son los del tema claro. */
+html[data-interfaz="sala"][data-theme="light"]{--bg:var(--s-hueco);--card:var(--s-panel);--ink:var(--s-tinta);--muted:var(--s-tinta-2);--line:#d8c8b0;--brand:var(--luz);--brand-2:var(--luz);--brand-ink:var(--luz-tinta);--brand-soft:var(--s-panel-2);
+  --acento:var(--luz);--acento-ink:var(--luz-tinta);--ok:var(--s-bien);--warn:var(--s-mal);--borde:#d8c8b0;--plataforma:transparent;--cf:var(--s-hueco);--cb:var(--luz);--radius:20px;--radius-s:12px;--shadow:none;--font:var(--s-letra);--font-r:var(--s-letra);background:var(--cuarto)}
 html[data-interfaz="sala"] body{background:var(--cuarto)}
 html[data-interfaz="sala"] #nav,html[data-interfaz="sala"] .unidad-cab,html[data-interfaz="sala"] .unidad-hero>.volver,html[data-interfaz="sala"] .te-atajos{display:none}
 html[data-interfaz="sala"] body[data-sala]:not([data-sala="dentro"]) #app{display:none}
@@ -248,7 +274,7 @@ html[data-interfaz="sala"] #app *{--plat:transparent}
 html[data-interfaz="sala"] #app :is(.card,.stat,.item,.unidad,.racha,.opcion,.lec-texto,.ej,.nodo,.apertura,.puerta,.btn,.curso,.cursito){box-shadow:none;border-width:1px}
 html[data-interfaz="sala"] #app .btn.tinta,html[data-interfaz="sala"] #app .btn.morado{background:var(--luz);color:var(--luz-tinta);border-color:transparent}
 html[data-interfaz="sala"] [style*="--cf"],html[data-interfaz="sala"] .tinte{--cf:var(--s-hueco)!important;--cb:var(--luz)!important}
-html[data-interfaz="sala"][data-theme="dark"] .tinte{background:var(--s-panel);color:var(--s-tinta)}
+html[data-interfaz="sala"][data-theme="light"] .tinte{background:var(--s-panel);color:var(--s-tinta)}
 html[data-interfaz="sala"] .ej-ic{color:var(--luz)}
 html[data-interfaz="sala"] body:is([data-ruta="perfil"],[data-ruta="progreso"]) #app>h1:first-child,html[data-interfaz="sala"] .unidad-hero h1{display:none}
 html[data-interfaz="sala"] .intro-s .apertura{margin:0;border:1px solid var(--s-filo);box-shadow:none;background:var(--s-panel)}

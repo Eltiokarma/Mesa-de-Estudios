@@ -31,7 +31,10 @@ test('caminar de un curso a otro pasa por el pasillo y no cruza ningún módulo 
   for (const a of puntos) for (const b of puntos) { if (a === b) continue; const c = Aula.camino(a, b, plano); cerca(Aula.enCamino(c, 0), a, 0.02); cerca(Aula.enCamino(c, 1), b, 0.02);
     for (let t = 0; t <= 1; t += 0.02) { const p = Aula.enCamino(c, t); for (const id of ids) assert.ok(!dentro(id, p), `${id} en ${p.map(v => v.toFixed(2))}`); assert.ok(!(Math.abs(p[0]) < 0.95 && Math.abs(p[2] + plano.mesa[1]) < 0.5), `la mesa en ${p.map(v => v.toFixed(2))}`); } }
 });
-test('caminar dura lo justo: ni un salto que maree ni una espera', () => { assert.ok(Aula.dura(1) >= 900); assert.ok(Aula.dura(60) <= 4800); for (const l of [5, 12, 24]) assert.ok(l / Aula.dura(l) * 1000 < 5.2, `${l} m a ${(l / Aula.dura(l) * 1000).toFixed(1)} m/s`); assert.ok(Aula.suave(0) === 0 && Aula.suave(1) === 1 && Math.abs(Aula.suave(0.5) - 0.5) < 1e-9); });
+test('ir de un sitio a otro se nota y no hace esperar: entre medio segundo y poco más de uno', () => { assert.ok(Aula.dura(0) >= 500); for (const l of [1, 5, 12, 60]) assert.ok(Aula.dura(l) <= 1200, `${l} m`); for (const l of [1, 3, 6.5]) assert.ok(l / Aula.dura(l) * 1000 < 6, `${l} m a ${(l / Aula.dura(l) * 1000).toFixed(1)} m/s`); assert.ok(Aula.suave(0) === 0 && Aula.suave(1) === 1 && Math.abs(Aula.suave(0.5) - 0.5) < 1e-9); });
+test('cada personaje tiene su sitio: junto a su módulo, fuera del pasillo y sin tapar el proyector', () => {
+  for (const [id, m] of Object.entries(plano.modulos)) { const [x, y] = m.personaje, p = Aula.alSalon(m.sitio, [plano.proyector[0], 0, -plano.proyector[1]]); assert.ok(Math.abs(x) >= 1.9 && Math.abs(x) < plano.ancho / 2 - 0.4, `${id}: ${x}`); assert.ok(Math.hypot(x - m.sitio[0], y - m.sitio[1]) < 3.2, id); assert.ok(Math.hypot(x - p[0], -y - p[2]) > 0.95, `${id} tapa el proyector`); }
+});
 test('con los ocho cursos de lejos, el salón entero entra en 80 mil triángulos', () => {
   let n = 0; for (const id of ['aula', 'mesa']) n += JSON.parse(fs.readFileSync(path.join(D, id + '.json'), 'utf8')).i / 3; for (const id of Object.keys(plano.modulos)) n += JSON.parse(fs.readFileSync(path.join(D, id + '.json'), 'utf8')).lejos.indices / 3;
   assert.ok(n < 78000, `${n} triángulos sin contar letreros`);

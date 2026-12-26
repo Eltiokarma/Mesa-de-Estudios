@@ -16,22 +16,22 @@
   const quieto = () => 'quieto' in raiz.dataset || root.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Cada curso tiene su mesa (herramientas/holograma/mesa.py); uno nuevo usa la de Álgebra hasta tener la suya.
   const CON_MESA = ['aritmetica', 'algebra', 'razonamiento-matematico', 'razonamiento-verbal', 'geometria', 'trigonometria', 'fisica', 'quimica'];
-  const ANCHA = '(min-width:900px)', DURA = 480, dia = () => raiz.dataset.luz === 'dia';
+  const ANCHA = '(min-width:900px)', DURA = 480;
   const BASE = () => (root.Sala && root.Sala.BASE) || '/app/sala/';
   let e = null, x = null, mira = null;
+  const aula = () => (raiz.dataset.aula === 'viva' && root.SalaApp && root.SalaApp.aula && root.SalaApp.aula()) || null, enAula = () => !!aula();
 
   // ---------- la escena de fondo ----------
   function montar() {
     if (e) return e;
     const n = d.createElement('div'); n.id = 'holo'; n.setAttribute('aria-hidden', 'true');
-    n.innerHTML = '<div class="h-mesa"><img class="h-base" alt="" decoding="async"><img class="h-luz" alt="" decoding="async"></div><canvas></canvas>';
+    n.innerHTML = '<div class="h-mesa"><img class="h-base" alt="" decoding="async"></div><canvas></canvas>';
     d.body.insertBefore(n, d.getElementById('app'));
-    // Se funde con lo que hubiera detrás (el salón, mientras la cámara llega a la mesa) y recién ahí lo apaga.
-    // El salón se queda detrás hasta que la cámara llega y la imagen de la mesa está; si no carga, igual se pasa.
-    const listo = () => { if (n.isConnected) raiz.dataset.holoListo = '1'; }, img = n.querySelector('.h-base'), ya = new Promise(r => { img.addEventListener('load', r, { once: true }); setTimeout(r, 2500); });
-    Promise.all([ya, new Promise(r => setTimeout(r, quieto() ? 0 : 420))]).then(listo);
-    e = { n, base: n.querySelector('.h-base'), luz: n.querySelector('.h-luz'), lz: n.querySelector('canvas'), cam: null, de: null, a: null, t0: 0, giro: 0, enc: 0, raf: 0, toques: [], modo: '', escena: '' };
-    e.ctx = e.lz.getContext('2d'); e.br = d.createElement('canvas'); e.ro = () => medir(); root.addEventListener('resize', e.ro);
+    // El fondo es el aula, quieta (aula.js). La foto solo tapa la espera: mientras el aula baja, o si el equipo no la tiene.
+    // La figura se prende cuando la cámara ya llegó frente al proyector: H.llego, que llama la cáscara.
+    setTimeout(() => { if (e && e.n === n && !e.llego) H.llego(true); }, enAula() ? 1700 : quieto() ? 0 : 200);
+    e = { n, llego: false, base: n.querySelector('.h-base'), lz: n.querySelector('canvas'), cam: null, de: null, a: null, t0: 0, giro: 0, enc: 0, raf: 0, toques: [], modo: '', escena: '' };
+    e.ctx = e.lz.getContext('2d'); e.ro = () => medir(); root.addEventListener('resize', e.ro);
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => pedir());
     return e;
   }
@@ -43,13 +43,14 @@
     e.cam = H.camara(vista, an, al, pc ? 0.72 : (e.altura || 0.405) - (e.sube || 0) / al);
     const [lx, ly] = e.cam.lente, dpr = Math.min(2, root.devicePixelRatio || 1);
     if (e.dpr !== dpr || e.w !== an || e.h !== al) { e.dpr = dpr; e.w = an; e.h = al; e.lz.width = Math.round(an * dpr); e.lz.height = Math.round(al * dpr); }
-    for (const i of [e.base, e.luz]) i.style.cssText = `width:${e.cam.img[0]}px;height:${e.cam.img[1]}px;transform:translate(${e.cam.ox}px,${e.cam.oy}px)`;
+    e.base.style.cssText = `width:${e.cam.img[0]}px;height:${e.cam.img[1]}px;transform:translate(${e.cam.ox}px,${e.cam.oy}px)`;
+    if (enAula()) aula().disco(e.cam.lente[1] / al);
     const S = raiz.style, r = LENTE_PX(), arriba = 64;
     S.setProperty('--h-x', `${lx}px`); S.setProperty('--h-y', `${ly}px`); S.setProperty('--h-r', `${r}px`);
     S.setProperty('--h-tope', `${arriba}px`); S.setProperty('--h-fig-h', `${ALTO_FIG()}px`);
     S.setProperty('--h-fig-w', `${ANCHO_FIG()}px`);
     S.setProperty('--h-texto-y', `${pc ? 88 : e.larga ? 80 : ly + r * 0.36 + 26}px`); S.setProperty('--h-texto-x', `${pc ? Math.round(Math.max(lx + ANCHO_FIG() / 2 + 8, an * 0.585)) : 0}px`);
-    S.setProperty('--h-velo', an < 1200 ? '50px' : '80px'); raiz.dataset.holoVista = vista; tallar(); S.setProperty('--h-oy', `${Math.max(0, e.cam.oy)}px`); const ab = e.cam.oy + e.cam.img[1]; S.setProperty('--h-ab', `${ab >= al ? al + 200 : ab}px`); fondo(); pedir();
+    S.setProperty('--h-velo', an < 1200 ? '50px' : '80px'); raiz.dataset.holoVista = e.n.dataset.vista = vista; tallar(); S.setProperty('--h-oy', `${Math.max(0, e.cam.oy)}px`); const ab = e.cam.oy + e.cam.img[1]; S.setProperty('--h-ab', `${ab >= al ? al + 200 : ab}px`); fondo(); pedir();
   }
   // El svg mide justo lo que mide su dibujo, sin márgenes: los arrastres de la app convierten px a unidades con su caja.
   const ALTO_FIG = () => Math.max(120, e.cam.lente[1] - 74 - LENTE_PX() * 0.2);
@@ -60,9 +61,10 @@
   const ANCHO_FIG = () => (e.cam.vista === 'pc' ? Math.min(e.cam.lente[0] * 2 - 48, 620, e.cam.an * 0.5) : e.cam.an - 24);
   const LENTE_PX = () => H.LENTE.r * 1.2 * e.cam.pxm;
   function fondo() {
-    const v = `${e.escena}-${e.cam.vista}`; if (e.v === v) return; e.v = v;
-    e.base.src = `${BASE()}holo/${v}.webp`; e.luz.src = `${BASE()}holo/${v}-luz.webp`;
+    const a = enAula(); e.n.classList.toggle('en-aula', a); const v = a ? '' : `${e.escena}-${e.cam.vista}`; if (e.v === v) return; e.v = v; if (v) e.base.src = `${BASE()}holo/${v}.webp`;
   }
+  // La cámara llegó al proyector (o no va a llegar): recién ahí se prende la figura. Si el aula bajó tarde, releva a la foto.
+  H.llego = () => { if (!e) return; medir(); if (e.llego) return; e.llego = true; e.p0 = ahora(); raiz.dataset.holoListo = '1'; pedir(); };
 
   // ---------- pintar ----------
   const ahora = () => root.performance.now();
@@ -70,31 +72,24 @@
   // Con el movimiento reducido nada se traslada: lo que cambia se apaga y aparece en su sitio (docs/holograma.md).
   const duraDe = a => (quieto() ? 260 : (a && a.dura) || DURA), modoDe = a => (quieto() ? 'fundido' : a && a.dura ? 'guion' : ''), pasa = (a, u) => (modoDe(a) ? u : H.suave(u));
   function cuadro(t) {
-    e.raf = 0; if (!e.cam) return;
+    e.raf = 0; if (!e.cam) return; if (!e.llego) return void e.ctx.clearRect(0, 0, e.lz.width, e.lz.height);
     const k = Math.min(1, (t - e.t0) / duraDe(e.a)), en = quieto() ? 1 : Math.min(1, (t - e.p0) / 900);
     const c = e.ctx, { an, al } = e.cam, y0 = e.cam.lente[1];
     c.setTransform(e.dpr, 0, 0, e.dpr, 0, 0); c.clearRect(0, 0, an, al);
     if (e.modo) {
       const esc = e.a ? escala(e.a) : 1, alto = (e.a ? e.a.alto : e.altoFig || 0.25) * esc, luz = H.suave(en / 0.5);
-      e.luz.style.opacity = String(luz); if (dia() && e.a) H.sombra(c, e.cam, e.a.ancho * esc, (e.a.caja ? e.a.caja[1] + 0.2 * e.a.ancho : e.a.ancho) * esc, luz); H.haz(c, e.cam, alto + 0.03, (e.a ? e.a.ancho : 0.15) * esc, luz, dia());
+      if (e.a) H.sombra(c, e.cam, e.a.ancho * esc, (e.a.caja ? e.a.caja[1] + 0.2 * e.a.ancho : e.a.ancho) * esc, luz); H.haz(c, e.cam, alto + 0.03, (e.a ? e.a.ancho : 0.15) * esc, luz);
       if (e.a) {
-        const v0 = e.vu === undefined ? e.a.vuelca || 0 : e.vu, lista = H.entre(e.de, e.a.cuerpos, pasa(e.a, k), modoDe(e.a)), vu = v0 + ((e.a.vuelca || 0) - v0) * (quieto() ? 1 : H.suave(k)), o = { giro: (e.a.giro || 0) + e.giro, vuelca: vu + (e.alzado || 0), esc, alza: e.a.caja ? e.alza : H.LENTE.z + 0.022, dia: dia(), orden: !!e.a.caja };
+        const v0 = e.vu === undefined ? e.a.vuelca || 0 : e.vu, lista = H.entre(e.de, e.a.cuerpos, pasa(e.a, k), modoDe(e.a)), vu = v0 + ((e.a.vuelca || 0) - v0) * (quieto() ? 1 : H.suave(k)), o = { giro: (e.a.giro || 0) + e.giro, vuelca: vu + (e.alzado || 0), esc, alza: e.a.caja ? e.alza : H.LENTE.z + 0.022, orden: !!e.a.caja };
         // Se prende de abajo hacia arriba, desde la lente.
         const top = y0 + 60 - (y0 + 60 - 40) * H.suave((en - 0.2) / 0.8);
         c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); }
         const r = H.pintar(c, e.cam, lista, o); c.restore(); e.toques = r.toques; e.asas = r.asas;
-        if (!dia()) resplandor(c, an, al);
-        if (en < 1) { const g = c.createLinearGradient(0, top - 14, 0, top + 14); g.addColorStop(0, 'rgba(176,210,255,0)'); g.addColorStop(0.5, 'rgba(214,232,255,.5)'); g.addColorStop(1, 'rgba(176,210,255,0)'); c.fillStyle = g; c.fillRect(e.cam.lente[0] - 170 * esc, top - 14, 340 * esc, 28); }
-        c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); } H.escribir(c, r.letras, e.cam.vista === 'pc' ? e.cam.lente[0] * 2 : an, 'Archivo, system-ui, sans-serif', dia(), e.a.caja ? 88 : 0); c.restore();
+        if (en < 1) { const g = c.createLinearGradient(0, top - 14, 0, top + 14); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(e.cam.lente[0] - 170 * esc, top - 14, 340 * esc, 28); }
+        c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); } H.escribir(c, r.letras, e.cam.vista === 'pc' ? e.cam.lente[0] * 2 : an, 'Archivo, system-ui, sans-serif', e.a.caja ? 88 : 0); c.restore();
       }
-    } else e.luz.style.opacity = '0';
+    }
     if (k < 1 || en < 1) pedir(); else { e.de = e.a && e.a.cuerpos; e.vu = e.a && e.a.vuelca; } if (k >= 1 && e.fin) { const f = e.fin; e.fin = null; f(); }
-  }
-  // El resplandor: el mismo dibujo, reducido a un octavo y vuelto a poner encima. Barato y sin filtros.
-  function resplandor(c, an, al) {
-    const w = Math.max(1, Math.round(an / 8)), h = Math.max(1, Math.round(al / 8)), b = e.br.getContext('2d'); e.br.width = w; e.br.height = h;
-    b.imageSmoothingQuality = 'high'; b.drawImage(e.lz, 0, 0, w, h);
-    c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.34; c.imageSmoothingQuality = 'high'; c.drawImage(e.br, 0, 0, an, al); c.restore();
   }
   function poner(escena, fin) {
     montar(); delete raiz.dataset.holoPlana; if (!e.cam) medir();
@@ -322,14 +317,13 @@
   }
   // La cabecera dice la idea; las demás ideas del tema se abren desde ahí.
   function titular(texto, ideas) {
-    const cab = d.querySelector('.sala-cab'); if (!cab) return; const h1 = cab.querySelector('h1'), ruta = cab.querySelector('.ruta');
-    if (ruta && h1.textContent !== texto) ruta.textContent = h1.textContent; h1.textContent = texto;
+    const cab = d.querySelector('.sala-cab'); if (!cab) return; cab.querySelector('h1').textContent = texto;
     const v = cab.querySelector('.h-ideas'); if (v) v.remove(); if (!ideas) return;
-    const cs = [...ideas.children], k = cs.findIndex(c => c.classList.contains('on')), b = d.createElement('button'); b.type = 'button'; b.className = 'h-ideas'; b.innerHTML = `${k + 1}<small>/${cs.length}</small>`;
+    const cs = [...ideas.children], k = cs.findIndex(c => c.classList.contains('on')), b = d.createElement('button'); b.type = 'button'; b.className = 'h-ideas'; b.innerHTML = `<span class="h-largo">Idea </span>${k + 1} de ${cs.length}`;
     b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', `Idea ${k + 1} de ${cs.length}. Ver las ideas del tema`);
     const abrir = si => { d.body.classList.toggle('h-ideas-abiertas', si); b.setAttribute('aria-expanded', String(si)); if (si) (ideas.querySelector('.on') || ideas.firstElementChild).focus({ preventScroll: true }); };
     b.onclick = () => abrir(!d.body.classList.contains('h-ideas-abiertas')); ideas.addEventListener('keydown', ev => { if (ev.key === 'Escape') { abrir(false); b.focus(); } }); ideas.addEventListener('click', () => abrir(false));
-    cab.append(b); abrir(false);
+    cab.querySelector('.tit').append(b); abrir(false);
   }
 
   H.mirar = (ctx, curso) => {
