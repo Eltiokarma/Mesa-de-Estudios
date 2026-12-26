@@ -73,8 +73,8 @@
     if (q.momento === 'predice' && !q.real && ap) {   // la apuesta: del taco de 343 se saca un bocado de ese tamaño
       const X = -L / 2, bl = { 313: [2, 5, 3], 273: [2, 5, 7], 343: null }[ap];
       if (ap === 133) out.push(b('p000', X, X, 0, X + a, X + a, a, 'o'), b('p111', X + a, X + a, a, X + L, X + L, L, 'i'), b('todo', X, X, 0, X + L, X + L, L, 'f', { hueco: true, op: 0.6 }));
-      else { const [bw, bd, bh] = bl; out.push(b('r1', X, X, 0, X + L - bw, X + L, L, 't'), b('r2', X + L - bw, X + bd, 0, X + L, X + L, L, 't')); if (bh < L) out.push(b('r3', X + L - bw, X, 0, X + L, X + bd, L - bh, 't')); out.push(b('boc', X + L - bw + 1.2, X - 1.6, L - bh, X + L + 1.2, X + bd - 1.6, L, 'f', { hueco: true })); }
-      out.push(l('sale', [0, L / 2, L], ap === 133 ? 'a³ + b³ = 133' : `343 − ${343 - ap} = ${ap}`, { dy: -20, tam: 19 }));
+      else if (!bl) out.push(b('ent', X, X, 0, X + L, X + L, L, 't')); else { const [bw, bd, bh] = bl; out.push(b('r1', X, X, 0, X + L - bw, X + L, L, 't'), b('r2', X + L - bw, X + bd, 0, X + L, X + L, L, 't')); if (bh < L) out.push(b('r3', X + L - bw, X, 0, X + L, X + bd, L - bh, 't')); out.push(b('boc', X + L - bw + 1.2, X - 1.6, L - bh, X + L + 1.2, X + bd - 1.6, L, 'f', { hueco: true })); }
+      out.push(l('sale', [0, L / 2, L], ap === 133 ? 'a³ + b³ = 133' : ap === 343 ? '7³ = 343, el taco entero' : `343 − ${343 - ap} = ${ap}`, { dy: -20, tam: 19 }));
     } else if (ent) out.push(b('ent', -L / 2, -L / 2, 0, L / 2, L / 2, L, 't', { txt: q.momento === 'mira' ? '343' : undefined, ctxt: 't', tam: 26 }), l('ar', [0, -L / 2, 0], [{ t: 'a', c: 'o' }, { t: ' + ' }, { t: 'b', c: 'i' }, { t: ` = ${L}` }], { dy: 16, tam: 18 }));
     else {
       const solo = q.real ? 'esquinas' : e.solo, n = { 0: 0, 1: 0 };
