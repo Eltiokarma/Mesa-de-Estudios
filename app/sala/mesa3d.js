@@ -119,7 +119,7 @@
     const memoria = {}, G = op.guardado || { leer: k => memoria[k], poner: (k, v) => { memoria[k] = v; } };
     const html = x => (typeof x === 'string' ? esc(x) : E.html(x));
     const temaAntes = document.documentElement.dataset.theme;
-    document.documentElement.dataset.theme = 'dark';            // el cuarto es oscuro: las variables toman sus tonos claros
+    document.documentElement.dataset.theme = 'light';            // es de día: las variables toman sus tonos oscuros
     let i = op.cual || 0, mesa, vals, pz, ctr, controles = {}, anim = null, corriendo = false, raf = 0, ultimo = 0, rotulado = 0, vis = {}, tomada = false, armados = 0, salteo = false, costo = [], saltan = new Set(), dts = [], calma = 0;       // calma: al abrir no se mide, porque compilar los materiales atrasa los primeros cuadros
     let marco = { arriba: 0, abajo: 0, izq: 0, der: 0 };        // lo que tapan los paneles, en px del lienzo
     let act = {}, claveAct = '', reto = 0, est, ayuda = {}, abierto = '';

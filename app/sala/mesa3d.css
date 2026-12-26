@@ -1,12 +1,12 @@
-/* La mesa nueva (app/sala/mesa3d.js). Un cuarto en penumbra con una mesa iluminada: lo único encendido es el objeto.
+/* La mesa nueva (app/sala/mesa3d.js). La mesa de un curso, de día y con la ventana al costado: lo más definido es el objeto.
    Medidas en 4 · 8 · 12 · 16 · 24 · 32; tiempos 120 / 200 / 320 ms (docs/diseno.md y skill diseno-y-animacion).
    El color del curso solo tiñe la luz del cuarto; el de cada variable, su arco y su número (regla 4). */
-.m3{--piel:color-mix(in srgb,var(--s-panel,#231f1c) 94%,transparent);--piel-2:var(--s-panel-2,#2e2925);--piel-3:#3f3833;--filo:var(--s-filo,rgba(255,240,220,.16));--tinta:var(--s-tinta,#f4efe8);--tenue:var(--s-tinta-2,#cdc5ba);--lumbre:#f0cfa4;--luz:#b9b4ff;--luz-tinta:#17123f;
-  position:relative;height:100dvh;min-height:520px;overflow:hidden;background:#14110f;color:var(--tinta);font:16px/1.4 var(--s-letra,Archivo,system-ui,sans-serif);
+.m3{--piel:color-mix(in srgb,var(--s-panel,#fffaf2) 95%,transparent);--piel-2:var(--s-panel-2,#f5ecdd);--piel-3:#e6d8c1;--filo:var(--s-filo,rgba(84,60,36,.18));--tinta:var(--s-tinta,#2a211a);--tenue:var(--s-tinta-2,#55483c);--lumbre:#8a4f12;--luz:#5043c4;--luz-tinta:#fff;
+  position:relative;height:100dvh;min-height:520px;overflow:hidden;background:#efe5d4;color:var(--tinta);font:16px/1.4 var(--s-letra,Archivo,system-ui,sans-serif);
   display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);isolation:isolate;-webkit-tap-highlight-color:transparent}
-.m3[data-curso=quimica]{--luz:#93dcb8;--luz-tinta:#07261a}.m3[data-curso=geometria]{--luz:#ffb3bd;--luz-tinta:#3b0d16}.m3[data-curso=algebra]{--luz:#9ccbff;--luz-tinta:#07213d}
-.m3[data-curso=aritmetica]{--luz:#f5c56f;--luz-tinta:#2b1a02}.m3[data-curso=trigonometria]{--luz:#ffb58a;--luz-tinta:#371603}
-.m3[data-curso=razonamiento-matematico]{--luz:#e8dc7a;--luz-tinta:#262002}.m3[data-curso=razonamiento-verbal]{--luz:#86dbe0;--luz-tinta:#04272a}
+.m3[data-curso=quimica]{--luz:#12694a}.m3[data-curso=geometria]{--luz:#a82a50}.m3[data-curso=algebra]{--luz:#1b5cab}
+.m3[data-curso=aritmetica]{--luz:#8f4a00}.m3[data-curso=trigonometria]{--luz:#a23c12}
+.m3[data-curso=razonamiento-matematico]{--luz:#635900}.m3[data-curso=razonamiento-verbal]{--luz:#0a6468}
 .m3 *{box-sizing:border-box}
 .m3 h1,.m3 h2,.m3 p{margin:0}
 .m3 h2{font-size:14px;font-weight:600;letter-spacing:0;color:var(--tenue);display:flex;align-items:center;gap:6px;justify-content:flex-start}
@@ -17,10 +17,9 @@
 
 /* El cuarto: la luz del curso detrás del objeto, una ventana y el horizonte de la mesa, todo fuera de foco. */
 .m3-cuarto{position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(52% 40% at 50% 34%,color-mix(in srgb,var(--luz) 26%,transparent),transparent 72%),
-  linear-gradient(104deg,transparent 11%,rgba(255,226,186,.09) 11.4% 17%,transparent 17.4% 18.6%,rgba(255,226,186,.09) 19% 25%,transparent 25.4%),
-  linear-gradient(#1f1b18 0,#2a2420 40%,#1b1613 58%,#0f0c0a 100%)}
-.m3-cuarto::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 75% at 50% 42%,transparent 40%,rgba(10,7,5,.72))}
+  radial-gradient(60% 46% at 50% 34%,rgba(255,255,255,.75),transparent 72%),
+  linear-gradient(104deg,transparent 11%,rgba(255,255,255,.55) 11.4% 17%,transparent 17.4% 18.6%,rgba(255,255,255,.55) 19% 25%,transparent 25.4%),
+  linear-gradient(color-mix(in srgb,var(--luz) 9%,#f4ecdd) 0,#f1e7d6 40%,#e6d6bd 58%,#d9c4a4 100%)}
 
 /* La escena ocupa todo el cuarto; la figura se encuadra en lo que dejan libre los paneles (mesa3d.js, medir) y la mesa sigue
    por detrás de ellos. */
@@ -28,16 +27,16 @@
 .m3-lado{display:contents}
 .m3-escena{transition:opacity .32s linear}.telon .m3-escena{opacity:0;transition-duration:.12s}
 /* Pasar de mesa: en las esquinas de abajo del cuadro, que el plato deja libres. */
-.m3-pasa{position:absolute;z-index:2;bottom:calc(var(--abajo,300px) + 2px);height:48px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.15;text-align:left;text-shadow:0 1px 4px #000,0 0 10px #000}
+.m3-pasa{position:absolute;z-index:2;bottom:calc(var(--abajo,300px) + 2px);height:48px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;line-height:1.15;text-align:left;text-shadow:0 1px 4px #fffaf2,0 0 10px #fffaf2}
 .m3-pasa.izq{left:calc(var(--izq,0px) + 8px)}.m3-pasa.der{right:calc(var(--der,0px) + 8px);flex-direction:row-reverse;text-align:right}
 .m3-pasa .m3-b{text-shadow:none}.m3-pasa small{font-size:14px;max-width:88px}.m3-pasa:hover .m3-b{background:var(--piel-3)!important}.m3-pasa[hidden]{display:none}
 .m3-hueco,.m3 .kit-3d{position:absolute;inset:0}
 .m3 .kit-3d-lienzo{border-radius:0;background:none}
 .m3 .kit-3d-pie{height:0;margin:0;overflow:visible}
 .m3 .kit-3d-inicio{display:none}
-.m3 .kit-3d-nota{position:absolute;left:16px;right:16px;bottom:calc(var(--abajo,10px) + 52px);min-height:0;text-align:center;font-size:15px;color:var(--tinta);text-shadow:0 1px 6px #000}
+.m3 .kit-3d-nota{position:absolute;left:16px;right:16px;bottom:calc(var(--abajo,10px) + 52px);min-height:0;text-align:center;font-size:15px;color:var(--tinta);text-shadow:0 1px 6px #fffaf2}
 .m3 .kit-3d>svg,.m3-hueco>svg{position:absolute;left:var(--izq,0);top:var(--arriba,0);width:calc(100% - var(--izq,0px) - var(--der,0px));height:calc(100% - var(--arriba,0px) - var(--abajo,0px) - 28px);max-height:none;color:var(--tinta)}
-.m3 .kit-3d-etiquetas .kit-3d-etq{font-size:15px;font-weight:650;padding:3px 8px;border-radius:8px;color:var(--tinta);background:rgba(28,24,21,.92)!important;box-shadow:0 0 0 1px var(--filo),0 3px 10px rgba(0,0,0,.35);border:0}
+.m3 .kit-3d-etiquetas .kit-3d-etq{font-size:15px;font-weight:650;padding:3px 8px;border-radius:8px;color:var(--tinta);background:rgba(255,250,242,.94)!important;box-shadow:0 0 0 1px var(--filo),0 3px 10px rgba(92,62,30,.18);border:0}
 .m3 .kit-3d-etiquetas .kit-3d-etq.c-o{color:var(--c-o)}.m3 .kit-3d-etiquetas .kit-3d-etq.c-i{color:var(--c-i)}.m3 .kit-3d-etiquetas .kit-3d-etq.c-h{color:var(--c-h)}
 .m3 .kit-3d-etiquetas .kit-3d-etq.c-d{color:var(--c-d)}.m3 .kit-3d-etiquetas .kit-3d-etq.c-f{color:var(--c-f)}
 .m3 .kit-3d-etq::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:var(--hilo,0);background:currentColor;opacity:.6}
@@ -61,7 +60,7 @@
 .m3 .m3-lectura .ec-sep{display:inline-block;width:0;height:1em;margin:0 .6em;border-left:1px solid var(--filo);vertical-align:-.15em}
 
 /* Paneles */
-.m3-panel{z-index:5;background:var(--piel);box-shadow:inset 0 0 0 1px var(--filo),0 16px 40px rgba(0,0,0,.35);border-radius:20px;padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.m3-panel{z-index:5;background:var(--piel);box-shadow:inset 0 0 0 1px var(--filo),0 12px 32px rgba(92,62,30,.2);border-radius:20px;padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
 .m3-panel>h2:not(:first-of-type){margin-top:10px}
 .m3-consigna,.m3-reto-t{font-size:16px;line-height:1.45}
 .m3-cierra{position:absolute;right:10px;top:10px;box-shadow:none}
@@ -76,7 +75,7 @@
 .m3-b[hidden]{display:none}.m3-medidor{font-size:15px;color:var(--tinta);font-variant-numeric:tabular-nums}
 .m3-calma{font-size:15px;color:var(--tenue)}.m3-mover{align-self:flex-start}
 .m3-vacio{font-size:15px;color:var(--tenue)}
-.m3-mini{display:block;border-radius:10px;overflow:hidden;background:var(--s-hueco,#191614);flex:none}
+.m3-mini{display:block;border-radius:10px;overflow:hidden;background:var(--s-hueco,#eee3d1);flex:none}
 .m3-mini svg{display:block;width:100%;height:100%}
 .m3-casos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .m3-casos .m3-vacio{grid-column:1/-1}
@@ -89,7 +88,7 @@
 .m3-vecina .m3-mini{width:72px;height:60px}.m3-vecina small{display:block;font-weight:400;font-size:13px;color:var(--tenue)}
 
 /* Consola: el borde de la mesa, con los mandos embutidos */
-.m3-consola{grid-area:3/1;z-index:3;position:relative;padding:12px 12px max(10px,env(safe-area-inset-bottom));background:linear-gradient(#3d3631,#2a2521 22%,#1d1917);box-shadow:0 -1px 0 rgba(255,232,206,.28),0 -18px 40px rgba(10,7,5,.5);border-radius:26px 26px 0 0}
+.m3-consola{grid-area:3/1;z-index:3;position:relative;padding:12px 12px max(10px,env(safe-area-inset-bottom));background:linear-gradient(#fffdf8,#f7eedf 22%,#ecdfca);box-shadow:0 -1px 0 rgba(255,255,255,.9),0 -14px 32px rgba(92,62,30,.2);border-radius:26px 26px 0 0}
 .m3-toque{position:absolute;left:12px;right:12px;bottom:calc(100% + 10px);text-align:center;font-size:15px;font-weight:600;line-height:1.35;pointer-events:none}
 .m3-toque:not(:empty){padding:8px 14px;border-radius:14px;background:var(--piel);box-shadow:inset 0 0 0 1px var(--filo);width:fit-content;margin:0 auto!important}
 .m3-toque.bien:not(:empty){background:var(--luz);color:var(--luz-tinta)}
@@ -108,22 +107,22 @@
 /* Cada cosa que cambia va en su propia capa: así un cambio repinta 100 px y no la consola entera. */
 .m3-perilla{contain:layout}.m3-arco,.m3-muesca,.m3-valor{will-change:transform}
 .m3-marcas{stroke:var(--tenue);stroke-width:1!important;opacity:.55}
-.m3-via{stroke:#120f0d;stroke-width:6!important}
+.m3-via{stroke:#cbb797;stroke-width:6!important}
 .m3-lleno{stroke:var(--cv,var(--lumbre));stroke-width:6!important}
-.m3-cuerpo{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#2a2521 0 56%,transparent 57%),conic-gradient(from 210deg,#4c4540,#978d84 60deg,#5f5751 110deg,#38322e 190deg,#847a72 270deg,#4c4540);box-shadow:0 5px 10px rgba(0,0,0,.55),0 1px 0 rgba(255,238,220,.35) inset;transition:box-shadow .12s linear}
+.m3-cuerpo{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fffaf2 0 56%,transparent 57%),conic-gradient(from 210deg,#cfc0a8,#fffdf8 60deg,#dccfb9 110deg,#b3a184 190deg,#f4ead9 270deg,#cfc0a8);box-shadow:0 5px 10px rgba(92,62,30,.3),0 1px 0 rgba(255,255,255,.8) inset;transition:box-shadow .12s linear}
 .m3-muesca{position:absolute;inset:0;border-radius:50%}
 .m3-muesca::after{content:"";position:absolute;left:50%;top:2px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--cv,var(--lumbre));box-shadow:0 0 6px var(--cv,var(--lumbre))}
 .m3-valor{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--cv,var(--tinta));pointer-events:none;letter-spacing:-.02em}
 .m3-valor small{font-size:12px;font-weight:600;letter-spacing:0}
 .m3-perilla .m3-valor:not(.m3-reloj){flex-direction:column;line-height:1}
 .m3-perilla.tomada .m3-giro{cursor:grabbing}
-.m3-perilla.tomada .m3-cuerpo{box-shadow:0 2px 5px rgba(0,0,0,.6),0 0 0 2px color-mix(in srgb,var(--cv,var(--lumbre)) 55%,transparent)}
+.m3-perilla.tomada .m3-cuerpo{box-shadow:0 2px 5px rgba(92,62,30,.35),0 0 0 2px color-mix(in srgb,var(--cv,var(--lumbre)) 55%,transparent)}
 .m3-paso{position:absolute;bottom:0;width:50%;height:44px;font-size:22px!important;font-weight:600!important;color:var(--tinta);display:flex;align-items:flex-end;touch-action:manipulation;line-height:1!important}
-.m3-paso span{width:30px;height:30px;border-radius:15px;display:grid;place-items:center;background:var(--piel-2);box-shadow:inset 0 0 0 1px var(--filo),0 2px 4px rgba(0,0,0,.35);transition:transform .12s linear}
+.m3-paso span{width:30px;height:30px;border-radius:15px;display:grid;place-items:center;background:var(--piel-2);box-shadow:inset 0 0 0 1px var(--filo),0 2px 4px rgba(92,62,30,.2);transition:transform .12s linear}
 .m3-paso:active span{transform:translateY(2px)}
 .m3-menos{left:0;padding-left:8px!important}.m3-mas{right:0;justify-content:flex-end;padding-right:8px!important}
 /* Bobina: la perilla del tiempo, con el botón de seguir y pausar encendido al centro */
-.m3-play{position:absolute;left:50%;top:calc(17px + var(--d)*.5);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:radial-gradient(circle at 42% 34%,#fff6e6,var(--lumbre) 60%,#d8a868)!important;color:#2b1a12!important;box-shadow:0 0 22px rgba(243,211,164,.35),0 3px 8px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform .12s linear}
+.m3-play{position:absolute;left:50%;top:calc(17px + var(--d)*.5);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--luz)!important;color:var(--luz-tinta)!important;box-shadow:0 3px 8px rgba(92,62,30,.35);display:grid;place-items:center;transition:transform .12s linear}
 .m3-play:active{transform:scale(.95)}
 .m3-play svg{width:26px;height:26px;fill:currentColor;stroke:none}
 .m3-i-pausa,.corre .m3-i-play{display:none}.corre .m3-i-pausa{display:block}
@@ -132,8 +131,8 @@
 
 /* Tambor: una rueda de opciones vista de frente */
 .m3-tambor{position:relative;flex:1 1 150px;min-width:150px;max-width:240px;display:flex;flex-direction:column;gap:4px}
-.m3-ventana{flex:1;min-height:104px;position:relative;border-radius:14px;overflow:hidden;touch-action:none;cursor:ns-resize;background:linear-gradient(#0f0c0a,#463e38 34%,#564d46 50%,#463e38 66%,#0f0c0a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 8px 14px rgba(0,0,0,.55),inset 0 -8px 14px rgba(0,0,0,.55),0 1px 0 var(--filo)}
-.m3-ventana::before{content:"";position:absolute;left:0;right:0;top:50%;height:42px;margin-top:-21px;border-block:1px solid rgba(255,232,206,.38);background:rgba(255,232,206,.07);pointer-events:none}
+.m3-ventana{flex:1;min-height:104px;position:relative;border-radius:14px;overflow:hidden;touch-action:none;cursor:ns-resize;background:linear-gradient(#d3c2a6,#fbf5ea 34%,#fffdf8 50%,#fbf5ea 66%,#d3c2a6);box-shadow:inset 0 0 0 1px rgba(84,60,36,.35),inset 0 8px 14px rgba(92,62,30,.18),inset 0 -8px 14px rgba(92,62,30,.18),0 1px 0 rgba(255,255,255,.8)}
+.m3-ventana::before{content:"";position:absolute;left:0;right:0;top:50%;height:42px;margin-top:-21px;border-block:1px solid rgba(84,60,36,.35);background:rgba(84,60,36,.05);pointer-events:none}
 .m3-rueda{position:absolute;left:0;right:0;top:50%;height:0}
 .m3-rueda button{position:absolute;left:4px;right:4px;top:-22px;height:44px;display:grid;place-items:center;font-size:15px;font-weight:500;line-height:1.1;text-align:center;color:var(--tinta)}
 .m3-rueda button[aria-checked=true]{font-weight:700;font-size:16px}
@@ -148,7 +147,7 @@ html:not([data-quieto]) .m3-panel{animation:m3-entra .32s cubic-bezier(0,0,.2,1)
 
 /* Celular: los paneles son hojas que suben sobre la consola. */
 @media (max-width:899px){
-  .m3-panel{display:none;position:absolute;left:8px;right:8px;bottom:8px;max-height:72%;background:var(--s-panel,#231f1c);padding-bottom:20px}
+  .m3-panel{display:none;position:absolute;left:8px;right:8px;bottom:8px;max-height:72%;background:var(--s-panel,#fffaf2);padding-bottom:20px}
   .m3-reto h2{padding-right:48px}.m3-menos{padding-left:2px!important}.m3-mas{padding-right:2px!important}
   .m3[data-panel=ficha] .m3-ficha,.m3[data-panel=datos] .m3-datos{display:flex}
 }
@@ -160,8 +159,8 @@ html:not([data-quieto]) .m3-panel{animation:m3-entra .32s cubic-bezier(0,0,.2,1)
   .m3-ficha{position:absolute;left:24px;top:84px;width:276px;max-height:calc(100% - 108px)}
   .m3-lado{position:absolute;right:24px;top:24px;width:276px;max-height:calc(100% - 48px);display:flex;flex-direction:column;gap:12px;z-index:5}
   .m3-datos{min-height:0}.m3 .m3-lectura .ec-sep{display:block;height:0;margin:0;border:0}
-  .m3-lectura{margin:0;align-self:stretch;padding:16px;border-radius:20px;text-align:left;font-size:20px;line-height:1.45;box-shadow:inset 0 0 0 1px var(--filo),0 16px 40px rgba(0,0,0,.35)}
-  .m3-consola{justify-self:center;width:max-content;max-width:calc(100% - 648px);margin-bottom:20px;border-radius:28px;padding:16px 20px 8px;box-shadow:inset 0 1px 0 rgba(255,232,206,.3),inset 0 -2px 0 rgba(0,0,0,.4),0 22px 50px rgba(8,5,3,.6)}
+  .m3-lectura{margin:0;align-self:stretch;padding:16px;border-radius:20px;text-align:left;font-size:20px;line-height:1.45;box-shadow:inset 0 0 0 1px var(--filo),0 12px 32px rgba(92,62,30,.2)}
+  .m3-consola{justify-self:center;width:max-content;max-width:calc(100% - 648px);margin-bottom:20px;border-radius:28px;padding:16px 20px 8px;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(92,62,30,.14),0 18px 40px rgba(92,62,30,.24)}
   .m3-mandos{gap:16px}
   .m3-tambor{flex:1 1 128px;min-width:128px;max-width:200px}.m3-perilla{--d:100px;flex:0 0 112px;width:112px}.m3-valor:not(.m3-reloj){font-size:22px}
   .m3-play{width:60px;height:60px;margin:-30px 0 0 -30px}
