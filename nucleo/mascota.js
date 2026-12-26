@@ -15,6 +15,10 @@
  * Contrato con el archivo Rive: máquina de estados «Mesa», entrada numérica «pose» (0 reposo, 1 saluda,
  * 2 señala, 3 espera, 4 celebra, 5 acompaña, 6 ayuda, 7 hito) y booleana «reducido» (prefers-reduced-motion).
  *
+ * Cuerpo 3D (docs/personajes-3d.md): si mascota.json trae «cuerpo», después del respaldo se carga el mismo personaje del
+ * aula y se pinta en un lienzo 2D, sin WebGL, solo mientras reacciona. data-expresion (E0 a E9) le pone la cara de cada
+ * momento; Mascota.hablar(forma) le mueve la boca. Si algo falla, queda el SVG.
+ *
  * Carga perezosa: el runtime (app/vendor/rive/, ~150 KB + ~940 KB con gzip) se pide solo si la mascota elegida
  * trae .riv, y después de pintar el respaldo, cuando el navegador está libre.
  *
@@ -90,6 +94,7 @@
       entradas,
       respaldo: typeof m.respaldo === 'string' && m.respaldo ? unir(base, m.respaldo) : null,
       usaRive: !!riv,
+      cuerpo: typeof m.cuerpo === 'string' && /^[a-z]+$/.test(m.cuerpo) ? m.cuerpo : null,
     };
   }
 
@@ -113,7 +118,10 @@
     return { ok: problemas.length === 0, problemas };
   }
 
-  const puras = { POSES, CONTRATO, TIPO, normalizarPose, numeroPose, leerRegistro, elegirMascota, leerMascota, revisarContrato };
+  // La cara que va con cada pose cuando la página no dice otra (data-expresion manda).
+  const CARA = { reposo: 'E0', saluda: 'E7', 'señala': 'E1', espera: 'E3', celebra: 'E7', 'acompaña': 'E8', ayuda: 'E1', hito: 'E6' };
+
+  const puras = { CARA, POSES, CONTRATO, TIPO, normalizarPose, numeroPose, leerRegistro, elegirMascota, leerMascota, revisarContrato };
   if (typeof document === 'undefined' || typeof window === 'undefined') return puras;
 
   // ---------- Navegador ----------
@@ -278,6 +286,74 @@
     }
   }
 
+  // ----- Cuerpo 3D sobre un lienzo 2D -----
+
+  const guiones = new Map();
+  const guion = (archivo, objeto) => {
+    if (!guiones.has(archivo)) guiones.set(archivo, new Promise((ok, mal) => {
+      if (root[objeto]) return ok(root[objeto]);
+      const s = document.createElement('script'); s.src = new URL('nucleo/' + archivo, RAIZ).href; s.async = true;
+      s.onload = () => (root[objeto] ? ok(root[objeto]) : mal(new Error('cargó vacío: ' + archivo))); s.onerror = () => { guiones.delete(archivo); mal(new Error('no se pudo cargar ' + archivo)); };
+      document.head.appendChild(s);
+    }));
+    return guiones.get(archivo);
+  };
+  const cuerpos = new Map();
+  // La malla de media distancia: unos 1 800 triángulos y 12 KB. Se abre una vez por personaje.
+  const cuerpo = id => {
+    if (!cuerpos.has(id)) {
+      const base = new URL('app/personajes/' + id, RAIZ).href;
+      const p = Promise.all([guion('personaje.js', 'Personaje'), guion('personaje-lienzo.js', 'PersonajeLienzo'), pedir(base + '.json', 'json'), fetch(base + '-1.bin').then(r => { if (!r.ok) throw new Error(`${r.status} ${id}`); return r.arrayBuffer(); })])
+        .then(async ([P, L, f, b]) => { let u = new Uint8Array(b); if (u[0] === 31 && u[1] === 139) u = new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); return { P, L, f, malla: P.abrir(Object.assign({}, f.niveles[1], { colores: f.colores }), u) }; });
+      p.catch(() => cuerpos.delete(id)); cuerpos.set(id, p);
+    }
+    return cuerpos.get(id);
+  };
+
+  async function darCuerpo(e) {
+    try {
+      if (typeof DecompressionStream !== 'function') return;
+      const c = await cuerpo(e.def.cuerpo); if (!e.el.isConnected || e.modo !== 'svg') return;
+      const lienzo = document.createElement('canvas'), g = lienzo.getContext('2d'); if (!g) return;
+      const lado = Math.round((e.el.clientWidth || 72) * Math.min(2, window.devicePixelRatio || 1)); lienzo.width = lienzo.height = lado; lienzo.className = 'm-lienzo'; lienzo.setAttribute('aria-hidden', 'true');
+      e.lienzo = lienzo; e.g = g; e.cuerpo = c; e.actor = c.P.actor(c.f, { quieto: reducido, semilla: 3 });
+      const al = c.f.alto, dx = (e.el.dataset.mira === 'izquierda' ? -1 : 1) * .07 * al; e.camara = { ojo: [dx, al * .8, 3], a: [dx, al * .645, 0], campo: Math.max(al * 15.6, c.f.ancho * 24) };
+      actuar(e, poseActual, true); if (reducido()) e.actor.paso(.02); else e.actor.asentar(1.2); pintar3d(e, true);
+      e.modo = '3d'; e.el.appendChild(lienzo); e.el.classList.remove('m-actua', 'm-vida'); e.el.classList.add('m-con-3d');
+      // La página cambia la expresión con el atributo; aquí se nota y la cara la sigue.
+      e.vigia = new MutationObserver(() => { actuar(e, poseActual, false, true); mover3d(e); }); e.vigia.observe(e.el, { attributes: true, attributeFilter: ['data-expresion'] });
+      if (poseActual !== 'reposo') { actuar(e, poseActual); mover3d(e); }
+    } catch (err) { avisar('sin cuerpo 3D, queda el respaldo SVG:', err.message); }
+  }
+  // El texto está a la derecha del hueco (o a la izquierda con data-mira): señala y mira hacia allá.
+  function actuar(e, nombre, callado, soloCara) {
+    const a = e.actor, izq = e.el.dataset.mira === 'izquierda', x = izq ? -1.7 : 1.7, ex = e.el.dataset.expresion;
+    a.expresion(/^E[0-9]$/.test(ex || '') ? ex : CARA[nombre]);
+    a.mirar(nombre === 'señala' || nombre === 'ayuda' || nombre === 'acompaña' ? [x, .8, 2.3] : [izq ? -.25 : .25, e.cuerpo.f.alto * .86, 2.6]);
+    if (soloCara) return; if (nombre === 'reposo' || callado) a.soltar(); else a.gesto(nombre, { lado: izq ? 'I' : 'D' });
+  }
+  // Si el equipo tarda, mientras se mueve pinta con una muestra por punto; el cuadro en que se queda siempre sale fino.
+  function pintar3d(e, ultimo) {
+    const t = performance.now(), fino = ultimo || !e.lento, im = e.cuerpo.L.pintar(e.cuerpo.malla, e.actor, e.camara, e.lienzo.width, { sombra: .3, bordes: fino ? 2 : 1, giro: e.el.dataset.mira === 'izquierda' ? -.24 : .24 });
+    e.g.putImageData(new ImageData(im.data, im.w, im.h), 0, 0); if (fino && !ultimo) { e.tarda = (e.tarda || 0) * .7 + (performance.now() - t) * .3; if (e.tarda > 12) e.lento = true; }
+  }
+  // Un bucle corto a 30 cuadros: corre mientras algo se mueve y se apaga. Quieta, no cuenta nada.
+  function mover3d(e, hasta = 0) {
+    if (!e.actor) return; if (reducido()) { e.actor.paso(.02); pintar3d(e, true); return; }
+    e.hasta = Math.max(e.hasta || 0, e.actor.reloj + .3, hasta && e.actor.reloj + hasta); if (e.corre || document.hidden) return; e.corre = true; let antes = 0;
+    const cuadro = t => {
+      if (!e.el.isConnected || document.hidden) { e.corre = false; return; }
+      const dt = antes ? Math.min(.1, (t - antes) / 1000) : .033; if (dt < .03) return requestAnimationFrame(cuadro); antes = t;
+      e.actor.paso(Math.min(.05, dt)); if (dt > .05) e.actor.paso(dt - .05); pintar3d(e);
+      if (e.actor.asentado && e.actor.reloj > e.hasta && !e.habla) { e.corre = false; if (e.lento) pintar3d(e, true); vida3d(e); return; } requestAnimationFrame(cuadro);
+    };
+    requestAnimationFrame(cuadro);
+  }
+  // El único gesto de vida: a los 2,4 s de la última pose, un parpadeo. Después, quieta.
+  function vida3d(e) { clearTimeout(e.vida); if (e.yaVivio) return; e.vida = setTimeout(() => { if (reducido() || document.hidden || !e.el.isConnected) return; e.yaVivio = true; e.actor.parpadea(); mover3d(e, .4); }, 2400); }
+  /** La boca de quien habla: 0 a 7, las ocho formas de la voz (docs/personajes-3d.md); null la cierra. */
+  function hablar(forma) { for (const e of montadas) if (e.modo === '3d') { e.habla = forma !== null && forma !== undefined; e.actor.hablar(e.habla ? forma : null); mover3d(e); } }
+
   // ----- API -----
 
   async function montar(el, opciones) {
@@ -305,7 +381,7 @@
       }
       e.modo = 'svg';
       pintarPose(e, poseActual, false);
-      if (e.def.usaRive) enReposo(() => probarRive(e));
+      if (e.def.usaRive) enReposo(() => probarRive(e)); else if (e.def.cuerpo) enReposo(() => darCuerpo(e));
     } catch (err) {
       avisar('no se pudo montar la mascota:', err.message);
     }
@@ -321,6 +397,7 @@
     for (const e of [...montadas]) {
       if (!e.el.isConnected) { soltar(e); continue; }
       if (e.modo === 'rive') e.entradas.pose.value = numeroPose(n);
+      else if (e.modo === '3d') { e.el.dataset.pose = SLUG[n]; e.yaVivio = false; clearTimeout(e.vida); actuar(e, n); mover3d(e); }
       else pintarPose(e, n, true);
     }
     // «señala» dura hasta que el alumno toca algo (o usa el teclado).
@@ -340,7 +417,7 @@
   }
 
   function soltar(e) {
-    clearTimeout(e.vida); cancelAnimationFrame(e.cuadro);
+    clearTimeout(e.vida); cancelAnimationFrame(e.cuadro); if (e.vigia) e.vigia.disconnect();
     if (e.rive) { try { e.rive.cleanup(); } catch { /* nada */ } }
     montadas.delete(e);
   }
@@ -351,7 +428,7 @@
     for (const e of montadas) {
       if (reducidoForzado === null) e.el.removeAttribute('data-reducido'); else e.el.toggleAttribute('data-reducido', reducidoForzado);
       if (e.entradas) e.entradas.reducido.value = reducido();
-      if (reducido()) { clearTimeout(e.vida); e.el.classList.remove('m-actua', 'm-vida'); }
+      if (reducido()) { clearTimeout(e.vida); e.el.classList.remove('m-actua', 'm-vida'); if (e.modo === '3d') { actuar(e, poseActual, false); mover3d(e); } }
     }
   }
   if (mq) {
@@ -363,7 +440,7 @@
     for (const e of montadas) {
       e.el.toggleAttribute('data-pausada', document.hidden);
       if (document.hidden) { clearTimeout(e.vida); if (e.rive) e.rive.pause(); }
-      else if (e.rive) e.rive.play();
+      else if (e.rive) e.rive.play(); else if (e.modo === '3d') mover3d(e);
     }
   });
 
@@ -387,7 +464,7 @@
   else arrancar();
 
   return Object.assign(puras, {
-    montar, pose, forzarReducido,
+    montar, pose, forzarReducido, hablar,
     poseActual: () => poseActual,
     // Para probar.html: el runtime y el chequeo del contrato sobre un archivo suelto.
     _cargarRuntime: cargarRuntime, _abrirRiv: abrirRiv,
