@@ -14,9 +14,27 @@ Un salón de clases en 3D por donde se camina (25 dic 2026; reemplaza a las cart
 | Tema | `#/unidad/<id>` | La mesa del curso: el dibujo del tema de pie en la luz del proyector y sus ideas debajo (`Holo.tema`) | La idea que sigue, las estaciones, la prueba y el simulacro |
 | Dentro | `#/unidad/<id>/…` | La estación abierta (Ideas, Ejemplos, Laboratorio, Ejercicios, Glosario); el aula queda quieta detrás | |
 
-Las rutas son las de siempre: el botón atrás, los enlaces y la recarga siguen funcionando.
+Las rutas son las de siempre: los enlaces y la recarga siguen funcionando.
 
-**Caminar.** Tocar un módulo, la pizarra, tu mesa o el piso lleva hasta ahí; arrastrar mira alrededor; la rueda avanza; en PC, flechas o WASD. El camino va siempre por el pasillo (`Aula.camino`) y dura de 0,5 a 2,6 s. La pantalla de destino ya se puede usar mientras la cámara llega. Nadie está obligado a caminar: los accesos directos, la lista y el buscador siguen a la mano.
+**Volver y cambiar de curso son dos cosas** (26 dic 2026). Gerson no sabía qué botón salía hacia afuera, porque el de al lado llevaba a todos los temas. Ahora:
+
+- **Arriba a la izquierda, «‹ Volver a …»** sube **un** nivel y dice a cuál: lo que abriste › su tema › su curso › tu mesa. El orden está en un solo sitio, `linaje(x, ruta)` de `cascara.js`. Debajo, el título dice dónde estás.
+- **«Atrás» del navegador y del celular hace lo mismo.** El historial calca ese orden (`Rumbo`): lo que baja un nivel se apila, lo que es hermano se reemplaza (otra idea, otra estación, otro curso). `sala.test.js` lo recorre con 4 000 pasos al azar. Límite: quien abre la app en un enlace profundo y toca «atrás» sin haber tocado nada, sale de la app, como en cualquier página.
+- **Arriba a la derecha, «Cursos»**, con palabra, en el mismo lugar en todas las pantallas: el plano del salón, dónde estás, tu lección y el buscador de temas.
+- **La barra de abajo** es de la pantalla donde estás: Mesa, Avance y Perfil en tu mesa; las cinco estaciones dentro de un tema. En un curso no hay barra: están sus temas, y «Lista» los muestra todos.
+- En la PC, lo que el puntero tiene encima dice a dónde lleva. La primera vez, una línea explica cómo mirar y entrar; se va con el primer gesto.
+
+| Camino | Toques antes | Toques ahora |
+| --- | --- | --- |
+| Seguir tu lección desde la mesa | 1 | 1 |
+| De una idea a otro curso | 4 | 2 |
+| De una idea a buscar otro tema | 3 | 1 |
+| De una idea a tu mesa | 3 | 2 |
+| De tu mesa a un curso | 1 | 1 |
+
+**Pasar de una pantalla a otra.** Entrar acerca y salir aleja: el contenido que se va se apaga en 110 ms (creciendo un poco si entras, encogiendo si sales) y el nuevo llega en 240 ms desde el lado contrario; entre hermanos solo se funde. La figura se prende cuando la cámara ya está frente al proyector. **Con el movimiento reducido** nada se desplaza ni cambia de tamaño: la imagen de antes se disuelve sobre la nueva (320 ms) y una línea dice de dónde a dónde. Si lo pide el equipo, tu mesa lo explica y ofrece activarlo; nunca se activa solo.
+
+**Caminar.** Tocar un módulo, la pizarra, tu mesa o el piso lleva hasta ahí; arrastrar mira alrededor; la rueda avanza; en PC, flechas o WASD. El camino va siempre por el pasillo (`Aula.camino`) y dura entre medio segundo y poco más de uno: si el curso está a más de 4,5 m se arranca hacia allá, la imagen se disuelve y se aparece en los últimos pasos. La pantalla de destino ya se puede usar mientras la cámara llega. Nadie está obligado a caminar: los accesos directos y «Cursos» siguen a la mano.
 
 **La llegada.** Una vez al día la cámara baja desde lo alto del salón hasta tu mesa (2,8 s); el resto del día entra por la puerta (0,9 s). Cualquier toque, tecla o rueda la termina. Con «reducir movimiento» se aparece en la mesa.
 
@@ -31,7 +49,7 @@ Son dos atributos, porque el salón pide WebGL y el holograma no:
 - `html[data-pantalla="plana"]`: el alumno la eligió en Perfil → Aula. Ni salón ni holograma: listas y las pantallas de siempre.
 - `html[data-aula="plana"]`: solo el salón va en listas; las lecciones siguen saliendo del proyector. Entra solo, sin guardarse como elección, si no hay WebGL 2 o si el equipo no llega a 20 cuadros por segundo después de bajar la resolución.
 
-**Dónde cae lo que se mira.** La cáscara le dice al aula cuánto ocupan la cabecera y los mandos (`aula.margen`), y la cámara centra su tema en lo que queda libre. La parada frente al proyector usa la cámara de `CAMARAS` (`app/sala/holo.js`): el salón se funde en la mesa del curso cuando su imagen ya cargó.
+**Dónde cae lo que se mira.** La cáscara le dice al aula cuánto ocupan la cabecera y los mandos (`aula.margen`), y la cámara centra su tema en lo que queda libre. La parada frente al proyector usa la cámara de `CAMARAS` (`app/sala/holo.js`): el salón de verdad, quieto, es el fondo del holograma.
 
 ## Base común
 
@@ -45,7 +63,7 @@ Clases: `.muelle` (lo que sigue, a la mano), `.atajos` (acceso directo a cada cu
 
 Tokens: tinta `--s-tinta`, `--s-tinta-2`, `--s-tinta-3`; superficies `--s-panel`, `--s-panel-2`, `--s-hueco`; luz del curso `--luz` con `--luz-tinta` encima; tiempos `--s-micro` 120, `--s-corto` 200, `--s-medio` 320, `--s-largo` 480.
 
-**La sala es oscura siempre.** Los colores de variables son los del tema oscuro (`--c-o`, `--c-i`, `--c-h`, `--c-d`, `--c-f`), que ya están medidos. La luz del curso es de la cáscara: no entra al dibujo (regla 4).
+**La sala es de día siempre** (Gerson, 26 dic 2026: «parece que todo está en modo noche»). Los colores de variables son los del tema claro (`--c-o`, `--c-i`, `--c-h`, `--c-d`, `--c-f`), que ya están medidos. La luz del curso es de la cáscara: no entra al dibujo (regla 4).
 
 ## Cómo se enchufa una estación
 
@@ -113,6 +131,6 @@ Son enganches mínimos y solo actúan con la sala encendida, salvo el ajuste de 
 
 - «Ver el camino», la prueba de entrada, el perfil y los momentos de Ideas usan los colores de la sala, pero conservan su distribución de siempre.
 - Solo la balanza y la familia de parábolas tienen escena propia; las demás figuras se paran en la luz como están.
-- Solo hay versión oscura.
+- Solo hay versión de día.
 - El salón completo no se ha visto en un navegador real: se revisó corriendo su código con `herramientas/aula3d/correr.js`. Falta medir su fluidez.
 - Sin probar: celular real de gama baja, lector de pantalla y los barridos `barrer.js`.

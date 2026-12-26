@@ -38,10 +38,10 @@ Aula.enCamino = (pts, t) => {
   const s = t * T, r = Math.min(1.1, s, T - s), a = en(s - r), b = en(s + r), m = en(s); return m.map((v, k) => v * 0.5 + (a[k] + b[k]) * 0.25);
 };
 // Un viaje corto toma segundo y medio; el más largo, menos de cinco. Un toque lo termina al instante.
-Aula.dura = largo => lim(380 + 300 * Math.sqrt(largo), 520, 1200);
+Aula.dura = largo => lim(420 + 330 * Math.sqrt(largo), 520, 1200);
 const suave = t => t * t * t * (t * (6 * t - 15) + 10);
 Aula.suave = suave;
-const parte = t => t * t, llega = t => 1 - Math.pow(1 - t, 3);      // un viaje cortado: arranca, y del otro lado termina de llegar
+const parte = t => t * t, llega = t => 1 - (1 - t) * (1 - t);      // un viaje cortado: arranca, y del otro lado termina de llegar
 const paseo = t => suave(Math.pow(t, 0.86));      // arranca más rápido de lo que frena
 
 Aula.puede = () => { try { const c = document.createElement('canvas'), g = c.getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!g) return false; const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch { return false; } };
@@ -197,11 +197,11 @@ async function armar(caja, op) {
     const m = pts[Math.min(pts.length - 1, 2)], hacia = !vuela && largo > 4 ? corto(c.giro, Math.atan2(m[0] - a[0], -(m[2] - a[2]))) : null;
     viaje = { t0: 0, d: opc.dura || (vuela ? 1300 : Aula.dura(largo + Math.abs(g1 - c.giro) * 1.2)), pts, de: Object.assign({}, c), s, g1, hacia };
     // Un curso del otro lado del salón está a veinte metros: caminarlos entero hacía esperar casi cinco segundos. Se arranca hacia
-    // allá, la imagen se disuelve y se aparece en los últimos pasos, ya llegando. Se entiende el rumbo y dura poco más de un segundo.
-    if (!vuela && !opc.dura && largo > 6.5) {
-      const p1 = Aula.enCamino(pts, 1.5 / largo), p2 = Aula.enCamino(pts, 1 - 2.2 / largo), g0 = hacia === null ? g1 : c.giro + corto(c.giro, hacia) * 0.75;
+    // allá, la imagen se disuelve y se aparece en los últimos pasos, ya llegando. Se entiende el rumbo, dura poco más de un segundo y nunca se pasa de unos 6 m/s, que es donde empieza a marear.
+    if (!vuela && !opc.dura && largo > 4.5) {
+      const p1 = Aula.enCamino(pts, 0.9 / largo), p2 = Aula.enCamino(pts, 1 - 1.5 / largo), g0 = hacia === null ? g1 : c.giro + corto(c.giro, hacia) * 0.75;
       const s1 = Object.assign({}, c, { x: p1[0], y: p1[1], z: p1[2], giro: g0 }), d2 = Object.assign({}, s, { x: p2[0], y: p2[1], z: p2[2], giro: s.giro + lim(corto(s.giro, g0), -0.45, 0.45) });
-      viaje = { t0: 0, d: 400, pts: [a, p1], de: Object.assign({}, c), s: s1, g1: g0, hacia: null, curva: parte, luego: { t0: 0, d: 820, pts: [p2, b], de: d2, s, g1: d2.giro + corto(d2.giro, s.giro), hacia: null, curva: llega } };
+      viaje = { t0: 0, d: 400, pts: [a, p1], de: Object.assign({}, c), s: s1, g1: g0, hacia: null, curva: parte, luego: { t0: 0, d: 860, pts: [p2, b], de: d2, s, g1: d2.giro + corto(d2.giro, s.giro), hacia: null, curva: llega } };
     }
     pedir();
   };

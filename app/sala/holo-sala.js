@@ -13,7 +13,7 @@
   const H = root.Holo, d = root.document; if (!H || !d) return;
   const raiz = d.documentElement, encendido = () => raiz.dataset.interfaz === 'sala' && raiz.dataset.pantalla !== 'plana';
   const quieto = () => 'quieto' in raiz.dataset || root.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Cada curso tiene su mesa (herramientas/holograma/mesa.py); uno nuevo usa la de Álgebra hasta tener la suya.
+  // Cada curso tiene la foto de su mesa (herramientas/aula3d/fotos.sh); uno nuevo usa la de Álgebra hasta tener la suya.
   const CON_MESA = ['aritmetica', 'algebra', 'razonamiento-matematico', 'razonamiento-verbal', 'geometria', 'trigonometria', 'fisica', 'quimica'];
   const ANCHA = '(min-width:900px)', DURA = 480;
   const BASE = () => (root.Sala && root.Sala.BASE) || '/app/sala/';

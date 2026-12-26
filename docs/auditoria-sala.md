@@ -50,4 +50,4 @@ Gravedad para el alumno: **alta**, no ve o no llega; **media**, se cansa o se co
 
 - Ver el salón en un navegador y en un celular reales, y medir su fluidez ahí.
 - Que alguien que no conoce la app diga, con los letreros tapados, qué curso es cada módulo.
-- La mesa del holograma es de noche y el salón es de tarde. Se deja así porque el texto claro se lee sobre fondo oscuro.
+- *(26 dic)* La mesa del holograma era de noche y el salón de tarde: ya son la misma imagen, y de día. Las cifras de gris de arriba son de la versión de tarde.
