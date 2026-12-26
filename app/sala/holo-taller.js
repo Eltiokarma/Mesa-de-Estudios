@@ -56,6 +56,8 @@
   // ---------- piezas que se repiten ----------
   // La apuesta del alumno, que se queda escrita cuando lo que pasa de verdad ocurre encima.
   const apuesta = (p, t, o) => l('apuesta', p, [{ t: 'Tu apuesta: ' }, ...partes(t)], Object.assign({ tam: 15, peso: 600, fija: true }, o));
+  // El cuaderno del cuento: una o dos líneas de cuentas en el borde de la mesa, que no giran con lo demás.
+  const cuaderno = (p, ls, o) => (ls || []).map((t, i) => l(`cu${i}`, p, t, Object.assign({ tam: 18, dy: 24 + i * 25, fija: true }, o)));
   // Lo cedido de un cuadrado (a − b)²: la altura es cuántas veces se quitó cada pedazo.
   // fase 0 entero · 1 franja del costado · 2 las dos: la esquina, dos veces · 3 se devuelve una · 4 se retira lo cedido
   function cede(a, d, fase, o = {}) {
@@ -69,5 +71,5 @@
       const f = fase >= 3 ? a - r + 0.45 * u + sale : 0; out.push(b('ce2', x0 + r + e + f, y0 + r + e, fase >= 3 ? 0 : h + 2 * e + H, x0 + a - e + f, y0 + a - e, (fase >= 3 ? 0 : h + 2 * e + H) + H, 'i', { toca: 'esquina', viene: cae, arco: 1.6 * u })); }
     return { cuerpos: out, x0, y0, r, h, H, sale };
   }
-  return { num, R, l, b, linea, lamina, punto, esfera, vara, globo, flecha, giro, asa, cota, caras, poli, prisma, perfil, mover, corre, veces, apuesta, enBase, cede, res, cruz, pto, largo, uno, partes };
+  return { num, R, l, b, linea, lamina, punto, esfera, vara, globo, flecha, giro, asa, cota, caras, poli, prisma, perfil, mover, corre, veces, apuesta, cuaderno, enBase, cede, res, cruz, pto, largo, uno, partes };
 });

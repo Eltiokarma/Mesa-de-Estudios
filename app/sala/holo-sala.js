@@ -124,6 +124,8 @@
     if (es.dura > DURA && !quieto()) { cont.classList.add('h-mueve'); const ya = () => { clearTimeout(tope); cont.classList.remove('h-mueve'); cont._mueve = null; }, tope = setTimeout(ya, es.dura + 400); cont._mueve = ya; poner(es, ya); } else poner(es);
     agarrar(fig); return true;
   };
+  // Un cuento (holo-cuento.js) pone sus propias escenas: aquí se pintan y se dejan girar.
+  H.enCuento = (fig, es) => { if (!encendido() || !e) return; fig._propia = true; fig._toque = null; fig.style.touchAction = 'none'; if (e.cam && e.cam.vista !== 'pc' && e.altura !== 0.46) { e.altura = 0.46; medir(); } poner(es); agarrar(fig); };
   // Con escena propia, la figura gana sitio en los momentos en que se mira y se mueve.
   function altoDe(m) { if (!e.cam || e.cam.vista === 'pc') return; const a = m === 'mira' ? 0.47 : m === 'juega' ? 0.45 : 0.405; if (e.altura !== a) { e.altura = a; medir(); } }
   H.enMira = (fig, zona, P, m, i, html, q) => { const p = m.pasos[i - 1]; return H.enTeoria(fig, P, m.datos, Object.assign({}, m.base || {}, p.estado || {}), Object.assign({ paso: i - 1 }, q)); };
@@ -185,6 +187,7 @@
     app.querySelectorAll(':scope>.practica:not([data-holo])').forEach(problema);
     const lec = app.querySelector(':scope>.lectura:not([data-holo])'); if (lec) lectura(lec);
     const labo = app.querySelector(':scope>.te-labo:not([data-holo])'); if (labo) banco(labo);
+    const cue = app.querySelector(':scope>.hc:not([data-holo])'); if (cue) { cue.dataset.holo = '1'; base = e.sube = 0; e.altura = 0.46; medir(); titular(cue.getAttribute('aria-label'), null); return; }
     listas(app); suelta(app);
     if (idea) {
       idea.dataset.holo = '1';

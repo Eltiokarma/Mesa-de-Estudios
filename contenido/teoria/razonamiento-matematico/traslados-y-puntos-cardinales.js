@@ -1149,7 +1149,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-traslados.js', '/nucleo/rutas3d.js', '/nucleo/kit/piezas/rm-rutas-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-traslados.js', '/nucleo/rutas3d.js', '/nucleo/kit/piezas/rm-rutas-3d.js', '/contenido/cuentos/razonamiento-matematico/traslados-y-puntos-cardinales.guion.js', '/contenido/cuentos/razonamiento-matematico/traslados-y-puntos-cardinales.js'],
     // Las letras de la unidad (docs/teoria.md §5): una magnitud por letra, siempre con el mismo color.
     letras: {
       L: 'lo recorrido: la suma de todos los tramos',

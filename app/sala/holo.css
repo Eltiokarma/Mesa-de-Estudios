@@ -408,5 +408,30 @@ html[data-interfaz][data-holo-vista="pc"] #app>:is(.te-cargando,.vacio){left:var
 /* Mientras los cuerpos viajan, el texto del paso espera en su sitio: primero se mira y después se lee. */
 html[data-interfaz][data-holo] #app .te-idea :is(.te-paso,.te-busca,.te-fb){transition:opacity 220ms linear}
 html[data-interfaz][data-holo] #app .te-idea.h-mueve :is(.te-paso,.te-busca,.te-fb){opacity:0;transition:none}
-html[data-interfaz][data-holo] #app .te-busca-b{background:none;border:1.5px solid rgba(210,226,255,.6);color:var(--ink)}
+html[data-interfaz][data-holo] #app .te-busca-b{background:none;border:1.5px solid rgba(var(--s-linea),.6);color:var(--ink)}
 html[data-interfaz][data-holo] #app .te-busca-p{font-size:17px}
+/* El cuento (app/sala/holo-cuento.js): la mesa actúa arriba; abajo, el compañero y una sola frase a la vez. */
+html[data-interfaz][data-holo] #app .hc-puerta{display:flex;align-items:center;gap:14px;min-height:76px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(var(--s-velo),.86);border:2px solid var(--luz);color:var(--s-tinta);text-decoration:none}
+html[data-interfaz][data-holo] #app .hc-puerta>.mascota{flex:none;width:60px;height:60px;margin:0;pointer-events:none}
+html[data-interfaz][data-holo] #app .hc-puerta>span:last-child{display:grid;gap:2px;font-size:15.5px;line-height:1.3}
+html[data-interfaz][data-holo] #app .hc-puerta b{font-size:18.5px}
+html[data-interfaz][data-holo] #app .hc-puerta:focus-visible{outline:3px solid var(--s-tinta);outline-offset:3px}
+html[data-interfaz][data-holo] #app .hc-fig{position:fixed;inset:auto;z-index:1;top:calc(var(--h-tope));left:calc(var(--h-x) - var(--h-fig-w)/2);width:var(--h-fig-w);height:var(--h-fig-h)}
+html[data-interfaz][data-holo] #app .hc-parte{font-size:14.5px;line-height:1.3;opacity:.86}
+html[data-interfaz][data-holo] #app .hc-parte b{margin-right:6px}
+html[data-interfaz][data-holo] #app .hc-dice{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start}
+html[data-interfaz][data-holo] #app .hc-dice>.mascota{width:88px;height:88px;margin:0}
+html[data-interfaz][data-holo] #app .hc-frase{margin:0;font-size:18px;line-height:1.42;outline:0;text-align:left}
+html[data-interfaz][data-holo] #app .hc-frase>span{transition:opacity 320ms linear}
+html[data-interfaz][data-holo] #app .hc-frase>.hc-luego{opacity:0}
+html[data-interfaz][data-holo] #app .hc-ops{display:grid;gap:8px}
+html[data-interfaz][data-holo] #app .hc-ops:empty{display:none}
+html[data-interfaz][data-holo] #app .hc-op{min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid rgba(var(--s-linea),.55);background:rgba(var(--s-velo),.9);color:var(--s-tinta);font:inherit;font-size:16.5px;font-weight:600;text-align:left;box-shadow:none}
+html[data-interfaz][data-holo] #app .hc-op[aria-pressed]{border-width:3px;padding:9px 15px}
+html[data-interfaz][data-holo] #app .hc-op.no::after{content:"  Todavía no";font-weight:500;opacity:.85}
+html[data-interfaz][data-holo] #app .hc-op.si{border-color:var(--luz)}
+html[data-interfaz][data-holo] #app .hc-op.si::after{content:"  ✓"}
+html[data-interfaz][data-holo] #app .hc-op:disabled{opacity:1}
+html[data-interfaz][data-holo] #app .hc-op:disabled:not(.si){opacity:.62}
+html[data-interfaz][data-holo] #app .hc-op:focus-visible{outline:3px solid var(--s-tinta);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html[data-interfaz][data-holo] #app .hc-frase>span{transition:none}}

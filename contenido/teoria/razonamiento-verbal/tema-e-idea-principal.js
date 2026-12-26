@@ -2208,7 +2208,7 @@
     // mesa del laboratorio.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-texto.js', '/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-escalera.js', '/nucleo/kit/piezas/rv-arbol.js'],
+    requiere: ['/nucleo/kit/piezas/rv-texto.js', '/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-escalera.js', '/nucleo/kit/piezas/rv-arbol.js', '/contenido/cuentos/razonamiento-verbal/tema-e-idea-principal.guion.js', '/contenido/cuentos/razonamiento-verbal/tema-e-idea-principal.js'],
     historia: {
       texto: 'Entre 1977 y 1980, van Dijk llamó macroestructura al contenido global de un texto: lo que queda cuando se entiende el conjunto y no solo cada oración. El tema puede estar anunciado o tener que construirse. No todo texto tiene una oración que se pueda copiar como su idea principal.',
       pregunta: '¿Dónde está la idea principal si ninguna oración la dice?',

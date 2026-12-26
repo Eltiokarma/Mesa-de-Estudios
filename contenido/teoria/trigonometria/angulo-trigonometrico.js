@@ -2075,7 +2075,7 @@
     // Las cinco ideas pasaron el lector en frío y el auditor (19 nov): calidad 2, y el validador común lo exige.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-giro.js', '/nucleo/kit/piezas/trig-medida.js', '/nucleo/giro3d.js', '/nucleo/kit/piezas/trig-giro-3d.js', '/contenido/escenas/trigonometria/angulo-trigonometrico.js'],
+    requiere: ['/nucleo/kit/piezas/trig-giro.js', '/nucleo/kit/piezas/trig-medida.js', '/nucleo/giro3d.js', '/nucleo/kit/piezas/trig-giro-3d.js', '/contenido/escenas/trigonometria/angulo-trigonometrico.js', '/contenido/cuentos/trigonometria/angulo-trigonometrico.guion.js', '/contenido/cuentos/trigonometria/angulo-trigonometrico.js'],
     // Glosario del tema (docs/teoria.md §4d): las palabras que el curso estrena aquí. Las demás unidades las heredan.
     // Tabla de letras de la unidad (regla letras-datos del validador): cada letra, un solo significado. S, C y R están
     // en el glosario, con su símbolo.

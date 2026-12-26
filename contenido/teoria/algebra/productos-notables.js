@@ -2432,7 +2432,7 @@
     // Un color fijo por magnitud (cabecera); lo comprueba productos-notables.test.js.
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-baldosas.js', '/plantillas/cuadrado-crece/motor.js', '/nucleo/notables3d.js', '/nucleo/kit/piezas/alg-cubo-3d.js', '/contenido/escenas/algebra/productos-notables.js'],
+    requiere: ['/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-baldosas.js', '/plantillas/cuadrado-crece/motor.js', '/nucleo/notables3d.js', '/nucleo/kit/piezas/alg-cubo-3d.js', '/contenido/escenas/algebra/productos-notables.js', '/contenido/cuentos/algebra/productos-notables.guion.js', '/contenido/cuentos/algebra/productos-notables.js'],
     // Historia (18 nov): la de Descartes no se pudo comprobar en su fuente y salió. Esta sí está comprobada en el texto
     // completo (docs/investigacion/historia-ganchos.md, verificación del 8 nov: Rosen 1831, pp. 13-16; MacTutor, 1999).
     historia: {

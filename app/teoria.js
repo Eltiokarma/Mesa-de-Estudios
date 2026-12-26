@@ -397,7 +397,9 @@
     const primeraPendiente = ideas.find(i => !hecha(st, i.id) && !sabidas.has(i.id)) || ideas.find(i => !hecha(st, i.id)) || ideas[ideas.length - 1];
     // Sin idea en la ruta, la teoría abre en el Resumen (Gerson, 16 nov: «que sea la primera pantalla de teoría»).
     const ficha = sub === 'ficha' || !sub, lab = sub === 'laboratorio', glosa = sub === 'glosario', ejem = sub === 'ejemplos';
-    const idea = ficha || lab || glosa || ejem ? null : ideas.find(i => i.id === sub) || primeraPendiente;
+    // El cuento de la unidad (app/sala/holo-cuento.js) solo existe en el holograma; en la pantalla plana se abre la lista de ideas.
+    const Cu = window.Holo && Holo.cuento, cuento = sub === 'cuento' && !!Cu && Cu.tiene(u.id) && Holo.encendido();
+    const idea = ficha || lab || glosa || ejem || cuento || sub === 'cuento' ? null : ideas.find(i => i.id === sub) || primeraPendiente;
     const conEjemplos = ideas.filter(i => Array.isArray(i.ejemplos) && i.ejemplos.length);
 
     // ---------- Glosario: términos tocables y hoja con la definición ----------
@@ -555,7 +557,8 @@
           <p class="te-dice" role="status"><b>${esc(per.nombre)}</b> <span></span></p>
         </div>`;
 
-    if (ficha) { $app.innerHTML = cab + vistaFicha(); conectarLupas($app); conectarFicha(); vigilar($app.querySelector('.te-fichas')); return; }
+    if (cuento) { $app.innerHTML = cab; const p0 = ctx.est.prefs || {}; return void Cu.abrir($app, u.id, { curso: c.id, compa: per.nombre, sinFestejo: p0.sinFestejo, alAcabar: () => { st.cuento = Date.now(); ctx.guardar(); location.hash = `#/unidad/${u.id}/teoria/${(ideas.find(i => !hecha(st, i.id)) || ideas[0]).id}`; } }); }
+    if (ficha || sub === 'cuento') { $app.innerHTML = cab + vistaFicha(); conectarLupas($app); conectarFicha(); vigilar($app.querySelector('.te-fichas')); return; }
     if (glosa) { $app.innerHTML = cab + vistaGlosario(); return conectarGlosario(); }
     if (ejem) return vistaEjemplos();
     // Laboratorio (22 dic 2026, docs/laboratorio.md): un banco de trabajo. El dibujo y su lectura quedan fijos mientras
@@ -1173,7 +1176,7 @@
     function vistaFicha() {
       const sig = ideas.find(i => !hecha(st, i.id)), palabrasIdea = palabrasDe();
       const listo = sig ? '' : `<p class="card te-fic-listo">Terminaste las ${ideas.length} ideas. Repasa las reglas o da la <a href="#/unidad/${esc(u.id)}/entrada">prueba del tema</a>.</p>`;
-      return `<h2 class="lector">Las ideas de este tema</h2>${listo}
+      return `<h2 class="lector">Las ideas de este tema</h2>${listo}${window.Holo && Holo.cuento ? Holo.cuento.puerta(u, per.nombre, st.cuento) : ''}
         <ol class="te-fichas">${ideas.map((i, k) => { const h = hecha(st, i.id), q = preguntaDe(i), pal = (palabrasIdea[k] || []).filter(e => e.simple);
           const esSig = i === sig, fig = figuraResumen(i), ley = leyendaFigura(i.juega && i.juega.leyenda, fig);
           const ir = `#/unidad/${esc(u.id)}/teoria/${esc(i.id)}`;

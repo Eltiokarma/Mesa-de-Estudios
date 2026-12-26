@@ -173,7 +173,9 @@
        "/nucleo/kit/piezas/fis-espacio-3d.js",
        "/nucleo/vectores3d.js",
        "/nucleo/kit/piezas/fis-vectores-3d.js",
-       "/contenido/escenas/fisica/vectores.js"
+       "/contenido/escenas/fisica/vectores.js",
+       "/contenido/cuentos/fisica/vectores.guion.js",
+       "/contenido/cuentos/fisica/vectores.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -3450,7 +3452,9 @@
        "/plantillas/cuadrado-crece/motor.js",
        "/nucleo/notables3d.js",
        "/nucleo/kit/piezas/alg-cubo-3d.js",
-       "/contenido/escenas/algebra/productos-notables.js"
+       "/contenido/escenas/algebra/productos-notables.js",
+       "/contenido/cuentos/algebra/productos-notables.guion.js",
+       "/contenido/cuentos/algebra/productos-notables.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -5265,7 +5269,9 @@
        "/nucleo/kit/piezas/ari-cubitos-3d.js",
        "/nucleo/numeracion3d.js",
        "/nucleo/kit/piezas/ari-numeracion-3d.js",
-       "/contenido/escenas/aritmetica/numeracion.js"
+       "/contenido/escenas/aritmetica/numeracion.js",
+       "/contenido/cuentos/aritmetica/numeracion.guion.js",
+       "/contenido/cuentos/aritmetica/numeracion.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -7144,7 +7150,9 @@
        "/nucleo/kit/piezas/trig-medida.js",
        "/nucleo/giro3d.js",
        "/nucleo/kit/piezas/trig-giro-3d.js",
-       "/contenido/escenas/trigonometria/angulo-trigonometrico.js"
+       "/contenido/escenas/trigonometria/angulo-trigonometrico.js",
+       "/contenido/cuentos/trigonometria/angulo-trigonometrico.guion.js",
+       "/contenido/cuentos/trigonometria/angulo-trigonometrico.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -8603,7 +8611,9 @@
       "requiere": [
        "/nucleo/kit/piezas/rm-traslados.js",
        "/nucleo/rutas3d.js",
-       "/nucleo/kit/piezas/rm-rutas-3d.js"
+       "/nucleo/kit/piezas/rm-rutas-3d.js",
+       "/contenido/cuentos/razonamiento-matematico/traslados-y-puntos-cardinales.guion.js",
+       "/contenido/cuentos/razonamiento-matematico/traslados-y-puntos-cardinales.js"
       ],
       "ideas": 3,
       "titulos": {
@@ -9948,7 +9958,9 @@
        "/nucleo/kit/piezas/rv-texto.js",
        "/nucleo/kit/piezas/rv-soporte.js",
        "/nucleo/kit/piezas/rv-escalera.js",
-       "/nucleo/kit/piezas/rv-arbol.js"
+       "/nucleo/kit/piezas/rv-arbol.js",
+       "/contenido/cuentos/razonamiento-verbal/tema-e-idea-principal.guion.js",
+       "/contenido/cuentos/razonamiento-verbal/tema-e-idea-principal.js"
       ],
       "ideas": 4,
       "titulos": {

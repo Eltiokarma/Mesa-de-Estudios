@@ -2428,7 +2428,7 @@
     // Un color fijo por magnitud (cabecera); lo comprueba numeracion.test.js.
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-talonario.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/numeracion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/numeracion3d.js', '/nucleo/kit/piezas/ari-numeracion-3d.js', '/contenido/escenas/aritmetica/numeracion.js'],
+    requiere: ['/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-talonario.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/numeracion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/numeracion3d.js', '/nucleo/kit/piezas/ari-numeracion-3d.js', '/contenido/escenas/aritmetica/numeracion.js', '/contenido/cuentos/aritmetica/numeracion.guion.js', '/contenido/cuentos/aritmetica/numeracion.js'],
     // «muestra» es aquí el verbo («la tabla muestra»), no el término de Estadística del curso (lector en frío).
     // «base» suelta es aquí la de numeración: sin esto se marcaba con la definición de «base del porcentaje» (auditoría, 22 dic).
     glosarioSin: ['muestra', 'base del porcentaje'],

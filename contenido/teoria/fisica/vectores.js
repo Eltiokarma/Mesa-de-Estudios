@@ -2012,7 +2012,7 @@
     // del Resumen y 3 ejemplos por término; las cuatro ideas, con lector en frío (rutinas/frio/fisica.vectores.md).
     calidad: 2,
     requiere: ['/nucleo/kit/piezas/fis-dron.js', '/nucleo/kit/piezas/flechas.js', '/nucleo/kit/piezas/fis-fuerzas.js', '/plantillas/vectores/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js',
-      '/nucleo/vectores3d.js', '/nucleo/kit/piezas/fis-vectores-3d.js', '/contenido/escenas/fisica/vectores.js'],
+      '/nucleo/vectores3d.js', '/nucleo/kit/piezas/fis-vectores-3d.js', '/contenido/escenas/fisica/vectores.js', '/contenido/cuentos/fisica/vectores.guion.js', '/contenido/cuentos/fisica/vectores.js'],
     glosario: [
       { termino: 'magnitud escalar', formas: ['magnitud escalar', 'magnitudes escalares', 'escalar', 'escalares'],
         simple: 'Queda dicha con un número y su unidad: 5 kg, 20 °C, 45 min.',
