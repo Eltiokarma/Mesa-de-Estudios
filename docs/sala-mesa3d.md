@@ -1,6 +1,6 @@
 # La mesa nueva: cómo se pasa una escena 3D
 
-24 dic 2026. Es la estación «Laboratorio» de Física, Química y Geometría dentro de la sala (`docs/sala.md`). El objeto va al centro sobre un plato que gira; la consigna, la lectura y los retos, en paneles alrededor; los controles, grandes y abajo.
+24 dic 2026. Es la estación «Laboratorio» de Física, Química y Geometría dentro de la sala (`docs/sala.md`). El objeto va al centro sobre un plato que gira; la consigna, la lectura y los retos, en paneles alrededor; los controles, grandes y abajo. La mesa es de día, con la ventana al costado, como todo el salón.
 
 ## Qué se adapta solo
 
