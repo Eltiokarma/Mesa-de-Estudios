@@ -109,7 +109,7 @@
   function apilar(l, ojo) {
     const n = l.length, faltan = new Array(n).fill(0), tapa = Array.from({ length: n }, () => []), E = 1e-6;
     for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
-      const a = l[i], b = l[j]; if (a.libre || b.libre) continue; let s = 0;
+      const a = l[i], b = l[j]; let s = 0;
       for (let k = 0; k < 3 && !s; k++) { if (a.bb[k + 3] <= b.bb[k] + E) s = ojo[k] > (a.bb[k + 3] + b.bb[k]) / 2 ? 1 : -1; else if (b.bb[k + 3] <= a.bb[k] + E) s = ojo[k] > (b.bb[k + 3] + a.bb[k]) / 2 ? -1 : 1; }
       if (s > 0) { tapa[i].push(j); faltan[j]++; } else if (s < 0) { tapa[j].push(i); faltan[i]++; }
     }
@@ -149,13 +149,13 @@
     const solido = (pts, caras, col, a, c) => {
       const q = pts.map(pr), rot = pts.map(pr.rota), fs = caras.map(f => { const r = f.map(i => q[i]); return { q: r, v: area(r) < 0, l: 0 , i: f }; });
       if (c.hueco) { ctx.setLineDash([4, 4]); for (const f of fs) if (f.v) { camino(f.q, 1); ctx.fillStyle = rgba(col, 0.16 * a); ctx.fill(); filo(0.75 * a, 1.3); ctx.stroke(); } ctx.setLineDash([]); return fs; }
-      if (c.vidrio !== undefined) for (const f of fs) if (!f.v) { camino(f.q, 1); ctx.setLineDash([3, 4]); filo(0.55 * a, 1.1); ctx.stroke(); ctx.setLineDash([]); }
+      if (c.vidrio !== undefined && !c.sinFilo) for (const f of fs) if (!f.v) { camino(f.q, 1); ctx.setLineDash([3, 4]); filo(0.55 * a, 1.1); ctx.stroke(); ctx.setLineDash([]); }
       for (const f of fs) if (f.v) cara(f.q, luzDe(rot[f.i[0]], rot[f.i[1]], rot[f.i[2]]), col, a, c);
       return fs;
     };
     const lejos = c => { let z = 0, n = 0; const p = c.p; if (c.t === 'barra') return pr([(p[0] + p[2]) / 2, p[4], (p[1] + p[3]) / 2])[2]; if (c.t === 'caja' || c.t === 'cil') return pr([p[0], p[1], p[2] + p[5] / 2])[2]; if (c.t === 'punto' || c.t === 'letra' || c.t === 'asa') return pr(p)[2]; if (c.t === 'esfera' || c.t === 'helice') return pr(p)[2]; if (c.t === 'capsula') return (pr(p)[2] + pr([p[4], p[5], p[6]])[2]) / 2; for (let i = 0; i < p.length; i += 3) { z += pr([p[i], p[i + 1], p[i + 2]])[2]; n++; } return z / n; };
     let orden = cuerpos.filter(c => c.t !== 'letra' && c.t !== 'asa' && op(c) > 0.01).map(c => ({ c, z: lejos(c) + (c.atras || 0), libre: !!c.atras, bb: o.orden && !c.atras ? cajaDe(c) : null })).sort((a, b) => b.z - a.z);
-    if (o.orden && pr.ojo && orden.length < 260) orden = apilar(orden, pr.ojo);
+    if (o.orden && pr.ojo && orden.length < 260) orden = [...orden.filter(x => x.c.atras > 0), ...apilar(orden.filter(x => !x.libre), pr.ojo), ...orden.filter(x => x.c.atras < 0)];   // `atras` manda: detrás de todo, o delante de todo
     const letras = [], grande = f => { let m = null, x = 0; for (const g of f) if (g.v) { const k = Math.abs(area(g.q)); if (k > x) { x = k; m = g; } } return m; }, centro = q => [q.reduce((s, r) => s + r[0], 0) / q.length, q.reduce((s, r) => s + r[1], 0) / q.length];
     const tocar = (c, h) => { if (c.toca && h.length) { const m = centro(h); toques.push({ id: c.toca, q: h, x: m[0], y: m[1] }); } };
     // Un cuerpo que se puede tocar o que se busca lleva un filo marcado alrededor.

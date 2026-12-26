@@ -516,6 +516,8 @@
       noCoincide: 'Revisemos: 6 aristas bordean la tapa, 6 el fondo y 6 las unen. Son 18, aunque no todas se vean.',
     },
     mira: {
+      haz: ['Abre la caja y cuenta sus caras', 'Ciérrala y marca los vértices', 'Separa las aristas en pisos', 'Busca las que no se veían', 'Llévalo a cualquier prisma'],
+      busca: { 3: { pregunta: '¿En cuántos grupos de 6 se reparten las aristas?', opciones: [{ id: 'dos', texto: 'En 2', no: 'Arriba hay 6 y abajo otras 6. Falta lo que une la tapa con el fondo.' }, { id: 'tres', texto: 'En 3', si: true }, { id: 'ocho', texto: 'En 8, uno por cara', no: 'Así cada arista saldría dos veces: siempre la comparten dos caras.' }] } },
       pieza: GF,
       datos: miraHex,
       voz: 'Por partes: la tapa, el fondo y los lados.',
@@ -905,6 +907,8 @@
       noCoincide: 'Revisemos: el tajo deja una cara triangular. Sus 3 esquinas son vértices nuevos y sus 3 lados, aristas nuevas; se fue 1 vértice.',
     },
     mira: {
+      haz: ['Corta la esquina', 'Cuenta los vértices nuevos', 'Cuenta las aristas nuevas', 'Compara C + V con A', 'Separa todas las caras'],
+      busca: { 2: { pregunta: '¿Cuántos vértices nuevos dejó el tajo?', opciones: [{ id: 'uno', texto: '1', no: 'Uno es el que se fue con el pedazo. Mira el triángulo que quedó: ¿cuántas esquinas tiene?' }, { id: 'tres', texto: '3', si: true }] } },
       pieza: GF,
       datos: truncFig('El jabón con la esquina cortada: la cara triangular nueva en naranja, sus 3 vértices en turquesa y sus 3 aristas en violeta.', true),
       voz: 'Lo que se va y lo que aparece.',
@@ -1299,6 +1303,8 @@
       noCoincide: 'Revisemos: en las dos puntas se juntan 3 caras; en los tres vértices del medio, 4. No pasa lo mismo en todos.',
     },
     mira: {
+      haz: ['Cuenta las caras en las puntas', 'Cuenta las caras en el medio', 'Extiende las caras de un vértice', 'Dobla 3, 4 y 5 triángulos', 'Prueba con las demás piezas'],
+      busca: { 5: { pregunta: '¿Qué pasa si juntas 6 triángulos en un vértice?', opciones: [{ id: 'plano', texto: 'Quedan planos', si: true }, { id: 'punta', texto: 'Doblan en punta', no: '6 · 60° son 360°, la vuelta entera: no queda ningún hueco para doblar.' }] } },
       pieza: GF,
       datos: dosFig('El sólido de las dos pirámides pegadas: las puntas, en turquesa, juntan 3 caras; los tres vértices del medio, con un punto sin color, juntan 4.', true),
       voz: 'Vértice por vértice.',
@@ -1712,6 +1718,8 @@
       noCoincide: 'Revisemos: la diagonal que cruza la caja por dentro mide unos 17,3 cm. La varilla de 17 cm cabe, apenas.',
     },
     mira: {
+      haz: ['Baja a la diagonal del fondo', 'Calcula la del fondo', 'Calcula la del cubo', 'Pásalo a cualquier arista', 'Mide la altura de un tetraedro'],
+      busca: { 2: { pregunta: '¿Qué ángulo forman la arista vertical y la diagonal del fondo?', opciones: [{ id: 'recto', texto: '90°', si: true }, { id: 'medio', texto: '45°', no: '45° es lo que la diagonal del fondo forma con las aristas del fondo. La vertical cae a plomo sobre él.' }] } },
       pieza: GF,
       datos: miraMed,
       voz: 'Dos triángulos rectángulos, uno tras otro.',
@@ -1913,7 +1921,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-poliedro-3d.js', '/nucleo/kit/piezas/geo-esquinas-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-poliedro-3d.js', '/nucleo/kit/piezas/geo-esquinas-3d.js', '/contenido/escenas/geometria/poliedros.js'],
     historia: {
       texto: 'En una carta de 1750, Leonhard Euler anotó una relación entre las caras, los vértices y las aristas de los sólidos que estudiaba. En 1813, Simon Lhuilier examinó sólidos con agujeros y mostró que allí la cuenta falla. La relación necesitaba condiciones: no bastaba comprobarla en unos cuantos ejemplos.',
       pregunta: '¿Una regla que se cumple en muchos ejemplos vale para todos?',
