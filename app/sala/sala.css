@@ -167,10 +167,11 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(var(--s-velo),.9)}
 .calma>div{flex:1 0 100%}.calma h2{margin:0;font-size:18px;line-height:1.2}.calma p{margin:4px 0 0;font-size:15px;color:var(--s-tinta-2)}
 .calma .s-btn{padding:0 16px;font-size:15px}.consola:has(.calma) .atajos{display:none}
 .pista-s{margin:0;padding:8px 16px;border-radius:999px;background:var(--s-tinta);color:#fffaf2;font-size:14px;text-align:center;pointer-events:none}
-.teclas-s{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:20px;padding:12px 8px 12px 16px;border-radius:var(--s-r3);background:rgba(var(--s-velo),.97);border:1px solid var(--s-filo);box-shadow:0 8px 24px rgba(var(--s-sombra),.18);pointer-events:auto}
+.sala>.teclas-s{position:absolute;z-index:3;left:16px;bottom:16px;display:flex;align-items:center;gap:20px;padding:12px 8px 12px 16px;border-radius:var(--s-r3);background:rgba(var(--s-velo),.97);border:1px solid var(--s-filo);box-shadow:0 8px 24px rgba(var(--s-sombra),.18);pointer-events:auto}
 .teclas-s>div{display:flex;align-items:center;gap:12px}.teclas-s p{margin:0;font-size:14px;line-height:1.3;color:var(--s-tinta-2)}.teclas-s b{display:block;font-size:15px;color:var(--s-tinta)}
-.teclas-s .cruz{display:grid;grid-template:repeat(2,28px)/repeat(3,28px);gap:3px}.teclas-s kbd{display:grid;place-items:center;border-radius:6px;background:#fff;border:1px solid var(--s-filo-2);border-bottom-width:3px;font:700 14px/1 var(--s-letra);color:var(--s-tinta)}.teclas-s kbd:first-child{grid-area:1/2}.teclas-s kbd:nth-child(2){grid-area:2/1}
+.teclas-s .cruz{flex:none;width:90px;display:grid;grid-template:repeat(2,28px)/repeat(3,28px);gap:3px}.teclas-s kbd{display:grid;place-items:center;border-radius:6px;background:#fff;border:1px solid var(--s-filo-2);border-bottom-width:3px;font:700 14px/1 var(--s-letra);color:var(--s-tinta)}.teclas-s kbd:first-child{grid-row:1/2;grid-column:2/3}.teclas-s kbd:nth-child(2){grid-row:2/3;grid-column:1/2}.teclas-s kbd:nth-child(3){grid-row:2/3;grid-column:2/3}.teclas-s kbd:nth-child(4){grid-row:2/3;grid-column:3/4}
 .teclas-s .ya kbd{background:var(--luz);border-color:var(--luz);color:var(--luz-tinta);border-bottom-width:1px}
+[data-nivel]:not([data-nivel="sala"]) .teclas-s{display:none}
 @media (max-height:640px){.teclas-s{display:none}}
 .sobre-s{position:fixed;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap}
 .pendientes{display:flex;gap:8px;max-width:100%;overflow-x:auto;scrollbar-width:none;padding:0 4px}
