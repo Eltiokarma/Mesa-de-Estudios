@@ -18,6 +18,8 @@ const enfocar = e => { if (!e) return; if (!e.matches('button, a')) e.tabIndex =
 const aLaVista = e => { const l = document.querySelector('.cm-lienzo'); e.style.scrollMarginTop = `${(l ? l.offsetHeight : 0) + 20}px`; e.scrollIntoView({ behavior: suave(), block: 'nearest' }); };
 const FRENO = 600; // ms entre un paso del «Mira» y el siguiente: tres toques seguidos no lo pasan sin mirar
 
+// En la sala el historial lo ordena la cáscara (SalaApp.cambiar); en la interfaz de siempre se reemplaza la entrada.
+const pasarA = h => (document.documentElement.dataset.interfaz === 'sala' && window.SalaApp ? SalaApp.cambiar(h) : location.replace(h));
 async function vista(ctx, arg) {
   const { $app, cat, est, esc, guardar, registrar, marcarDia, script } = ctx, abierta = ctx.abierta || (() => true);
   const K = window.Camino, Ec = window.Ecuacion;
@@ -26,9 +28,9 @@ async function vista(ctx, arg) {
   // Sin camino: se reemplaza la entrada del historial, para que «atrás» no vuelva a caer aquí. Un tema con candado
   // no se abre escribiendo la dirección: va a su página, que dice qué lo abre; la mezcla solo usa temas abiertos.
   const conCamino = c ? c.unidades.filter(u => u.camino && (!slug || u.id === arg)) : [];
-  if (!conCamino.length) { location.replace('#/cursos'); return; }
+  if (!conCamino.length) { pasarA('#/cursos'); return; }
   const unidades = conCamino.filter(u => abierta(u.id));
-  if (!unidades.length) { location.replace(slug ? `#/unidad/${arg}` : `#/curso/${idCurso}`); return; }
+  if (!unidades.length) { pasarA(slug ? `#/unidad/${arg}` : `#/curso/${idCurso}`); return; }
   const nombreU = id => (c.unidades.find(u => u.id === id) || {}).nombre || '';
   const volver = slug ? `#/unidad/${esc(arg)}/ejercicios` : `#/curso/${esc(idCurso)}`;
   const cab = `<a class="volver" href="${volver}" aria-label="Volver">‹</a><p class="sub">${esc(slug ? `${c.nombre} · ${nombreU(arg)}` : c.nombre)}</p><h1>Ver el camino</h1>`;

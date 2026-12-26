@@ -22,7 +22,7 @@ const IC = {
   ejemplos: '<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>', laboratorio: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>',
   salon: '<path d="M3 9l9-5 9 5-9 5z"/><path d="M3 9v6l9 5 9-5V9"/>', ejercicios: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>', glosario: '<path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13"/>',
   examen: '<path d="M6 3h9l3 3v15H6z"/><path d="M9 14l2 2 4-5"/>', pregunta: '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M9 10.5h6"/>', lista: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
-  candado: '<path d="M8 11V8a4 4 0 0 1 8 0v3M6 11h12v9H6z"/>', hecho: '<path d="M5 13l4 4L19 7"/>', girar: '<path d="M4 12a8 4 0 1 0 16 0 8 4 0 1 0-16 0"/><path d="M9 19l-3-3.2 3.4-2"/>',
+  cursos: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', candado: '<path d="M8 11V8a4 4 0 0 1 8 0v3M6 11h12v9H6z"/>', hecho: '<path d="M5 13l4 4L19 7"/>', girar: '<path d="M4 12a8 4 0 1 0 16 0 8 4 0 1 0-16 0"/><path d="M9 19l-3-3.2 3.4-2"/>',
 };
 Sala.icono = k => `<svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k] || ''}</svg>`;
 
@@ -41,15 +41,8 @@ Sala.escenario = (raiz, op = {}) => {
     decir: t => { $('.sala-lector').textContent = t; },
     curso(id) { for (const x of [el, document.documentElement]) if (id) x.dataset.salaCurso = id; else delete x.dataset.salaCurso; },
     nivel(n) { el.dataset.nivel = n; },
-    // Lo que sale se apaga en su sitio y lo nuevo ya se puede tocar: el movimiento lo pone la cámara del aula.
-    pasar(pintar) {
-      const viejo = api.piso.firstElementChild, anim = !quieto() && viejo && viejo.animate; let fan = null;
-      if (anim) { fan = document.createElement('div'); fan.className = 'sala-fantasma'; fan.setAttribute('aria-hidden', 'true'); fan.inert = true; fan.append(...api.piso.childNodes); }
-      api.piso.innerHTML = ''; pintar();
-      if (fan) { api.piso.appendChild(fan); const a = fan.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }); a.onfinish = a.oncancel = () => fan.remove(); }
-      const nuevo = api.piso.firstElementChild;
-      if (anim && nuevo && nuevo !== fan) nuevo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 60, easing: 'cubic-bezier(0,0,.2,1)', fill: 'backwards' });
-    },
+    // El fundido entre pantallas lo pone la cáscara (salir y entrar); aquí solo se cambia lo que hay.
+    pasar(pintar) { api.piso.innerHTML = ''; pintar(); },
   };
   if (op.nivel) api.nivel(op.nivel);
   api.curso(op.curso || '');
@@ -92,7 +85,7 @@ Sala.aro = (el, objeto, alt) => {
 // ---------- Barra de abajo ----------
 // items: [{ id, href, icono, texto }]
 Sala.consola = (el, items, activo, nombre) => {
-  const b = document.createElement('div'); b.className = 'barra-s'; if (nombre) { b.setAttribute('role', 'group'); b.setAttribute('aria-label', nombre); }
+  if (!items.length) return null; const b = document.createElement('div'); b.className = 'barra-s'; if (nombre) { b.setAttribute('role', 'group'); b.setAttribute('aria-label', nombre); }
   b.innerHTML = items.map(x => `<a href="${esc(x.href)}" data-id="${esc(x.id)}"${x.id === activo ? ' aria-current="page"' : ''}>${Sala.icono(x.icono)}<span>${esc(x.texto)}</span></a>`).join('');
   el.appendChild(b); return b;
 };
