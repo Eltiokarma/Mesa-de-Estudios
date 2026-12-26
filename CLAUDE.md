@@ -50,6 +50,7 @@ docs/escena-viva.md            contrato del rediseño: el ejercicio se cuenta so
 nucleo/kit/                    kit común de escenas: trazo, línea de tiempo y piezas (barra-porcentaje)
 nucleo/mascota.js, app/mascotas/  hueco de mascotas Rive con respaldo SVG; probar.html para el diseñador
 nucleo/personaje.js, app/personajes/  los ocho compañeros en 3D, para el aula y la lección (docs/personajes-3d.md; se hacen en herramientas/personajes3d/)
+nucleo/personaje-guion.js  un compañero cuenta un guion grabado: boca, cara, mirada y señas (docs/personajes-guion.md)
 nucleo/repaso.js, app/repaso.js  cola de repaso (versión R): preguntas de generadores en días distintos y mezcladas; estado en est.repaso
 nucleo/datos-problema.js       separa las fórmulas del recuadro «Datos» de un problema: ocultas en el simulacro, plegadas en la práctica (docs/auditoria-respuestas.md)
 nucleo/papel-opciones.js       alternativas de los problemas de papel calculadas por el motor (docs/papel-opciones.md; molde: gases)

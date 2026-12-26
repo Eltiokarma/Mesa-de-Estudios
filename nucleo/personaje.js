@@ -71,6 +71,8 @@ const GESTOS = {
   ayuda: [[0, { cx: .01, pi: 5, pg: 5, hl: -5, aDx: .46, aDy: -.3, aDz: .6, aIx: -.3, aIy: -.42, aIz: .5, rD: 75, rI: -75 }]],
   hito: [[0, { cy: -.045, pi: 9, hi: 7, est: -.08 }], [.15, Object.assign({}, arriba, { cy: .03, pi: -7, hi: -9, est: .09, aDx: .42, aDy: .78, aIx: -.42, aIy: .78, aIz: .3, dD: 0 })], [.5, { est: 0, cy: 0, pi: -3, hi: -3 }], [1.3, Object.assign({ pi: 0, hi: 0 }, DOS)]],
   asiente: [[0, { hi: 9 }], [.17, { hi: -3 }], [.34, { hi: 6 }], [.52, { hi: 0 }]],
+  abre: [[0, { aDx: .36, aDy: -.5, aDz: .5, rD: 30, pg: 3 }], [.13, { aDx: .56, aDy: -.3, aDz: .6, rD: 78, fD: -12, pg: -4, hl: -2 }], [.62, { aDy: -.36, fD: -4 }], [1.35, Object.assign({ pg: 0, hl: 0 }, LADO)]],                           // al hablar: una palma que ofrece
+  enmarca: [[0, { aDx: .2, aDy: -.4, aDz: .55, aIx: -.2, aIy: -.4, aIz: .55, rD: 20, rI: -20 }], [.14, { aDx: .4, aDy: -.2, aDz: .7, aIx: -.4, aIy: -.2, aIz: .7, rD: 10, rI: -10, pi: 2 }], [.7, { aDx: .33, aIx: -.33 }], [1.4, Object.assign({ pi: 0 }, DOS)]],   // al hablar: algo entre las dos manos
   respira: [[0, { pi: -3, cy: .008, est: .015 }], [.55, { pi: 3, cy: -.008, est: -.01 }], [1.1, { pi: 0, cy: 0, est: 0 }]],
 };
 // La boca al hablar, por forma de sonido: abierta (bo) y ancha (an, −1 redonda a 1 estirada). Son las ocho de la voz de Tilo ya grabada.
@@ -177,10 +179,10 @@ function actor(f, op = {}) {
     gest = {}; if (quieto()) { const q = {}; if (l.length < 3 || o.sostiene) l.forEach(s => Object.assign(q, s[1])); gest = o.sostiene || l.length < 3 ? q : Object.assign({}, l[1][1], { est: 0 }); cola = []; apuntar(); return true; }
     cola = l.map(([t, q]) => ({ t: reloj + t, q })); if (o.sostiene) cola = cola.slice(0, 2); avanzar(); return true;
   }
-  /** Señala de verdad un punto del salón, con el brazo que le queda de ese lado. Devuelve el lado. */
+  /** Señala de verdad un punto del salón, con el brazo que le queda de ese lado; si está muy arriba lo abre, para no taparse la cara. Devuelve el lado. */
   function apunta(q, tarda = 0) {
     const g = lugar.g, C = cos(g), S = sin(g), dx = q[0] - lugar.x, dz = q[2] - lugar.z, x = dx * C - dz * S, z = dx * S + dz * C, l = x < 0 ? 'I' : 'D', s = l === 'I' ? -1 : 1, h = f.j['bra' + l], u = uni([x - h[0], q[1] - h[1], max(-.45 * abs(x - h[0]), z - h[2])]);
-    if (u[0] * s < .1) u[0] = .1 * s; const v = uni(u), n = 'a' + l, fin = { [n + 'x']: v[0] * .97, [n + 'y']: v[1] * .97, [n + 'z']: v[2] * .97, ['d' + l]: 1, ['r' + l]: -20 * s, pg: 9 * s, cx: .01 * s };
+    if (u[0] * s < .1) u[0] = .1 * s; if (u[1] > 1.15 * abs(u[0])) u[0] = s * u[1] / 1.15; const v = uni(u), n = 'a' + l, fin = { [n + 'x']: v[0] * .97, [n + 'y']: v[1] * .97, [n + 'z']: v[2] * .97, ['d' + l]: 1, ['r' + l]: -20 * s, pg: 9 * s, cx: .01 * s };
     gest = {}; if (quieto()) { gest = fin; cola = []; apuntar(); return l; }
     cola = [{ t: reloj + tarda, q: { [n + 'x']: v[0] * .45, [n + 'y']: -.5, [n + 'z']: .45, pg: -4 * s, cx: -.008 * s } }, { t: reloj + tarda + .15 / (car.brio || 1), q: fin }]; avanzar(); return l;
   }
