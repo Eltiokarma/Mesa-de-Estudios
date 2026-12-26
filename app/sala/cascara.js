@@ -61,7 +61,7 @@ Rumbo.ordenar = async h => {
 let turno = 0, saliendo = [], sentido = '';
 const hacia = h => { const a = Rumbo.pila || [], D = camino(h); return D.length > a.length && a.every((z, i) => D[i] === z) ? 'entra' : D.length < a.length && D.every((z, i) => a[i] === z) ? 'sale' : D.length === a.length && D[D.length - 2] === a[a.length - 2] ? 'lado' : D.length >= a.length ? 'entra' : 'sale'; };
 const anima = (n, de, a, ms, curva) => (n && n.animate ? n.animate([de, a], { duration: ms, easing: curva, fill: 'both' }) : null);
-const capas = () => [e.piso.firstElementChild, ctx.$app, ...(sentido === 'lado' ? [] : [e.cab.querySelector('.tx'), e.consola])].filter(Boolean);
+const capas = () => [e.piso.firstElementChild, ctx.$app, e.cab.querySelector('.tx'), sentido === 'lado' ? null : e.consola].filter(Boolean);
 const amplia = n => !S.quieto() && (n !== ctx.$app || document.documentElement.dataset.holo) && !n.matches('.tx,.consola');
 function salir() {
   saliendo.forEach(a => a.cancel()); saliendo = capas().map(n => anima(n, { opacity: 1, scale: 1 }, { opacity: 0, scale: amplia(n) ? { entra: 1.05, sale: 0.96 }[sentido] || 1 : 1 }, 110, 'cubic-bezier(.4,0,1,1)')).filter(Boolean);
@@ -71,7 +71,7 @@ function entrar(de) {
   saliendo.forEach(a => a.cancel()); saliendo = []; if (!e) return;
   capas().forEach(n => { const a = anima(n, { opacity: 0, scale: amplia(n) ? { entra: 0.95, sale: 1.04 }[sentido] || 1 : 1 }, { opacity: 1, scale: 1 }, 240, 'cubic-bezier(0,0,.2,1)'); if (a) a.onfinish = () => a.cancel(); });
   const a = (e.cab.querySelector('h1') || {}).textContent || '';
-  if (S.quieto() && sentido !== 'lado' && de && a && de !== a) { const n = document.createElement('p'); n.className = 'rumbo-s'; n.setAttribute('aria-hidden', 'true'); n.innerHTML = `<span>${esc(de)}</span>${S.icono('sigue')}<b>${esc(a)}</b>`; e.el.querySelectorAll('.rumbo-s').forEach(z => z.remove()); e.el.querySelector('.sala').append(n);
+  if (S.quieto() && (sentido !== 'lado' || e.el.dataset.nivel === 'curso') && de && a && de !== a) { const n = document.createElement('p'); n.className = 'rumbo-s'; n.setAttribute('aria-hidden', 'true'); n.innerHTML = `<span>${esc(de)}</span>${S.icono('sigue')}<b>${esc(a)}</b>`; e.el.querySelectorAll('.rumbo-s').forEach(z => z.remove()); e.el.querySelector('.sala').append(n);
     const z = n.animate && n.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: 1500, fill: 'both' }); if (z) z.onfinish = z.oncancel = () => n.remove(); else n.remove(); }
 }
 if (typeof addEventListener === 'function') addEventListener('hashchange', async ev => {
@@ -112,12 +112,12 @@ function abrirAula(x) {
 const conTeclado = () => matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches, sabidas = () => { try { return localStorage.getItem('sala-teclas') || ''; } catch { return ''; } };
 const guardaSabidas = v => { try { localStorage.setItem('sala-teclas', v); } catch { /* sin almacenamiento */ } };
 function teclas() {
-  const s = sabidas(); if (!conTeclado() || plana() || (s.includes('c') && s.includes('g'))) return; const t = k => `<kbd>${k}</kbd>`, n = document.createElement('div'); n.className = 'teclas-s'; n.setAttribute('role', 'note');
+  e.el.querySelectorAll('.teclas-s').forEach(z => z.remove()); const s = sabidas(); if (!conTeclado() || plana() || (s.includes('c') && s.includes('g'))) return; const t = k => `<kbd>${k}</kbd>`, n = document.createElement('div'); n.className = 'teclas-s'; n.setAttribute('role', 'note');
   n.innerHTML = `<div data-g="c"${s.includes('c') ? ' class="ya"' : ''}><span class="cruz">${t('W')}${t('A')}${t('S')}${t('D')}</span><p><b>Caminar</b>también de costado</p></div><div data-g="g"${s.includes('g') ? ' class="ya"' : ''}><span class="cruz">${t('↑')}${t('←')}${t('↓')}${t('→')}</span><p><b>Girar la vista</b>o arrastra con el mouse</p></div><button type="button" class="s-btn s-red" aria-label="Ocultar las teclas"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
-  n.querySelector('button').onclick = () => { guardaSabidas('cg'); n.remove(); }; e.piso.append(n);
+  n.querySelector('button').onclick = () => { guardaSabidas('cg'); n.remove(); }; e.el.querySelector('.sala').append(n);
 }
 function usaTecla(k) {
-  const g = /^(izq|der|arr|aba)$/.test(k) ? 'g' : 'c', s = sabidas(); if (!s.includes(g)) guardaSabidas(s + g); const n = e && e.piso.querySelector('.teclas-s'); if (!n) return; n.querySelector(`[data-g="${g}"]`).classList.add('ya'); if (n.querySelectorAll('.ya').length > 1) n.remove();
+  const g = /^(izq|der|arr|aba)$/.test(k) ? 'g' : 'c', s = sabidas(); if (!s.includes(g)) guardaSabidas(s + g); const n = e && e.el.querySelector('.teclas-s'); if (!n) return; n.querySelector(`[data-g="${g}"]`).classList.add('ya'); if (n.querySelectorAll('.ya').length > 1) n.remove();
 }
 // En la PC, lo que el puntero tiene encima dice a dónde lleva antes de tocarlo.
 function senalar(q, ev) {
