@@ -59,7 +59,7 @@ Qué dice la profundidad en cada unidad hecha:
 | Álgebra, productos notables | El área y el volumen que falta contar: las franjas y la esquina son piezas que se separan |
 | Aritmética, numeración | Juntar: sueltos en bolsas, bolsas en cajas. La cifra cuenta lo que quedó fuera |
 | Geometría, poliedros | Lo que el papel tapa: el sólido se abre, se corta y se mide por dentro |
-| Trigonometría, ángulo trigonométrico | Las vueltas suben como una rampa: dos ángulos con el mismo lado final quedan a distinta altura |
+| Trigonometría, ángulo trigonométrico | El recorrido del giro: cada vuelta queda delante de la anterior, y 270° no se confunde con −90° |
 | Física, vectores | El plano se acuesta y el producto vectorial sale de él |
 | Química, geometría molecular | La molécula deja el papel: los ángulos reales solo caben en el espacio |
 | Razonamiento matemático, traslados | Lo que se deshace: el tramo contrario se monta sobre el que anula |
