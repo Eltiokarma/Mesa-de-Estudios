@@ -49,7 +49,7 @@
     S.setProperty('--h-x', `${lx}px`); S.setProperty('--h-y', `${ly}px`); S.setProperty('--h-r', `${r}px`);
     S.setProperty('--h-tope', `${arriba}px`); S.setProperty('--h-fig-h', `${ALTO_FIG()}px`);
     S.setProperty('--h-fig-w', `${ANCHO_FIG()}px`);
-    S.setProperty('--h-texto-y', `${pc ? 88 : e.larga ? 80 : ly + r * 0.36 + 26}px`); S.setProperty('--h-texto-x', `${pc ? Math.round(Math.max(lx + ANCHO_FIG() / 2 + 8, an * 0.585)) : 0}px`);
+    S.setProperty('--h-texto-y', `${pc ? 88 : e.larga ? 92 : ly + r * 0.36 + 26}px`); S.setProperty('--h-texto-x', `${pc ? Math.round(Math.max(lx + ANCHO_FIG() / 2 + 8, an * 0.585)) : 0}px`);
     S.setProperty('--h-velo', an < 1200 ? '50px' : '80px'); raiz.dataset.holoVista = e.n.dataset.vista = vista; tallar(); S.setProperty('--h-oy', `${Math.max(0, e.cam.oy)}px`); const ab = e.cam.oy + e.cam.img[1]; S.setProperty('--h-ab', `${ab >= al ? al + 200 : ab}px`); fondo(); pedir();
   }
   // El svg mide justo lo que mide su dibujo, sin márgenes: los arrastres de la app convierten px a unidades con su caja.
@@ -100,7 +100,7 @@
   }
   // La escena se agranda hasta llenar el sitio que tiene, sin pasarse.
   function escala(a) {
-    if (a.caja) { const r = H.encuadrar(e.cam, a, { w: ANCHO_FIG() - 8, techo: (e.cam.vista === 'pc' ? 96 : 88) + (a.aire || 0), pie: 4 }); e.alza = r.alza; const v = Math.min(r.esc, a.tope || Infinity); return v; }
+    if (a.caja) { const r = H.encuadrar(e.cam, a, { w: ANCHO_FIG() - 8, techo: 96 + (a.aire || 0), pie: 4 }); e.alza = r.alza; const v = Math.min(r.esc, a.tope || Infinity); return v; }
     const pc = e.cam.vista === 'pc', ancho = (pc ? ANCHO_FIG() / 2 - 6 : e.cam.an / 2 - 10) / e.cam.pxm, alto = (e.cam.lente[1] - 86) / e.cam.pxm / 0.98;
     return a.esc || Math.min(1.45, ancho / a.ancho, alto / (a.alto + 0.02));
   }

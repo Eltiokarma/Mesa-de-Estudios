@@ -24,6 +24,9 @@ html[data-interfaz][data-holo] body[data-sala] .sala-cab .ruta{font-size:13px;co
 .h-ideas{flex:none;min-height:44px;margin:-11px 0;padding:0 6px 0 4px;pointer-events:auto;border:0;background:none;font-size:15px!important;font-weight:700!important;color:var(--luz)!important;white-space:nowrap}
 .h-ideas span,.h-ideas small{font-size:14px;font-weight:400;color:var(--s-tinta-2)}
 .h-ideas::after{content:"";display:inline-block;width:7px;height:7px;margin:0 4px 3px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* En celular el título ya llena su renglón: «Idea 1 de 4» va debajo y la barra de momentos baja para dejarle sitio. */
+html[data-interfaz][data-holo-vista="celular"] body[data-sala] .sala-cab .tit:has(>.h-ideas) h1{flex:0 0 100%}
+html[data-interfaz][data-holo-vista="celular"] .h-ideas{margin:-13px 0 -9px;padding-left:0}
 /* La barra de estaciones, más baja y sin panel. */
 html[data-interfaz][data-holo] .consola{padding:0 8px calc(4px + env(safe-area-inset-bottom));gap:0}
 html[data-interfaz][data-holo] .consola .barra-s{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
@@ -48,6 +51,8 @@ html[data-interfaz][data-holo] #app .te-idea::before{display:none}
 html[data-interfaz][data-holo] #app .te-idea>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Los momentos: una línea de luz con el nombre del actual. */
 html[data-interfaz][data-holo] #app .te-momentos{position:fixed;z-index:2;left:16px;right:16px;top:calc(62px + env(safe-area-inset-top));display:flex;gap:4px;height:22px;align-items:start;font-size:13px}
+html[data-interfaz][data-holo-vista="celular"] #app .te-momentos{top:calc(78px + env(safe-area-inset-top))}
+html[data-interfaz][data-holo-vista="celular"] #app .te-ideas{inset:calc(76px + env(safe-area-inset-top)) 0 0}
 html[data-interfaz][data-holo] #app .te-momentos li{flex:1 1 0;padding:0;border:0;height:3px;border-radius:2px;background:rgba(var(--s-linea),.28);font-size:0;overflow:visible;position:relative}
 html[data-interfaz][data-holo] #app .te-momentos li.pasado{background:color-mix(in srgb,var(--luz) 60%,transparent);cursor:pointer}
 html[data-interfaz][data-holo] #app .te-momentos li.pasado::after{content:"";position:absolute;inset:-12px 0}
