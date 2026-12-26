@@ -775,7 +775,7 @@
       noCoincide: 'Es sp: cada carbono tiene dos regiones, el C–H y el triple.',
     },
     mira: {
-      haz: ['Pon los tres enlaces en su plano', 'Busca el segundo par del doble', 'Cuenta los enlaces uno por uno', 'Compara con cuatro y dos regiones'],
+      haz: ['Pon los tres enlaces en su plano', 'Busca el segundo par del doble', 'Cuenta los enlaces uno por uno', 'Compara con 4 y con 2 regiones'],
       busca: { 3: { pregunta: 'El sigma ya ocupa la línea entre los dos C. ¿Dónde va el otro par del doble enlace?', opciones: [{ id: 'linea', texto: 'En la misma línea, junto al primero', no: 'Esa línea ya está ocupada por el sigma. El segundo par tiene que ir por otro lado.' }, { id: 'lados', texto: 'Por encima y por debajo del plano', si: true }] } },
       pieza: 'quim-molecula',
       datos: Object.assign(hcDib('C2H4').datos, { textos: [{ x: 0, y: -0.55, t: 'π', desde: 3 }, { x: -0.65, y: 0.65, t: 'sp²', desde: 2 }, { x: 0.65, y: 0.65, t: 'sp²', desde: 2 }],
@@ -1479,7 +1479,7 @@
       noCoincide: 'El agua hierve a 100 °C y el H₂S a −60 °C: pesan los puentes de hidrógeno.',
     },
     mira: {
-      haz: ['Sigue la bajada hasta el agua', 'Mide el agua de verdad', 'Hierve dos moléculas de agua', 'Vuelve a las que no hacen puentes'],
+      haz: ['Sigue la bajada hasta el agua', 'Mide el agua de verdad', 'Hierve dos moléculas de agua', 'Vuelve a las otras tres'],
       busca: { 4: { pregunta: 'Cuando el agua hierve, ¿qué se rompe?', opciones: [{ id: 'puente', texto: 'La atracción entre moléculas', si: true }, { id: 'oh', texto: 'Los enlaces O–H de cada molécula', no: 'Entonces el vapor sería hidrógeno y oxígeno, y el vapor de la olla vuelve a ser agua líquida cuando se enfría.' }] } },
       pieza: 'ejes',
       datos: ejesEb({
