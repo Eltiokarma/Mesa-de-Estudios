@@ -34,7 +34,7 @@
 
   if (juega && (q.idea === 'elementos' || q.idea === 'euler')) {
     const P = solido(v.tipo, v.n, (v.giro === undefined ? -30 : v.giro) * R);
-    return E([...vidrio(P), ...varas(P, P.as, 'f'), ...bolas(P, todos(P), 'i'), l('cta', [0, -1.6, 0], conteo(P.cs.length, P.vs.length, P.as.length), { tam: 20, dy: 24 })], [1.8, 1.7, 2.7]);
+    return E([...vidrio(P), ...varas(P, P.as, 'f'), ...bolas(P, todos(P), 'i'), l('cta', [0, -1.6, 0], conteo(P.cs.length, P.vs.length, P.as.length), { fija: true, tam: 20, dy: 24 })], [1.8, 1.7, 2.7]);
   }
   // ---------- la caja de bombones: se abre y se separa en pisos ----------
   if (q.idea === 'elementos') {

@@ -55,7 +55,7 @@
 
   // ---------- piezas que se repiten ----------
   // La apuesta del alumno, que se queda escrita cuando lo que pasa de verdad ocurre encima.
-  const apuesta = (p, t, o) => l('apuesta', p, [{ t: 'Tu apuesta: ' }, ...partes(t)], Object.assign({ tam: 15, peso: 600 }, o));
+  const apuesta = (p, t, o) => l('apuesta', p, [{ t: 'Tu apuesta: ' }, ...partes(t)], Object.assign({ tam: 15, peso: 600, fija: true }, o));
   // Lo cedido de un cuadrado (a − b)²: la altura es cuántas veces se quitó cada pedazo.
   // fase 0 entero · 1 franja del costado · 2 las dos: la esquina, dos veces · 3 se devuelve una · 4 se retira lo cedido
   function cede(a, d, fase, o = {}) {

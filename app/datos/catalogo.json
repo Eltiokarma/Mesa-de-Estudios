@@ -172,7 +172,8 @@
        "/nucleo/fisica3d.js",
        "/nucleo/kit/piezas/fis-espacio-3d.js",
        "/nucleo/vectores3d.js",
-       "/nucleo/kit/piezas/fis-vectores-3d.js"
+       "/nucleo/kit/piezas/fis-vectores-3d.js",
+       "/contenido/escenas/fisica/vectores.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -2024,7 +2025,8 @@
        "/nucleo/kit/piezas/quim-enlace.js",
        "/plantillas/enlace/motor.js",
        "/nucleo/trepev3d.js",
-       "/nucleo/kit/piezas/quim-regiones-3d.js"
+       "/nucleo/kit/piezas/quim-regiones-3d.js",
+       "/contenido/escenas/quimica/geometria-molecular.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -6765,7 +6767,8 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/solidos3d.js",
        "/nucleo/kit/piezas/geo-poliedro-3d.js",
-       "/nucleo/kit/piezas/geo-esquinas-3d.js"
+       "/nucleo/kit/piezas/geo-esquinas-3d.js",
+       "/contenido/escenas/geometria/poliedros.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -7140,7 +7143,8 @@
        "/nucleo/kit/piezas/trig-giro.js",
        "/nucleo/kit/piezas/trig-medida.js",
        "/nucleo/giro3d.js",
-       "/nucleo/kit/piezas/trig-giro-3d.js"
+       "/nucleo/kit/piezas/trig-giro-3d.js",
+       "/contenido/escenas/trigonometria/angulo-trigonometrico.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -7160,7 +7164,7 @@
         "formula-general": "s"
        }
       },
-      "terminos": 42
+      "terminos": 43
      },
      "apertura": "/contenido/aperturas/trigonometria/angulo-trigonometrico.js"
     },

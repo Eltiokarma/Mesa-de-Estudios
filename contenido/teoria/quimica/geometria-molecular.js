@@ -403,6 +403,8 @@
       noCoincide: 'Es piramidal: el par libre ocupa la cuarta punta del tetraedro.',
     },
     mira: {
+      haz: ['Levanta el NH₃ del papel', 'Mira solo los átomos', 'Deja que el par libre empuje', 'Cambia un H por otro par'],
+      busca: { 2: { pregunta: 'En el papel, las cuatro regiones están a 90°. ¿Pueden alejarse más?', opciones: [{ id: 'si', texto: 'Sí, si salen del papel', si: true }, { id: 'no', texto: 'No, 90° es lo máximo entre cuatro', no: 'Eso vale si las cuatro se quedan en la hoja. Las regiones también pueden apuntar hacia arriba y hacia abajo.' }] } },
       pieza: 'quim-molecula-3d',
       datos: mol3d('NH3').datos,
       voz: 'Giremos el NH₃ y contemos sus regiones.',
@@ -773,6 +775,8 @@
       noCoincide: 'Es sp: cada carbono tiene dos regiones, el C–H y el triple.',
     },
     mira: {
+      haz: ['Pon los tres enlaces en su plano', 'Busca el segundo par del doble', 'Cuenta los enlaces uno por uno', 'Compara con cuatro y dos regiones'],
+      busca: { 3: { pregunta: 'El sigma ya ocupa la línea entre los dos C. ¿Dónde va el otro par del doble enlace?', opciones: [{ id: 'linea', texto: 'En la misma línea, junto al primero', no: 'Esa línea ya está ocupada por el sigma. El segundo par tiene que ir por otro lado.' }, { id: 'lados', texto: 'Por encima y por debajo del plano', si: true }] } },
       pieza: 'quim-molecula',
       datos: Object.assign(hcDib('C2H4').datos, { textos: [{ x: 0, y: -0.55, t: 'π', desde: 3 }, { x: -0.65, y: 0.65, t: 'sp²', desde: 2 }, { x: 0.65, y: 0.65, t: 'sp²', desde: 2 }],
         alt: 'El eteno H₂C=CH₂: cada carbono con tres regiones, sp²; el segundo par del doble enlace es un enlace pi.' }),
@@ -1090,6 +1094,8 @@
       noCoincide: 'Es polar: en el tetraedro los dos Cl quedan del mismo lado.',
     },
     mira: {
+      haz: ['Suma las dos flechas del CO₂', 'Pon un H₂O al lado', 'Suma las dos flechas del agua', 'Acerca un peine cargado'],
+      busca: { 4: { pregunta: 'Las dos flechas del agua son iguales, como las del CO₂. ¿También se anulan?', opciones: [{ id: 'si', texto: 'Sí, porque son iguales', no: 'Para anularse también tienen que apuntar en sentidos opuestos, y la molécula del agua está doblada.' }, { id: 'no', texto: 'No, porque no están en línea', si: true }] } },
       pieza: 'quim-molecula',
       datos: MIRA_P,
       voz: 'Comparemos dos moléculas de tres átomos.',
@@ -1473,6 +1479,8 @@
       noCoincide: 'El agua hierve a 100 °C y el H₂S a −60 °C: pesan los puentes de hidrógeno.',
     },
     mira: {
+      haz: ['Sigue la bajada hasta el agua', 'Mide el agua de verdad', 'Hierve dos moléculas de agua', 'Vuelve a las que no hacen puentes'],
+      busca: { 4: { pregunta: 'Cuando el agua hierve, ¿qué se rompe?', opciones: [{ id: 'puente', texto: 'La atracción entre moléculas', si: true }, { id: 'oh', texto: 'Los enlaces O–H de cada molécula', no: 'Entonces el vapor sería hidrógeno y oxígeno, y el vapor de la olla vuelve a ser agua líquida cuando se enfría.' }] } },
       pieza: 'ejes',
       datos: ejesEb({
         curvas: [{ puntos: HIDRUROS.slice(1).map(([x, y]) => [x, y]), color: 'h', desde: 1 }, { puntos: [[3, -60], [2, -80]], color: 'h', discontinua: true, desde: 2 }],
@@ -1609,7 +1617,7 @@
     colores: COLORES,
     estado: 'completa',
     requiere: ['/nucleo/elementos.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-molecula-3d.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-enlace.js', '/plantillas/enlace/motor.js',
-      '/nucleo/trepev3d.js', '/nucleo/kit/piezas/quim-regiones-3d.js'],
+      '/nucleo/trepev3d.js', '/nucleo/kit/piezas/quim-regiones-3d.js', '/contenido/escenas/quimica/geometria-molecular.js'],
     // Tabla de letras (propuesta §7; regla letras-datos). En AXₙEₘ, A es el átomo central (no el número de masa).
     letras: { A: 'átomo central (en AXₙEₘ)', X: 'átomo unido al central (en AXₙEₘ)', E: 'par libre del central (en AXₙEₘ)', 'σ': 'enlace sigma', 'π': 'enlace pi', 'μ': 'dipolo', T: 'temperatura', 'δ': 'carga parcial', e: 'electrón' },
     historia: {

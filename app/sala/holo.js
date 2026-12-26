@@ -136,7 +136,7 @@
   const SOL = uno([-0.42, -0.38, 0.83]);
   // op: { dpr, giro, vuelca, esc, alza, enc (0..1, cuánto prendió), orden }
   function pintar(ctx, cam, cuerpos, o) {
-    const pr = mundo(cam, o.giro || 0, o.esc || 1, o.alza === undefined ? LENTE.z : o.alza, o.vuelca || 0), W = cam.an, H = cam.al, toques = [];
+    const pr = mundo(cam, o.giro || 0, o.esc || 1, o.alza === undefined ? LENTE.z : o.alza, o.vuelca || 0), quieto = mundo(cam, 0, o.esc || 1, o.alza === undefined ? LENTE.z : o.alza, o.vuelca || 0), W = cam.an, H = cam.al, toques = [];   // letra con `fija`: la leyenda del borde, que no gira con el cuerpo
     const de = T => c => { const x = T[c.c || 't'] || T.t; return c.de ? mezcla(T[c.de] || T.t, x, c.u) : x; }, color = de(PIEL), tinta = de(COLOR);
     const camino = (q, cierra) => { ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); if (cierra) ctx.closePath(); };
     const vert = (q, c, a0, a1) => { let y0 = Infinity, y1 = -Infinity; for (const p of q) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } const g = ctx.createLinearGradient(0, y0, 0, y1 + 0.01); g.addColorStop(0, rgba(c, a0)); g.addColorStop(1, rgba(c, a1)); return g; };
@@ -213,7 +213,7 @@
         tocar(c, [[q[0] - 14, q[1] - 14], [q[0] + 14, q[1] - 14], [q[0] + 14, q[1] + 14], [q[0] - 14, q[1] + 14]]);
       }
     }
-    for (const c of cuerpos) if (c.t === 'letra' && op(c) > 0.01) { const q = pr(c.p); letras.push({ x: q[0] + (c.dx || 0), y: q[1] + (c.dy || 0), tam: c.tam || 16, partes: c.partes, ancla: c.ancla, a: op(c), peso: c.peso, dentro: true, sola: !!o.orden }); }
+    for (const c of cuerpos) if (c.t === 'letra' && op(c) > 0.01) { const q = (c.fija ? quieto : pr)(c.p); letras.push({ x: q[0] + (c.dx || 0), y: q[1] + (c.dy || 0), tam: c.tam || 16, partes: c.partes, ancla: c.ancla, a: op(c), peso: c.peso, dentro: true, sola: !!o.orden }); }
     // Las asas: un anillo claro con dos puntas, en la dirección en que se puede jalar.
     const asas = []; for (const c of cuerpos) if (c.t === 'asa') {
       const q = pr(c.p), ejes = (c.mueve || []).map(m => { const r = pr(c.p.map((v, i) => v + m.dir[i])); return { control: m.control, dx: r[0] - q[0], dy: r[1] - q[1] }; }); asas.push({ x: q[0], y: q[1], ejes }); ti = tinta(c);
