@@ -5262,7 +5262,8 @@
        "/plantillas/numeracion/motor.js",
        "/nucleo/kit/piezas/ari-cubitos-3d.js",
        "/nucleo/numeracion3d.js",
-       "/nucleo/kit/piezas/ari-numeracion-3d.js"
+       "/nucleo/kit/piezas/ari-numeracion-3d.js",
+       "/contenido/escenas/aritmetica/numeracion.js"
       ],
       "ideas": 5,
       "titulos": {

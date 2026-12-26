@@ -13,6 +13,8 @@
   const num = (x, d = 2) => { const p = 10 ** d, r = Math.round(x * p) / p; return String(Object.is(r, -0) ? 0 : r).replace('.', ',').replace('-', '−'); };
   const R = Math.PI / 180;
   const partes = t => (Array.isArray(t) ? t : [t]).map(p => (typeof p === 'object' ? p : { t: String(p) }));
+  // Un numeral con su base: las cifras y, abajo y en chico, la base.
+  const enBase = (cifras, n) => [{ t: String(cifras), c: 'o' }, { t: `(${n})`, c: 'i', sub: true }];
   // letra: M.l('k', [x, y, z], 'texto' o [{ t, c }], { tam, dy, ancla })
   const l = (k, p, t, o) => Object.assign({ k, t: 'letra', p, partes: partes(t), tam: 16 }, o);
   const b = (k, x0, y0, z0, x1, y1, z1, c, o) => Object.assign({ k, t: 'caja', p: [(x0 + x1) / 2, (y0 + y1) / 2, z0, x1 - x0, y1 - y0, z1 - z0], c }, o);   // de esquina a esquina
@@ -53,7 +55,7 @@
 
   // ---------- piezas que se repiten ----------
   // La apuesta del alumno, que se queda escrita cuando lo que pasa de verdad ocurre encima.
-  const apuesta = (p, t, o) => l('apuesta', p, [{ t: `Tu apuesta: ${t}`, c: 't' }], Object.assign({ tam: 15, peso: 600 }, o));
+  const apuesta = (p, t, o) => l('apuesta', p, [{ t: 'Tu apuesta: ' }, ...partes(t)], Object.assign({ tam: 15, peso: 600 }, o));
   // Lo cedido de un cuadrado (a − b)²: la altura es cuántas veces se quitó cada pedazo.
   // fase 0 entero · 1 franja del costado · 2 las dos: la esquina, dos veces · 3 se devuelve una · 4 se retira lo cedido
   function cede(a, d, fase, o = {}) {
@@ -67,5 +69,5 @@
       const f = fase >= 3 ? a - r + 0.45 * u + sale : 0; out.push(b('ce2', x0 + r + e + f, y0 + r + e, fase >= 3 ? 0 : h + 2 * e + H, x0 + a - e + f, y0 + a - e, (fase >= 3 ? 0 : h + 2 * e + H) + H, 'i', { toca: 'esquina', viene: cae, arco: 1.6 * u })); }
     return { cuerpos: out, x0, y0, r, h, H, sale };
   }
-  return { num, R, l, b, linea, lamina, punto, esfera, vara, globo, flecha, giro, asa, cota, caras, poli, prisma, perfil, mover, corre, veces, apuesta, cede, res, cruz, pto, largo, uno, partes };
+  return { num, R, l, b, linea, lamina, punto, esfera, vara, globo, flecha, giro, asa, cota, caras, poli, prisma, perfil, mover, corre, veces, apuesta, enBase, cede, res, cruz, pto, largo, uno, partes };
 });

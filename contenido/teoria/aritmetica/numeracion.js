@@ -542,6 +542,8 @@
       noCoincide: 'Revisemos: con 5 sueltos se llena una bolsita, y entonces hay 5 bolsitas.',
     },
     mira: {
+      haz: ['Embolsa los sueltos', 'Mira si se llena algo más', 'Llena la caja', 'Mira qué cifras pueden salir'],
+      busca: { 2: { pregunta: 'Ya hay 5 bolsitas. ¿Se puede juntar algo más?', opciones: [{ id: 'bolsitas', texto: 'Sí, las bolsitas', si: true }, { id: 'sueltos', texto: 'Sí, los sueltos', no: 'No queda ningún suelto: los cinco entraron en la última bolsita.' }, { id: 'nada', texto: 'No, ya está', no: 'Cuenta las bolsitas: con 5 iguales se llena algo más grande.' }] } },
       pieza: PU,
       datos: MIRA,
       voz: 'Junta lo que se pueda juntar, de los sueltos hacia arriba.',
@@ -963,6 +965,8 @@
       noCoincide: 'Revisemos: el 2 cuenta cajas de 25, y el 0 dice que no hay bolsitas.',
     },
     mira: {
+      haz: ['Cuenta lo que hay en las cajas', 'Cuenta los de las bolsitas', 'Cuenta los sueltos', 'Suma los tres lugares', 'Pásalo a letras'],
+      busca: { 1: { pregunta: '¿Qué lugar guarda más caramelos?', opciones: [{ id: 'cajas', texto: 'Las 2 cajas', si: true }, { id: 'sueltos', texto: 'Los 3 sueltos', no: 'El 3 es la cifra mayor, pero cada suelto es un solo caramelo. Compara cuánto entra en una caja.' }] } },
       pieza: PU,
       datos: MIRA2,
       voz: 'Cada cifra por lo que vale su lugar.',
@@ -1385,6 +1389,8 @@
       noCoincide: 'Revisemos: el primer resto es lo que sobró al llenar bolsitas. Va a la derecha.',
     },
     mira: {
+      haz: ['Junta las 6 bolsitas de a 3', 'Intenta llenar un cajón', 'Lleva cada resto a su lugar', 'Lee de la caja al suelto', 'Comprueba que sean 19'],
+      busca: { 3: { pregunta: '¿Dónde quedó el primer resto, el 1?', opciones: [{ id: 'cajas', texto: 'En las cajas', no: 'Las cajas salieron al final, en la última división. El primer resto es lo que no entró en ninguna bolsita.' }, { id: 'sueltos', texto: 'En los sueltos', si: true }] } },
       pieza: 'arit-tabla',
       datos: T19L,
       voz: 'Cada fila es una ronda de empaque.',
@@ -1788,6 +1794,8 @@
       noCoincide: 'Revisemos: con el paquete de 25 sale primero el tamaño de la bolsita.',
     },
     mira: {
+      haz: ['Cuenta lo que hay adentro', 'Abre las bolsitas', 'Cuenta el paquete 13', 'Olvida el total: mira las cifras'],
+      busca: { 2: { pregunta: 'Quita el suelto: quedan 24 caramelos en 3 bolsitas. ¿De cuántos es cada una?', opciones: [{ id: 'ocho', texto: '8', si: true }, { id: 'doce', texto: '12', no: 'Con 12 en cada una, 3 bolsitas darían 36.' }, { id: 'diez', texto: '10', no: 'Con 10 en cada una, 3 bolsitas darían 30. Esta base no tiene por qué ser 10.' }] } },
       pieza: PU,
       datos: MIRA4,
       voz: 'Primero la base; después, todo lo demás.',
@@ -2174,6 +2182,8 @@
       noCoincide: 'Revisemos bloque por bloque, sin olvidar el boleto 100.',
     },
     mira: {
+      haz: ['Levanta los de dos cifras', 'Levanta el boleto 100', 'Suma los tres bloques', 'Llévalo a base n'],
+      busca: { 1: { pregunta: '¿Cuántos boletos hay del 10 al 99?', opciones: [{ id: '89', texto: '89', no: 'Esa es la resta, 99 − 10. Falta contar el propio boleto 10.' }, { id: '90', texto: '90', si: true }, { id: '99', texto: '99', no: 'Los nueve primeros, del 1 al 9, ya están en su bloque.' }] } },
       pieza: TA,
       datos: MIRA5,
       voz: 'Bloque por bloque: cuántos boletos por cuántas cifras.',
@@ -2418,7 +2428,7 @@
     // Un color fijo por magnitud (cabecera); lo comprueba numeracion.test.js.
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-talonario.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/numeracion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/numeracion3d.js', '/nucleo/kit/piezas/ari-numeracion-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-talonario.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/numeracion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/numeracion3d.js', '/nucleo/kit/piezas/ari-numeracion-3d.js', '/contenido/escenas/aritmetica/numeracion.js'],
     // «muestra» es aquí el verbo («la tabla muestra»), no el término de Estadística del curso (lector en frío).
     // «base» suelta es aquí la de numeración: sin esto se marcaba con la definición de «base del porcentaje» (auditoría, 22 dic).
     glosarioSin: ['muestra', 'base del porcentaje'],
