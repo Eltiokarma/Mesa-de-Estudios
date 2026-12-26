@@ -3447,7 +3447,8 @@
        "/nucleo/kit/piezas/alg-baldosas.js",
        "/plantillas/cuadrado-crece/motor.js",
        "/nucleo/notables3d.js",
-       "/nucleo/kit/piezas/alg-cubo-3d.js"
+       "/nucleo/kit/piezas/alg-cubo-3d.js",
+       "/contenido/escenas/algebra/productos-notables.js"
       ],
       "ideas": 5,
       "titulos": {

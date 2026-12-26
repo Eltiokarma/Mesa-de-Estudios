@@ -663,6 +663,8 @@
       noCoincide: 'Revisemos: lo que queda es un cuadrado de 7 − 2 = 5 m de lado.',
     },
     mira: {
+      haz: ['Quita la franja del costado', 'Quita la franja del fondo', 'Devuelve la esquina', 'Retira lo cedido'],
+      busca: { 3: { pregunta: '¿Qué pedazo se quitó dos veces?', opciones: [{ id: 'costado', texto: 'La franja del costado', no: 'Esa se quitó una sola vez. Mira dónde hay dos pisos.' }, { id: 'esquina', texto: 'La esquina', si: true }, { id: 'fondo', texto: 'La franja del fondo', no: 'Esa se quitó una sola vez. Mira dónde hay dos pisos.' }] } },
       pieza: 'alg-objeto',
       datos: MIRA_CEDE,
       voz: 'Quitemos una franja a la vez.',
@@ -1040,6 +1042,8 @@
       noCoincide: 'Revisemos: es un cuadrado de 30 por 30 sin una esquina de 1 por 1.',
     },
     mira: {
+      haz: ['Parte cada lado en 30 y 1', 'Gira la tira a su sitio', 'Vuelve a girar la tira', 'Pásalo a letras'],
+      busca: { 3: { pregunta: '¿Cuántos cuadritos le faltan al cuadrado de 30 por 30?', opciones: [{ id: 'dos', texto: '2', no: 'La esquina mide 1 por 1. ¿Cuántos cuadritos entran ahí?' }, { id: 'uno', texto: '1', si: true }, { id: 'treinta', texto: '30', no: '30 mide el lado. Lo que falta es solo la esquina, de 1 por 1.' }] } },
       pieza: 'alg-objeto',
       datos: MIRA_SXD,
       voz: 'Miremos el rectángulo como un cuadrado sin esquina.',
@@ -1423,6 +1427,8 @@
       noCoincide: 'Revisemos: (a + b)³ trae, además de a³ y b³, seis piezas del medio.',
     },
     mira: {
+      haz: ['Abre el taco', 'Aparta las seis del medio', 'Quita las seis del medio', 'Pásalo a letras', 'Saca a + b de factor común'],
+      busca: { 2: { pregunta: 'Si solo quieres a³ + b³, ¿qué piezas sobran?', opciones: [{ id: 'cubos', texto: 'Los dos cubos', no: 'Esos son a³ y b³, justo los que se quedan.' }, { id: 'medio', texto: 'Las seis del medio', si: true }] } },
       pieza: 'alg-objeto',
       datos: MIRA_CUBO,
       voz: 'Abramos el taco y separemos las esquinas del medio.',
@@ -1807,6 +1813,8 @@
       noCoincide: 'Revisemos: se buscan dos números que sumen 7 y multipliquen 12.',
     },
     mira: {
+      haz: ['Llena cada par de cuadritos', 'Saca la raíz de 4 y la de 3', 'Eleva al cuadrado y comprueba', 'Mide cuánto sobresale'],
+      busca: { 1: { pregunta: '¿Qué par encierra 12 cuadritos?', opciones: [{ id: 'par0', texto: '6 y 1', no: 'Encierran 6 · 1 = 6 cuadritos: faltan.' }, { id: 'par1', texto: '5 y 2', no: 'Encierran 5 · 2 = 10 cuadritos: faltan 2.' }, { id: 'par2', texto: '4 y 3', si: true }] } },
       pieza: 'alg-tabla',
       datos: tablaPares(7, 12, false, { par: 1, prod: 2 }),
       voz: 'Primero la suma; el producto decide.',
@@ -2168,6 +2176,8 @@
       noCoincide: 'Revisemos: (√5 − √3)(√5 + √3) es una suma por diferencia.',
     },
     mira: {
+      haz: ['Multiplica abajo', 'Multiplica arriba', 'Compara las dos rampas', 'Prueba con una raíz cúbica'],
+      busca: { 3: { pregunta: 'La rampa creció. ¿Cambió su inclinación?', opciones: [{ id: 'mas', texto: 'Se empinó', no: 'Creció a lo alto y a lo largo por el mismo número. Mira la línea punteada.' }, { id: 'igual', texto: 'Es la misma', si: true }] } },
       pieza: 'alg-tabla',
       datos: {
         columnas: ['paso', 'expresión'],
@@ -2422,7 +2432,7 @@
     // Un color fijo por magnitud (cabecera); lo comprueba productos-notables.test.js.
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-baldosas.js', '/plantillas/cuadrado-crece/motor.js', '/nucleo/notables3d.js', '/nucleo/kit/piezas/alg-cubo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-baldosas.js', '/plantillas/cuadrado-crece/motor.js', '/nucleo/notables3d.js', '/nucleo/kit/piezas/alg-cubo-3d.js', '/contenido/escenas/algebra/productos-notables.js'],
     // Historia (18 nov): la de Descartes no se pudo comprobar en su fuente y salió. Esta sí está comprobada en el texto
     // completo (docs/investigacion/historia-ganchos.md, verificación del 8 nov: Rosen 1831, pp. 13-16; MacTutor, 1999).
     historia: {
