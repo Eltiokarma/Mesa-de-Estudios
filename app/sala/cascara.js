@@ -100,7 +100,7 @@ function abrirAula(x) {
   const cursos = x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length);
   return (abriendo = x.tres().then(() => Aula.abrir(e.cielo, {
     cursos: cursos.map(c => ({ id: c.id, nombre: c.nombre, unidades: c.unidades.map(u => ({ id: u.id, nombre: u.nombre, rama: u.rama })) })),
-    hayLeccion: () => !!leccion(ctx), pizarra: (g, w, h) => tiza(ctx, g, w, h),
+    hayLeccion: () => !!leccion(ctx), leccion: () => { const l = leccion(ctx); return l ? l.c.id : null; }, pizarra: (g, w, h) => tiza(ctx, g, w, h),
     tocar: q => { if (alTocar && alTocar(q)) return; if (q.tipo === 'modulo') location.hash = `#/curso/${E(q.curso)}`; else if (q.tipo === 'mesa') location.hash = '#/inicio'; else if (q.tipo === 'pizarra') location.hash = '#/progreso'; else if (q.tipo === 'piso') aula.ir({ tipo: 'libre', x: q.x, z: q.z }); },
     sobre: (q, ev) => senalar(q, ev), tecla: k => usaTecla(k),
     lugar: d => { if (alLlegar) alLlegar(d); }, modulo: id => { if (alLlegar) alLlegar({ tipo: 'modulo', curso: id }); },

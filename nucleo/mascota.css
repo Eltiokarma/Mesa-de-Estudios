@@ -16,8 +16,8 @@
 .mascota > svg, .mascota > canvas { display: block; width: 100%; height: 100%; }
 .mascota > svg { overflow: visible; }
 .mascota > canvas { position: absolute; inset: 0; }
-.mascota.m-con-rive > svg { visibility: hidden; }
-.mascota[data-mira="izquierda"] > svg, .mascota[data-mira="izquierda"] > canvas { transform: scaleX(-1); }
+.mascota:is(.m-con-rive, .m-con-3d) > svg { visibility: hidden; }
+.mascota[data-mira="izquierda"] > svg, .mascota[data-mira="izquierda"].m-con-rive > canvas { transform: scaleX(-1); }
 
 /* Centros de giro, en unidades del viewBox (0 0 120 120). Cada respaldo puede traer los suyos como variables
    CSS en su <svg> (los ocho compañeros, herramientas/personajes.js); sin ellas quedan los del gato. */

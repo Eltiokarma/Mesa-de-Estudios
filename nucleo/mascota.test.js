@@ -124,3 +124,18 @@ test('el runtime de Rive está en local, con su licencia MIT', () => {
   for (const f of ['rive.js', 'rive.wasm', 'rive_fallback.wasm', 'LICENSE', 'LEEME.md']) assert.ok(fs.existsSync(path.join(v, f)), f);
   assert.match(fs.readFileSync(path.join(v, 'LICENSE'), 'utf8'), /MIT License/);
 });
+
+test('cuerpo 3D: los ocho lo traen, existe la malla de la lección, y sin él todo sigue igual', () => {
+  for (const id of ['tilo', 'luma', 'bruna', 'nox', 'neri', 'mara', 'faro', 'iris']) {
+    const def = M.leerMascota(leer(path.join(DIR, id, 'mascota.json')), `https://x/app/mascotas/${id}/`);
+    assert.equal(def.cuerpo, id);
+    assert.ok(def.respaldo, 'el SVG queda de respaldo');
+    for (const f of [`${id}.json`, `${id}-1.bin`]) assert.ok(fs.existsSync(path.join(RAIZ, 'app', 'personajes', f)), f);
+  }
+  assert.equal(M.leerMascota({}, 'https://x/').cuerpo, null);
+  assert.equal(M.leerMascota({ cuerpo: '../otro' }, 'https://x/').cuerpo, null);
+});
+
+test('cada pose tiene su cara cuando la página no pide otra', () => {
+  for (const p of M.POSES) assert.match(M.CARA[p], /^E[0-9]$/, p);
+});

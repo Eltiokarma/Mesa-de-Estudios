@@ -195,7 +195,7 @@ async function armar(caja, op) {
   };
   let viaje = null, vel = { giro: 0, alza: 0 }, tecla = {}; const paso = { v: 0, l: 0, g: 0, a: 0, t: 0 };
   const ir = (d, opc = {}) => {
-    const s = sitio(d); donde = d; Object.entries(proy).forEach(([k, p]) => { p.visible = k === 'mesa' || k === d.curso; p.haz.visible = (d.tipo === 'mesa' && k === 'mesa' && !!op.hayLeccion()) || (d.tipo === 'holo' && k === 'mesa' && !d.curso); });
+    const s = sitio(d); donde = d; if (gente) gente.ir(d); Object.entries(proy).forEach(([k, p]) => { p.visible = k === 'mesa' || k === d.curso; p.haz.visible = (d.tipo === 'mesa' && k === 'mesa' && !!op.hayLeccion()) || (d.tipo === 'holo' && k === 'mesa' && !d.curso); });
     vel.giro = vel.alza = paso.v = paso.l = paso.g = paso.a = 0; if (d.curso) acercar(d.curso); ubicarProyector(s);
     const cambia = Math.hypot(c.x - s.x, c.y - s.y, c.z - s.z) + Math.abs(corto(c.giro, s.giro)) > 0.05;
     // Con el movimiento reducido no se viaja: la imagen de antes se disuelve sobre la nueva, sin que nada se desplace.
@@ -246,11 +246,12 @@ async function armar(caja, op) {
   function bucle(t) {
     raf = 0; if (soltado || !activa) return; const dt = antes && t - antes < 200 ? t - antes : 16; const seguido = antes && t - antes < 200; antes = t;
     const vivo = mover(dt), cerca = donde.curso && mods[donde.curso], late = !quieto() && donde.tipo !== 'holo' && (cerca ? !!cerca.pieza : t < vida); if (late) for (const m of cerca ? [cerca] : Object.values(mods)) if (m.pieza) m.pieza.mover(t / 1000);
-    if (!quieto()) polvo.hora.value = t / 1000; afinar(); poner(); r.render(esc, cam); cuadros++; sucio = false; rotular();
+    if (!quieto()) polvo.hora.value = t / 1000; afinar(); poner();
+    const anda = gente && gente.mover(seguido ? dt / 1000 : 0, { x: c.x, y: c.y, z: c.z, giro: c.giro, medio: Math.atan(Math.tan(c.campo * R / 2) * w / h) }); r.render(esc, cam); cuadros++; sucio = false; rotular();
     // Si el equipo no llega, primero se dibuja con menos puntos; si ni así, se ofrece el modo plano.
     if (vivo && seguido) { suma += dt; if (++medidas >= 24) { const m = suma / medidas; medidas = suma = 0; if (m > 27 && dpr > 0.7) { dpr = Math.max(0.65, dpr * 0.78); medir(); } else if (m > 50 && dpr <= 0.7) { if (++lentos >= 3 && op.lenta) { lentos = -99; op.lenta(m); } } else lentos = Math.max(0, lentos - 1); } }
     if (vivo) vida = t + 20000;
-    if (vivo || late || sucio) { if (!raf) raf = requestAnimationFrame(bucle); } else antes = 0;
+    if (vivo || late || anda || sucio) { if (!raf) raf = requestAnimationFrame(bucle); } else antes = 0;
   }
   const medir = () => { const b = el.getBoundingClientRect(); w = Math.max(1, b.width); h = Math.max(1, b.height); r.setPixelRatio(dpr); r.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, Math.round(c.lado * w), Math.round(c.corre * h), w, h); };
   const ro = new ResizeObserver(() => { const a = [w, h]; medir(); if (a[0] !== w || a[1] !== h) { if (!viaje && donde.tipo !== 'libre') Object.assign(c, sitio(donde)); poner(); ubicarProyector(); } pedir(); });
@@ -265,6 +266,9 @@ async function armar(caja, op) {
     for (const M of Object.values(mods)) if (M.pieza && M.pieza.cerca && M.pieza.fino !== (M === M1)) M.pieza.cerca(M === M1); };
   // Si no llegó ningún módulo (sin red o equipo muy antiguo), un aula vacía no sirve: se pasa al modo plano.
   let fallas = 0; const cargando = (async () => { for (const M of orden) { try { await traer(M); } catch (e) { fallas++; console.warn('Módulo', M.id, e); } } if (fallas === orden.length && op.lenta) op.lenta(0); })();
+
+  // ---------- Compañeros (aula-personajes.js): llegan después de los módulos ----------
+  let gente = null; cargando.then(() => { if (soltado || !root.AulaPersonajes) return; gente = AulaPersonajes.abrir({ THREE: T, escena: esc, plano, base: base.replace(/sala\/aula\/$/, 'personajes/'), pedir, quieto, leccion: op.leccion }); gente.ir(donde); pedir(); });
 
   // ---------- Letreros HTML pegados a un punto del aula ----------
   let etiquetas = [];
@@ -282,6 +286,7 @@ async function armar(caja, op) {
     for (const m of Object.values(mods)) { if (!m.k) continue; m.g.updateWorldMatrix(true, false); inv.copy(m.g.matrixWorld).invert(); ry.copy(rayo.ray).applyMatrix4(inv); caja3.min.set(-2.2, 0.05, -1.7); caja3.max.set(2.2, 3.8, 1.7); const q = ry.intersectBox(caja3, V); if (q) { const d = q.distanceTo(ry.origin); if (d < dm) { dm = d; r0 = { tipo: 'modulo', curso: m.id }; } } }
     caja3.min.set(-1, 0.4, -plano.mesa[1] - 0.55); caja3.max.set(1, 1.7, -plano.mesa[1] + 0.55); let q = rayo.ray.intersectBox(caja3, V); if (q && q.distanceTo(cam.position) < dm) { dm = q.distanceTo(cam.position); r0 = { tipo: 'mesa' }; }
     caja3.min.set(-3.8, 1, -L - 0.2); caja3.max.set(3.8, 3.5, -L + 0.3); q = rayo.ray.intersectBox(caja3, V); if (q && q.distanceTo(cam.position) < dm) return { tipo: 'pizarra' };
+    const p1 = gente && gente.tocar(rayo.ray); if (p1 && (!r0 || p1.d < dm)) return { tipo: 'personaje', personaje: p1.id, curso: p1.curso };
     if (r0) return r0; q = rayo.ray.intersectPlane(piso, V); return q ? { tipo: 'piso', x: lim(q.x, -1.75, 1.75), z: lim(q.z, -L + 2.4, -1) } : null;
   };
   let g = null; const DEG = () => c.campo * R / h;
@@ -291,7 +296,7 @@ async function armar(caja, op) {
     const k = DEG() * 1.15, dx = e.clientX - g.x, dy = e.clientY - g.y; c.giro -= dx * k; c.alza = lim(c.alza + dy * k * 0.8, -1.2, 0.9); g.h.push([e.timeStamp, dx * k, dy * k * 0.8]); g.h = g.h.filter(q => e.timeStamp - q[0] < 100); g.x = e.clientX; g.y = e.clientY; pedir(); });
   cv.addEventListener('pointerleave', () => { if (op.sobre) op.sobre(null); });
   const soltar = e => { if (!g || g.id !== e.pointerId) return; const q = g; g = null; cv.style.cursor = 'grab'; if (q.m) { const T0 = q.h.length ? Math.max(16, e.timeStamp - q.h[0][0]) : 0; if (T0 && !quieto() && e.type === 'pointerup') { vel.giro = lim(-q.h.reduce((s, z) => s + z[1], 0) / T0, -0.004, 0.004); vel.alza = lim(q.h.reduce((s, z) => s + z[2], 0) / T0, -0.002, 0.002); pedir(); } return; }
-    if (e.type !== 'pointerup' || llegar()) return; const z = que(e.clientX, e.clientY); if (z) op.tocar(z); };
+    if (e.type !== 'pointerup' || llegar()) return; const z = que(e.clientX, e.clientY); if (z && z.tipo === 'personaje') return gente.saluda(z.personaje); if (z) op.tocar(z); };
   cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
   cv.addEventListener('wheel', e => { if (e.ctrlKey || donde.tipo === 'holo') return; e.preventDefault(); if (donde.tipo === 'alto') return; viaje = null; andar(-Math.sign(e.deltaY) * Math.min(0.5, Math.abs(e.deltaY) * 0.006)); if (donde.tipo !== 'libre') { donde = { tipo: 'libre' }; if (op.lugar) op.lugar(donde); } pedir(); }, { passive: false });
   const MANDO = { w: 'ade', s: 'atr', a: 'lizq', d: 'lder', arrowleft: 'izq', arrowright: 'der', arrowup: 'arr', arrowdown: 'aba' };
@@ -302,7 +307,7 @@ async function armar(caja, op) {
 
   caja.appendChild(el); medir(); ro.observe(el); pizarra(); Object.assign(c, sitio(donde)); poner(); pedir();
   return {
-    el, plano, cargando, ir, letreros, pizarra, pedir,
+    get gente() { return gente; }, el, plano, cargando, ir, letreros, pizarra, pedir,
     get donde() { return donde; }, get dpr() { return dpr; }, get cuadros() { return cuadros; }, get camara() { return Object.assign({}, c); }, set camara(q) { viaje = null; Object.assign(c, q); pedir(); },
     get viajando() { return !!viaje; }, modulo: id => mods[id], mirarA: a => enPantalla(a),
     // Cuánto tapan la cabecera y la consola, en px. Va antes de ir().
@@ -310,10 +315,10 @@ async function armar(caja, op) {
     // La figura del holograma pide el disco más arriba o más abajo (fracción del alto): el salón se corre con ella.
     disco(y) { if (Math.abs((y || 0) - alturaDisco) < 0.002) return; alturaDisco = y || 0; if (donde.tipo !== 'holo' || !donde.curso) return; const s = sitio(donde); if (viaje) return void Object.assign(viaje.s, s); Object.assign(c, s); poner(); pedir(); ubicarProyector(); },
     // Un tema señalado: el módulo lo resalta y la cámara se corre un poco hacia él si hace falta.
-    tema(id, i) { const M = mods[id]; if (M && M.pieza && M.pieza.resaltar) M.pieza.resaltar(i); pedir(); },
+    tema(id, i) { const M = mods[id]; if (M && M.pieza && M.pieza.resaltar) M.pieza.resaltar(i); const z = M && M.temas.find(q => q.i === i); if (gente) gente.tema(id, z ? local(id, z.centro) : null); pedir(); },
     // Detrás de una lección el aula se queda en una imagen fija: no gasta batería ni compite con el laboratorio.
     quieta(si) { const v = !si; if (v === activa) return; if (si) { if (viaje) { Object.assign(c, viaje.s); viaje = null; } poner(); r.render(esc, cam); rotular(); ubicarProyector(); cancelAnimationFrame(raf); raf = 0; activa = false; } else { activa = true; antes = 0; pedir(); } },
-    soltar() { soltado = true; viva = null; cancelAnimationFrame(raf); ro.disconnect(); document.removeEventListener('keydown', alTeclear); document.removeEventListener('keyup', alTeclear); r.dispose(); const x = r.getContext().getExtension('WEBGL_lose_context'); if (x) x.loseContext(); el.remove(); for (const k of ['--proy-x', '--proy-y', '--proy-r']) document.documentElement.style.removeProperty(k); },
+    soltar() { soltado = true; if (gente) gente.soltar(); viva = null; cancelAnimationFrame(raf); ro.disconnect(); document.removeEventListener('keydown', alTeclear); document.removeEventListener('keyup', alTeclear); r.dispose(); const x = r.getContext().getExtension('WEBGL_lose_context'); if (x) x.loseContext(); el.remove(); for (const k of ['--proy-x', '--proy-y', '--proy-r']) document.documentElement.style.removeProperty(k); },
   };
 }
 if (typeof module === 'object' && module.exports) module.exports = Aula;
