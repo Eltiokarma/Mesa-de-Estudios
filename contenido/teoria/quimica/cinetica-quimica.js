@@ -313,6 +313,7 @@
       noCoincide: `El agua se forma a ${f(P1.ry, 2)} mol/(L·min): por cada 4 NH₃ que se gastan salen 6 H₂O.`,
     },
     mira: {
+      haz: ['Mira del minuto 6 al 8', 'Compara NH₃ con H₂O', 'Divide entre los coeficientes'],
       datos: ejesVel({ curvas: [{ puntos: muestra(conc, 0, 10), color: 'o' }, cuerda(0, { desde: 1, rotulo: `v = ${f(vMedia(0), 3)}`, en: [2.2, 0.62] }), cuerda(6, { desde: 2, rotulo: `v = ${f(vMedia(6), 3)}`, en: [7.6, 0.24] })],
         puntos: [{ x: 0, y: conc(0), color: 'o', desde: 1 }, { x: 2, y: conc(2), color: 'o', desde: 1 }, { x: 6, y: conc(6), color: 'o', desde: 2 }, { x: 8, y: conc(8), color: 'o', desde: 2 }],
         alt: `Curva del colorante con dos cuerdas violetas: del minuto 0 al 2, velocidad media ${f(vMedia(0), 3)} mol/(L·min); del minuto 6 al 8, ${f(vMedia(6), 3)} mol/(L·min).` }),
@@ -510,6 +511,7 @@
       noCoincide: `La vuelta parte de los productos: de ${P2.P} a ${P2.C} kJ/mol hay ${f(P2.inv, 0)} kJ/mol.`,
     },
     mira: {
+      haz: ['Mide hasta la cima', 'Baja a los productos', 'Regresa por el otro lado', 'Hazlo sin el dibujo'],
       datos: perfil(P2.R, P2.C, P2.P, { ea: 2, dh: 3, inv: 4 }),
       voz: 'Tres flechas en el mismo perfil.',
       pasos: [
@@ -700,6 +702,7 @@
       noCoincide: `Los dos sueltan ${f(P3.co2, 2)} g de CO₂: el polvo antes, el trozo después. La cantidad la fija el mármol.`,
     },
     mira: {
+      haz: ['Muele el mármol', 'Compara el gas total', 'Calienta el ácido', 'Cuenta los saltos de 10 °C', 'Ponle nombre al factor'],
       datos: gasMarmol(2),
       voz: 'Tres factores y una cantidad que no cambia.',
       pasos: [
@@ -896,6 +899,7 @@
       noCoincide: `El catalizador solo baja las cimas: los productos siguen a ${P4.P} y los reactivos a ${P4.R}, y ΔH sigue en ${f(P4.dH, 0)} kJ/mol.`,
     },
     mira: {
+      haz: ['Busca el valle', 'Mide las dos barreras', 'Compara los dos ΔH', 'Mira la reacción de vuelta'],
       datos: perfilCat({ cat: 1, valle: 2, dh: 4, alt: `Perfil sin catalizador, con una cima a ${P4.C} kJ/mol, y, punteado, el camino con catalizador: dos cimas, a ${P4.Cc} y ${P4.C2}, y un valle a ${P4.I}, el intermediario.` }),
       voz: 'El mismo inicio y el mismo final, por otro camino.',
       pasos: [
@@ -1087,6 +1091,7 @@
       noCoincide: 'Si duplicar [B] deja igual la velocidad, el factor es 1, y 2 elevado a cero es 1: orden 0.',
     },
     mira: {
+      haz: ['Duplica solo [A]', 'Duplica solo [B]', 'Escribe la ley y saca k'],
       datos: miraV,
       voz: 'Un experimento a la vez, una especie a la vez.',
       pasos: [
@@ -1264,6 +1269,7 @@
       noCoincide: `En orden cero, [A] baja ${f(P6.kz, 2)} mol/L cada minuto: 0,20 mol/L toman ${P6.t2} min, la mitad que antes.`,
     },
     mira: {
+      haz: ['Baja otra mitad', 'Compara con primer orden', 'Cuenta n mitades', 'Saca la vida media de k'],
       datos: ceroOrden(1, true).datos,
       voz: 'Primero el orden cero; después, el primer orden.',
       pasos: [
@@ -1530,7 +1536,8 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/plantillas/cinetica/motor.js', '/plantillas/cinetica-practica/motor.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-cinetica.js',
-      '/nucleo/choques3d.js', '/nucleo/kit/piezas/quim-choques-3d.js'],
+      '/nucleo/choques3d.js', '/nucleo/kit/piezas/quim-choques-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/cinetica-quimica.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,

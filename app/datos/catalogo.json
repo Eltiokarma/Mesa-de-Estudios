@@ -2607,7 +2607,9 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/quim-cinetica.js",
        "/nucleo/choques3d.js",
-       "/nucleo/kit/piezas/quim-choques-3d.js"
+       "/nucleo/kit/piezas/quim-choques-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/cinetica-quimica.js"
       ],
       "ideas": 6,
       "titulos": {
