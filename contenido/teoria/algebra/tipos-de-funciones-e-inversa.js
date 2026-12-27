@@ -436,6 +436,7 @@
       noCoincide: 'Revisemos: x = 2 está en [−1;\u00a03] y x = −2 no. Para ser par, cada x del dominio necesita a su −x.',
     },
     mira: {
+      haz: ['Empareja las de −1 a 1', 'Busca la pareja de x = 2', 'Pasa el dominio a ℝ', 'Prueba con x³'],
       datos: ejesBase(-4, 4, -1, 10, {
         // Segunda auditoría (23 dic): los rótulos de (−1; 1) y (1; 1) se pisaban entre sí y con el eje y (la pieza «ejes» pone
         // el de un punto arriba a la derecha, o a la izquierda si el punto está pasado el 60 % del ancho). Ahora cada uno va
@@ -758,6 +759,7 @@
       noCoincide: 'Revisemos: los bordes valen 5, pero en medio la curva baja. En x = 3 vale 1, menos que en los bordes.',
     },
     mira: {
+      haz: ['Completa el cuadrado', 'Mira de 1 a 3', 'Mira de 3 a 5', 'Busca el mínimo y el máximo', 'Mira entre qué valores queda'],
       datos: ejesBase(0, 6, 0, 10, {
         curvas: [{ puntos: muestra(fP, 1, 3, 0, 10), color: 'i', desde: 3 }, { puntos: muestra(fP, 3, 5, 0, 10), color: 'i', desde: 4 }, Object.assign(ROT_MIN('mínimo 1', 2.1), { desde: 5 })],
         // Lector en frío (23 dic): los puntos de los bordes son los mismos de la Predice, con su mismo color (turquesa).
@@ -1079,6 +1081,7 @@
       noCoincide: 'Revisemos: el dominio deja fuera a los negativos, así que cada recta horizontal toca una sola vez. Y cada y ≥ 0 tiene su entrada.',
     },
     mira: {
+      haz: ['Traza la recta y = 4', 'Borra la rama izquierda', 'Mira si cubre las salidas', 'Junta las dos cosas'],
       datos: ejesBase(-4, 4, -1, 10, {
         curvas: [
           // Lector en frío (23 dic): la rama izquierda va llena mientras el texto dice que está; no se ve «descartada» antes de tiempo.
@@ -1430,6 +1433,7 @@
       noCoincide: 'Revisemos: f⁻¹(10) es la entrada que da 10. Como 2·2 + 6 = 10, esa entrada es 2.',
     },
     mira: {
+      haz: ['Recorre el camino al revés', 'Despeja x', 'Refleja la gráfica', 'Prueba con x²'],
       datos: ejInv({ x: EJX_INV, y: EJY_INV,
         curvas: [{ puntos: muestra(v => 2 * v + 6, -5, 13, -2, 10, 40), color: 'i', rotulo: 'f', en: [-4.6, 0.2], desde: 1 }, { puntos: [[-2, -2], [10, 10]], discontinua: true, desde: 4 }, { puntos: muestra(v => (v - 6) / 2, -5, 13, -2, 10, 40), color: 'f', rotulo: 'f⁻¹', desde: 4 }],
         puntos: [{ x: 2, y: 10, color: 'o', rotulo: '(2; 10)', guias: true, desde: 1 }, { x: 10, y: 2, color: 'f', rotulo: '(10; 2)', guias: true, desde: 2 }],
@@ -1756,6 +1760,7 @@
       noCoincide: 'Revisemos: el tanque empieza con 200 L, así que solo faltan 900 L. A 50 L por minuto, eso toma 18 minutos.',
     },
     mira: {
+      haz: ['Abre el caño', 'Busca cuándo se llena', 'Mira después de 18 min', 'Escribe dominio y rango'],
       datos: Object.assign({}, EJE_LLENA, {
         curvas: [{ puntos: [[0, 200], [18, 1100]], color: 'i', desde: 2 }, { puntos: [[0, 1100], [24, 1100]], color: 'f', discontinua: true, rotulo: 'capacidad', en: [0.5, 1100], desde: 3 }, { puntos: [[18, 1100], [24, 1400]], discontinua: true, desde: 4 }, Object.assign({ desde: 1 }, ROT_V0)],
         puntos: [{ x: 0, y: 200, color: 'i', desde: 1 }, { x: 18, y: 1100, color: 'o', rotulo: '(18; 1100)', guias: true, desde: 3 }],
@@ -2060,7 +2065,7 @@
     version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tipos.js', '/nucleo/laminas3d.js', '/nucleo/kit/piezas/alg-lamina-3d.js'],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tipos.js', '/nucleo/laminas3d.js', '/nucleo/kit/piezas/alg-lamina-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/app/sala/holo-barrio.js', '/contenido/escenas/algebra/tipos-de-funciones-e-inversa.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

@@ -377,6 +377,7 @@
       noCoincide: `Revisemos: 10² = 100. En cambio, 2 elevado a 10 es ${f(2 ** 10)}, porque se duplica diez veces.`,
     },
     mira: {
+      haz: ['Da un paso más', 'Sigue hasta x = 6', 'Salta hasta x = 10'],
       pieza: 'alg-tabla',
       datos: { columnas: ['x', 'x²', '2ˣ', 'cambio de 2ˣ'], colorCol: ['o', null, 'i'],
         filas: [3, 4, 5, 6, 10].map((n, k) => [String(n), { t: f(n * n), desde: k + 1 }, { t: f(2 ** n), desde: k + 1, fuerte: n === 10, color: n === 10 ? 'i' : undefined }, { t: k === 0 ? '' : k < 4 ? '× 2' : '× 2, 4 veces', desde: k + 1 }]),
@@ -550,6 +551,7 @@
       noCoincide: 'Revisemos: primero se hace la suma, 16. Y 16 es 2 elevado a 4: el logaritmo es 4.',
     },
     mira: {
+      haz: ['Multiplica 8 por 8', 'Ahora suma 8 y 8', 'Busca el exponente de 16'],
       datos: { columnas: COL2, colorCol: CC2,
         filas: [['8', '2³', '3'], [{ t: '8 · 8 = 64', desde: 1 }, { t: '2³ · 2³ = 2⁶', desde: 1 }, { t: '3 + 3 = 6', desde: 2, color: 'o' }], [{ t: '8 + 8 = 16', desde: 3 }, { t: '2⁴', desde: 3 }, { t: '4', desde: 4, color: 'o', fuerte: true }]],
         separador: { fila: 1 }, alt: 'El logaritmo del producto 64 es 3 + 3; el de la suma 16 es 4' },
@@ -709,6 +711,7 @@
       noCoincide: `Revisemos: con un millón de partes da ${f(factor(1e6), 4)}. Sube cada vez menos y se acerca a 2,718…`,
     },
     mira: {
+      haz: ['Parte el año en 10 y en 100', 'Llega hasta un millón', 'Ponle nombre'],
       datos: { columnas: ['n', '(1 + 1/n)ⁿ', 'gana'], colorCol: ['o', 'i'],
         filas: [1, 10, 100, 1000, 1e6].map((n, k, l) => [f(n), { t: f(factor(n), 4), desde: k + 1 }, { t: k ? '+ ' + f(Math.round(factor(n) * 1e4) / 1e4 - Math.round(factor(l[k - 1]) * 1e4) / 1e4, 4) : '', desde: k + 1 }]),
         alt: 'Tabla de (1 + 1/n) a la n para n = 1, 10, 100, 1000 y un millón: se acerca a 2,7183' },
@@ -881,11 +884,12 @@
         { id: 'todo', texto: 'ℝ', error: 'AL32', siFuera: 'Bien recordar que 2ˣ acepta cualquier número. Pero su inversa recibe lo que 2ˣ produce, y eso siempre es positivo.' },
       ],
       dibujo: { datos: ejesBase(...VENT_P4, { alt: 'Plano vacío para log en base 2 de x − 3' }), estado: {} },
-      revelar: { datos: ejesBase(...VENT_P4, { curvas: [{ puntos: [[3, -4], [3, 4]], discontinua: true }, { puntos: muestra(u => logB(2)(u - 3), 3, 8, -4, 4, 500), color: 'i' }], puntos: [{ x: 4, y: 0, color: 'i', rotulo: '(4; 0)' }], alt: 'La curva de log en base 2 de x − 3 existe solo a la derecha de x = 3' }), estado: {} },
+      revelar: { datos: ejesBase(...VENT_P4, { curvas: [{ puntos: [[3, -4], [3, 4]], discontinua: true }, { puntos: muestra(u => logB(2)(u - 3), 3, 8, -4, 4, 500), color: 'i' }], puntos: [{ x: 4, y: 0, color: 'i', rotulo: '(4; 0)', desvio: [12, 24] }], alt: 'La curva de log en base 2 de x − 3 existe solo a la derecha de x = 3' }), estado: {} },
       coincide: 'Coincide: lo de adentro, x − 3, tiene que ser mayor que 0.',
       noCoincide: 'Revisemos: 2 elevado a algo nunca da 0 ni un negativo. Por eso x − 3 tiene que ser mayor que 0.',
     },
     mira: {
+      haz: ['Prueba con x = 3', 'Traza la curva'],
       datos: ejesBase(...VENT_P4, {
         curvas: [{ puntos: [[3, -4], [3, 4]], discontinua: true, desde: 2 }, { puntos: muestra(u => logB(2)(u - 3), 3, 8, -4, 4, 500), color: 'i', desde: 3 }],
         puntos: [{ x: 4, y: 0, color: 'i', desde: 1 }, { x: 5, y: 1, color: 'i', desde: 1 }, { x: 7, y: 2, color: 'i', desde: 1 }],
@@ -1037,6 +1041,7 @@
       noCoincide: 'Revisemos: salen 3 y −3, pero con −3 los argumentos son negativos. Solo sirve 3.',
     },
     mira: {
+      haz: ['Despeja x', 'Revisa x = 3', 'Revisa x = −3'],
       pieza: 'alg-tabla',
       datos: { columnas: COL5, colorCol: ['o'], filas: [[{ t: '3', desde: 2 }, { t: '1', desde: 3 }, { t: '2', desde: 3 }, { t: 'sí', desde: 3, fuerte: true }], [{ t: '−3', desde: 2 }, { t: 'no existe', desde: 4 }, { t: 'no existe', desde: 4 }, { t: 'no', desde: 4, fuerte: true }]], alt: 'Dos candidatos: 3 sirve, −3 no' },
       voz: 'Despejar da candidatos. Falta revisarlos.',
@@ -1184,6 +1189,7 @@
       noCoincide: 'Revisemos: (1/2)⁻² = 4 y la curva baja. Pasa de 4 a la izquierda de −2.',
     },
     mira: {
+      haz: ['Busca el borde', 'Marca las que pasan de 4'],
       pieza: 'alg-tabla',
       datos: { columnas: COL6, colorCol: ['o', 'i'], filas: [['−3', '8', { t: 'sí', desde: 3, fuerte: true }], ['−2', { t: '4', fuerte: true }, { t: 'no, es igual', desde: 2 }], ['−1', '2', { t: 'no', desde: 3 }], ['0', '1', { t: 'no', desde: 3 }], ['1', '1/2', { t: 'no', desde: 3 }]], alt: 'Potencias de 1/2: solo con x = −3 pasa de 4' },
       voz: 'Baja por la tabla: x crece y la potencia se achica.',
@@ -1458,7 +1464,7 @@
     version: '0.3.0',
     estado: 'completa',
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-exponencial.js', '/nucleo/exponencial3d.js', '/nucleo/kit/piezas/alg-exponencial-3d.js'],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-exponencial.js', '/nucleo/exponencial3d.js', '/nucleo/kit/piezas/alg-exponencial-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/app/sala/holo-barrio.js', '/contenido/escenas/algebra/exponenciales-y-logaritmos.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

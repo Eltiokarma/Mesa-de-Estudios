@@ -375,6 +375,7 @@
       noCoincide: 'Revisemos: x² nunca es negativo, así que x² + 3 nunca baja de 3. Con x = 0 sale justo 3.',
     },
     mira: {
+      haz: ['Busca la menor salida', 'Prueba una altura mayor', 'Escribe el rango'],
       datos: ejesBase(-3, 3, -1, 12, { curvas: [{ puntos: muestra(xx => xx * xx + 3, -3, 3, -1, 12), color: 'i', desde: 1 }],
         puntos: [{ x: 0, y: 3, color: 'f', rotulo: '(0; 3)', guias: true, desde: 2 }, { x: 2, y: 7, color: 'i', rotulo: '(2; 7)', guias: true, desde: 3 }] }),
       voz: 'Primero las entradas; después, las salidas.',
@@ -569,6 +570,7 @@
       noCoincide: 'Revisemos: en x = 1 y en x = 5 la altura es la misma, 0. La curva es simétrica, así que el vértice queda al medio: en x = 3.',
     },
     mira: {
+      haz: ['Busca el punto medio', 'Usa la fórmula', 'Halla la altura del vértice'],
       datos: ejesBase(-1, 7, -7, 7, { curvas: [{ puntos: muestra(cuad(1, -6, 5), -1, 7, -7, 7), color: 'i' }],
         puntos: [{ x: 1, y: 0, color: 'i', rotulo: '1', desde: 1 }, { x: 5, y: 0, color: 'i', rotulo: '5', desde: 1 }, { x: 3, y: -4, color: 'f', rotulo: '(3; −4)', guias: true, desde: 3 }] }),
       pasos: [
@@ -760,6 +762,7 @@
       noCoincide: 'Revisemos: −1,2 está entre −2 y −1. El −1 se pasa, porque es mayor. El mayor entero que no se pasa es −2.',
     },
     mira: {
+      haz: ['Marca los que no se pasan', 'Elige el mayor', 'Compara con −1'],
       pieza: 'recta',
       datos: rectaPiso(-4, 2, 3, [
         { tipo: 'punto', x: -1.2, color: 'o', rotulo: '−1,2' },
@@ -944,6 +947,7 @@
       noCoincide: 'Revisemos: en la raíz entra x − 4, que tiene que ser 0 o más. Eso pasa desde x = 4, con el 4 incluido.',
     },
     mira: {
+      haz: ['Pasa la salida por f', 'Prueba con x = 2', 'Halla el dominio'],
       datos: Object.assign(tablaRaiz(1), { resaltes: [{ f: 0, c: 0, ancho: 3, color: null, desde: 3 }] }),
       pasos: [
         { estado: { corte: 1 }, texto: 'Primero x entra en g, que le resta 4. Cualquier número sirve en este paso.', ecuacion: EC('g(x) = x − 4') },
@@ -1126,6 +1130,7 @@
       noCoincide: 'Revisemos: la curva empieza donde lo de adentro vale 0, y eso pasa en x = 2. Ahí la altura es 0 + 1 = 1.',
     },
     mira: {
+      haz: ['Corre la curva 2', 'Súbela 1', 'Junta los dos movimientos'],
       datos: ejesBase(-4, 7, -2, 5, {
         curvas: [
           { puntos: muestra(BASE, -4, 7, -2, 5), color: null, discontinua: true },
@@ -1318,6 +1323,7 @@
       noCoincide: 'Revisemos con x = 10: los factores son 9, 11 y 8, todos positivos. Con el menos de adelante sale −792, y cada vez es más negativo.',
     },
     mira: {
+      haz: ['Prueba un punto a cada lado', 'Mira los cambios de signo', 'Mira lo que pasa lejos'],
       datos: ejesBase(-3, 4, -6, 6, {
         curvas: [{ puntos: muestra(PRED6, -3, 4, -6, 6), color: 'i', desde: 3 }],
         puntos: [...[-1, 1, 2].map(rr => ({ x: rr, y: 0, color: 'f', desde: 1 })), { x: 2.5, y: PRED6(2.5), color: 'i', desde: 2 }, { x: -1.5, y: PRED6(-1.5), color: 'i', desde: 2 }],
@@ -1585,7 +1591,7 @@
     version: '0.3.0',
     estado: 'completa',
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-funcion.js', '/nucleo/recipientes3d.js', '/nucleo/kit/piezas/alg-recipiente-3d.js'],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-funcion.js', '/nucleo/recipientes3d.js', '/nucleo/kit/piezas/alg-recipiente-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/app/sala/holo-barrio.js', '/contenido/escenas/algebra/funciones.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

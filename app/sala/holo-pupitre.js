@@ -146,7 +146,7 @@
     vuelca: 0.76, suelo: 'madera', margen: 8, antes: T => { const b = T.B; return [['la hoja', [T.placa('hj', cuadro(b[0] + 3, b[1] + 3, b[2] - 3, b[3] - 3), 0.004, 0.04, 'papel', { atras: 18 })]]]; },
     // Una gráfica es un alambre doblado sobre la hoja; un punto, una chinche; un punto que no cuenta, un aro vacío.
     suelto: (p, T) => {
-      const k = T.clave(p, 'al'), c = tinta(p.raya);
+      const k = T.clave(p, 'al'), c = tinta(p.raya) || (p.t === 'circulo' ? tinta(p.relleno) : null);
       if (curva(p) && !p.guion) return p.L.map((s, i) => T.hilo(`${k}${i}`, s.pts, c, { ...(c === 't' ? { m: 'hierro' } : null), g: 5, h: 0.12, atras: 4 }));
       if (recta2(p) && !p.guion && p.w >= 2.9) return [T.vara(k, ...p.L[0].pts, c === 't' ? 0.065 : 0.075, c, 'hierro', c === 't' ? 0.12 : 0.2, { atras: c === 't' ? 4 : 2 })];
       if (p.t === 'circulo' && p.r <= 8) return p.relleno && !/card/.test(p.relleno) ? [T.M.vara(`${k}p`, T.F(p.x, p.y, 0.05), T.F(p.x, p.y, 0.3), 0.035, undefined, { m: 'acero', atras: 2 }), T.M.esfera(k, T.F(p.x, p.y, 0.32), 0.14, color(c), { ...(c === 't' ? { m: 'noche' } : null), atras: 0 })] : [T.hilo(k, [...T.circulo(p.x, p.y, 5, 5, 20), T.circulo(p.x, p.y, 5, 5, 20)[0]], c, { g: 4, h: 0.16, atras: 1 })];

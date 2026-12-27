@@ -540,6 +540,7 @@
       noCoincide: 'Revisemos: llevarse un libro sin dejar el carné rompe la regla. Eva no dejó su carné y nadie rompió la regla: no se llevó ningún libro.',
     },
     mira: {
+      haz: ['Revisa a Ana y a Beto', 'Revisa a Dana y a Elio', 'Pásalo a V y F', 'Mira qué basta y qué falta'],
       pieza: 'alg-logica',
       datos: biblioteca([
         alumno('Ana', true, true, { pie: { t: '✓ cumple', desde: 1 } }),
@@ -959,6 +960,7 @@
       noCoincide: 'Revisemos: sin carné en la caja solo están Beto y Elio. Beto lleva libro: rompe los dos carteles. Elio no: cumple los dos. Con nadie dan distinto.',
     },
     mira: {
+      haz: ['Niega q y p', 'Revisa las otras tres filas', 'Compara las dos columnas', 'Voltea sin negar', 'Mira otras equivalencias', 'Busca una columna toda V'],
       pieza: 'alg-tabla',
       datos: Object.assign(tablaVerdad([F_ORIG, F_CONTRA, F_REC], { desde: [0, [2, 1, 2, 2], 3] }), { rotulosFila: CUATRO.map(c => c[0]) }),
       voz: 'Columna por columna, fila por fila.',
@@ -1377,6 +1379,7 @@
       noCoincide: 'Revisemos: de los 12 de A, 5 también están en B. Solo en A quedan 7; en los dos, 5; solo en B, 4. Son 16 alumnos.',
     },
     mira: {
+      haz: ['Pon a los 5 en el cruce', 'Reparte a los que faltan', 'Junta a todos', 'Suma y quita el cruce', 'Separa solo A', 'Llena con tres conjuntos'],
       pieza: 'alg-venn',
       datos: venn2({ '11': { t: '5', desde: 1 }, '10': { t: '7', desde: 2 }, '01': { t: '4', desde: 2 } }, { alt: 'Diagrama de dos conjuntos, A y B: 7 solo en A, 5 en el cruce y 4 solo en B' }),
       voz: 'Primero el cruce; después, lo que queda.',
@@ -1735,6 +1738,7 @@
       noCoincide: 'Revisemos: los 8 pedidos de antes siguen valiendo, sin golf. A cada uno se le puede agregar golf: 8 más. Son 16.',
     },
     mira: {
+      haz: ['Agrega golf a cada pedido', 'Cuenta cuántas veces duplica', 'Ponle nombre al conjunto', 'Pásalo a n(A)'],
       pieza: 'alg-logica',
       datos: carrito(4, { total: 4, items: N16.map((s, k) => (k < 8 ? ped(s) : { t: ped(s), color: 'f', desde: 1 })), filas: 6 }).datos,
       voz: 'Los de antes, y cada uno con la crema nueva.',
@@ -2122,6 +2126,7 @@
       noCoincide: 'Revisemos: la frase habla solo de los que llegaron en bus. Rosa llegó en bus y temprano: con ella sola, la frase es falsa.',
     },
     mira: {
+      haz: ['Busca el que rompe el «todos»', 'Niega la frase', 'Niega «algún foco»', 'Vuelve al bus y a Rosa'],
       pieza: 'alg-logica',
       datos: focos([true, true, true, false, true], { marcos: { 3: { color: 'f', desde: 1 } }, nota: [{ t: '«Todos están encendidos»: F', desde: 1 }, { t: 'Negación: «al menos uno está apagado»', desde: 2, color: 'f', fuerte: true }, { t: '«Algún foco está encendido»: V', desde: 3 }], notas: 3 }).datos,
       voz: 'Un solo foco apagado cambia la frase.',
@@ -2554,6 +2559,7 @@
       noCoincide: 'Revisemos: lo que elegiste pasa en algún orden, pero no en todos. Seguro es lo que pasa en los tres.',
     },
     mira: {
+      haz: ['Usa la pista', 'Mira qué pasa en los tres', 'Revisa si Lía es la primera', 'Revisa si Nico es el primero', 'Piensa en el peor caso'],
       pieza: 'alg-logica',
       datos: LOG({ escena: 'cola', carteles: [CARTEL_P], lista: { titulo: 'Los 6 órdenes', items: papeles(1) },
         nota: [{ t: '«Nico no es el primero»: en los 3. Seguro.', desde: 2, color: 'f', fuerte: true }, { t: '«Lía es la primera»: en 2 de 3. Posible.', desde: 3 }, { t: '«Nico es el primero»: en ninguno. Imposible.', desde: 4 }], notas: 3,
@@ -2857,7 +2863,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-logica.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-venn.js', '/nucleo/kit/piezas/recta.js'],
+    requiere: ['/nucleo/kit/piezas/alg-logica.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-venn.js', '/nucleo/kit/piezas/recta.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/app/sala/holo-barrio.js', '/contenido/escenas/algebra/logica-y-conjuntos.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

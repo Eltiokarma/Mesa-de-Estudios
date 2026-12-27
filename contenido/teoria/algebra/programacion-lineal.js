@@ -728,6 +728,7 @@
       noCoincide: 'Revisemos: en (6; 1) queda 6 − 1 = 5, y 5 ≥ 2 es verdadero. En (1; 6) queda −5, y −5 ≥ 2 es falso.',
     },
     mira: {
+      haz: ['Prueba el plan (6; 1)', 'Prueba el plan (1; 6)', 'Pinta el lado que cumple'],
       pieza: 'alg-region',
       datos: predice1({ region: true, mira: true, desdeRecta: 1, desdeA: 2, desdeB: 3, desdeRegion: 4 }).datos,
       voz: 'Un punto de cada lado, y se decide.',
@@ -942,7 +943,7 @@
   const dibujo2 = v => {
     const p = [v.x, v.y], ok = cumpleTodas([R_CARGA, R_GAS], p);
     return { datos: { termos: { x: v.x, y: v.y, tope: 12 }, ejes: EJN(),
-      rectas: [recta(R_CARGA, { rotulo: 'litros', en: [1, 9], pos: 'ne' }), recta(R_GAS, { rotulo: 'hornilla', en: [10.2, 2.1], pos: 'ne' })],
+      rectas: [recta(R_CARGA, { rotulo: 'litros', en: [1, 9], pos: 'ne' }), recta(R_GAS, { rotulo: 'hornilla', en: [9.2, 2.6], pos: 'ne' })],
       puntos: [{ x: v.x, y: v.y, hueco: !ok, grande: true, guias: true }],
       alt: `El plan (${f(v.x)}; ${f(v.y)}) con las rectas de los litros y de la hornilla: ${ok ? 'cumple las dos' : 'falla alguna'}` }, estado: {} };
   };
@@ -1006,6 +1007,7 @@
       noCoincide: 'Revisemos: (8; 2) suma 10 litros y gasta 120 minutos de hornilla: cumple. (8; 3) suma 11 litros: no cumple.',
     },
     mira: {
+      haz: ['Agrega la hornilla', 'Agrega el termo nuevo', 'Junta las condiciones', 'Marca las esquinas'],
       pieza: 'alg-region',
       datos: region2({ tres: true, region: true, d1: 1, d2: 2, d3: 3, desdeRegion: 4, alt: 'La región factible del carrito con sus cinco vértices',
         puntos: [{ x: 8, y: 3, hueco: true, rotulo: '(8; 3)', pos: 'ne', desde: 3 }, { x: 8, y: 2, rotulo: '(8; 2)', pos: 'o', desde: 3 }, { x: 6, y: 4, rotulo: '(6; 4)', pos: 'sw', desde: 5 }, { x: 0, y: 7, rotulo: '(0; 7)', pos: 'e', desde: 5 }, { x: 8, y: 0, rotulo: '(8; 0)', pos: 'nw', desde: 5 }, { x: 0, y: 0, desde: 5 }] }).datos,
@@ -1288,6 +1290,7 @@
       noCoincide: 'Revisemos: (12; 0) y (0; 9) dejan 36. Esos puntos están en una recta paralela a la de 24, más lejos del origen.',
     },
     mira: {
+      haz: ['Traza la de 24 soles', 'Traza la de 36 soles', 'Compara las tres rectas'],
       pieza: 'alg-region',
       datos: fig3({ tres: true, doce: true, mira: true, d24: 2, d36: 3 }).datos,
       voz: 'Cada valor de Z tiene su propia recta.',
@@ -1571,6 +1574,7 @@
       noCoincide: 'Revisemos: Z vale 40 en (8; 0), 44 en (8; 2), 38 en (6; 4) y 14 en (0; 7). El mayor es 44.',
     },
     mira: {
+      haz: ['Evalúa en (8; 2)', 'Evalúa las otras esquinas', 'Desliza la recta hasta 44', 'Quédate con los vértices'],
       pieza: 'alg-region',
       datos: fig4({ valores: true, recta: true, d1: 1, d2: 2, d3: 3, d4: 3, dRecta: 4 }).datos,
       voz: 'Se evalúa cada esquina y se compara.',
@@ -1877,6 +1881,7 @@
       noCoincide: 'Revisemos: en (6; 0) Z vale 18 y en (0; 6), 24. Hacia arriba y a la derecha, Z sigue creciendo.',
     },
     mira: {
+      haz: ['Evalúa sus vértices', 'Busca un máximo', 'Pide dos cosas a la vez'],
       pieza: 'alg-region',
       datos: fig5({ niveles: true, dReg: 1, d18: 2, d36: 3 }).datos,
       voz: 'Primero se mira la región; después, los vértices.',
@@ -1990,7 +1995,7 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/alg-region.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/programacion-lineal/motor.js',
-      '/nucleo/planes3d.js', '/nucleo/kit/piezas/alg-planes-3d.js'],
+      '/nucleo/planes3d.js', '/nucleo/kit/piezas/alg-planes-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/app/sala/holo-barrio.js', '/contenido/escenas/algebra/programacion-lineal.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

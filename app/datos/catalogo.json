@@ -3376,7 +3376,12 @@
        "/nucleo/kit/piezas/alg-logica.js",
        "/nucleo/kit/piezas/alg-tabla.js",
        "/nucleo/kit/piezas/alg-venn.js",
-       "/nucleo/kit/piezas/recta.js"
+       "/nucleo/kit/piezas/recta.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/app/sala/holo-barrio.js",
+       "/contenido/escenas/algebra/logica-y-conjuntos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4133,7 +4138,12 @@
        "/nucleo/kit/piezas/alg-tabla.js",
        "/nucleo/kit/piezas/alg-funcion.js",
        "/nucleo/recipientes3d.js",
-       "/nucleo/kit/piezas/alg-recipiente-3d.js"
+       "/nucleo/kit/piezas/alg-recipiente-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/app/sala/holo-barrio.js",
+       "/contenido/escenas/algebra/funciones.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4196,7 +4206,12 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/alg-tipos.js",
        "/nucleo/laminas3d.js",
-       "/nucleo/kit/piezas/alg-lamina-3d.js"
+       "/nucleo/kit/piezas/alg-lamina-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/app/sala/holo-barrio.js",
+       "/contenido/escenas/algebra/tipos-de-funciones-e-inversa.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -4216,7 +4231,7 @@
         "modelacion": "v0 r"
        }
       },
-      "terminos": 61
+      "terminos": 62
      }
     },
     {
@@ -4259,7 +4274,12 @@
        "/nucleo/kit/piezas/alg-tabla.js",
        "/nucleo/kit/piezas/alg-exponencial.js",
        "/nucleo/exponencial3d.js",
-       "/nucleo/kit/piezas/alg-exponencial-3d.js"
+       "/nucleo/kit/piezas/alg-exponencial-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/app/sala/holo-barrio.js",
+       "/contenido/escenas/algebra/exponenciales-y-logaritmos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4281,7 +4301,7 @@
         "inecuaciones": "b c"
        }
       },
-      "terminos": 51
+      "terminos": 52
      }
     },
     {
@@ -4324,7 +4344,12 @@
        "/nucleo/kit/piezas/alg-complejo.js",
        "/plantillas/numeros-complejos/motor.js",
        "/nucleo/complejos3d.js",
-       "/nucleo/kit/piezas/alg-complejos-3d.js"
+       "/nucleo/kit/piezas/alg-complejos-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/app/sala/holo-barrio.js",
+       "/contenido/escenas/algebra/numeros-complejos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4392,7 +4417,12 @@
        "/plantillas/matrices/motor.js",
        "/nucleo/kit/piezas/alg-columnas-3d.js",
        "/nucleo/volumen3d.js",
-       "/nucleo/kit/piezas/alg-volumen-3d.js"
+       "/nucleo/kit/piezas/alg-volumen-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/app/sala/holo-barrio.js",
+       "/contenido/escenas/algebra/matrices-y-determinantes.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4531,7 +4561,12 @@
        "/nucleo/kit/piezas/ejes.js",
        "/plantillas/programacion-lineal/motor.js",
        "/nucleo/planes3d.js",
-       "/nucleo/kit/piezas/alg-planes-3d.js"
+       "/nucleo/kit/piezas/alg-planes-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/app/sala/holo-barrio.js",
+       "/contenido/escenas/algebra/programacion-lineal.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -4551,7 +4586,7 @@
         "casos-especiales": "p"
        }
       },
-      "terminos": 40
+      "terminos": 41
      }
     },
     {

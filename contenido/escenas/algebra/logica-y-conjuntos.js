@@ -1,0 +1,10 @@
+/*
+ * Lógica y conjuntos en 3D: la biblioteca con sus carnés, los focos, las cremas, la cola del quiosco y los aros; y las
+ * gráficas y tablas con los objetos del pupitre (docs/holograma.md, «Taller del barrio»). Con los mismos datos de la figura.
+ */
+(function (root, f) { const nodo = typeof module === 'object' && module.exports, va = () => (nodo ? [require('../../../app/sala/holo-plano.js'), require('../../../app/sala/holo-pupitre.js'), require('../../../app/sala/holo-vereda.js'), require('../../../app/sala/holo-barrio.js')] : [root.Holo.plano, root.Holo.pupitre, root.Holo.vereda, root.Holo.barrio]); if (nodo) module.exports = f(va); else (root.EscenasDe = root.EscenasDe || {})['algebra.logica-y-conjuntos'] = f(va); })(typeof self !== 'undefined' ? self : this, va => (q, M) => {
+  'use strict';
+  if (!['lee', 'juega', 'predice', 'mira'].includes(q.momento) || !q.datos) return null;
+  const [plano, pupitre, , barrio] = va();
+  return plano(M, q, pupitre.de(q, barrio)).escena();
+});

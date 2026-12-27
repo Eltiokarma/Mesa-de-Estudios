@@ -477,6 +477,7 @@
       noCoincide: 'Revisemos: en la fila 1, i vale 1 y j va de 1 a 3: salen 3, 4 y 5. En la fila 2 salen 5, 6 y 7.',
     },
     mira: {
+      haz: ['Llena la primera casilla', 'Avanza por la fila 1', 'Llena la fila 2', 'Cambia i por j'],
       pieza: 'alg-matriz',
       datos: MAT([blq([[{ t: '3', desde: 2 }, { t: '4', desde: 3 }, { t: '5', desde: 3 }], [{ t: '5', desde: 4 }, { t: '6', desde: 4 }, { t: '7', desde: 4 }]], 'f', 'aᵢⱼ = 2i + j')]).datos,
       voz: 'Casilla por casilla: su fila y su columna.',
@@ -793,6 +794,7 @@
       noCoincide: 'Revisemos: al transponer, a₁₂ y a₂₁ cambian de lugar. Solo en [1, 3; 3, 4] son iguales, y la matriz no cambia.',
     },
     mira: {
+      haz: ['Baja la fila 1', 'Baja la fila 2', 'Compara las dos matrices', 'Prueba con otra matriz'],
       pieza: 'alg-matriz',
       datos: MAT([blq([[1, 3], [3, 4]], 'o', 'A', { resalta: [{ f: 0, color: 'o' }] }), '→',
         blq([[{ t: '1', desde: 2 }, { t: '3', desde: 3 }], [{ t: '3', desde: 2 }, { t: '4', desde: 3 }]], 'f', 'Aᵀ', { resalta: [{ c: 0, color: 'o' }] })]).datos,
@@ -1116,6 +1118,7 @@
       noCoincide: 'Revisemos: en BA, la fila 1 de B, [0, 1], por las columnas de A da 3 y 4. BA = [3, 4; 1, 2], distinta de AB.',
     },
     mira: {
+      haz: ['Fila 1 por columna 1', 'Fila 1 por columna 2', 'Haz la fila 2', 'Compara AB con BA'],
       pieza: 'alg-matriz',
       datos: MAT([blq([[0, 1], [1, 0]], 'i', 'B'), '·', blq([[1, 2], [3, 4]], 'o', 'A'), '=',
         blq([[{ t: '3', desde: 2 }, { t: '4', desde: 3 }], [{ t: '1', desde: 4 }, { t: '2', desde: 4 }]], 'f', 'BA')]).datos,
@@ -1451,6 +1454,7 @@
       noCoincide: 'Revisemos: el área es 10, justo det = 4·3 − 2·1. El determinante mide el área del paralelogramo.',
     },
     mira: {
+      haz: ['Quita lo que sobra', 'Calcula el área que queda', 'Cambia de lugar las columnas', 'Duplica las columnas', 'Pasa a 3 × 3: los que bajan', 'Resta los que suben'],
       pieza: 'ejes',
       datos: para(4, 2, 1, 3, { caja: true }),
       voz: 'Le quitamos al rectángulo lo que sobra.',
@@ -1773,6 +1777,7 @@
       noCoincide: 'Revisemos: solo [1, −1; −3/2, 2] da I al multiplicarla por A. Por ejemplo, 4·1 + 2·(−3/2) = 1.',
     },
     mira: {
+      haz: ['Calcula los otros lugares', 'Arma la adjunta', 'Divide entre det A', 'Mira qué pasa si det A = 0', 'Despeja una matriz'],
       pieza: 'alg-matriz',
       datos: MAT([blq([[4, 2], [3, 2]], 'o', 'A'), '·', blq([[1, -1], ['−3/2', 2]], 'f', 'A⁻¹'), '=',
         blq([[{ t: '1', desde: 1 }, { t: '0', desde: 2 }], [{ t: '0', desde: 2 }, { t: '1', desde: 2 }]], null, 'I')]).datos,
@@ -2111,6 +2116,7 @@
       noCoincide: 'Revisemos: F2 − 2F1 da una fila de ceros, pero F3 − F1 = [0, −2, −2] no. Quedan dos filas: el rango es 2.',
     },
     mira: {
+      haz: ['Resta el doble de F1 a F2', 'Resta F1 a F3', 'Cuenta las filas que quedan', 'Agrega la columna de totales', 'Compara los dos rangos'],
       pieza: 'alg-matriz',
       datos: MAT([blq([[1, 2, 3], [2, 4, 6], [1, 0, 1]], 'o', 'A'), '→',
         blq([[{ t: '1', desde: 1 }, { t: '2', desde: 1 }, { t: '3', desde: 1 }], [{ t: '0', desde: 2 }, { t: '0', desde: 2 }, { t: '0', desde: 2 }], [{ t: '0', desde: 3 }, { t: '−2', desde: 3 }, { t: '−2', desde: 3 }]], 'f', 'restadas')]).datos,
@@ -2437,7 +2443,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-matriz.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/matrices/motor.js', '/nucleo/kit/piezas/alg-columnas-3d.js', '/nucleo/volumen3d.js', '/nucleo/kit/piezas/alg-volumen-3d.js'],
+    requiere: ['/nucleo/kit/piezas/alg-matriz.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/matrices/motor.js', '/nucleo/kit/piezas/alg-columnas-3d.js', '/nucleo/volumen3d.js', '/nucleo/kit/piezas/alg-volumen-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/app/sala/holo-barrio.js', '/contenido/escenas/algebra/matrices-y-determinantes.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

@@ -538,6 +538,7 @@
       noCoincide: 'Revisemos parte por parte: la real es 7 − 2 = 5 y la imaginaria es −2 − (−2) = 0. Queda 5 + 0i, que es el número real 5.',
     },
     mira: {
+      haz: ['Deshaz el camino de w', 'Resta las partes reales', 'Resta las imaginarias', 'Escribe el resultado'],
       pieza: 'alg-complejo',
       datos: { ventana: [-1, -4, 8, 3], flechas: [fl([7, -2], 'o', 'z', { desde: 1 }), fl([2, -2], 'i', 'w', { desde: 1 }),
         { de: [7, -2], a: [5, 0], color: 'i', rotulo: '−w', discontinua: true, desde: 2 }, fl([5, 0], 'f', 'z − w', { desde: 3, lado: -1 })] },
@@ -840,6 +841,7 @@
       noCoincide: 'Revisemos: multiplicar por i gira la flecha 2i un cuarto de vuelta y la deja apuntando a la izquierda, en −2. Tomar el opuesto la invierte, con el mismo largo: es 2.',
     },
     mira: {
+      haz: ['Gira 90° por i', 'Gira otra vez por i', 'Gira por tercera vez', 'Completa la vuelta', 'Multiplica un complejo por i'],
       pieza: 'alg-complejo',
       datos: Object.assign({}, UNO, { flechas: [fl([1, 0], 'o', '1', { desde: 1 }), fl([0, 1], 'f', 'i', { desde: 2 }), fl([-1, 0], 'f', 'i² = −1', { desde: 3 }), fl([0, -1], 'f', 'i³ = −i', { desde: 4 })],
         arcos: [{ de: 0, a: 90, color: 'h', punta: true, radio: 16, desde: 2, hasta: 2 }, { de: 0, a: 180, color: 'h', punta: true, radio: 16, desde: 3, hasta: 3 }, { de: 0, a: 270, color: 'h', punta: true, radio: 16, desde: 4, hasta: 4 }, { de: 0, a: 352, color: 'h', punta: true, radio: 16, desde: 5 }] }),
@@ -1142,6 +1144,7 @@
       noCoincide: 'Revisemos: (4 + i)(4 − i) = 16 − 4i + 4i − i². Los términos con i se cancelan, y −i² vale +1: queda 17.',
     },
     mira: {
+      haz: ['Distribuye el producto', 'Cancela los términos con i', 'Compáralo con el módulo', 'Úsalo para dividir'],
       pieza: 'alg-complejo',
       datos: { ventana: [-1, -2, 5, 2], flechas: [fl([4, 1], 'o', 'z', { desde: 1 }), fl([4, -1], 'f', 'z̄', { desde: 1 })], segmentos: [{ de: [4, 1], a: [4, -1], discontinua: true, grosor: 1.4, desde: 1 }, { de: [0, 0], a: [4, 0], desde: 4, rotulo: '4' }, { de: [4, 0], a: [4, 1], desde: 4 }] },
       voz: 'Término por término.',
@@ -1452,6 +1455,7 @@
       noCoincide: 'Revisemos: se busca un número que por w dé z. Su módulo, por 2, da 6: es 3. Su ángulo, más 30°, da 150°: es 120°.',
     },
     mira: {
+      haz: ['Busca el módulo', 'Busca el ángulo', 'Dibuja el cociente', 'Comprueba al revés'],
       pieza: 'alg-complejo',
       datos: { ventana: [-7, -2, 3, 5], numeros: false, flechas: [fl(xy(6, 150).map(limpio), 'o', 'z', { desde: 1 }), fl(xy(2, 30).map(limpio), 'i', 'w', { desde: 1 }), fl(xy(3, 120).map(limpio), 'f', 'z ÷ w', { desde: 4 })] },
       voz: 'Dividir es deshacer un producto.',
@@ -1757,6 +1761,7 @@
       noCoincide: 'Revisemos: el ángulo, sumado cuatro veces, tiene que dar vueltas enteras. Sirven 0°, 90°, 180° y 270°: son 1, i, −1 y −i.',
     },
     mira: {
+      haz: ['Prueba con 90°', 'Prueba con 180°', 'Prueba con 270°', 'Prueba con 360°', 'Pásalo a cualquier n'],
       pieza: 'alg-complejo',
       datos: Object.assign({}, CIRC1, { poligonos: [{ puntos: cuadrado, color: 'f', desde: 5 }],
         puntos: [pt([1, 0], 'f', '1', { desde: 1 }), pt([0, 1], 'f', 'i', { desde: 2 }), pt([-1, 0], 'f', '−1', { desde: 3 }), pt([0, -1], 'f', '−i', { desde: 4 })] }),
@@ -2064,6 +2069,7 @@
       noCoincide: 'Revisemos: |z − (2 + i)| es la distancia de z a 2 + i. Los puntos que están a 3 de un punto fijo forman una circunferencia con centro en él.',
     },
     mira: {
+      haz: ['Marca cuatro puntos fáciles', 'Junta todos los demás', 'Incluye los de adentro', 'Quédate con los de afuera'],
       pieza: 'alg-complejo',
       datos: { ventana: [-2, -3, 6, 5], puntos: [pt([2, 1], 'i', 'z₀', { desde: 1 }), pt([5, 1], 'f', '', { desde: 2 }), pt([2, 4], 'f', '', { desde: 2 }), pt([-1, 1], 'f', '', { desde: 2 }), pt([2, -2], 'f', '', { desde: 2 })],
         segmentos: [{ de: [2, 1], a: [5, 1], color: 'f', rotulo: '3', desde: 2, hasta: 3 }], circulos: [{ c: [2, 1], r: 3, color: 'f', desde: 3, hasta: 3 }, { c: [2, 1], r: 3, color: 'f', relleno: true, desde: 4 }] },
@@ -2239,7 +2245,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-complejo.js', '/plantillas/numeros-complejos/motor.js', '/nucleo/complejos3d.js', '/nucleo/kit/piezas/alg-complejos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/alg-complejo.js', '/plantillas/numeros-complejos/motor.js', '/nucleo/complejos3d.js', '/nucleo/kit/piezas/alg-complejos-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/app/sala/holo-barrio.js', '/contenido/escenas/algebra/numeros-complejos.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,
