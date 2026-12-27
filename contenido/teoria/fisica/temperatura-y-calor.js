@@ -337,6 +337,7 @@
       coincide: 'Coincide: de 68 °F a 86 °F hay 18 °F. Cada grado Celsius vale 1,8 Fahrenheit.',
     },
     mira: {
+      haz: ['Hiérvela', 'Busca el 32', 'Pásalo a kelvin', 'Compáralo en kelvin', 'Mételo en el agua'],
       pieza: 'fis-calor',
       datos: { pasos: [
         { escena: 'termometro', termos: [{ T: 20, leeC: '20 °C', leeF: '68 °F', titulo: 'antes' }, { T: 30, leeC: '30 °C', leeF: '86 °F', titulo: 'después' }] },
@@ -694,6 +695,7 @@
       coincide: 'Coincide: el agujero crece como crecería un disco de acero de su tamaño.',
     },
     mira: {
+      haz: ['Pon un riel de 20 m', 'Calienta la placa', 'Mide el agujero', 'Estira área y volumen', 'Llena un frasco'],
       pieza: 'fis-calor',
       datos: { pasos: [
         { escena: 'riel', junta: 3, material: 'riel de acero', dT: 'ΔT = 25 °C', largo: 'ℓ₀ = 10 m' },
@@ -1035,6 +1037,7 @@
       coincide: 'Coincide: la arena pide cinco veces menos calor por grado y sube 50 °C: de 20 °C a 70 °C.',
     },
     mira: {
+      haz: ['Calienta la arena', 'Súmale los 20 °C', 'Mira el cuerpo entero', 'Pásalo a joules', 'Enfría el agua'],
       pieza: 'fis-calor',
       datos: { pasos: [
         { escena: 'olla', recipientes: [{ tipo: 'vaso', lee: '30 °C', titulo: 'agua: 2000 cal', abajo: '200 g' }, { tipo: 'vaso', contenido: 'arena', lee: '?', titulo: 'arena: 2000 cal', abajo: '200 g' }] },
@@ -1394,6 +1397,7 @@
       coincide: 'Coincide: mientras hierve, el calor de más se va en volver vapor el agua. Se acaba antes.',
     },
     mira: {
+      haz: ['Vuelve al hielo frío', 'Funde todo el hielo', 'Haz que hierva', 'Hiérvela en Juliaca', 'Suma los tramos'],
       pieza: 'fis-calor',
       datos: { pasos: [
         { escena: 'fase', hielo: 0.5, agua: 0.38, lee: '0 °C', puntos: CURVA_HIELO, qmax: 16, tmin: -20, tmax: 100, q: 5, T: 0 },
@@ -1740,6 +1744,7 @@
       coincide: 'Coincide: el agua pide unas nueve veces más calor por grado. La mezcla queda cerca de 26 °C.',
     },
     mira: {
+      haz: ['Despeja la temperatura', 'Compara los pesos', 'Mezcla agua con agua', 'Cuenta también el termo', 'Échale hielo'],
       pieza: 'fis-calor',
       datos: { pasos: [
         { escena: 'termo', izq: { arriba: 'fierro', abajo: '200 g a 80 °C' }, der: { arriba: 'agua', abajo: '200 g a 20 °C' }, lee: 'T_{e} = ?', metal: 'izq' },
@@ -2093,6 +2098,7 @@
       coincide: 'Coincide: el fierro conduce mucho mejor el calor que la madera, y lo aleja de la mano enseguida.',
     },
     mira: {
+      haz: ['Tócalos con la mano', 'Mira lo que conduce', 'Mide la pared', 'Espera una hora', 'Busca los otros caminos'],
       pieza: 'fis-calor',
       datos: { pasos: [
         { escena: 'tacto', fierro: '8 °C', madera: '8 °C', nota: 'la mano, a 34 °C' },
@@ -2470,7 +2476,8 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-calor.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/calorimetria/motor.js', '/nucleo/kit/piezas/fis-calor-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-calor.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/calorimetria/motor.js', '/nucleo/kit/piezas/fis-calor-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/fisica/temperatura-y-calor.js'],
     glosario: GLOSARIO,
     laboratorio: MESAS,
     laboratorioIdeas: MESA_IDEAS,

@@ -333,6 +333,7 @@
       coincide: 'Coincide: la misma cantidad de helio a 300 K tiene la misma energía interna, 450 J, en 2 L o en 6 L.',
     },
     mira: {
+      haz: ['Halla cuánto helio hay', 'Halla su energía', 'Caliéntalo a 600 K', 'Míralo en el diagrama'],
       pieza: 'fis-termo',
       datos: { pasos: [
         { escena: 'dos', cils: [{ V: 2, titulo: 'cilindro A', P: 'P = 150 kPa', T: 'T = 300 K', abajo: 'P · V = 300 J' }, { V: 6, titulo: 'cilindro B', P: 'P = 50 kPa', T: 'T = 300 K', abajo: 'P · V = 300 J' }] },
@@ -691,6 +692,7 @@
       coincide: 'Coincide: en A el gas se expande con 300 kPa y hace 300 · 4 = 1200 J; en B, con 100 kPa, solo 400 J.',
     },
     mira: {
+      haz: ['Expándelo a 300 kPa', 'Prueba el camino B', 'Comprime el gas', 'Cambia la presión'],
       pieza: 'fis-termo',
       datos: { pasos: [
         { escena: 'pv', x: EJE_PV.x, y: EJE_PV.y, caminos: [{ puntos: [[2, 100], [2, 300]] }], puntos: P12 },
@@ -1045,6 +1047,7 @@
       coincide: 'Coincide: entran 200 J y salen 500 J; la energía interna baja 300 J y el gas se enfría.',
     },
     mira: {
+      haz: ['Mira la temperatura', 'Comprímelo', 'Traba el pistón', 'Vuelve a la cuenta', 'Lee el aviso'],
       pieza: 'fis-termo',
       datos: { pasos: [
         { escena: 'cilindro', cil: cilLey(200, 500), panel: BARRAS(200, 500, -300) },
@@ -1404,6 +1407,7 @@
       coincide: 'Coincide: a temperatura fija, ΔU = 0; los 400 J de calor que entran salen enteros como trabajo.',
     },
     mira: {
+      haz: ['Suelta el pistón', 'Busca la diferencia', 'Deja fija la temperatura', 'Ponle la funda', 'Compara los ΔU'],
       pieza: 'fis-termo',
       datos: { pasos: [
         { escena: 'cilindro', cil: { V: 3, traba: true, fuego: true, T: 'T = 400 K', Q: { texto: 'Q = 300 J' } }, panel: barras3(300, 0, 300, 500) },
@@ -1749,6 +1753,7 @@
       coincide: 'Coincide: en un ciclo ΔU = 0, así que el calor neto que entra es igual al trabajo neto, 300 J.',
     },
     mira: {
+      haz: ['Comprímelo abajo', 'Cierra la vuelta', 'Halla el calor neto', 'Míralo en un motor', 'Saca la eficiencia'],
       pieza: 'fis-termo',
       datos: { pasos: [
         { escena: 'pv', x: EJE_PV.x, y: EJE_PV.y, caminos: [{ puntos: [[2, 250], [4, 250]] }], areas: [{ puntos: [[2, 250], [4, 250]], rotulo: 'W = 500 J', en: [3, 120] }] },
@@ -2092,6 +2097,7 @@
       coincide: 'Coincide: calentando, η = 1 − 300/700, unos 57 %; enfriando, η = 1 − 200/600, unos 67 %.',
     },
     mira: {
+      haz: ['Sube la caldera a 700 K', 'Enfría el aire a 200 K', 'Prueba un motor real', 'Dale la vuelta'],
       pieza: 'fis-termo',
       datos: { pasos: [
         { escena: 'motor', qcal: 1000, w: 500, qfrio: 500, tcal: 'T_{cal} = 600 K', tfrio: 'T_{frío} = 300 K', textoQcal: 'Q_{cal} = 1000 J', textoW: 'W = 500 J', textoQfrio: 'Q_{frío} = 500 J' },
@@ -2443,7 +2449,8 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-termo.js', '/plantillas/termodinamica/motor.js', '/nucleo/termo3d.js', '/nucleo/kit/piezas/fis-termo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-termo.js', '/plantillas/termodinamica/motor.js', '/nucleo/termo3d.js', '/nucleo/kit/piezas/fis-termo-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/fisica/termodinamica.js'],
     glosario: GLOSARIO,
     glosarioSin: ['primera ley de Newton', 'segunda ley de Newton'],
     laboratorio: MESAS,

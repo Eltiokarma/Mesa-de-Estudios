@@ -67,7 +67,7 @@ Si la explicación nombra una cosa que existe (agua, sal, un caramelo, el mercad
 
 ### Objetos con señal
 
-Una escena puede decir de qué objetos está hecha, para que un personaje los haga aparecer uno por uno mientras explica. La unidad la arma con `M.actos([['la olla', cuerpos], ['la lupa 1', cuerpos]])` y agrega su `caja`. Ya lo hacen Materia y energía, Fluidos, Soluciones, Gases, Líquidos y sólidos, Reacciones y balance, Estequiometría, Enlace químico, Cinética, Equilibrio, Ácidos y bases, Estructura atómica, Tabla periódica, Propiedades periódicas, Electroquímica, Ambiente, Biomoléculas, Funciones orgánicas, Hidrocarburos, Nomenclatura inorgánica, Recursos naturales, Dinámica, Estática, Trabajo y energía e Impulso y choques, en todos sus momentos.
+Una escena puede decir de qué objetos está hecha, para que un personaje los haga aparecer uno por uno mientras explica. La unidad la arma con `M.actos([['la olla', cuerpos], ['la lupa 1', cuerpos]])` y agrega su `caja`. Ya lo hacen Materia y energía, Fluidos, Soluciones, Gases, Líquidos y sólidos, Reacciones y balance, Estequiometría, Enlace químico, Cinética, Equilibrio, Ácidos y bases, Estructura atómica, Tabla periódica, Propiedades periódicas, Electroquímica, Ambiente, Biomoléculas, Funciones orgánicas, Hidrocarburos, Nomenclatura inorgánica, Recursos naturales, Dinámica, Estática, Trabajo y energía, Impulso y choques, Temperatura y calor y Termodinámica, en todos sus momentos.
 
 | Llamada | Qué hace |
 | --- | --- |
