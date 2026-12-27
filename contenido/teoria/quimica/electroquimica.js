@@ -355,6 +355,7 @@
       noCoincide: 'Por el puente van iones, no electrones: los NO₃⁻ hacia el vaso del zinc y los K⁺ hacia el del cobre.',
     },
     mira: {
+      haz: ['Sigue a los electrones', 'Mira el cobre', 'Mira el puente', '¿Y si no hay puente?', 'Escríbela en una línea'],
       datos: pilaDatos('Zn', 'Cu', { roles: true, electrones: true, medidor: true, iones: true, desde: { roles: 1, electrones: 2, iones: 4 } }),
       voz: 'Sigamos la carga por todo el circuito.',
       pasos: [
@@ -543,6 +544,7 @@
       noCoincide: 'Marca 1,56 V: cátodo menos ánodo, con el potencial de la plata sin multiplicar.',
     },
     mira: {
+      haz: ['Decide quién se reduce', 'Mide la distancia', 'Iguala los electrones', 'Vuelve al juego'],
       pieza: 'recta',
       datos: escala(['Zn', 'Ag'], [salto(E0('Zn'), E0('Ag'), fFem(C2.E), { desde: 2 })]),
       voz: 'Sigamos los dos pares en la escala.',
@@ -709,6 +711,7 @@
       noCoincide: 'Burbujea solo el zinc: su par está más a la izquierda que el del hidrógeno, y el del cobre, más a la derecha.',
     },
     mira: {
+      haz: ['Prueba con el zinc', 'Prueba con el cobre', 'Dale la vuelta', 'Lee la escala'],
       pieza: 'recta',
       datos: escala(['Zn', 'Cu', 'H2'], [salto(E0('Zn'), 0, null, { desde: 1 }), salto(E0('Cu'), 0, null, { desde: 2 })]),
       voz: 'Pongamos el hidrógeno en la escala.',
@@ -891,6 +894,7 @@
       noCoincide: 'Sale hidrógeno: en el cátodo se reduce el agua, que tiene más potencial que el Na⁺.',
     },
     mira: {
+      haz: ['Pon la sal en agua', 'Mira el cátodo', 'Mira el ánodo', 'Compara con la pila', 'Vuelve al sodio'],
       pieza: 'quim-celda',
       datos: celdaE('izq', true, Object.assign({ desde: { roles: 1, electrones: 1, iones: 1, productos: 2 } }, ACUOSA)),
       voz: 'Comparemos la sal fundida con la sal en agua.',
@@ -1062,6 +1066,7 @@
       noCoincide: 'Se depositan 10,8 g: los mismos 0,1 mol de electrones, y un electrón por átomo de plata.',
     },
     mira: {
+      haz: ['Cuenta los electrones', 'Saca el cobre', 'Pasa a la plata', 'Júntalo todo'],
       pieza: 'quim-electro',
       datos: { vista: 'objeto', objeto: 'bano', nombre: 'La celda de cobre', I: '5 A', t: '1930 s', m: '3,175 g', capa: 0.3, alt: 'Baño de cobre: la fuente marca 5 A, el cronómetro 1930 s y la balanza 3,175 g.' },
       voz: 'Sigamos la carga hasta la balanza.',
@@ -1224,6 +1229,7 @@
       noCoincide: 'Una línea vertical marca un cambio que depende solo del pH: no tiene electrones.',
     },
     mira: {
+      haz: ['Mira la horizontal', 'Mira la vertical', 'Mira la inclinada', 'Lee un punto'],
       pieza: 'quim-electro',
       datos: (() => { const d = mapaDatos(null); d.lineas = d.lineas.map((l, k) => Object.assign({}, l, { desde: k + 1 })); return d; })(),
       voz: 'Leamos las tres líneas, una por una.',
@@ -1537,7 +1543,8 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/plantillas/celda-galvanica/motor.js', '/plantillas/electroquimica-practica/motor.js', '/nucleo/kit/piezas/quim-celda.js', '/nucleo/kit/piezas/quim-electro.js', '/nucleo/kit/piezas/recta.js',
-      '/nucleo/electro3d.js', '/nucleo/kit/piezas/quim-electro-3d.js'],
+      '/nucleo/electro3d.js', '/nucleo/kit/piezas/quim-electro-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/electroquimica.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,

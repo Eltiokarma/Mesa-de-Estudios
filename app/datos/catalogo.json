@@ -2829,7 +2829,9 @@
        "/nucleo/kit/piezas/quim-electro.js",
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/electro3d.js",
-       "/nucleo/kit/piezas/quim-electro-3d.js"
+       "/nucleo/kit/piezas/quim-electro-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/electroquimica.js"
       ],
       "ideas": 6,
       "titulos": {
