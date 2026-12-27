@@ -412,6 +412,7 @@
       noCoincide: 'El cesio es mayor. Pasa en cada periodo: el vecino de la derecha tiene un protón más, que jala el mismo nivel.',
     },
     mira: {
+      haz: ['Muévete a la derecha', 'Cuenta los protones', 'Busca el más grande', 'Busca el más pequeño'],
       pieza: 'quim-tabla',
       datos: tabla({ propiedad: { valores: valores(RADIO, TODOS), max: 245, forma: 'circulo', color: 'i', nombre: 'radio (pm)' }, marcadas: [{ Z: 19, color: 'i', desde: 2 }, { Z: 9, color: 'i', desde: 3 }], rotulo: 'r: radio calculado (pm)' }).datos,
       voz: 'Miremos toda la tabla: dos tendencias a la vez.',
@@ -763,6 +764,7 @@
       noCoincide: 'El más grande es el O²⁻: 8 protones para 10 electrones. El Mg²⁺, con 12, es el menor.',
     },
     mira: {
+      haz: ['Compara las cargas', 'Mira el Cl⁻', 'Iguala los electrones', 'Prueba con 18'],
       pieza: 'quim-tira',
       // Cada escena trae su vista: sin ella, quim-tira dibujaba la tira de tarjetas del He al Ca (auditoría, 19 nov).
       datos: { vista: 'esferas', simbolos: SIMBOLOS, marcas: {}, max: 250,
@@ -1125,6 +1127,7 @@
       noCoincide: 'El fósforo pide 1012 kJ/mol y el azufre, 1000: el electrón apareado sale más fácil.',
     },
     mira: {
+      haz: ['Busca la primera bajada', 'Busca la segunda', 'Dilo como la academia', 'Baja por el grupo', 'Saca tres al magnesio', 'Dale un electrón'],
       pieza: 'quim-tabla',
       datos: barrasEI(TODOS, { marcadas: [{ Z: 13, color: 'h', desde: 1 }, { Z: 16, color: 'h', desde: 2 }, { Z: 19, color: 'h', desde: 4 }, { Z: 12, color: 'h', desde: 5 }] }).datos,
       voz: 'Recorramos el periodo 3 y bajemos por un grupo.',
@@ -1484,6 +1487,7 @@
       noCoincide: 'La electronegatividad se mide dentro de un enlace; el átomo de F aislado es neutro.',
     },
     mira: {
+      haz: ['Mira quién jala más', 'Piensa en el Cl suelto', 'Busca el máximo', 'Dale la vuelta', 'Junta las tendencias'],
       pieza: 'quim-molecula',
       datos: {
         atomos: [{ id: 'h', t: 'H', x: -1, y: 0, desde: 1 }, { id: 'cl', t: 'Cl', x: 1, y: 0, color: 'f', desde: 1 }],
@@ -1624,7 +1628,8 @@
     colores: COLORES,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/quim-tabla.js', '/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js',
-      '/nucleo/tendencias3d.js', '/nucleo/kit/piezas/quim-relieve-3d.js'],
+      '/nucleo/tendencias3d.js', '/nucleo/kit/piezas/quim-relieve-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/tabla-periodica.js', '/contenido/escenas/quimica/propiedades-periodicas.js'],
     // Tabla de letras (propuesta §7; regla letras-datos).
     letras: { Z: 'número atómico', r: 'radio (atómico o iónico)', X: 'un elemento sin nombre', Q: 'un elemento sin nombre', R: 'un elemento sin nombre', e: 'electrón', g: 'en estado gaseoso' },
     historia: {

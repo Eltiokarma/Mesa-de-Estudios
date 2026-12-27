@@ -1842,7 +1842,9 @@
        "/nucleo/kit/piezas/quim-molecula.js",
        "/plantillas/atomo-y-tabla/motor.js",
        "/nucleo/periodica3d.js",
-       "/nucleo/kit/piezas/quim-tabla-3d.js"
+       "/nucleo/kit/piezas/quim-tabla-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/tabla-periodica.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -1900,7 +1902,10 @@
        "/nucleo/kit/piezas/quim-tira.js",
        "/nucleo/kit/piezas/quim-molecula.js",
        "/nucleo/tendencias3d.js",
-       "/nucleo/kit/piezas/quim-relieve-3d.js"
+       "/nucleo/kit/piezas/quim-relieve-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/tabla-periodica.js",
+       "/contenido/escenas/quimica/propiedades-periodicas.js"
       ],
       "ideas": 4,
       "titulos": {

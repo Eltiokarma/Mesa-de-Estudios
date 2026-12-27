@@ -493,6 +493,7 @@
       noCoincide: 'El rubidio está bajo el potasio, en su columna: es otro metal blando que reacciona con el agua.',
     },
     mira: {
+      haz: ['Busca el que sigue', 'Corta la tira', 'Mira la tabla completa', 'Baja al periodo 5', 'Busca los dos huecos'],
       pieza: 'quim-tira',
       datos: { simbolos: SIMBOLOS118, marcas: MARCAS, escenas: [
         Object.assign({ desde: 0, columnas: false, resaltar: [...[2, 10, 18].map(x => ({ Z: x, desde: 1 })), ...[3, 11, 19].map(x => ({ Z: x, desde: 2 }))] }, TIRA8),
@@ -935,6 +936,7 @@
       noCoincide: 'El nivel más alto es el 5: periodo 5. En él hay 2 + 5 = 7 electrones; los 4d¹⁰ son del nivel 4 y no cuentan.',
     },
     mira: {
+      haz: ['Cuenta los de más afuera', 'Halla el grupo', 'Descarta los 4d', 'Dibuja sus puntos', 'Mira la excepción'],
       pieza: 'quim-tira',
       datos: { simbolos: SIMBOLOS118, marcas: {}, vista: 'tabla', periodos: 5, resaltar: [{ Z: yodo, desde: 1 }, { Z: 2, desde: 6 }], fila: { periodo: 5, color: 'i', desde: 1 }, columna: { grupo: 17, color: 'h', desde: 3 },
         rotulo: 'I: [Kr] 5s² 4d¹⁰ 5p⁵' },
@@ -1332,6 +1334,7 @@
       noCoincide: 'El nivel más alto es el 5: periodo 5. Suman el electrón 5s y los diez 4d: grupo 11 (IB).',
     },
     mira: {
+      haz: ['Busca el nivel más alto', 'Suma los s y los d', 'Escríbelo en romanos', 'Compara con el cobre', 'Ubica el bloque f'],
       pieza: 'quim-tira',
       datos: { simbolos: SIMBOLOS118, marcas: {}, vista: 'transicion', resaltar: [{ Z: 47, color: 'h', desde: 1 }, { Z: 29, color: 'h', desde: 5 }], rotulo: 'Ag: [Kr] 5s¹ 4d¹⁰' },
       voz: 'Sigamos a la plata hasta su columna.',
@@ -1703,6 +1706,7 @@
       noCoincide: 'El silicio es un semimetal: conduce poco, más que un no metal y mucho menos que un metal.',
     },
     mira: {
+      haz: ['Mira a la derecha', 'Mira junto a la escalera', 'Compara los iones', 'Sigue la tendencia', 'Busca los dos líquidos'],
       pieza: 'quim-tira',
       datos: { simbolos: SIMBOLOS118, marcas: {}, vista: 'tabla', periodos: 6, escalera: true,
         resaltar: [...[11, 13, 50, 82].map(x => ({ Z: x, color: 'h', desde: 1, hasta: 1 })), ...[6, 16, 53, 10].map(x => ({ Z: x, color: 'i', desde: 2, hasta: 2 })), ...SEMIMETALES.map(x => ({ Z: x, desde: 3 }))] },
@@ -1822,7 +1826,8 @@
     // «en orden de Z» no es el «orden de reacción» de Cinética: aquí no se marca.
     glosarioSin: ['orden de reacción'],
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/atomo-y-tabla/motor.js', '/nucleo/periodica3d.js', '/nucleo/kit/piezas/quim-tabla-3d.js'],
+    requiere: ['/nucleo/kit/piezas/quim-tira.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/atomo-y-tabla/motor.js', '/nucleo/periodica3d.js', '/nucleo/kit/piezas/quim-tabla-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/tabla-periodica.js'],
     // Tabla de letras (propuesta §7; regla letras-datos): lo que significa cada letra de los Datos.
     letras: { Z: 'número atómico', n: 'número del nivel', X: 'un elemento sin nombre', Q: 'un elemento sin nombre', R: 'un elemento sin nombre' },
     historia: {
