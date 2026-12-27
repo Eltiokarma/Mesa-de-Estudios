@@ -412,7 +412,7 @@
       noCoincide: `Q pasa a ${f(P3.q, 2)}, el doble de Kc: sobra NO₂, y la mezcla retrocede hacia N₂O₄.`,
     },
     mira: {
-      haz: ['Espera el equilibrio', 'Prueba los otros cambios', 'Compara las constantes'],
+      haz: ['Espera el equilibrio', 'Prueba otros cambios', 'Compara las constantes'],
       datos: rectaQK(P3.q, K0),
       voz: 'Q viaja hasta Kc; Kc no se mueve.',
       pasos: [
@@ -498,7 +498,7 @@
       noCoincide: `Hay ${f(P4.fin, 2)} mol/L: los ${f(P4.p0, 2)} que ya había más ${f(2 * P4.x, 2)}, dos NO₂ por cada N₂O₄ que reaccionó.`,
     },
     mira: {
-      haz: ['Parte una de N₂O₄', 'Suma columna por columna', 'Saca el grado de reacción'],
+      haz: ['Parte una de N₂O₄', 'Suma cada columna', 'Calcula el grado'],
       pieza: 'quim-particulas',
       // 11 dic (lector en frío): el dibujo es el caso de los pasos, con cada molécula por 0,1 mol/L.
       datos: lupa([{ titulo: 'Inicio', forma: 'caja', particulas: [{ e: 'N2O4', n: 5 }, { e: 'NO2', n: 2 }], rotulo: '5 N₂O₄ y 2 NO₂' }, { titulo: 'Equilibrio', forma: 'caja', particulas: [{ e: 'N2O4', n: 4 }, { e: 'NO2', n: 4 }], rotulo: '4 N₂O₄ y 4 NO₂' }], { flechas: true, alt: 'Cada molécula dibujada vale 0,1 mol/L. Inicio: 5 N₂O₄ y 2 NO₂; se parte 1 N₂O₄; equilibrio: 4 N₂O₄ y 4 NO₂.' }).datos,
@@ -584,7 +584,7 @@
       noCoincide: 'No se desplaza: el argón sube la presión total, pero el NO₂ y el N₂O₄ siguen con 2 atm cada uno.',
     },
     mira: {
-      haz: ['Mete el argón', 'Cuenta la fracción de NO₂', 'Pasa de Kp a Kc'],
+      haz: ['Mete el argón', 'Saca la fracción de NO₂', 'Pasa de Kp a Kc'],
       pieza: 'quim-particulas',
       datos: lupa([tanque(2, [], 'total: 4 atm'), tanque(2, [{ e: 'Ar', n: 4 }], 'total: 6 atm')], { flechas: true, alt: 'Antes y después de añadir argón: las mismas 4 NO₂ y 4 N₂O₄; se suman 4 átomos de argón.' }).datos,
       voz: 'Cuenta la presión de cada gas, no la total.',

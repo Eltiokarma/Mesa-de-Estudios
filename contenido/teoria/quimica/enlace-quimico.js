@@ -469,7 +469,7 @@
       noCoincide: 'Dentro hay iones Na⁺ y Cl⁻ alternados, fijos en una red.',
     },
     mira: {
-      haz: ['Disuelve la sal en agua', 'Mira el cobre por dentro', 'Prueba con azúcar', 'Mira cuando comparten'],
+      haz: ['Disuelve la sal en agua', 'Mira dentro del cobre', 'Prueba con azúcar', 'Mira cuando comparten'],
       pieza: 'quim-particulas',
       datos: lupa([desde(CAJA_SAL, 1), desde(CAJA_AGUA_SAL, 2), desde(CAJA_COBRE, 3)], { separacion: 18,
         alt: 'Tres lupas (modelo, no a escala): la sal seca con sus iones en filas, el agua con sal con los iones sueltos y el cobre con sus iones en un mar de electrones.' }).datos,
@@ -1611,7 +1611,7 @@
       noCoincide: 'Los cuatro N–H son iguales: el dativo solo dice de dónde salió el par.',
     },
     mira: {
-      haz: ['Acerca el H⁺', 'Compara los cuatro enlaces', 'Prueba con el agua', 'Busca las excepciones', 'Cuenta un número impar'],
+      haz: ['Acerca el H⁺', 'Compara los 4 enlaces', 'Prueba con el agua', 'Busca las excepciones', 'Cuenta un número impar'],
       pieza: 'quim-molecula',
       datos: { atomos: [At('n', 'N', 0, 0), At('h1', 'H', 0, -1.1), At('h2', 'H', -1.1, 0), At('h3', 'H', 0, 1.1), At('h4', 'H', 1.25, 0)],
         enlaces: [Bo('n', 'h1'), Bo('n', 'h2'), Bo('n', 'h3'), { a: 'n', b: 'h4', orden: 1, color: 'f', desde: 2 }], pares: [{ en: 'n', ang: 0, color: 'f', hasta: 1 }],
@@ -1996,7 +1996,7 @@
       noCoincide: 'El ion real es el promedio: tres enlaces iguales, de orden 4/3.',
     },
     mira: {
-      haz: ['Pasa el doble a la izquierda', 'Pásalo a la derecha', 'Promedia los tres', 'Compara los largos'],
+      haz: ['Muévelo a la izquierda', 'Pásalo a la derecha', 'Promedia los tres', 'Compara los largos'],
       pieza: 'quim-molecula',
       datos: (() => {
         const ls = [0, 1, 2].map(k => triangular('C', k).datos), h = triangular('C', null).datos, d = Object.assign({}, ls[0]);

@@ -3,7 +3,7 @@
  * contenido/teoria/quimica/equilibrio-quimico.js y pone en la mesa los recipientes: el tubo sellado en agua caliente, el
  * balón con llave, el tanque con manómetro, la jeringa.
  * Qué dice la profundidad, además de mostrar la cosa:
- *   · el pardo del gas es la concentración de NO₂: se oscurece o se aclara en su misma fracción;
+ *   · el pardo del gas es la concentración de NO₂: se oscurece o se aclara como la luz que absorbe (1 − e^−2,2c);
  *   · en la repisa, cada tubo se para en el valor de su cuenta: con la cuenta correcta, los tres quedan en la misma línea;
  *   · en el equilibrio, unas moléculas se parten mientras otras se unen: el conteo no cambia, las moléculas sí.
  */
@@ -14,15 +14,15 @@
   const E = (W, alto, partes, o) => ({ ...M.actos(partes.filter(p => p[1].length)), caja: [W, 1.2, alto], ancho: W, alto, vuelca: 0.12, giro: 0, aire: 8, dura: mira || q.real ? 1300 : 600, libre: true, ...o }), AT = { N: { el: 'N', r: 6 }, O: { el: 'O', r: 6 }, C: { el: 'C', r: 6 }, Ar: { m: 'mercurio', r: 7 } }, L = (W, x) => lab()(M, { ...d, atomos: AT, ...x }, W, corte), cuantas = (c, e) => c.particulas.reduce((n, p) => n + (p.e.startsWith(e) ? (p.n === undefined ? 1 : p.n) : 0), 0), ve = x => (x.desde || 0) <= corte;
   const numero = t => +String(t).replace(',', '.').match(/[\d.]+/)[0];
 
-  // El NO₂ es pardo y el N₂O₄ no tiene color: el tono es la concentración de NO₂, en mol/L (1 mol/L, el más oscuro).
-  const tono = c => 0.05 + 0.92 * Math.max(0, Math.min(0.92, c));
+  // El NO₂ es pardo y el N₂O₄ no tiene color: el tono es la luz que absorbe esa concentración de NO₂, en mol/L.
+  const tono = c => 1 - Math.exp(-2.2 * Math.max(0, c));
   const ampolla = (k, p, r, h, o = {}) => { const f = Array.from({ length: 6 }, (_, i) => [Math.sin(i * PI / 10), 1 - Math.cos(i * PI / 10)]), pf = q => [...f.map(([a, b]) => [a * r * q, r * (1 - q) + b * r * q]), ...f.slice().reverse().map(([a, b]) => [a * r * q, h - r * (1 - q) - b * r * q])]; return O.pon(k, p, [...(o.dentro || []), O.torno('g', 0, 0, 0, pf(0.93), 'oxido', { vidrio: o.dentro ? tono(o.no2) * 0.5 : tono(o.no2), sinFilo: true, liso: true }), O.torno('v', 0, 0, 0, pf(1), 'vidrio', { vidrio: 0.24, liso: true }), O.torno('x', 0, 0, h - r * 0.04, [[r * 0.16, 0], [r * 0.1, r * 0.4], [0, r * 0.44]], 'vidrio', { vidrio: 0.6 })]); };
   // El tubo en su baño: agua o aceite, con el termómetro al costado.
-  const banio = (k, x, h, no2, T, o = {}) => { const r = h * 0.4; return [...O.cilindro(k, [x, 0, 0], r, h * 0.8, 0.8, { liquido: o.aceite ? 'aceite' : 'agua', claro: 0.24, dentro: ampolla('am', [-r * 0.26, 0, h * 0.05], h * 0.2, h * 1.02, { no2 }).map(c => ({ ...c, adentro: true })) }), ...O.termometro(`${k}t`, [x + r * 0.6, -r * 0.2, h * 0.08], h * 1.08, T / 160)]; };
+  const banio = (k, x, h, no2, T, o = {}) => { const r = h * 0.4; return [...O.cilindro(k, [x, 0, 0], r, h * 0.8, 0.8, { liquido: o.aceite ? 'aceite' : 'agua', claro: 0.15, dentro: ampolla('am', [-r * 0.26, 0, h * 0.05], h * 0.2, h * 1.02, { no2 }).map(c => ({ ...c, adentro: true })) }), ...O.termometro(`${k}t`, [x + r * 0.6, -r * 0.2, h * 0.08], h * 1.08, T / 160)]; };
   // La repisa numerada y la regla de Q viven en el laboratorio.
   const repisa = (...x) => L(1).repisa(...x), reglon = (x0, x1, z) => L(1).reglon(d, x0, x1, z, { bola: 'hierro', estaca: e => e.color === 'f' });
   // El estante: abajo, la regla de Q; arriba, el recipiente.
-  const ALTO = 2.45, estante = [O.caja('es', -4.3, -0.6, ALTO - 0.14, 4.3, 1, ALTO, 'tabla', { atras: 2 }), ...[-4.15, 4.15].map((x, i) => O.caja(`ep${i}`, x - 0.12, 0.7, 0, x + 0.12, 0.95, ALTO - 0.14, 'tabla', { atras: 3 }))], arriba = c => O.pon('ar', [0, 0, ALTO], c);
+  const ALTO = 2.8, estante = [O.caja('es', -4.3, -0.6, ALTO - 0.14, 4.3, 1, ALTO, 'tabla', { atras: 2 }), ...[-4.15, 4.15].map((x, i) => O.caja(`ep${i}`, x - 0.12, 0.7, 0, x + 0.12, 0.95, ALTO - 0.14, 'tabla', { atras: 3 }))], arriba = c => O.pon('ar', [0, 0, ALTO], c);
   // Con `K`, un volumen `V` y los moles `s` de N₂O₄ que habría sin partir ninguno, la concentración de NO₂ en el equilibrio.
   const enEquilibrio = (K, V, s) => 2 * (-K * V + Math.sqrt(K * K * V * V + 16 * K * V * s)) / 8 / V;
 
@@ -75,7 +75,7 @@
     // Lo que hay de NO₂ en el balón: el cambio del juego y, al esperar, el nuevo equilibrio con el mismo Kc.
     const K = d.elementos[0].x, eq = (n, o) => enEquilibrio(K, 1, n + o / 2), base = [0.25, 0.3], tras = { masNO2: [0.25, 0.6], masN2O4: [1, 0.3], menosNO2: [0.25, 0.15], menosN2O4: [0.1, 0.3] }[v.c], doble = [0.5, 0.6];
     const c = juega ? (v.m === 'nuevo' ? eq(...tras) : tras[1]) : q.real || (mira && q.paso === 0) ? doble[1] : mira && q.paso === 1 ? eq(...doble) : mira && q.paso === 2 ? 0.15 : mira && q.paso === 3 ? eq(0.25, 0.15) : base[1], mete = juega && v.m !== 'nuevo';
-    return E(4.7, 6.2, [['el estante', estante], ['el balón', arriba(balon('bl', -2.3, 0.95, c))], ['la jeringa de gas', mete || !juega ? arriba(jeringaAcostada('jg', -1.05, 2.55)) : []], ['lo que hay adentro', [l('no', [-1.1, 0, ALTO + 1.1], [{ t: `[NO₂] = ${M.num(c, 2)} mol/L`, c: 'o' }], { tam: 17, peso: 700, ancla: 'izq' })]], ['la regla de Q', reglon(-3.7, 3.7, 0.3)]], { vuelca: 0.08 });
+    return E(4.7, 6.5, [['el estante', estante], ['el balón', arriba(balon('bl', -2.3, 0.95, c))], ['la jeringa de gas', mete || !juega ? arriba(jeringaAcostada('jg', -1.05, 2.55)) : []], ['lo que hay adentro', [l('no', [-1.1, 0, ALTO + 1.1], [{ t: `[NO₂] = ${M.num(c, 2)} mol/L`, c: 'o' }], { tam: 17, peso: 700, ancla: 'izq' })]], ['la regla de Q', reglon(-3.7, 3.7, 0.3)]], { vuelca: 0.08 });
   }
 
   if (q.idea === 'grado-reaccion') {
@@ -95,10 +95,10 @@
     if (predice || (mira && q.paso > 0)) {
       // De agua a 100 °C a aceite a 120 °C.
       const ya = q.real || mira, no2 = ya ? enEquilibrio(K[K.length - 1].x, 1, S) : 0.3;
-      return E(W, 6.2, [['el estante', estante], ['en agua a 100 °C', arriba([...banio('b0', -2.1, 2.5, 0.3, 100), l('t0', [-2.1, 0, 2.95], [{ t: '100 °C', c: 'h' }], { tam: 16, peso: 700, dy: -14 })])], ['al calentar', arriba(paso(1.4))], ['en aceite a 120 °C', arriba([...banio('b1', 2.1, 2.5, no2, 120, { aceite: true }), l('t1', [2.1, 0, 2.95], [{ t: '120 °C', c: 'h' }], { tam: 16, peso: 700, dy: -14 }), ...(ya ? [] : [l('q1', [1.9, -1.1, 1.1], '?', { tam: 32, peso: 700 })])])], rg()], { vuelca: 0.08 });
+      return E(W, 6.5, [['el estante', estante], ['en agua a 100 °C', arriba([...banio('b0', -2.1, 2.5, 0.3, 100), l('t0', [-2.1, 0, 2.95], [{ t: '100 °C', c: 'h' }], { tam: 16, peso: 700, dy: -14 })])], ['al calentar', arriba(paso(1.4))], ['en aceite a 120 °C', arriba([...banio('b1', 2.1, 2.5, no2, 120, { aceite: true }), l('t1', [2.1, 0, 2.95], [{ t: '120 °C', c: 'h' }], { tam: 16, peso: 700, dy: -14 }), ...(ya ? [] : [l('q1', [1.9, -1.1, 1.1], '?', { tam: 32, peso: 700 })])])], rg()], { vuelca: 0.08 });
     }
     const V = juega ? +v.v : 0.5, no2 = juega && v.m === 'nuevo' ? enEquilibrio(K[0].x, V, S) : 0.3 / V, r = 0.85, h = 2.7, n = V / 2, zt = h * (0.1 + n * 0.55);
-    return E(W, 6.2, [['el estante', estante], ['la jeringa', arriba([...O.jeringa('je', [-1.6, 0, 0], r, h, n, { tallo: 0.14, dentro: gas(r, h, n, no2) }), l('vt', [-1.6 + r * 1.1, 0, zt], [{ t: `${M.num(V)} L`, c: 'i' }], { tam: 17, peso: 700, ancla: 'izq', dx: 10, dy: -10 }), l('nt', [-1.6 + r * 1.1, 0, zt], [{ t: `[NO₂] = ${M.num(no2, 2)} mol/L`, c: 'o' }], { tam: 16, peso: 700, ancla: 'izq', dx: 10, dy: 10 })])], rg()], { vuelca: 0.08 });
+    return E(W, 6.5, [['el estante', estante], ['la jeringa', arriba([...O.jeringa('je', [-1.6, 0, 0], r, h, n, { tallo: 0.14, dentro: gas(r, h, n, no2) }), l('vt', [-1.6 + r * 1.1, 0, zt], [{ t: `${M.num(V)} L`, c: 'i' }], { tam: 17, peso: 700, ancla: 'izq', dx: 10, dy: -10 }), l('nt', [-1.6 + r * 1.1, 0, zt], [{ t: `[NO₂] = ${M.num(no2, 2)} mol/L`, c: 'o' }], { tam: 16, peso: 700, ancla: 'izq', dx: 10, dy: 10 })])], rg()], { vuelca: 0.08 });
   }
   return null;
 });
