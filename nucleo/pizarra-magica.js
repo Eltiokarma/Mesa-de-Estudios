@@ -12,7 +12,7 @@
 (function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./pizarra-viva.js') : root.PizarraViva, n ? require('./personaje-guion.js') : root.PersonajeGuion); if (n) module.exports = api; else root.PizarraMagica = api; })(typeof self !== 'undefined' ? self : this, function (Viva, Guion) {
 'use strict';
 const { min, max, abs, hypot, sin, cos, tanh, PI } = Math, lim = (x, a, b) => max(a, min(b, x)), mez = (a, b, u) => a + (b - a) * u, suave = u => { u = lim(u, 0, 1); return u * u * (3 - 2 * u); };
-const W = 236, H = 90;
+const W = 236, H = 90, NADA = 1 / 9;
 /* El encuadre, en centímetros de la pizarra del salón. ver: lo que deja ver la cámara · R: donde se escribe, que es todo menos el sitio de él ·
    tam: su tamaño · cerca y lejos: dónde se para para trabajar y para mirar el conjunto. */
 const PLANO = {
@@ -25,10 +25,14 @@ function ventana(c, vista) { const [a, b, x, y] = zona(c, vista), R = PLANO[vist
 /** De una ventana a otra. El tamaño cambia en proporción, para que se acerque parejo y no de golpe al final. */
 function entre(p, q, u) { if (u <= 0) return p; if (u >= 1) return q; const a = p[2] - p[0], b = q[2] - q[0], s = abs(b - a) < 1 ? u : (a * Math.pow(b / a, u) - a) / (b - a); return p.map((x, i) => mez(x, q[i], s)); }
 function cuadro(P, t, vista, quieto) { const c = Viva.camara(P, t, quieto); return entre(ventana(c.de, vista), ventana(c.a, vista), c.u); }
-/** Cuánta luz le toca a cada pieza si se está mirando la zona c: 1 si cae adentro, 0 si queda afuera o cortada en el borde. Lo grande, como un camión, se deja ver aunque no entre todo. */
+const GUARDA = new WeakMap();      // mientras nada se mueve, la luz no se vuelve a calcular
+/** Cuánta luz le toca a cada pieza si se está mirando la zona c: 1 si cae adentro, 0 si queda afuera o cortada en el borde. Si está apagada y el marco o él la cortarían, desaparece (NADA). Lo grande, como un camión, se deja ver aunque no entre todo. */
 function dentro(def, S, c, vista) {
-  const z = zona(c, vista), r = {}; if (z[2] - z[0] >= W) return r; const [a, b, x, y] = [z[0] - 3, z[1] - 4, z[2] + 3, z[3] + 4];
-  for (const k in def.piezas) { if (!(S.u[k] > 0)) continue; const q = Viva.cajaDe(def, k, S.V); if (q[2] < q[0]) continue; const m = max(q[0], a), n = max(q[1], b), an = q[2] - q[0] + 2, al = q[3] - q[1] + 2, i = max(0, min(q[2], x) - m + 2) * max(0, min(q[3], y) - n + 2); r[k] = suave((i / min(an * al, max(an, x - a) * al, an * max(al, y - b), (x - a) * al, an * (y - b)) - (/^(imagen|granos)$/.test(def.piezas[k].tipo) && an > .4 * (x - a) ? .3 : .68)) / .28); } return r;
+  const z = zona(c, vista); if (z[2] - z[0] >= W) return {}; const cual = z + vista, hay = JSON.stringify(S.V) + Object.keys(S.u).filter(k => S.u[k] > 0), ya = GUARDA.get(def) || {}; if (ya[cual] && ya[cual].hay === hay) return ya[cual].r; const r = {}; ya[cual] = { hay, r }; GUARDA.set(def, ya); const v = ventana(c, vista), R = PLANO[vista].R, k = (v[2] - v[0]) / W, tope = v[0] + (R[2] + 4) * k; const [a, b, x, y] = [z[0] - 3, z[1] - 4, z[2] + 3, z[3] + 4];
+  for (const id in def.piezas) { if (!(S.u[id] > 0)) continue; const q = Viva.cajaDe(def, id, S.V); if (q[2] < q[0]) continue; const m = max(q[0], a), n = max(q[1], b), an = q[2] - q[0] + 2, al = q[3] - q[1] + 2, i = max(0, min(q[2], x) - m + 2) * max(0, min(q[3], y) - n + 2); const u = suave((i / min(an * al, max(an, x - a) * al, an * max(al, y - b), (x - a) * al, an * (y - b)) - (/^(imagen|granos)$/.test(def.piezas[id].tipo) && an > .4 * (x - a) ? .3 : .68)) / .28); const t = def.piezas[id].tipo, corta = q[0] < v[0] || q[2] > tope || q[1] < v[1] || q[3] > v[3]; r[id] = !corta ? u : t === 'texto' || t === 'trazo' && u < .97 ? -NADA : u - NADA * (1 - u); } 
+  // Un renglón escrito en varias partes se va entero.
+  const juntos = {}; for (const id in r) { const p = def.piezas[id]; if (p.letras) (juntos[p.t + p.y] = juntos[p.t + p.y] || []).push(id); } for (const l of Object.values(juntos)) { const m = min(...l.map(id => r[id])); for (const id of l) r[id] = m; }
+  return r;
 }
 /** La luz en el segundo t: pasa de una zona a la otra junto con el movimiento. Lo que está haciendo siempre se ve. */
 function luz(P, S, t, vista, quieto, activa) { const c = Viva.camara(P, t, quieto), p = c.u < 1 ? dentro(P.def, S, c.de, vista) : null, q = c.u > 0 ? dentro(P.def, S, c.a, vista) : null, r = {}; for (const k in S.u) if (S.u[k] > 0) { const x = p ? (p[k] === undefined ? 1 : p[k]) : 1, y = q ? (q[k] === undefined ? 1 : q[k]) : 1; r[k] = !p ? y : !q ? x : mez(x, y, c.u); } if (activa) for (const k of [].concat(activa.a.que || [])) r[k] = 1; return r; }

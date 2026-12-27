@@ -38,7 +38,7 @@ function abrir(svg, def) {
   }
   let marco = ''; /** Qué parte de lo escrito llena la pizarra: [x0, y0, x1, y1]. Con la mano mágica es esto lo que se desplaza y se acerca. */
   let foco = {}; /** `luz`: de 0 a 1, cuánto le toca a cada pieza. Lo que quedó fuera de la zona se apaga, para que no compita ni se lea cortado en el borde. */
-  function alumbra(l) { for (const k in N) { const o = N[k].ver && l && l[k] !== undefined ? Math.round((APAGADA + (1 - APAGADA) * l[k]) * 50) / 50 : 1; if (foco[k] !== o) { foco[k] = o; if (o === 1) N[k].g.removeAttribute('opacity'); else N[k].g.setAttribute('opacity', o); } } }
+  function alumbra(l) { for (const k in N) { const o = N[k].ver && l && l[k] !== undefined ? Math.max(0, Math.round((APAGADA + (1 - APAGADA) * l[k]) * 50) / 50) : 1; if (foco[k] !== o) { foco[k] = o; if (o === 1) N[k].g.removeAttribute('opacity'); else N[k].g.setAttribute('opacity', o); } } }
   function encuadra(w, luz) { alumbra(luz); const v = `${r2(w[0])} ${r2(H - w[3])} ${r2(w[2] - w[0])} ${r2(w[3] - w[1])}`; if (v !== marco) { marco = v; svg.setAttribute('viewBox', v); } }
   svg.style.overflow = def.magia ? 'hidden' : ''; return { pinta, texto, encuadra, piezas: N };
 }
