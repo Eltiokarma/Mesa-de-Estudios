@@ -164,6 +164,7 @@
       noCoincide: 'Compara las cadenas: las de cada fracción ya estaban en el crudo.',
     },
     mira: {
+      haz: ['Súbelas por la torre', 'Trae una cadena larga', 'Rómpela con calor', 'Cuenta lo que falta'],
       datos: { modo: 'moleculas', partes: ['separa', 'craquea'] },
       voz: 'Sigamos las cadenas de carbono.',
       pasos: [
@@ -279,6 +280,7 @@
       noCoincide: 'El octanaje solo compara cuándo detonan. La energía por litro es otra medida.',
     },
     mira: {
+      haz: ['Mira el que vale 0', 'Mézclalos', 'Compárala con la gasolina', 'Mezcla dos gasolinas'],
       datos: { modo: 'patrones', cols: [patron(100, 'isooctano', 'vale 100', 1), patron(0, 'heptano', 'vale 0', 2), patron(90, 'patrón de 90', '90 % y 10 %', 3)] },
       voz: 'Primero las dos referencias; después, la mezcla.',
       pasos: [
@@ -439,6 +441,7 @@
       noCoincide: 'Haz la cuenta: hay 6 O, el agua usa 4 y quedan 2 para dos carbonos.',
     },
     mira: {
+      haz: ['Cuenta los oxígenos', 'Reparte los que quedan', 'Cuenta cada lado', 'Pon un O₂ más'],
       pieza: 'quim-particulas',
       datos: combustion('metano', 1.5, 1).datos,
       voz: 'Llevemos la cuenta de los átomos.',
@@ -576,6 +579,7 @@
       noCoincide: 'La ley es de la roca. El metal refinado ya no lleva roca y sale casi puro.',
     },
     mira: {
+      haz: ['Llévala a flotar', 'Fúndelo', 'Refínalo con corriente', 'Sigue la ruta del hierro', 'Tuesta los sulfuros', 'Piensa en el oro'],
       datos: { modo: 'ruta', filas: [COBRE('> 99,9 %', [1, 2, 3, 4]), [{ icono: 'roca', a: 'hematita', b: 'Fe₂O₃', desde: 5 }, { icono: 'coque', a: 'coque', b: 'da CO', desde: 5 }, { icono: 'altohorno', a: 'alto horno', b: 'reduce', desde: 5 }, { icono: 'hierro', a: 'hierro', b: 'Fe', desde: 5 }]] },
       voz: 'Sigamos dos rutas distintas.',
       pasos: [
@@ -683,7 +687,8 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/elementos.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-composicion.js', '/nucleo/kit/piezas/quim-recursos.js', '/nucleo/recursos3d.js', '/nucleo/kit/piezas/quim-recursos-3d.js', '/plantillas/recursos-naturales-practica/motor.js'],
+    requiere: ['/nucleo/elementos.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-composicion.js', '/nucleo/kit/piezas/quim-recursos.js', '/nucleo/recursos3d.js', '/nucleo/kit/piezas/quim-recursos-3d.js', '/plantillas/recursos-naturales-practica/motor.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/recursos-naturales.js'],
     letras: { T: 'temperatura de un plato, en grados Celsius', m: 'masa, en kilogramos', w: 'ley: parte de la mena que es metal', r: 'recuperación: parte de ese metal que se saca', t: 'tiempo, en segundos', e: 'electrón' },
     historia: {
       texto: 'Cuando creció el número de autos, la gasolina que el petróleo traía ya no alcanzaba. Había que decidir si bastaba separarla o si convenía transformar las moléculas más grandes. En 1937, la refinería de Marcus Hook, en Estados Unidos, abrió una unidad a gran escala con el proceso de Eugène Houdry, que rompía esas moléculas con un catalizador.',

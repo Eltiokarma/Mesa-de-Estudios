@@ -2105,7 +2105,9 @@
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/quim-nomenclatura.js",
        "/nucleo/iones3d.js",
-       "/nucleo/kit/piezas/quim-iones-3d.js"
+       "/nucleo/kit/piezas/quim-iones-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/nomenclatura-inorganica.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3126,7 +3128,9 @@
        "/nucleo/kit/piezas/quim-recursos.js",
        "/nucleo/recursos3d.js",
        "/nucleo/kit/piezas/quim-recursos-3d.js",
-       "/plantillas/recursos-naturales-practica/motor.js"
+       "/plantillas/recursos-naturales-practica/motor.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/recursos-naturales.js"
       ],
       "ideas": 4,
       "titulos": {
