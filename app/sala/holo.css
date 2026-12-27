@@ -65,7 +65,7 @@ html[data-interfaz][data-holo] #app .te-fig:empty{display:none}
 html[data-interfaz][data-holo] #app .en-luz .te-fig{cursor:grab}
 html[data-interfaz][data-holo] #app .en-luz .te-fig>svg{opacity:0;pointer-events:none}
 html[data-interfaz][data-holo] #app .te-fig>svg{width:var(--fw,100%);height:var(--fh,100%);max-width:none;max-height:none;color:var(--s-tinta);overflow:visible;filter:drop-shadow(0 0 5px rgba(var(--s-velo),.55))}
-html[data-interfaz][data-holo] #app .te-figbarra{position:absolute;right:-6px;top:auto;bottom:-46px;margin:0;height:44px}
+html[data-interfaz][data-holo] #app .te-figbarra{position:absolute;right:-6px;top:auto;bottom:-80px;margin:0;height:44px}
 html[data-interfaz][data-holo] #app .te-zoom{border:0;background:none;color:var(--s-tinta-2)}
 html[data-interfaz][data-holo] #app .te-figcaja>.te-lectura{position:fixed;z-index:2;left:var(--h-texto-x);right:0;top:calc(var(--h-texto-y));min-height:0;padding:0 16px;font-size:18px;line-height:1.35;text-wrap:balance;text-align:center;text-shadow:0 1px 6px rgba(var(--s-velo),.95)}
 
