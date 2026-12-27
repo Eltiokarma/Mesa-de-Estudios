@@ -2,6 +2,8 @@
 
 26 dic 2026 · rama `sala/navegacion`. Todavía no está en la app de los alumnos.
 
+Si además escribe y dibuja él mismo, sigue en `docs/pizarra-viva.md`.
+
 Un guion ya grabado se une al cuerpo 3D sin animar a mano. Todo sale del audio y del dibujo:
 
 | Qué se ve | De dónde sale |
