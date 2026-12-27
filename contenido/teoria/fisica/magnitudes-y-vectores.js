@@ -405,6 +405,7 @@
     // «Predice», «Mira» y «Así se resuelve» muestran la combi en su pista (pieza fis-combi, 16 nov): antes eran saltos
     // sobre una recta que hablaban de una combi que no se dibujaba.
     mira: {
+      haz: ['Escribe 1000 m entre 1 km', 'Tacha el km', 'Cambia la hora', 'Reparte los metros', 'Divide entre 3,6', 'Hazla avanzar 5 s'],
       pieza: 'fis-combi',
       datos: pista(5),
       // Las unidades se tachan arriba con abajo (lector en frío, 16 nov: no se veía por qué el factor de la hora va al revés).
@@ -820,6 +821,7 @@
       coincide: 'Coincide: 100 filas de 100 cuadraditos son 10 000 cm².',
     },
     mira: {
+      haz: ['Cuenta las 10 filas', 'Parte un dm² en cm²', 'Pasa al volumen', 'Compáralo con un litro', 'Llena un metro cúbico'],
       datos: { color: 'f', vistas: VISTAS_AREA },
       pasos: [
         { estado: { vista: 0 }, texto: 'Un metro tiene 10 dm: en una fila caben 10 cuadros de 1 dm.', ecuacion: ['1 m = 10 dm'] },
@@ -1258,6 +1260,7 @@
       coincide: 'Coincide: una k de dimensión L T⁻² quita las dos T de t², y el lado derecho queda L.',
     },
     mira: {
+      haz: ['Mira el lado derecho', 'Busca qué trae k', 'Pon la balanza derecha', 'Reconoce la dimensión', 'Revisa cada término'],
       datos: { vistas: VISTAS_K },
       pasos: [
         { estado: { vista: 0 }, texto: 'A la izquierda, x es una distancia: su dimensión es L.', ecuacion: ['[x] = L'] },
@@ -1421,7 +1424,8 @@
     // y 3 ejemplos por término del glosario.
     calidad: 2,
     requiere: ['/nucleo/kit/piezas/fis-objeto.js', '/nucleo/kit/piezas/fis-medida.js', '/nucleo/kit/piezas/fis-combi.js', '/nucleo/kit/piezas/fis-area.js', '/nucleo/kit/piezas/fis-balanza-dim.js',
-      '/nucleo/unidades3d.js', '/nucleo/kit/piezas/fis-unidades-3d.js'],
+      '/nucleo/unidades3d.js', '/nucleo/kit/piezas/fis-unidades-3d.js',
+      '/app/sala/holo-tiro.js', '/app/sala/holo-lab.js', '/app/sala/holo-avenida.js', '/app/sala/holo-medida.js', '/contenido/escenas/fisica/magnitudes-y-vectores.js'],
     laboratorio: [mesaCubos3d],
     laboratorioIdeas: { 'cubos-3d': ['areas-volumenes'] },
     // Glosario del tema (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso (es la primera).
