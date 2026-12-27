@@ -45,7 +45,7 @@
     vidrio: [[216, 230, 232], [82, 106, 114], 1], agua: [[168, 206, 222], [56, 100, 122], 0.8], sal: [[244, 243, 242], [128, 122, 118], 0], azucar: [[252, 247, 234], [142, 128, 106], 0], tiza: [[246, 244, 238], [128, 122, 114], 0],
     hierro: [[142, 149, 158], [44, 50, 58], 0.8], acero: [[202, 208, 214], [70, 78, 88], 1], bronce: [[190, 168, 116], [88, 70, 36], 0.9], cobre: [[190, 132, 104], [92, 50, 32], 0.9], carbon: [[78, 74, 72], [26, 24, 24], 0.2], plastico: [[226, 226, 220], [92, 92, 90], 0.5],
     barro: [[186, 134, 106], [92, 54, 38], 0.1], adobe: [[198, 170, 138], [102, 76, 54], 0], teja: [[170, 112, 90], [84, 46, 34], 0], pared: [[242, 236, 222], [112, 102, 88], 0], piedra: [[184, 180, 172], [84, 80, 74], 0], pista: [[128, 126, 122], [58, 56, 54], 0], losa: [[214, 209, 198], [118, 110, 98], 0],
-    pasto: [[172, 186, 142], [84, 100, 62], 0], hoja: [[126, 148, 106], [58, 76, 44], 0], naranja: [[226, 172, 112], [132, 82, 34], 0.2], queso: [[240, 222, 168], [136, 108, 54], 0.1], jabon: [[222, 230, 220], [98, 116, 104], 0.4], tela: [[190, 184, 196], [84, 78, 92], 0], noche: [[70, 84, 100], [30, 38, 48], 0.5],
+    pasto: [[172, 186, 142], [84, 100, 62], 0], hoja: [[126, 148, 106], [58, 76, 44], 0], caucho: [[168, 166, 162], [58, 56, 54], 0], burro: [[172, 160, 148], [70, 58, 48], 0], naranja: [[226, 172, 112], [132, 82, 34], 0.2], queso: [[240, 222, 168], [136, 108, 54], 0.1], jabon: [[222, 230, 220], [98, 116, 104], 0.4], tela: [[190, 184, 196], [84, 78, 92], 0], noche: [[70, 84, 100], [30, 38, 48], 0.5],
   };
   const TINTA = COLOR.t, BLANCO = [255, 255, 255], papel = a => rgba([255, 253, 248], a);
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a < 0 ? 0 : a > 1 ? 1 : +a.toFixed(3)})`;
@@ -149,7 +149,7 @@
   // op: { dpr, giro, vuelca, esc, alza, enc (0..1, cuánto prendió), orden }
   function pintar(ctx, cam, cuerpos, o) {
     const pr = mundo(cam, o.giro || 0, o.esc || 1, o.alza === undefined ? LENTE.z : o.alza, o.vuelca || 0), quieto = mundo(cam, 0, o.esc || 1, o.alza === undefined ? LENTE.z : o.alza, o.vuelca || 0), W = cam.an, H = cam.al, toques = [];   // letra con `fija`: la leyenda del borde, que no gira con el cuerpo
-    const de = T => c => { if (c.m) return MATERIAL[c.m][T === PIEL ? 0 : 1]; const x = T[c.c || 't'] || T.t; return c.de ? mezcla(T[c.de] || T.t, x, c.u) : x; }, color = de(PIEL), tinta = de(COLOR);
+    const de = T => c => { if (c.m && !c.c) return MATERIAL[c.m][T === PIEL ? 0 : 1]; const x = T[c.c || 't'] || T.t; return c.de ? mezcla(T[c.de] || T.t, x, c.u) : x; }, color = de(PIEL), tinta = de(COLOR);
     const camino = (q, cierra) => { ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); if (cierra) ctx.closePath(); };
     const vert = (q, c, a0, a1) => { let y0 = Infinity, y1 = -Infinity; for (const p of q) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } const g = ctx.createLinearGradient(0, y0, 0, y1 + 0.01); g.addColorStop(0, rgba(c, a0)); g.addColorStop(1, rgba(c, a1)); return g; };
     let ti = TINTA; const filo = (a, g) => { ctx.strokeStyle = rgba(ti, a); ctx.lineWidth = g; ctx.lineJoin = ctx.lineCap = 'round'; };

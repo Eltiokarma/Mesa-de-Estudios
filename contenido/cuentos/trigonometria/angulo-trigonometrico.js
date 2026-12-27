@@ -16,11 +16,11 @@
   },
   escena(s, M) {
     const { l, R } = M, out = [], TAU = Math.PI * 2, h = 0.42, zs = h + 0.08, dos = !!s.gr;
-    const llanta = (k, x, y, r) => out.push({ k, t: 'cil', p: [x, y, 0, r, r, h], c: 't' }, { k: `${k}h`, t: 'cil', p: [x, y, h, r * 0.62, r * 0.62, 0.02], c: 't', sinFilo: false }, M.punto(`${k}c`, [x, y, h + 0.03], 'o', { r: 4 }));
+    const llanta = (k, x, y, r) => out.push({ k, t: 'cil', p: [x, y, 0, r, r, h], m: 'caucho' }, { k: `${k}h`, t: 'cil', p: [x, y, h, r * 0.62, r * 0.62, 0.02], m: 'acero', sinFilo: false }, M.punto(`${k}c`, [x, y, h + 0.03], 'o', { r: 4 }));
     const pto = (x, y, r, a, z = zs) => [x + r * Math.cos(a), y + r * Math.sin(a), z], arco = (x, y, r, a0, a1, z = zs, n = 14) => Array.from({ length: n + 1 }, (_, i) => pto(x, y, r, a0 + (a1 - a0) * i / n, z));
     const soga = (k, pts, o) => out.push(M.linea(k, pts, 'i', Object.assign({ g: 6 }, o))), recta = (a, z, n = 14) => Array.from({ length: n + 1 }, (_, i) => a.map((v, j) => v + (z[j] - v) * i / n));
     const radio = (k, x, y, r, a, o) => out.push(M.linea(k, [[x, y, zs], pto(x, y, r, a)], 'o', Object.assign({ g: 3.4 }, o))), sector = (k, x, y, r, a0, a1, o) => out.push(M.lamina(k, [[x, y, zs + 0.01], ...arco(x, y, r, a0, a1, zs + 0.01, 10)], 'f', Object.assign({ a: 0.38, borde: 0.9 }, o)));
-    if (s.as) { [[-1.7, 0.4], [1.7, -0.2]].forEach(([x, y], i) => { [0, 1].forEach(j => out.push({ k: `a${i}${j}`, t: 'cil', p: [x, y, j * 0.45, 1.15, 1.15, 0.4], c: 't' })); out.push({ k: `ac${i}`, t: 'cil', p: [x, y, 0.9, 0.95, 0.95, 0.22], c: 'i' }); }); return { cuerpos: out, caja: [3.1, 1.9, 1.7], ancho: 3, alto: 1.4, vuelca: 0.35, dura: 1200 }; }
+    if (s.as) { [[-1.7, 0.4], [1.7, -0.2]].forEach(([x, y], i) => { [0, 1].forEach(j => out.push({ k: `a${i}${j}`, t: 'cil', p: [x, y, j * 0.45, 1.15, 1.15, 0.4], m: 'caucho' })); out.push({ k: `ac${i}`, t: 'cil', p: [x, y, 0.9, 0.95, 0.95, 0.22], c: 'i' }); }); return { cuerpos: out, caja: [3.1, 1.9, 1.7], ancho: 3, alto: 1.4, vuelca: 0.35, dura: 1200 }; }
     const r = dos ? 1.25 : 2.5, X = dos ? -2.45 : 0, Y = dos ? -0.55 : 0, uno = 1, A0 = -20 * R, e = 0.02;   // un retazo abarca un radián, sea cual sea la escala del dibujo
     if (s.ll) llanta('ll', X, Y, r);
     if (s.borde && !s.pega) out.push(M.linea('bo', arco(X, Y, r, 0, TAU, zs, 40), 't', { guion: [6, 6], g: 2.4 }));
