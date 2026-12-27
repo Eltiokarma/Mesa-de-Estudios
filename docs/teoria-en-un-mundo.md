@@ -52,7 +52,9 @@ La primera lección es «El carrito sin motor»: Tilo explica la conservación d
 
 **6. Las tomas.** Cada mundo da `toma(nombre, estado, alta)` con el centro y el ancho y alto que deben verse; `escenario.js` calcula la cámara. `alta` es la pantalla de celular. El personaje va a la derecha, sobre su disco, y lo que explica queda libre a su izquierda.
 
-**7. El color dice una cosa.** Carmín: energía potencial. Celeste: energía cinética. Oro: lo que el personaje señala. El fondo va apagado para no competir.
+**7. Cada magnitud con su medida.** La altura va en metros, en una cota de tinta. La energía va en partes de la barra («3 de 4 partes»), nunca en metros: un rótulo «15 metros, energía potencial» enseña que la energía se mide en metros. Y lo que se dice igual se ve igual: si dos cosas bajan 20 metros, salen y llegan a la misma altura en la pantalla, a la misma distancia de la cámara.
+
+**8. El color dice una cosa.** Carmín: energía potencial. Celeste: energía cinética. Oro: lo que el personaje señala. El fondo va apagado para no competir.
 
 ## Reglas que ya costaron un arreglo
 - El personaje es diestro y señala con la derecha, desde su sitio. En el código su mano derecha es `'I'`.

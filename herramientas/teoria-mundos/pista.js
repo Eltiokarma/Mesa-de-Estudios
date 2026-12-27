@@ -20,8 +20,8 @@ const onda = (a, b, u) => a + (b - a) * (1 - Math.cos(PI * u)) / 2;
 const TRAMOS = [[0, 6, 0, 0], [6, 32, 0, 20.35], [32, 64, 20.35, 0], [64, 94, 0, 15], [94, 122, 15, 0], [122, 134, 0, 0]], altoEn = x => { const t = TRAMOS.find(q => x <= q[1]) || TRAMOS[TRAMOS.length - 1]; return onda(t[2], t[3], lim((x - t[0]) / (t[1] - t[0]), 0, 1)); };
 const PARQUE = pista(u => { const x = 134 * u; return [x, altoEn(x), -.0024 * (x - 66) ** 2]; });
 PARQUE.salida = PARQUE.busca(20, PARQUE.busca(20.3)+ 1.5); PARQUE.cima = PARQUE.busca(20.349); PARQUE.valle = PARQUE.busca(.004, PARQUE.salida); PARQUE.loma = 15; PARQUE.cresta = (() => { let m = 0, q = 0; for (let s = PARQUE.valle; s < PARQUE.largo; s += .02) { const h = PARQUE.alto(s); if (h > m) { m = h; q = s; } } return q; })();
-/** La pista de la cascada: los mismos 20 m, con curvas a los lados. */
-const CURVAS = pista(u => { const y = 20 * (1 - u) + 1.1 * Math.sin(2 * PI * u) * (1 - u) * u * 2; const w = 2.5 * 2 * PI * u; return [5.2 * Math.sin(w) * Math.min(1, u * 5) * (1 - .25 * u), Math.max(0, y), 13 * u + 1.2 * (1 - Math.cos(w)) * .5]; });
+/** La pista de la cascada: los mismos 20 m, en caracol. Sale y llega a la misma distancia de quien mira, para que a la vista también sean 20 m. */
+const CURVAS = pista(u => { const w = -5 * PI * u; return [4 * Math.cos(w), 20 * Math.pow(1 - u, 1.35), 4 * Math.sin(w)]; });
 
 /** Un carrito que parte quieto en s0. Avanza hasta el final o hasta que se le acaba la rapidez; ahí regresa por donde vino. */
 function suelta(R, s0, op = {}) {

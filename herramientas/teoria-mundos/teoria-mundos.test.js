@@ -11,6 +11,11 @@ test('las rapideces que dice Tilo son las del motor de la unidad', () => {
 });
 test('en todo el viaje, lo que falta de altura está en rapidez', () => { for (const s of [L.grande, L.curvas]) for (let t = 0; t <= s.fin; t += s.fin / 60) { const q = s.en(t); cerca(q.v, M.rapidez(20, q.alto, 0, 10), .02, `t=${t.toFixed(2)}`); } });
 test('la gota llega antes que el carrito, y los dos a 20 m/s', () => { assert.ok(L.gota.fin < L.curvas.fin); cerca(L.gota.en(L.gota.fin).v, 20, .01); cerca(L.curvas.en(L.curvas.fin).v, 20, .01); let a = 1e9; for (let s = 0; s <= P.CURVAS.largo; s += .5) { const y = P.CURVAS.alto(s); assert.ok(y <= a + 1e-6, 'las curvas nunca suben'); a = y; } });
+test('la gota y el carrito salen y llegan a la misma altura también a la vista', () => { const a = P.CURVAS.en(0).p, b = P.CURVAS.en(P.CURVAS.largo).p; cerca(a[1] - b[1], 20, 1e-6); cerca(a[2], b[2], .01, 'a la misma distancia de quien mira'); });
+test('la energía no se mide en metros: la altura va en metros y la energía en partes', () => {
+  for (const f of Object.values(L.frases)) { assert.ok(!/metros de (energía|potencial|cinética)/.test(f.sub), f.id); assert.ok(!/\d+ de (potencial|cinética)/.test(f.sub), f.id); }
+  const q = L.grande.en(L.T.quince); cerca(q.alto / 20, 3 / 4, .01); cerca(q.v * q.v / 2 / (10 * 20), 1 / 4, .01); dice('d3', 'tres partes de potencial y una de cinética'); dice('c6', 'una de sus cuatro partes');
+});
 test('«Prueba tú» contesta lo que pasó', () => { for (const h of L.ALTURAS) { const q = L.alturaDe(h), pasa = h > R.loma; assert.equal(L.responde(h), pasa ? 'js' : h === R.loma ? 'jl' : 'jn'); assert.equal(!!q.sube, h < R.loma, `${h} m`); if (h < R.loma) cerca(q.en(q.fin).alto, h, .08, 'vuelve a la altura de salida'); } });
 test('todo lo que hace Tilo cae en una palabra que sí dice, con cualquier respuesta', () => {
   assert.deepEqual(Object.keys(L.HACE).sort(), Object.keys(L.frases).sort()); const vistas = new Set(); recorre({}, id => vistas.add(id)); L.PASOS.forEach((p, i) => { for (const id of p.va ? Object.values(p.va) : p.juega ? ['jn', 'jl', 'js'] : []) recorre({ [i]: id }, q => vistas.add(q)); }); assert.deepEqual([...vistas].sort(), Object.keys(L.frases).sort());
