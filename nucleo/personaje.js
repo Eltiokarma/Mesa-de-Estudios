@@ -5,6 +5,7 @@
  *   const f = Personaje.abrir(ficha, datos)     la malla y su esqueleto (los hace herramientas/personajes3d/armar.js)
  *   const a = Personaje.actor(ficha, { quieto })
  *   a.expresion('E2')  a.gesto('saluda')  a.mirar([x, y, z] | null)  a.hablar(forma)  a.andar(puntos)
+ *   a.toca('I', [x, y, z])  a.postura({ ci: 8 })          la mano en un punto exacto y el cuerpo que la acompaña (docs/pizarra-viva.md)
  *   a.paso(segundos)  → true si sigue moviéndose;  a.huesos (Float32Array: 3 filas de 4 por hueso)  a.boca (Float32Array)
  *
  * Metros; y arriba; el personaje mira hacia +z. «I» es el lado de x negativa: la izquierda de quien lo mira de frente.
@@ -104,7 +105,7 @@ function esqueleto(f) {
   const H = new Float32Array(NB * 12), M = [], B = new Float32Array(NBOCA * 3), pies = { I: J.pieI.slice(), D: J.pieD.slice() }, info = { hombro: {}, mano: {}, cabeza: null, estira: 0 };
   const pon = (n, m) => { M[N[n]] = m; H.set(m, N[n] * 12); return m; };
   /** p: postura; pasos: { I: [x, y, z, giro, puntera], D: … } en el sistema del personaje; tela: [cabeceo, ladeo] de lo que cuelga */
-  function poner(p, pasos, tela) {
+  function poner(p, pasos, tela, llega) {
     const e = p.est, sy = 1 + e, sx = 1 / sqrt(sy), S = [sx, 0, 0, 0, 0, sy, 0, 0, 0, 0, sx, 0], pie = {};
     const raiz = pon('raiz', S);
     for (const l of ['I', 'D']) { const q = (pasos && pasos[l]) || [J['pie' + l][0], J['pie' + l][1], J['pie' + l][2], 0, 0]; pie[l] = q; }
@@ -124,14 +125,14 @@ function esqueleto(f) {
       const oa = p['o' + l + 'a'] * G, or = -o.s * p['o' + l + 'r'] * G, mo = pon('ore' + l, por(mh, sobre(giro(oa, 0, or), J['ore' + l]))); pon('or2' + l, por(mo, sobre(giro((p.op + p['o' + l + 'a'] * .35) * G, 0, or * .4), J['or2' + l]))); });
     pon('quijada', por(mh, sobre(giro((p.bo * 24 + max(0, p.son - .4) * 5) * G, 0, 0), J.quijada)));
     // Brazos: primero dónde va la mano; el codo se calcula y dobla hacia atrás y afuera.
-    for (const l of ['I', 'D']) { const s = l === 'I' ? -1 : 1, h = punto(mp, J['bra' + l]), t = vector(mp, [p['a' + l + 'x'] * bI, p['a' + l + 'y'] * bI, p['a' + l + 'z'] * bI]); let d = hypot(...t); const D = lim(d, abs(L.bra - L.ant) + .01, (L.bra + L.ant) * .985), u = uni(t);
+    for (const l of ['I', 'D']) { const s = l === 'I' ? -1 : 1, h = punto(mp, J['bra' + l]), lle = llega && llega[l]; let t = vector(mp, [p['a' + l + 'x'] * bI, p['a' + l + 'y'] * bI, p['a' + l + 'z'] * bI]); if (lle) { const r = resta(lle.p, h); t = t.map((x, i) => mez(x, r[i], lle.k)); } const d = hypot(...t); const D = lim(d, abs(L.bra - L.ant) + .01, (L.bra + L.ant) * .985), u = uni(t);
       const eg = p['e' + l] * G, polo = uni(vector(mp, [s * (.55 + sin(eg)), -.35, -.8 * cos(eg)])), ca = lim((L.bra * L.bra + D * D - L.ant * L.ant) / (2 * L.bra * D), -1, 1), per = uni(resta(polo, u.map(v => v * pt(polo, u)))), sa = sqrt(1 - ca * ca), c = [0, 1, 2].map(i => h[i] + u[i] * ca * L.bra + per[i] * sa * L.bra), m = suma(h, u, D);
       const d0 = resta(J['ant' + l], J['bra' + l]), d1 = resta(J['man' + l], J['ant' + l]), p0 = [s * .3, 0, -1];
       const Rb = lleva(d0, p0, resta(c, h), per), Ra = lleva(d1, p0, resta(m, c), per); const mb = sobre(Rb, J['bra' + l]); mb[3] += h[0] - J['bra' + l][0]; mb[7] += h[1] - J['bra' + l][1]; mb[11] += h[2] - J['bra' + l][2]; pon('bra' + l, mb);
       const ma = sobre(Ra, J['ant' + l]); ma[3] += c[0] - J['ant' + l][0]; ma[7] += c[1] - J['ant' + l][1]; ma[11] += c[2] - J['ant' + l][2]; pon('ant' + l, ma);
       // La palma gira sobre el antebrazo; la muñeca dobla.
       const eje = uni(d1), a = p['r' + l] * G, w = eje, C = cos(a), Z = sin(a), K = 1 - C, tw = [C + w[0] * w[0] * K, w[0] * w[1] * K - w[2] * Z, w[0] * w[2] * K + w[1] * Z, 0, w[1] * w[0] * K + w[2] * Z, C + w[1] * w[1] * K, w[1] * w[2] * K - w[0] * Z, 0, w[2] * w[0] * K - w[1] * Z, w[2] * w[1] * K + w[0] * Z, C + w[2] * w[2] * K, 0];
-      const mm = pon('man' + l, por(ma, sobre(por(tw, giro(0, 0, s * p['f' + l] * G)), J['man' + l]))); const dl = f.dedo || [.62, 1], ke = mez(dl[0], dl[1], p['d' + l]), q = uni(resta(J['ded' + l], J['man' + l])), De = new Array(12).fill(0); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) De[4 * i + j] = (i === j ? 1 : 0) + (ke - 1) * q[i] * q[j]; pon('ded' + l, por(mm, sobre(De, J['ded' + l]))); info.hombro[l] = h; info.mano[l] = m; }
+      const mm = pon('man' + l, por(ma, sobre(por(tw, giro(0, 0, s * p['f' + l] * G)), J['man' + l]))); const dl = f.dedo || [.62, 1], ke = mez(dl[0], dl[1], p['d' + l]), q = uni(resta(J['ded' + l], J['man' + l])), De = new Array(12).fill(0); for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) De[4 * i + j] = (i === j ? 1 : 0) + (ke - 1) * q[i] * q[j]; pon('ded' + l, por(mm, sobre(lle && lle.cierra ? por(giro(0, 0, -s * 78 * lle.cierra * G), De) : De, J['ded' + l]))); info.hombro[l] = h; info.mano[l] = m; }
     // Piernas: el pie manda y la rodilla va hacia la punta del pie.
     for (const l of ['I', 'D']) { const h = punto(mc, J['mus' + l]), q = pie[l], fr = [sin(q[3] * G), 0, cos(q[3] * G)], t = resta(q, h), d = hypot(...t), D = lim(d, .03, (L.mus + L.can) * .999), u = uni(t), ca = lim((L.mus * L.mus + D * D - L.can * L.can) / (2 * L.mus * D), -1, 1), pf = uni(resta(fr, u.map(v => v * pt(fr, u)))), k = [0, 1, 2].map(i => h[i] + u[i] * ca * L.mus + pf[i] * sqrt(1 - ca * ca) * L.mus), t2 = suma(h, u, D);
       const j0 = J['mus' + l], j1 = J['can' + l], j2 = J['pie' + l]; const A = sobre(lleva(resta(j1, j0), [0, 0, 1], resta(k, h), pf), j0), C = sobre(lleva(resta(j2, j1), [0, 0, 1], resta(t2, k), pf), j1), P = sobre(giro(q[4] * G, q[3] * G, 0), j2);
@@ -171,10 +172,15 @@ function actor(f, op = {}) {
     const e = Object.assign({}, EXPRESIONES[expr], (f.expresiones || {})[expr]), m = Object.assign({}, base);
     for (const [k, x] of Object.entries(e)) if (k in CERO) m[k] = /^(a[ID][xyz]|ab|pu|bo|an|son|inf|lad)$/.test(k) ? x : base[k] + x;
     for (const [k, x] of Object.entries(gest)) if (k in CERO && x !== null) m[k] = /^(a[ID][xyz]|[rfd][ID]|ab|pu|bo|an|inf)$/.test(k) ? x : m[k] + x;
+    for (const [k, x] of Object.entries(extra)) if (k in CERO) m[k] += x;
     for (const k of LLAVES) if (m[k] !== meta[k]) { prev[k] = reloj < desde[k] + PARTE[k].tarde ? prev[k] : meta[k]; meta[k] = m[k]; desde[k] = reloj; }
   }
+  /** Lo que el cuerpo le suma a todo lo demás mientras hace algo: se inclina para llegar, se empina o se agacha. `null` lo quita. */
+  let extra = {}; const postura = q => { q = q || {}; const l = new Set([...Object.keys(q), ...Object.keys(extra)]); let hay = false; for (const k of l) if (abs((q[k] || 0) - (extra[k] || 0)) > (/^(c[xyz]|h[xz]|est)$/.test(k) ? .002 : .4)) hay = true; if (hay) { extra = q; apuntar(); sigue = true; } };
   const expresion = n => { if (!EXPRESIONES[n] || n === expr) return; expr = n; apuntar(); if (!quieto() && parp - reloj > .3) parp = reloj + .02; sigue = true; };   // la cara cambia con el párpado cerrado
   const propios = f.gestos || {}, pasosDe = n => (propios[n] || GESTOS[n] || []).map(([t, q]) => [t / (car.brio || 1), q]);
+  /* La mano que toca de verdad: `toca('D', [x, y, z])` lleva la muñeca a un punto del salón y la deja ahí, sin resortes, con los dedos cerrados si va `cierra` (0 a 1); `toca('D', null)` la suelta. Entra y sale en una fracción de segundo. */
+  const llega = {}; function toca(l, q, cierra = 0) { const a = llega[l]; if (q) { if (a) { a.q = q; a.va = 1; a.c = cierra; } else llega[l] = { q, k: quieto() ? 1 : 0, va: 1, c: cierra }; } else if (a) a.va = 0; sigue = true; }
   /** Empieza un gesto y corta el que hubiera. lado: 'I' lo hace con el otro brazo. */
   function gesto(n, o = {}) {
     let l = pasosDe(n); if (!l.length) return false; if (o.lado === 'I') l = l.map(([t, q]) => [t, espejo(q)]);
@@ -191,13 +197,13 @@ function actor(f, op = {}) {
   const avanzar = () => { let hubo = false; while (cola.length && cola[0].t <= reloj) { Object.assign(gest, cola.shift().q); hubo = true; } if (hubo) apuntar(); };
   const soltar = () => { gest = {}; cola = []; apuntar(); };
 
-  /* El paso: primero se decide dónde y cuándo pisa cada pie, y el cuerpo va entre los dos. `puntos` son [x, z] del salón. Con `frente` da pasitos de costado o hacia atrás sin dejar de mirar. */
+  /* El paso: primero se decide dónde y cuándo pisa cada pie, y el cuerpo va entre los dos. `puntos` son [x, z] del salón. Con `frente` da pasitos de costado o hacia atrás sin dejar de mirar; `prisa` (menos de 1) los acorta en tiempo. */
   function andar(puntos, o = {}) {
     const P = [[lugar.x, lugar.z], ...puntos], ls = P.slice(1).map((p, i) => hypot(p[0] - P[i][0], p[1] - P[i][1])), T = ls.reduce((a, b) => a + b, 0), gf = o.giro; if (quieto() || T < .02 && gf === undefined) { const p = P[P.length - 1]; lugar.x = p[0]; lugar.z = p[1]; if (gf !== undefined) lugar.g = gf; else if (T > .02) { const q = P[P.length - 2]; lugar.g = atan2(p[0] - q[0], p[1] - q[1]); } plantar(); anda = null; sigue = true; if (o.al) o.al(); return; }
     const en = s => { s = lim(s, 0, T); let i = 0; while (i < ls.length - 1 && s > ls[i]) { s -= ls[i]; i++; } const u = ls[i] ? s / ls[i] : 0; return [mez(P[i][0], P[i + 1][0], u), mez(P[i][1], P[i + 1][1], u)]; }, rumbo = s => { const a = en(max(0, s - .16)), b = en(min(T, s + .16)); return atan2(b[0] - a[0], b[1] - a[1]); };
-    const D = car.paso || .44, L = min(car.largo || .3, (E.L.mus + E.L.can) * .8) * (o.frente ? .6 : 1), sep = abs(f.j.pieD[0]) * (car.ancho || .8), corto = (a, b) => a + atan2(sin(b - a), cos(b - a)), g0 = lugar.g, g1 = T > .02 && !o.frente ? corto(g0, rumbo(0)) : g0, vuelta0 = Math.ceil(abs(g1 - g0) / (62 * G)), n = T > .02 ? max(1, Math.round(T / L)) : 0, gn = T > .02 ? (o.frente ? (gf === undefined ? g0 : corto(g0, gf)) : corto(g1, rumbo(T))) : g0, g2 = gf === undefined ? gn : corto(gn, gf), vuelta1 = Math.ceil(abs(g2 - gn) / (62 * G));
+    const pr = o.prisa || 1, D = (car.paso || .44) * pr, L = min(car.largo || .3, (E.L.mus + E.L.can) * .8) * (o.frente ? .6 + .3 * (1 - pr) / .38 : 1), sep = abs(f.j.pieD[0]) * (car.ancho || .8), corto = (a, b) => a + atan2(sin(b - a), cos(b - a)), g0 = lugar.g, g1 = T > .02 && !o.frente ? corto(g0, rumbo(0)) : g0, vuelta0 = Math.ceil(abs(g1 - g0) / (62 * G)), n = T > .02 ? max(1, Math.round(T / L)) : 0, gn = T > .02 ? (o.frente ? (gf === undefined ? g0 : corto(g0, gf)) : corto(g1, rumbo(T))) : g0, g2 = gf === undefined ? gn : corto(gn, gf), vuelta1 = Math.ceil(abs(g2 - gn) / (62 * G));
     // Lista de pisadas: girar en el sitio, caminar, girar para quedar de frente y juntar los pies.
-    const pis = []; let l = g1 >= g0 ? 'D' : 'I', t = reloj + .22; const pone = (x, z, g, s, dur) => { const k = l === 'I' ? -1 : 1; pis.push({ l, t, x: x + cos(g) * sep * k, z: z - sin(g) * sep * k, g: g + k * 5 * G, s, giro: g, cx: x, cz: z, dur }); l = l === 'I' ? 'D' : 'I'; t += dur; };
+    const pis = []; let l = g1 >= g0 ? 'D' : 'I', t = reloj + .22 * pr; const pone = (x, z, g, s, dur) => { const k = l === 'I' ? -1 : 1; pis.push({ l, t, x: x + cos(g) * sep * k, z: z - sin(g) * sep * k, g: g + k * 5 * G, s, giro: g, cx: x, cz: z, dur }); l = l === 'I' ? 'D' : 'I'; t += dur; };
     for (let i = 1; i <= vuelta0; i++) pone(P[0][0], P[0][1], mez(g0, g1, i / vuelta0), 0, D * .82);
     let g = g1; for (let i = 1; i <= n; i++) { const s = T * i / n, q = en(s), c = en(s - T / n * .44); g = o.frente ? mez(g0, gn, i / n) : corto(g, rumbo(s)); pone(q[0], q[1], g, s, D * (i >= n - 1 ? 1.12 : 1)); const w = pis[pis.length - 1]; w.cx = c[0]; w.cz = c[1]; }   // el pie cae delante del cuerpo
     const q = P[P.length - 1]; for (let i = 1; i <= vuelta1; i++) pone(q[0], q[1], mez(g, g2, i / vuelta1), T, D * .82);
@@ -244,11 +250,12 @@ function actor(f, op = {}) {
     // Lo que cuelga llega tarde: siente cuánto se acelera el cuerpo.
     if (!q && dt > 0) { const h = E.info.cabeza ? enSalon(p.cx, p.cz) : [lugar.x, lugar.z], now = [h[0], h[1], p.pi * G]; if (xAntes) { const ve = now.map((x, i) => (x - xAntes[i]) / dt), ac = ve.map((x, i) => lim((x - vAntes[i]) / dt, -9, 9)); vAntes = ve; const C = cos(lugar.g), S = sin(lugar.g), az2 = ac[0] * S + ac[1] * C, ax = ac[0] * C - ac[1] * S; golpeT = [az2 * .5 - ac[2] * .02, -ax * .5]; } xAntes = now;
       for (let i = 0; i < 2; i++) { const a = -78 * tela[i] - 5.4 * vt[i] + golpeT[i] * 6; vt[i] += a * dt; tela[i] = lim(tela[i] + vt[i] * dt, i ? -.4 : -.5, i ? .4 : .12); } p.qg += lim(-tela[1] * 60, -20, 20); p.oIr += tela[1] * 14; p.oDr -= tela[1] * 14; p.oIa -= tela[0] * 16; p.oDa -= tela[0] * 16; }
-    E.poner(p, pa, [tela[0] + max(0, p.pi) * -.35 * G, tela[1]]); sigue = false; calma = !vivo && !anda && !cola.length && !(reloj > parp && reloj < parp + .17); return !calma || !q;
+    let ll = null; for (const l of ['I', 'D']) { const a = llega[l]; if (!a) continue; a.k = q ? a.va : lim(a.k + (a.va ? dt : -dt) / .22, 0, 1); if (!a.va && a.k <= 0) { delete llega[l]; continue; } const e = enCuerpo(a.q[0], a.q[2]); (ll = ll || {})[l] = { p: [e[0], a.q[1], e[1]], k: suave(a.k), cierra: a.c * suave(a.k) }; vivo = true; }
+    E.poner(p, pa, [tela[0] + max(0, p.pi) * -.35 * G, tela[1]], ll); sigue = false; calma = !vivo && !anda && !cola.length && !(reloj > parp && reloj < parp + .17); return !calma || !q;
   }
   let posa = 0, calma = false, suelto = 0, brazoAnda = 0; apuntar(); for (const k of LLAVES) { c[k] = meta[k]; desde[k] = -9; }
   return {
-    ficha: f, huesos: E.H, boca: E.B, info: E.info, lugar, paso, expresion, gesto, apunta, soltar, andar,
+    ficha: f, huesos: E.H, boca: E.B, info: E.info, lugar, paso, expresion, gesto, apunta, toca, postura, soltar, andar,
     mirar(p) { mira = p; sigue = true; }, hablar(n) { vis = n === null || n === undefined ? null : SONIDO[n] || SONIDO[0]; sigue = true; },
     poner(x, z, g) { lugar.x = x; lugar.z = z; lugar.g = g; anda = null; xAntes = null; plantar(); sigue = true; }, parar() { if (anda) { anda = null; plantar(); } },
     get pose() { return Object.assign({}, c); }, get cara() { return expr; }, get andando() { return !!anda; }, get pendiente() { return sigue; }, get asentado() { return calma && !sigue; }, parpadea() { parp = reloj; }, get gestando() { return cola.length > 0; }, get reloj() { return reloj; },
