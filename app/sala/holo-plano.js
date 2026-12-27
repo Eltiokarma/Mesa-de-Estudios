@@ -12,7 +12,7 @@
  *   o.hoja: el material de la hoja cuadriculada (papel, corcho…): la cuadrícula se imprime en ella, y los ejes encima
  *   o.asa: (arrastre, punto) → [dx, dy], para sacar un asa de encima de lo que nombra: se jala igual, solo se ve corrida
  *   o.mueve: (texto, dice, trazos) → [dx, dy], para correr un rótulo que en 3D quedaría debajo de un asa o de un objeto
- *   o.letra: (texto, dice) → lo que cambia de ese rótulo (tam, clavada: que no lo muevan a buscar otro sitio)
+ *   o.letra: (texto, dice) → lo que cambia de ese rótulo (tam; clavada: que no lo muevan a buscar otro sitio; p: su punto en el espacio)
  *   T: { L, grupo, F, U, placa, cinta, punto, … }: los trazos de ese objeto y las herramientas para reemplazarlos
  */
 (function (root, fabrica) {
@@ -50,7 +50,7 @@
     while ((m = re.exec(svg))) {
       const [, fin, tag, crudo, solo, dice] = m, a = {}; for (const z of crudo.matchAll(/([a-zA-Z][a-zA-Z0-9-]*)="([^"]*)"/g)) a[z[1]] = z[2];
       if (tag === 'g') { if (fin) pila.pop(); else if (!solo) pila.push(Object.assign({}, pila[pila.length - 1], a['data-objeto'] ? { obj: a['data-objeto'] } : null, a.opacity ? { op: +a.opacity } : null, a.transform ? { gira: [...((pila[pila.length - 1] || {}).gira || []), a.transform] } : null)); continue; }
-      if (tag === 'text') { if (fin) { if (tx.partes.some(p => p.t.trim())) out.push(tx); tx = null; } else { tx = { t: 'texto', obj: (pila[pila.length - 1] || {}).obj || '', x: +a.x, y: +a.y, tam: +a['font-size'] || 16, peso: +a['font-weight'] || 500, ancla: a['text-anchor'] || 'start', c: tinte(a.fill), op: a['fill-opacity'] ? +a['fill-opacity'] : a.opacity ? +a.opacity : 1, partes: [] }; if (dice) tx.partes.push({ t: limpio(dice) }); } continue; }
+      if (tag === 'text') { if (fin) { if (tx.partes.some(p => p.t.trim())) out.push(tx); tx = null; } else { tx = { t: 'texto', obj: (pila[pila.length - 1] || {}).obj || '', x: +a.x, y: +a.y, tam: +a['font-size'] || 16, peso: +a['font-weight'] || 500, ancla: a['text-anchor'] || 'start', c: tinte(a.fill), op: a['fill-opacity'] ? +a['fill-opacity'] : a.opacity ? +a.opacity : 1, partes: [], ...((pila[pila.length - 1] || {}).gira ? { gira: pila[pila.length - 1].gira } : null) }; if (dice) tx.partes.push({ t: limpio(dice) }); } continue; }
       if (tag === 'tspan' && tx) { if (!fin) { const s = a['font-size'] && parseFloat(a['font-size']) < tx.tam * 0.9 || a['baseline-shift'] || +a.dy > 0; tx.partes.push({ t: limpio(dice), ...(s ? { sub: true } : null), ...(/italic/.test(a['font-style'] || '') ? { i: true } : null), ...(a.fill ? { c: tinte(a.fill) } : null) }); } else if (dice) tx.partes.push({ t: limpio(dice) }); continue; }
       if (fin || !['path', 'line', 'rect', 'circle', 'ellipse', 'polygon', 'polyline'].includes(tag)) continue;
       const y = pila[pila.length - 1] || {}, sin = v => !v || v === 'none' || v === 'transparent', est = { obj: y.obj || '', ...(a.class ? { clase: a.class } : null), op: y.op === undefined ? 1 : y.op, relleno: sin(a.fill) ? (tag !== 'line' && a.fill === undefined ? TIN : null) : a.fill, ro: a['fill-opacity'] === undefined ? 1 : +a['fill-opacity'], raya: sin(a.stroke) ? null : a.stroke, so: a['stroke-opacity'] === undefined ? 1 : +a['stroke-opacity'], w: +a['stroke-width'] || 1, guion: a['stroke-dasharray'] && a['stroke-dasharray'] !== 'none' ? true : undefined, ...(y.gira ? { gira: y.gira } : null) };
@@ -58,7 +58,7 @@
       if (tag === 'circle' || tag === 'ellipse') out.push({ t: 'circulo', x: +a.cx, y: +a.cy, r: +(a.r || a.rx), ry: +(a.r || a.ry), ...est });
       else { const d = tag === 'path' ? camino(a.d || '') : tag === 'line' ? [{ pts: [[+a.x1, +a.y1], [+a.x2, +a.y2]], arcos: [] }] : tag === 'rect' ? [{ pts: [[+a.x, +a.y], [+a.x + +a.width, +a.y], [+a.x + +a.width, +a.y + +a.height], [+a.x, +a.y + +a.height]], arcos: [], cerrada: true, rect: true }] : [{ pts: (a.points || '').trim().split(/\s+/).map(p => p.split(',').map(Number)), arcos: [], cerrada: tag === 'polygon' }]; out.push({ t: 'trazo', L: d.filter(s => s.pts.length > 1), ...est }); }
     }
-    for (const p of out) if (p.gira) { if (p.t === 'circulo') [p.x, p.y] = gira(p.gira, [p.x, p.y]); else p.L.forEach(s => { s.pts = s.pts.map(z => gira(p.gira, z)); s.rect = undefined; }); }
+    for (const p of out) if (p.gira) { if (p.t !== 'trazo') [p.x, p.y] = gira(p.gira, [p.x, p.y]); else p.L.forEach(s => { s.pts = s.pts.map(z => gira(p.gira, z)); s.arcos.forEach(z => { z.c = gira(p.gira, z.c); }); s.rect = undefined; }); }
     for (const p of out) { const f = `${p.obj}${p.t[0]}`; p.n = veces[f] = (veces[f] || 0) + 1; }
     return { L: out, vb: vb ? vb[1].trim().split(/\s+/).map(Number) : [0, 0, 320, 240] };
   }

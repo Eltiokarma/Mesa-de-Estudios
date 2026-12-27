@@ -237,6 +237,7 @@
       noCoincide: 'Revisemos qué hace el primer corte en un aro que no tiene puntas.',
     },
     mira: {
+      haz: ['Haz el primer corte', 'Corta la soga abierta', 'Parte cada trozo en dos'],
       pieza: PZ,
       datos: { escena: 'soga', cerrada: true, cortes: [0, 1, 5, 10], rotL: { t: 'Aro de 60 cm', papel: 'dato' },
         rotTrozo: [{ t: 'trozos de 12 cm', papel: 'factor' }, { t: 'abierto: una soga de 60 cm', papel: 'factor' }, { t: '5 cortes y 5 trozos', papel: 'factor' }, { t: '5 + 5 = 10 cortes', papel: 'seguro' }] },
@@ -558,6 +559,7 @@
       noCoincide: 'Revisemos: primero las columnas, después las filas, apilando siempre.',
     },
     mira: {
+      haz: ['Apila y corta las columnas', 'Apila y corta las filas', 'Cuenta los cortes'],
       pieza: PZ,
       datos: { escena: 'cartulina', filas: 3, columnas: 4, rotulo: '3 × 4 = 12 tarjetas',
         lineas: [{ eje: 'v', en: 2, hecho: 1 }, { eje: 'v', en: 1, hecho: 1 }, { eje: 'v', en: 3, hecho: 1 }, { eje: 'h', en: 1, hecho: 2 }, { eje: 'h', en: 2, hecho: 2 }] },
@@ -857,6 +859,7 @@
       noCoincide: 'Revisemos: primero las piñas por papayas, después las papayas por mangos.',
     },
     mira: {
+      haz: ['Cambia piñas por papayas', 'Cambia papayas por mangos'],
       pieza: PZ,
       datos: { escena: 'balanza', balanzas: [BAL1, BAL2, { izq: [fr('pina', 4)], der: [[], [fr('papaya', 6)], [fr('mango', 12, 'seguro')]], estado: ['duda', 'igual', 'igual'] }] },
       voz: 'Cambia una cosa a la vez.',
@@ -1203,6 +1206,7 @@
       noCoincide: 'Revisemos: primero, el saco más pesado que se equilibra con todas al frente.',
     },
     mira: {
+      haz: ['Pasa tres junto al saco', 'Revisa hasta dónde llega'],
       pieza: PZ,
       datos: { escena: 'balanza', balanzas: [{ izq: [[saco('40 kg', 'seguro')], [saco('14 kg'), pesa(9), pesa(3), pesa(1)]], der: [[pesa(1), pesa(3), pesa(9), pesa(27)], [pesa(27)]],
         rotIzq: ['40 kg', '14 + 9 + 3 + 1 = 27'], rotDer: ['1 + 3 + 9 + 27 = 40', '27 kg'] }] },
@@ -1562,6 +1566,7 @@
       noCoincide: 'Revisemos qué queda en el saco después de sacar 5 kg.',
     },
     mira: {
+      haz: ['Mira lo que quedó en el saco', 'Cuenta las pesadas'],
       pieza: PZ,
       datos: { escena: 'balanza', balanzas: [{ izq: [[], [monton('5 kg')]], der: [pesa(5)], estado: ['der', 'igual'] }], afuera: [[saco('40 kg')], [saco('35 kg', 'seguro')]], rotAfuera: 'Saco' },
       voz: 'Mira también lo que queda.',
@@ -1848,6 +1853,7 @@
       noCoincide: 'Revisemos el peor caso de cada pesada, empezando por 9 contra 9.',
     },
     mira: {
+      haz: ['Pesa 3 contra 3', 'Pesa 1 contra 1', 'Pesa las dos que quedan'],
       pieza: PZ,
       datos: { escena: 'balanza', balanzas: [{ izq: [[can(9)], [can(3)], [can(1)], [can(1)]], der: [[can(9)], [can(3)], [can(1)], [can(1)]], estado: 'duda' }], afuera: [[can(10)], [can(4)], [can(2)], []], notas: 1,
         nota: [{ t: '4 pesadas', papel: 'seguro', desde: 3 }] },
@@ -2185,7 +2191,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-pesadas.js', '/plantillas/cortes-pesadas/motor.js', '/nucleo/kit/piezas/rm-balanza-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-pesadas.js', '/plantillas/cortes-pesadas/motor.js', '/nucleo/kit/piezas/rm-balanza-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-recreo.js', '/contenido/escenas/razonamiento-matematico/cortes-y-pesadas.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       L: 'el largo de la soga o del aro',

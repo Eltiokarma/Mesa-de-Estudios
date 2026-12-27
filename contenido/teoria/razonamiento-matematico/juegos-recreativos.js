@@ -231,6 +231,7 @@
       noCoincide: 'Revisemos fila por fila, empezando por las fichas que tienen el 0.',
     },
     mira: {
+      haz: ['Pon las seis del 1', 'Completa las demás filas'],
       pieza: PZ,
       datos: Object.assign(figDom(6, { desde: a => Math.min(a, 2) }).datos, { meta: 'Doble seis' }),
       voz: 'Primero la fila del 0.',
@@ -540,6 +541,7 @@
       noCoincide: 'Revisemos con un solo número: el 3, mitad por mitad.',
     },
     mira: {
+      haz: ['Compáralo con otro número', 'Suma del 0 al 6'],
       pieza: PZ,
       datos: Object.assign(figDom(6, { marca: marcaK(3), desde: () => 0 }).datos, { meta: 'Doble seis: el 3 marcado', nota: [{ t: '0 + 1 + 2 + 3 + 4 + 5 + 6 = 21', desde: 1 }], notas: 1 }),
       voz: 'Primero, un número.',
@@ -858,6 +860,7 @@
       noCoincide: 'Revisemos dado por dado, de arriba hacia abajo.',
     },
     mira: {
+      haz: ['Mira el dado del medio', 'Mira el dado de abajo'],
       pieza: PZ,
       datos: Object.assign(pilaFig(3, 2).datos, { nota: [{ t: 'dado de arriba: abajo 7 − 2 = 5', desde: 0 }, { t: 'dado del medio: 7', desde: 1 }, { t: 'dado de abajo: 7', desde: 2 }] }),
       voz: 'Empieza por el dado de arriba.',
@@ -1151,6 +1154,7 @@
       noCoincide: 'Revisemos qué caras tapa cada dado, de izquierda a derecha.',
     },
     mira: {
+      haz: ['Mira lo que tapa el del medio', 'Resta lo tapado'],
       pieza: PZ,
       datos: Object.assign(filaFig(3, {}, FILA3).datos, { nota: [{ t: 'dados de las puntas: tapan 1 + 2 = 3', desde: 0 }, { t: 'dado del medio: tapa 1 + 7 = 8', desde: 1 }, { t: '63 − 14 = 49', desde: 2, papel: 'seguro' }] }),
       voz: 'Primero las puntas.',
@@ -1463,6 +1467,7 @@
       noCoincide: 'Revisemos vuelco por vuelco, desde el inicio.',
     },
     mira: {
+      haz: ['Sigue volcando el dado', 'Cuenta los vuelcos'],
       pieza: PZ,
       datos: { escena: 'rueda', casillas: camino(5), flechas: true, dado: dadoRueda(rodar(INICIO, veces('der', 4)), 4), marcas: [{ en: 0, t: '1', desde: 0 }, { en: 1, t: '3', desde: 1 }, { en: 2, t: '6', desde: 1 }, { en: 3, t: '4', desde: 1 }], nota: [{ t: 'cada 4 vuelcos vuelve el 1', desde: 2 }] },
       voz: 'Anota la cara de arriba en cada casilla.',
@@ -1764,6 +1769,7 @@
       noCoincide: 'Revisemos qué cuadrados rompe cada cerilla.',
     },
     mira: {
+      haz: ['Quita dos cerillas de adentro', 'Quita una del contorno'],
       pieza: PZ,
       datos: { escena: 'cerillas', f: 2, c: 2, quitadas: [{ id: 'h1-0', desde: 1 }, { id: 'h1-1', desde: 1 }, { id: 'h0-0', desde: 2 }], cuadros: [{ i: 0, j: 0, l: 2, papel: 'dato', desde: 1, hasta: 1 }], nota: [{ t: '5 cuadrados: 4 chicos y 1 grande', desde: 0, hasta: 1 }, { t: 'quitadas 2 + 1 = 3: ningún cuadrado', desde: 2, papel: 'seguro' }], notas: 2 },
       voz: 'Primero cuenta los cuadrados.',
@@ -2046,7 +2052,7 @@
     version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-juegos.js', '/nucleo/recreativos3d.js', '/nucleo/kit/piezas/rm-recreativos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-juegos.js', '/nucleo/recreativos3d.js', '/nucleo/kit/piezas/rm-recreativos-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-recreo.js', '/contenido/escenas/razonamiento-matematico/juegos-recreativos.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       n: 'el número más alto de un dominó (doble n)',

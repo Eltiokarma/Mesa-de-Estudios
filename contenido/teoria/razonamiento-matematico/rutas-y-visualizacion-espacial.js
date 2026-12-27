@@ -273,6 +273,7 @@
       noCoincide: 'Revisemos esquina por esquina, sumando la de la izquierda y la de abajo.',
     },
     mira: {
+      haz: ['Pon 1 en los dos bordes', 'Suma las que llegan', 'Llega al colegio'],
       pieza: PZ,
       datos: plano(3, 3, { cerradas: [OBRA], esquinas: numeros(conObra(cuenta(3, 3, P1), [OBRA]), 3, 3, { fin: 'f', capas: true }) }).datos,
       voz: 'Cada esquina suma la de su izquierda y la de abajo.',
@@ -562,6 +563,7 @@
       noCoincide: 'Revisemos los dos tramos por separado.',
     },
     mira: {
+      haz: ['Cuenta las rutas hasta P', 'Cuenta las rutas desde P', 'Multiplica los dos tramos'],
       pieza: PZ,
       datos: plano(4, 2, { obligado: P2.P, esquinas: numerosTramos(4, 2, P2.P, { fin: 'f' }) }).datos,
       voz: 'Primero hasta P; después, desde P.',
@@ -843,6 +845,7 @@
       noCoincide: 'Revisemos vértice por vértice, sumando sus tres vecinos.',
     },
     mira: {
+      haz: ['Pon 1 en los vecinos de A', 'Suma en cada vértice', 'Llega al vértice B'],
       pieza: PZ,
       datos: caja(2, 1, 2, { nums: numeros3(cuenta3(2, 1, 2), 2, 1, 2, { fin: 'f', capas: true }) }).datos,
       voz: 'Cada vértice suma sus tres vecinos.',
@@ -1098,6 +1101,7 @@
       noCoincide: 'Revisemos fila por fila, sumando las letras de arriba.',
     },
     mira: {
+      haz: ['Cuenta hasta cada A', 'Suma en la D del centro', 'Llega a la R final'],
       pieza: PZ,
       datos: figCartel(RADAR, { nums: true, fin: 'f', capas: true, alto: 6 }).datos,
       voz: 'Cada letra suma las de arriba unidas a ella.',
@@ -1410,6 +1414,7 @@
       noCoincide: 'Revisemos casilla por casilla qué permiten las dos vistas.',
     },
     mira: {
+      haz: ['Llena la fila de adelante', 'Llena la fila del medio', 'Llena la fila del fondo'],
       pieza: PZ,
       datos: plantaFig(plantaPorPasos(PFR, PLA), PFR, PLA).datos,
       voz: 'Cada casilla tiene dos límites.',
@@ -1788,6 +1793,7 @@
       noCoincide: 'Doblemos el cartón paso a paso.',
     },
     mira: {
+      haz: ['Dobla los dos de abajo', 'Cierra la caja', 'Mira dónde chocan'],
       pieza: PZ,
       datos: { modo: 'caras', extra: ENCUADRE_T, caras: [].concat(caras3d(TRAMPA6, 0, { hasta: 0 }), caras3d(TRAMPA6, 0.5, { desde: 1, hasta: 1 }), caras3d(TRAMPA6, 1, { desde: 2, tono: tonoChoque, sinLetra: choque6 })), rotulos: ROTULO_T.map(x => Object.assign({ desde: 2 }, x)) },
       voz: 'Sigue a los dos cuadros de abajo.',
@@ -2417,7 +2423,7 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/rm-rutas.js', '/nucleo/kit/piezas/rm-tablero.js', '/plantillas/cubitos-pintados/motor.js', '/nucleo/kit/piezas/rm-cubitos-3d.js',
-      '/nucleo/espacial3d.js', '/nucleo/kit/piezas/rm-taller-3d.js'],
+      '/nucleo/espacial3d.js', '/nucleo/kit/piezas/rm-taller-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-recreo.js', '/contenido/escenas/razonamiento-matematico/rutas-y-visualizacion-espacial.js'],
     // Las letras de la unidad (docs/teoria.md §5): una magnitud por letra, siempre con el mismo color.
     letras: {
       A: 'la salida de una ruta',

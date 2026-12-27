@@ -278,6 +278,7 @@
       noCoincide: `Revisemos: con la peor suerte salen primero las ${f0(NOSIRVE_P1)} bolitas que no son rojas.`,
     },
     mira: {
+      haz: ['Saca dos rojas', 'Saca la que obliga', 'Suma las que salieron'],
       pieza: CR,
       datos: tombola(U1, seqP1, { meta: META_P1, cuenta: cuentaP1 }),
       voz: 'Primero lo que no sirve, después lo justo.',
@@ -667,6 +668,7 @@
       noCoincide: 'Revisemos: la peor suerte reparte parejo, 2 en cada mes, antes de repetir 3.',
     },
     mira: {
+      haz: ['Pon otro en cada mes', 'Pon al alumno 25', 'Suma los alumnos'],
       pieza: CR,
       datos: calP2(null, { mira: true, cuenta: cuentaP2 }),
       voz: 'Parejo, vuelta por vuelta.',
@@ -1018,6 +1020,7 @@
       noCoincide: 'Revisemos: la peor suerte puede sacar solo izquierdos, de los dos colores.',
     },
     mira: {
+      haz: ['Saca los izquierdos blancos', 'Saca el primer derecho', 'Suma los que salieron'],
       pieza: CR,
       datos: cajon(PARES_P3, seqP3, { meta: META_P3, cuenta: cuentaP3 }),
       voz: 'Las clases aquí son color y mano.',
@@ -1334,6 +1337,7 @@
       noCoincide: `Revisemos: los que no son primos son ${f0(N4)} − ${f0(PRIMOS20.length)}, y salen todos antes.`,
     },
     mira: {
+      haz: ['Saca el que obliga', 'Suma los que salieron'],
       pieza: CR,
       datos: tablero(N4, marcasP4({ mira: true }), { meta: META_P4, cuenta: cuentaP4 }),
       voz: 'Primero se cuenta, después se suma.',
@@ -1694,6 +1698,7 @@
       noCoincide: 'Revisemos: el 1 y el 6 no tienen con quién sumar 12; salen sin cumplir.',
     },
     mira: {
+      haz: ['Saca las que no tienen pareja', 'Saca la que obliga', 'Suma las cartas'],
       pieza: CR,
       datos: cartasMesa(GR_P5, marcasP5({ mira: true }), { meta: META_P5, cuenta: cuentaP5 }),
       voz: 'Una de cada pareja, y las solas.',
@@ -2013,6 +2018,7 @@
       noCoincide: 'Revisemos: cada candado abierto sale del juego, y el último de cada llave se sabe sin probar.',
     },
     mira: {
+      haz: ['Prueba la llave 2', 'Prueba la llave 3', 'Suma las pruebas'],
       pieza: CR,
       datos: Object.assign({ escena: 'llaves', llaves: N6 }, (() => { const L = peorLlaves(N6); return { filas: L.filas, totales: L.pruebas.map(t => pl(t, PRU)), filasDesde: [1, 2, 3, 3] }; })()),
       voz: 'Cada llave, una prueba menos que la anterior.',
@@ -2415,7 +2421,7 @@
     version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-certeza.js', '/nucleo/certezas3d.js', '/nucleo/kit/piezas/rm-certeza-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-certeza.js', '/nucleo/certezas3d.js', '/nucleo/kit/piezas/rm-certeza-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-recreo.js', '/contenido/escenas/razonamiento-matematico/certezas.js'],
     letras: {},
     // Glosario (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso, de 2 a 4 por idea con su `simple`.
     // «Certeza» y «seguro» se estrenan en Razonamiento deductivo.

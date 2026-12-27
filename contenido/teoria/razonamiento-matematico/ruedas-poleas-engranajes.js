@@ -453,6 +453,7 @@
       noCoincide: 'Contemos los dientes que pasan por el contacto.',
     },
     mira: {
+      haz: ['Pásalos de A a B', 'Cuenta las vueltas de B', 'Mira hacia dónde gira B'],
       pieza: PZ,
       datos: mec(g2(30, 12), { t: 2, textos: [{ x: 5, y: 0.45, t: '60 dientes pasan', desde: 2 }] }).datos,
       voz: 'Cuenta dientes, no ruedas.',
@@ -720,6 +721,7 @@
       noCoincide: 'Midamos el largo de faja que pasa por cada polea.',
     },
     mira: {
+      haz: ['Lleva la faja al borde de B', 'Cuenta las vueltas de B', 'Sigue la faja cruzada'],
       pieza: PZ,
       datos: mec(p2(10, 6, 'cruzada'), { t: 3, rayos: ['A'], textos: [{ x: 5, y: 0.4, t: 'pasan 60π cm', desde: 1 }] }).datos,
       voz: 'Mide el borde, no las vueltas.',
@@ -994,6 +996,7 @@
       noCoincide: 'Sigamos el giro: primero por la cadena, después por el eje.',
     },
     mira: {
+      haz: ['Lleva la cadena al piñón', 'Gira la rueda con su piñón', 'Mide lo que avanza la bici'],
       pieza: PZ,
       datos: bici(44, 11).datos,
       voz: 'Mira cada paso: cadena o eje.',
@@ -1219,6 +1222,7 @@
       noCoincide: 'Sigamos los dientes por cada contacto.',
     },
     mira: {
+      haz: ['Cuenta el segundo contacto', 'Compara los dos contactos', 'Sigue el sentido, uno por uno'],
       pieza: PZ,
       datos: mec({ ruedas: [{ id: 'A', z: 24 }, { id: 'B', z: 8 }, { id: 'C', z: 12 }], uniones: [['A', 'B', 'contacto'], ['B', 'C', 'contacto']] }, { t: 2 }).datos,
       voz: 'Una unión a la vez.',
@@ -1459,6 +1463,7 @@
       noCoincide: 'Comparemos lo que enrolla cada garganta en una misma vuelta.',
     },
     mira: {
+      haz: ['Gira las dos ruedas juntas', 'Mide la soga de Y', 'Mira qué lado sube'],
       pieza: PZ,
       datos: torno(3, 9, 'izq', 'izq', { fx: 'sube', nx: '6 cm', fy: 'sube', ny: '18 cm', fyDesde: 2, k: 0.2, dx: 6, dy: 18 }).datos,
       voz: 'Mismas vueltas, distinto largo.',
@@ -1642,6 +1647,7 @@
       noCoincide: 'Contemos cada cuántos dientes vuelve cada marca.',
     },
     mira: {
+      haz: ['Anota las vueltas de B', 'Busca el número que coincide', 'Cuenta las vueltas de cada una'],
       pieza: PZ,
       datos: mec(g2(8, 12), { t: 3, marcaEn: { A: 90, B: 270 } }).datos,
       voz: 'Busca el primer múltiplo común.',
@@ -1944,7 +1950,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-ruedas.js', '/nucleo/kit/piezas/rm-plano.js', '/nucleo/engranajes3d.js', '/nucleo/kit/piezas/rm-engranajes-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-ruedas.js', '/nucleo/kit/piezas/rm-plano.js', '/nucleo/engranajes3d.js', '/nucleo/kit/piezas/rm-engranajes-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-recreo.js', '/contenido/escenas/razonamiento-matematico/ruedas-poleas-engranajes.js'],
     // Las letras de la unidad (docs/teoria.md §5): una magnitud por letra, siempre con el mismo color.
     letras: {
       n: 'las vueltas de una rueda',

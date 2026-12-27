@@ -9122,7 +9122,10 @@
       "requiere": [
        "/nucleo/kit/piezas/rm-juegos.js",
        "/nucleo/recreativos3d.js",
-       "/nucleo/kit/piezas/rm-recreativos-3d.js"
+       "/nucleo/kit/piezas/rm-recreativos-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-recreo.js",
+       "/contenido/escenas/razonamiento-matematico/juegos-recreativos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9235,7 +9238,10 @@
       "requiere": [
        "/nucleo/kit/piezas/rm-certeza.js",
        "/nucleo/certezas3d.js",
-       "/nucleo/kit/piezas/rm-certeza-3d.js"
+       "/nucleo/kit/piezas/rm-certeza-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-recreo.js",
+       "/contenido/escenas/razonamiento-matematico/certezas.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9342,7 +9348,10 @@
        "/nucleo/kit/piezas/rm-ruedas.js",
        "/nucleo/kit/piezas/rm-plano.js",
        "/nucleo/engranajes3d.js",
-       "/nucleo/kit/piezas/rm-engranajes-3d.js"
+       "/nucleo/kit/piezas/rm-engranajes-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-recreo.js",
+       "/contenido/escenas/razonamiento-matematico/ruedas-poleas-engranajes.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9460,7 +9469,10 @@
       "requiere": [
        "/nucleo/kit/piezas/rm-pesadas.js",
        "/plantillas/cortes-pesadas/motor.js",
-       "/nucleo/kit/piezas/rm-balanza-3d.js"
+       "/nucleo/kit/piezas/rm-balanza-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-recreo.js",
+       "/contenido/escenas/razonamiento-matematico/cortes-y-pesadas.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9647,7 +9659,10 @@
        "/plantillas/cubitos-pintados/motor.js",
        "/nucleo/kit/piezas/rm-cubitos-3d.js",
        "/nucleo/espacial3d.js",
-       "/nucleo/kit/piezas/rm-taller-3d.js"
+       "/nucleo/kit/piezas/rm-taller-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-recreo.js",
+       "/contenido/escenas/razonamiento-matematico/rutas-y-visualizacion-espacial.js"
       ],
       "ideas": 6,
       "titulos": {
