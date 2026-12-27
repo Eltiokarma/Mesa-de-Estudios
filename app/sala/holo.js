@@ -182,15 +182,17 @@
     // Las piezas de un objeto (`junto`) se ordenan entre ellas y el objeto entero, con los demás.
     const juntas = l => { const g = new Map(), out = []; for (const x of l) { if (!x.c.junto || !x.bb) { out.push(x); continue; } let u = g.get(x.c.junto); if (!u) { u = { z: 0, bb: x.bb.slice(), de: [] }; g.set(x.c.junto, u); out.push(u); } u.de.push(x); for (let i = 0; i < 3; i++) { u.bb[i] = Math.min(u.bb[i], x.bb[i]); u.bb[i + 3] = Math.max(u.bb[i + 3], x.bb[i + 3]); } }
       for (const u of g.values()) { u.z = u.de.reduce((s, x) => s + x.z, 0) / u.de.length; const den = u.de.filter(x => x.c.adentro).sort((a, b) => b.z - a.z); u.de = [...den, ...apilar(u.de.filter(x => !x.c.adentro).sort((a, b) => a.i - b.i).map((x, i) => Object.assign({}, x, { z: -i })), pr.ojo)]; } return out; };
+    // Un cuerpo con `piso` (la altura de su cara de arriba) recibe la sombra de lo que tiene encima; sin él, la recibe la mesa.
+    const suelo = o.suelo || cuerpos.reduce((m, c) => c.piso || m, 0);
     let orden = cuerpos.filter(c => c.t !== 'letra' && c.t !== 'asa' && op(c) > 0.01).map((c, i) => ({ c, i, z: lejos(c) + (c.atras || 0), libre: !!c.atras, bb: o.orden && !c.atras ? cajaDe(c) : null })).sort((a, b) => b.z - a.z);
-    if (o.orden && pr.ojo) { const hoja = x => !x.libre && x.c.t === 'caja' && x.bb[5] <= (o.suelo || 0) + 1e-6, fondo = orden.filter(x => x.c.atras > 0 || hoja(x)), u = juntas(orden.filter(x => !x.libre && !hoja(x)));   // la hoja donde están las cosas va siempre debajo
+    if (o.orden && pr.ojo) { const hoja = x => !x.libre && x.c.t === 'caja' && x.bb[5] <= suelo + 1e-6, fondo = orden.filter(x => x.c.atras > 0 || hoja(x)), u = juntas(orden.filter(x => !x.libre && !hoja(x)));   // la hoja donde están las cosas va siempre debajo
       orden = [...fondo, ...(u.length < 260 ? apilar(u, pr.ojo) : u).flatMap(x => x.de || x), ...orden.filter(x => x.c.atras < 0)]; }   // `atras` manda: detrás de todo, o delante de todo
     const letras = [], grande = f => { let m = null, x = 0; for (const g of f) if (g.v) { const k = Math.abs(area(g.q)); if (k > x) { x = k; m = g; } } return m; }, centro = q => [q.reduce((s, r) => s + r[0], 0) / q.length, q.reduce((s, r) => s + r[1], 0) / q.length];
     const tocar = (c, h) => { if (c.toca && h.length) { const m = centro(h); toques.push({ id: c.toca, q: h, x: m[0], y: m[1] }); } };
     // Un cuerpo que se puede tocar o que se busca lleva un filo marcado alrededor.
     const cerco = (h, a) => { camino(h, 1); ctx.strokeStyle = rgba(TINTA, 0.9 * a); ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.stroke(); };
     // La sombra que da cada cuerpo sobre la mesa, con el mismo sol que aclara sus caras: dice qué está apoyado y qué flota.
-    const DA = { caja: 1, poli: 1, cil: 1, torno: 1, esfera: 1, capsula: 1, flecha: 1, barra: 1 }, suelo = o.suelo || 0;
+    const DA = { caja: 1, poli: 1, cil: 1, torno: 1, esfera: 1, capsula: 1, flecha: 1, barra: 1 };
     const puntosDe = c => { const p = c.p, aro = (x, y, z, r) => Array.from({ length: 12 }, (_, i) => [x + r * Math.cos(i * Math.PI / 6), y + r * Math.sin(i * Math.PI / 6), z]), bola = (x, y, z, r) => [...aro(x, y, z, r), [x, y, z + r], [x, y, z - r]];
       if (c.t === 'caja') return esquinas(p); if (c.t === 'barra') return barraPts(p); if (c.t === 'cil') return [...aro(p[0], p[1], p[2], p[3]), ...aro(p[0], p[1], p[2] + p[5], p[4])]; if (c.t === 'esfera') return bola(p[0], p[1], p[2], p[3]);
       if (c.t === 'capsula') return [...bola(p[0], p[1], p[2], p[3]), ...bola(p[4], p[5], p[6], p[7])]; const out = []; if (c.t === 'torno') { for (let i = 3; i < p.length; i += 2) out.push(...aro(p[0], p[1], p[2] + p[i + 1], p[i])); return out; }

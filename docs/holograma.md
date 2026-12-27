@@ -78,7 +78,7 @@ Si la explicación nombra una cosa que existe (agua, sal, un caramelo, el mercad
 - **El objeto no quita información.** Lo que el esquema plano decía (una ecuación, un factor, la proporción entre dos bobinas) sigue en la escena. Si el objeto no deja sitio, se corrige el objeto.
 - **Tamaño.** Si el tamaño dice algo, se calcula: en «Mol y masa molar» el volumen sale de la masa entre la densidad. Si no dice nada, el objeto no lleva cifra.
 - **Formas nuevas.** `torno` gira un perfil (vasos, ollas, pesas). `esfera` con `lazo: 1` es un caramelo envuelto. `junto: 'nombre'` pinta varios cuerpos como un solo objeto, para que el fondo de una caja no tape lo que guarda.
-- **Sombra.** Cada cuerpo deja su sombra en el piso sin pedirla. Es lo que despega un objeto de la hoja; un cuerpo que flota se nota por la distancia a la suya.
+- **Sombra.** Cada cuerpo deja su sombra en el piso sin pedirla. Es lo que despega un objeto de la hoja; un cuerpo que flota se nota por la distancia a la suya. Si la figura está parada en su propio piso, ese piso lleva `piso: z` (la altura de su cara de arriba) y la sombra cae ahí, no en la mesa.
 - **Rótulos.** Ningún rótulo toca a otro ni a una línea. `acomodar` (en `holo.js`) mira dónde cae cada letra y corre lo mínimo la que está pisada; mientras se arrastra o se gira conserva su sitio. Las letras escritas en una cara (`dentro`, `fija`, `cabe`) y las que llevan `clavada: true` (las cifras de una cuenta, los números de un eje) no se corren. Antes de entregar una escena se la diseña con sitio para sus rótulos: `acomodar` corrige un roce, no un amontonamiento.
 - El objeto acompaña y no compite: va detrás o al costado del texto que se lee, y no lleva letras.
 
