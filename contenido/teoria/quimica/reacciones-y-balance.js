@@ -419,6 +419,7 @@
       noCoincide: 'El Fe(OH)₃ lleva (s), así que aparece un sólido rojizo; el NaCl lleva (ac) y queda disuelto.',
     },
     mira: {
+      haz: ['Junta el Fe³⁺ con los OH⁻', 'Busca el Na⁺ y el Cl⁻', 'Vuelve a leer la ecuación'],
       datos: lupaEl([{ titulo: 'Mezcla', forma: 'vaso', nivel: 0.85, particulas: [
         { e: 'Fe3', n: 1, desde: 1, hasta: 1, x: 0.5, y: 0.44 }, ...enFila('OH', 3, 0.62, 0.3, 0.7).map(p => Object.assign(p, { desde: 1, hasta: 1 })),
         ...enFila('FeOH3', 1, 0.88).map(p => Object.assign(p, { desde: 2 })),
@@ -696,6 +697,7 @@
       noCoincide: 'Una sustancia forma dos, así que es una descomposición; el calor va con los reactivos, así que se absorbe y es endotérmica.',
     },
     mira: {
+      haz: ['Mira de qué lado está el calor', 'Compáralo con la hornilla', 'Junta las dos etiquetas'],
       pieza: 'quim-cadena',
       datos: { columnas: [
         { titulo: 'Por su forma', nodos: [{ texto: 'CaCO₃ → CaO + CO₂: una forma dos', desde: 1 }, { texto: 'descomposición', desde: 1 }, { texto: 'CH₄ + 2 O₂ → CO₂ + 2 H₂O + calor', desde: 3 }, { texto: 'combustión: no es ninguna de las cuatro formas', desde: 3 }], flechas: [{ de: 0, a: 1 }, { de: 2, a: 3 }] },
@@ -983,6 +985,7 @@
       noCoincide: 'Los átomos cuadran, pero H₂O₂ es otra sustancia. Lo correcto: 2 H₂ + O₂ → 2 H₂O.',
     },
     mira: {
+      haz: ['Empareja el oxígeno', 'Empareja el hierro', 'Cuenta cada lado'],
       datos: lupaEl([
         { titulo: 'Fe + O₂', forma: 'caja', particulas: [{ e: 'Fe', n: 1, desde: 1, hasta: 2 }, { e: 'Fe', n: 4, desde: 3 }, { e: 'O2', n: 1, desde: 1, hasta: 1 }, { e: 'O2', n: 3, desde: 2 }],
           cuenta: [{ e: 'Fe', texto: 'Fe: 1', desde: 1, hasta: 2 }, { e: 'Fe', texto: 'Fe: 4', desde: 3 }, { e: 'O', texto: 'O: 2', desde: 1, hasta: 1 }, { e: 'O', texto: 'O: 6', desde: 2 }] },
@@ -1259,6 +1262,7 @@
       noCoincide: 'El C del CO sube de +2 a +4: se oxida, y el que se oxida es el reductor.',
     },
     mira: {
+      haz: ['Mira qué hace el cobre', 'Sigue los electrones', 'Ponle nombre a cada uno'],
       datos: rectaEO([saltoEO('Zn', 0, 2, 1, 1), saltoEO('Cu', 2, 0, 2, 2)]).datos,
       voz: 'Sigamos los electrones del zinc al cobre.',
       pasos: [
@@ -1527,6 +1531,7 @@
       noCoincide: 'El Fe₂O₃ tiene dos hierros y cada uno gana 3: 2 × 3 = 6 electrones.',
     },
     mira: {
+      haz: ['Pon los CO que hacen falta', 'Cuenta los electrones', 'Completa la ecuación'],
       datos: { vista: 'inventario', cabeza: ['gana el Fe₂O₃', 'pierde el CO'], ecuacion: 'Fe₂O₃ + CO → Fe + CO₂',
         filas: [{ et: 'por unidad', izq: [ELc('6')], der: [ELc('2')], desde: 1 }, { et: 'unidades', izq: [COEF('1')], der: [COEF('3')], desde: 2 }, { et: 'e⁻ total', izq: [ELc('6')], der: [ELc('6')], igual: true, desde: 3 }],
         alt: 'Inventario de Fe₂O₃ + CO: cada Fe₂O₃ gana 6 electrones y cada CO pierde 2; con 1 Fe₂O₃ y 3 CO, 6 y 6.' },
@@ -1819,6 +1824,7 @@
       noCoincide: 'A la derecha el NO ya tiene un O: faltan 2, y van como 2 H₂O a la derecha.',
     },
     mira: {
+      haz: ['Pon los H⁺', 'Iguala la carga', 'Pásalo a medio básico'],
       datos: { vista: 'inventario', ecuacion: ['NO₃⁻ → NO'],
         filas: [{ et: 'O', izq: '3', der: '1 + 2', igual: true, desde: 1 }, { et: 'H', izq: '4', der: '4', igual: true, desde: 2 },
           { et: 'carga', colorEt: 'h', izq: [CARGA('0')], der: [CARGA('0')], igual: true, desde: 3 }, { et: 'básico', izq: '+ 4 OH⁻', der: '+ 4 OH⁻', desde: 4 }],
@@ -2005,7 +2011,8 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/plantillas/balance-reacciones/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-reaccion.js',
-      '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/recta.js', '/nucleo/balance3d.js', '/nucleo/kit/piezas/quim-balance-3d.js'],
+      '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/recta.js', '/nucleo/balance3d.js', '/nucleo/kit/piezas/quim-balance-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/reacciones-y-balance.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: { a: 'primer coeficiente desconocido', b: 'segundo coeficiente desconocido',
       c: 'tercer coeficiente desconocido', d: 'cuarto coeficiente desconocido',
