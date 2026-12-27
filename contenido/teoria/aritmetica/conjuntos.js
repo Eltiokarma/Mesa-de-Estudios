@@ -248,6 +248,7 @@
       noCoincide: 'Revisemos: si el 14 sale dos veces, ¿B tiene dos catorces?',
     },
     mira: {
+      haz: ['Tacha las repetidas', 'Escribe el conjunto', 'Cuenta los elementos'],
       pieza: FE,
       datos: { escena: 'tombola', titulo: 'Las bolillas que salieron', columnas: 8, bolillas: SALIERON.map((x, k) => Object.assign({ t: String(x) }, repetida(x, k) ? { tenueDesde: 1 } : { color: 'i' })),
         nota: [{ t: 'B = {3; 6; 9; 14; 20}', desde: 2 }, { t: 'n(B) = 5', color: 'f', desde: 3 }], notas: 2 },
@@ -456,6 +457,7 @@
       noCoincide: 'Revisemos: con una fruta más, ¿cuántas loncheras nuevas aparecen?',
     },
     mira: {
+      haz: ['Agrega la manzana', 'Agrega la fresa', 'Sigue hasta cinco frutas', 'Junta todas las loncheras'],
       pieza: FE,
       datos: { escena: 'loncheras', frutas: [{ t: 'N', color: 'o' }, { t: 'M', color: 'o', desde: 1 }, { t: 'F', color: 'o', desde: 2 }],
         loncheras: subconjDe(['N', 'M', 'F']).map(f => ({ frutas: f, desde: f.includes('F') ? 2 : f.includes('M') ? 1 : 0, marco: f.includes('F') ? true : undefined })),
@@ -662,6 +664,7 @@
       noCoincide: 'Revisemos: ¿el 6 gana el premio? ¿Cuántas veces se cuenta?',
     },
     mira: {
+      haz: ['Mira la zona del medio', 'Quédate con los dos premios', 'Quítale el medio', 'Pinta lo de afuera'],
       pieza: VE,
       datos: venn(ZT).datos,
       voz: 'Primero la zona; después, sus elementos.',
@@ -860,6 +863,7 @@
       noCoincide: 'Revisemos: ¿cuántas veces se cuenta en 20 + 17 a quien juega los dos?',
     },
     mira: {
+      haz: ['Busca los contados dos veces', 'Llena las otras zonas', 'Suma las tres zonas'],
       pieza: VE,
       datos: venn({ A: { t: '15', paso: 2 }, AB: { t: '5', paso: 1 }, B: { t: '12', paso: 2 }, '': 'ninguno: 0' }, { datos: { universo: 'U: 32 alumnos' } }).datos,
       voz: 'La zona del medio está en los dos aros.',
@@ -1055,6 +1059,7 @@
       noCoincide: 'Revisemos: ¿cuántas veces aparecen los 3 del centro en 8 + 7 + 5?',
     },
     mira: {
+      haz: ['Llena danza y ajedrez', 'Llena las otras parejas', 'Junta exactamente dos', 'Agrega el centro'],
       pieza: VE,
       datos: venn3({ ABC: '3', AB: { t: '5', paso: 1 }, AC: { t: '4', paso: 2 }, BC: { t: '2', paso: 2 } }).datos,
       voz: 'Desde el centro hacia afuera.',
@@ -1254,6 +1259,7 @@
       noCoincide: 'Revisemos: ¿(guiso; jugo) está en la lista de Beto?',
     },
     mira: {
+      haz: ['Arma todos los pedidos', 'Voltea el par', 'Mira los pares de Beto'],
       pieza: TA,
       datos: { columnas: [{ t: '' }, { t: 'jugo', color: 'i' }, { t: 'té', color: 'i' }], cabeza: true,
         filas: PLATOS.slice(0, 3).map((f, i) => [{ t: f, color: 'o' }, ...BEBIDAS.slice(0, 2).map((c, j) => ({ t: `(${ab(f)}; ${ab(c)})`, paso: i === 0 && j === 0 ? 0 : 1 }))]) },
@@ -1564,7 +1570,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/plantillas/conjuntos-practica/motor.js', '/nucleo/kit/piezas/arit-feria.js', '/nucleo/kit/piezas/arit-venn.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/conjuntos3d.js', '/nucleo/kit/piezas/ari-conjuntos-3d.js'],
+    requiere: ['/plantillas/conjuntos-practica/motor.js', '/nucleo/kit/piezas/arit-feria.js', '/nucleo/kit/piezas/arit-venn.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/conjuntos3d.js', '/nucleo/kit/piezas/ari-conjuntos-3d.js', '/app/sala/holo-tienda.js', '/app/sala/holo-kermes.js', '/contenido/escenas/aritmetica/conjuntos.js'],
     letras: {
       U: 'el universo: todos los elementos de los que se habla',
       A: 'un conjunto: en la feria, las bolillas, las frutas, los de fútbol, danza o los platos',

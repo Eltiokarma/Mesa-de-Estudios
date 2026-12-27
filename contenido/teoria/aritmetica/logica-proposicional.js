@@ -224,6 +224,7 @@
       noCoincide: 'Revisemos: ¿la funda cambia lo que la caja tiene?',
     },
     mira: {
+      haz: ['Ponle una letra a la nota', 'Mira la caja sin etiqueta', 'Escribe la nota contraria'],
       pieza: PZ,
       datos: { escenas: [nota('Esta caja tiene etiqueta.'), cajasE([{ funda: true, nombre: 'con su funda' },
         { etiqueta: true, nombre: 'si la tiene', desde: 1, marca: { t: 'p = V', papel: 'seguro', desde: 1 } }, { etiqueta: false, nombre: 'si no la tiene', desde: 2, marca: { t: 'p = F', papel: 'seguro', desde: 2 } }])] },
@@ -445,6 +446,7 @@
       noCoincide: 'Revisemos: ¿el cartel dice «solo una»?',
     },
     mira: {
+      haz: ['Pon a prueba el cartel 1', 'Pon a prueba el cartel 2', 'Quédate con solo una'],
       pieza: PZ,
       datos: { escenas: [tablaE(['p', 'q'], ['p ∧ q', 'p ∨ q', 'p Δ q'], { celda: (i, k, x) => ({ t: x, desde: k + 1, papel: i === 0 && k > 0 ? 'seguro' : undefined, marco: i === 0 && k > 0 }) })] },
       voz: 'El «o» de la lógica incluye el caso de las dos.',
@@ -660,6 +662,7 @@
       noCoincide: 'Revisemos: ¿cuál es la única caja que el cartel descarta?',
     },
     mira: {
+      haz: ['Mira las cajas sin etiqueta', 'Cambia el orden', 'Busca el antecedente', 'Pide los dos sentidos'],
       pieza: PZ,
       datos: { escenas: [
         cajasE([{ nombre: 'A', etiqueta: true, sello: true, marca: { t: 'cumple', desde: 1 } }, { nombre: 'B', etiqueta: true, sello: false, marca: { t: 'incumple', desde: 1 } },
@@ -885,6 +888,7 @@
       noCoincide: 'Revisemos: ¿qué le pasa a cada caja de antes cuando aparece la cinta?',
     },
     mira: {
+      haz: ['Agrega la cinta', 'Cuenta con n proposiciones', 'Mira la columna final'],
       pieza: PZ,
       datos: { escenas: [cajasE(OCHO.map((c, i) => Object.assign({}, c, i >= 4 ? { desde: 1 } : {})), { porFila: 4 })],
         nota: [{ t: 'p ∨ ~p: V en todas las filas', desde: 3 }, { t: 'q ∧ ~q: F en todas las filas', desde: 3 }, { t: 'p → q: V en unas y F en otras', desde: 3 }] },
@@ -1111,6 +1115,7 @@
       noCoincide: 'Revisemos: ¿se cumple «etiqueta y sello» en esta caja?',
     },
     mira: {
+      haz: ['Lee la primera nota', 'Lee la segunda nota', 'Cambia el «y» por «o»', 'Compara otra fórmula'],
       pieza: PZ,
       datos: { escenas: [tablaE(['p', 'q'], TRES, { fila: [1], celda: (i, k, x) => ({ t: x, desde: k + 1, papel: i === 1 && k === 0 ? 'seguro' : undefined, marco: i === 1 && k === 0 }) })] },
       voz: 'Una sola fila distinta ya separa a dos fórmulas.',
@@ -1331,6 +1336,7 @@
       noCoincide: 'Revisemos: ¿cuántas cajas sin etiqueta hacen falta para que «todas» sea falsa?',
     },
     mira: {
+      haz: ['Busca el contraejemplo', 'Escríbelo con símbolos', 'Niega la frase'],
       pieza: PZ,
       datos: { escenas: [nota(...FRASES6.todas.t), estante(0, { sin: 5, marca: { t: 'contraejemplo', papel: 'seguro', desde: 1 } })] },
       voz: 'Para tumbar un «todas» basta un caso.',
@@ -1569,7 +1575,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/plantillas/logica-practica/motor.js', '/nucleo/kit/piezas/arit-encomienda.js'],
+    requiere: ['/plantillas/logica-practica/motor.js', '/nucleo/kit/piezas/arit-encomienda.js', '/app/sala/holo-tienda.js', '/app/sala/holo-oficina.js', '/contenido/escenas/aritmetica/logica-proposicional.js'],
     letras: {
       p: 'una proposición', q: 'otra proposición', r: 'una tercera proposición', s: 'una cuarta proposición',
       V: 'verdadero', F: 'falso',

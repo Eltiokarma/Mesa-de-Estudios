@@ -429,6 +429,7 @@
       noCoincide: 'Revisemos: la tasa es por año. ¿Qué parte de un año son 6 meses?',
     },
     mira: {
+      haz: ['Cuenta los meses', 'Guarda medio año', 'Junta todo'],
       pieza: PZ,
       datos: { escena: 'libreta', titulo: 'Libreta de ahorros', lineas: [d_('Capital: S/ 1200', 'dato'), d_('Tasa: 8 % anual', 'factor'), 'Tiempo: 6 meses'],
         filas: [{ t: 'En 1 año (12 meses)', monto: 'S/ 96', desde: 0 }, { t: 'En 6 meses: medio año', monto: d_('S/ 48', 'seguro', 2), desde: 1 }], filasMax: 2 },
@@ -799,6 +800,7 @@
       noCoincide: 'Revisemos: cada año el saldo se multiplica por un mismo número. ¿Cómo se deshace una multiplicación?',
     },
     mira: {
+      haz: ['Sigue un año más', 'Deshaz los dos años', 'Comprueba hacia adelante'],
       pieza: PZ,
       datos: { escena: 'libreta', titulo: 'Préstamo', lineas: [d_('Capital: ?', null, 0), d_('Tasa: 20 % anual', 'factor')], columnas: ['Año', 'Interés', 'Saldo'],
         filas: [['1', d_('S/ 400', null, 3), d_('S/ 2400', null, 3)], ['2', d_('S/ 480', null, 3), 'S/ 2880']] },
@@ -1171,6 +1173,7 @@
       noCoincide: 'Revisemos: ¿cuántos semestres hay en 2 años, y qué tasa le toca a cada uno?',
     },
     mira: {
+      haz: ['Cuenta los semestres', 'Pasa el primer año', 'Pasa el segundo año'],
       pieza: PZ,
       datos: { escenas: [avisoEsc(40, 'semestral'), libretaPer(5000, 40, 2, 4, { desde: k => (k <= 2 ? 2 : 3), pie: [{ t: 'Al final', monto: d_('S/ 10 368', 'seguro', 3) }] })] },
       voz: 'Tasa del periodo y número de periodos.',
@@ -1541,6 +1544,7 @@
       noCoincide: 'Revisemos: ¿durante cuántos meses el banco se queda esperando para cobrar la letra?',
     },
     mira: {
+      haz: ['Mira qué guarda por mes', 'Cobra los 2 meses', 'Entrega el resto'],
       pieza: PZ,
       datos: { escenas: [PRED4.letra, PRED4.banco, PRED4.tiempo(0)], nota: [d_('Descuento: S/ 60', null, 2), d_('El banco entrega: S/ 2940', 'seguro', 3)] },
       voz: 'Cuenta solo el tiempo que falta.',
@@ -1886,6 +1890,7 @@
       noCoincide: 'Revisemos: el racional busca un dinero de hoy que, con su interés, llegue a S/ 1200.',
     },
     mira: {
+      haz: ['Súmale su interés', 'Junta las dos partes', 'Mira qué entrega el banco'],
       pieza: PZ,
       datos: { escenas: [letraEsc(1200, ['Vence en 4 años', d_('Tasa: 25 % anual', 'factor')]), { escena: 'barras', max: 1200, barras: [
         { rotulo: 'Hoy: valor actual racional', texto: d_('S/ 600', 'seguro', 3), partes: [{ valor: 600 }], desde: 2 },
@@ -2245,6 +2250,7 @@
       noCoincide: 'Revisemos: en el juego, la fecha se corría hacia la letra que valía más. ¿Cuánto pesa aquí cada una?',
     },
     mira: {
+      haz: ['Suma los tres aportes', 'Busca el plazo de la letra única', 'Comprueba al 1 %'],
       pieza: PZ,
       datos: { escenas: [lineaLetras(LS_P, { unica: { V: 4000, t: 5.5, papel: 'seguro', desde: 2 } })], nota: [d_('Aportes: 2000, 4000 y 16 000', null, 0), d_('Suma de los aportes: 22 000', null, 1), d_('Letra única: a los 5,5 meses', 'seguro', 2)] },
       voz: 'Cada plazo pesa según el valor de su letra.',
@@ -2448,7 +2454,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-interes.js', '/nucleo/interes3d.js', '/nucleo/kit/piezas/ari-interes-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-interes.js', '/nucleo/interes3d.js', '/nucleo/kit/piezas/ari-interes-3d.js', '/app/sala/holo-tienda.js', '/app/sala/holo-oficina.js', '/contenido/escenas/aritmetica/interes-y-descuento.js'],
     letras: {
       C: 'el capital: el dinero del inicio',
       r: 'el número de la tasa de interés o de descuento (r %)',

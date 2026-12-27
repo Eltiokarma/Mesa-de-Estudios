@@ -4724,7 +4724,10 @@
       "archivo": "/contenido/teoria/aritmetica/logica-proposicional.js",
       "requiere": [
        "/plantillas/logica-practica/motor.js",
-       "/nucleo/kit/piezas/arit-encomienda.js"
+       "/nucleo/kit/piezas/arit-encomienda.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-oficina.js",
+       "/contenido/escenas/aritmetica/logica-proposicional.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4787,7 +4790,10 @@
        "/nucleo/kit/piezas/arit-venn.js",
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/conjuntos3d.js",
-       "/nucleo/kit/piezas/ari-conjuntos-3d.js"
+       "/nucleo/kit/piezas/ari-conjuntos-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-kermes.js",
+       "/contenido/escenas/aritmetica/conjuntos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5047,7 +5053,10 @@
       "requiere": [
        "/nucleo/kit/piezas/arit-interes.js",
        "/nucleo/interes3d.js",
-       "/nucleo/kit/piezas/ari-interes-3d.js"
+       "/nucleo/kit/piezas/ari-interes-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-oficina.js",
+       "/contenido/escenas/aritmetica/interes-y-descuento.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5179,7 +5188,10 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/estadistica3d.js",
-       "/nucleo/kit/piezas/arit-estadistica-3d.js"
+       "/nucleo/kit/piezas/arit-estadistica-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-censo.js",
+       "/contenido/escenas/aritmetica/estadistica.js"
       ],
       "ideas": 6,
       "titulos": {

@@ -234,6 +234,7 @@
       noCoincide: 'Revisemos: «a lo más 1» quiere decir 1 o menos. ¿Qué pilas cumplen eso?',
     },
     mira: {
+      haz: ['Divide entre el total', 'Acumula hacia abajo', 'Comprueba la última fila'],
       pieza: 'arit-tabla', datos: tablaFig('mascotas x', [3, 7, 6, 4], { h: true, F: true, pasoH: 2, pasoF: 3 }).datos, voz: 'Una tabla guarda los papelitos ya contados.',
       pasos: [
         { estado: { paso: 1, columna: 1 }, texto: 'Cada pila pasa a ser una fila. La frecuencia, f, dice cuántos papelitos tenía esa pila, y todas juntas dan el total, n.', ecuacion: ['3 + 7 + 6 + 4 = 20'] },
@@ -441,6 +442,7 @@
       noCoincide: 'Revisemos: ¿a qué número del eje llega cada barra?',
     },
     mira: {
+      haz: ['Empieza el eje en cero', 'Agrupa las estaturas', 'Mira quién mide justo 165'],
       pieza: PZ, voz: 'El eje dice la verdad; la altura, solo si empieza en 0.',
       datos: { escenas: [Object.assign(barrasTienda(90), { zona: 0, hasta: 0 }), Object.assign(barrasTienda(0), { zona: 0, desde: 1, hasta: 1 }), { escena: 'histograma', zona: 0, desde: 2, limites: EST, f: [4, 9, 12, 8, 3], xnombre: 'estatura (cm)', marca: [2] }] },
       pasos: [
@@ -649,6 +651,7 @@
       noCoincide: 'Revisemos: ¿1200 es más o menos que 2200? ¿Y cuántas personas ganan 1200?',
     },
     mira: {
+      haz: ['Compara con los demás', 'Busca el centro de la fila', 'Busca el que más se repite'],
       pieza: PZ, voz: 'La media es de todos, pero puede no parecerse a nadie.',
       datos: { escenas: [Object.assign(sueldos({}), { zona: 0, hasta: 1 }), Object.assign(sueldos({ cortes: [{ en: 5.5, t: 'Me' }] }), { zona: 0, desde: 2 }), NOTA_S] },
       pasos: [
@@ -855,6 +858,7 @@
       noCoincide: 'Revisemos: ¿cuántas horas tarda la ida? ¿Y la vuelta?',
     },
     mira: {
+      haz: ['Pasa los tramos a horas', 'Divide todo entre todo', 'Compara dos patios'],
       pieza: PZ, datos: viajeFig(true), voz: 'Pregunta siempre: ¿qué total tiene que conservarse?',
       pasos: [
         { estado: { corte: 0 }, texto: 'Los dos tramos miden lo mismo, pero no duran lo mismo. La rapidez media reparte la distancia entre el tiempo.' },
@@ -1068,6 +1072,7 @@
       noCoincide: 'Revisemos: si la fila se parte en 100 grupos iguales, ¿cuántas personas hay en cada uno?',
     },
     mira: {
+      haz: ['Prueba con 8 alumnos', 'Marca la mitad central', 'Divide en 100 partes'],
       pieza: PZ, voz: 'Primero el lugar; después, el dato que está ahí.',
       datos: { escenas: [Object.assign(filaFig(ESTAT).datos, { zona: 0, hasta: 0 }), Object.assign(filaFig(OCHO).datos, { zona: 0, desde: 1, hasta: 1 }), Object.assign(filaFig(OCHO, { mas: { caja: { a: 2.25, b: 6.75 } } }).datos, { zona: 0, desde: 2, hasta: 2 }), Object.assign({}, postul, { desde: 3, cortes: [{ en: 8.5, t: 'P₈₀' }] })] },
       pasos: [
@@ -1276,6 +1281,7 @@
       noCoincide: 'Revisemos: si todos los puntos avanzan 5, ¿cuánto avanza la media?',
     },
     mira: {
+      haz: ['Promedia los cuadrados', 'Piensa en una muestra', 'Compara con la media'],
       pieza: PZ, voz: 'Distancia, cuadrado, promedio y raíz.',
       datos: { escenas: [Object.assign(ptos([{ nombre: '', xs: ESP, rotulo: 'x̄ = 10', distancias: true }]).datos, { zona: 0 })] },
       pasos: [
@@ -1550,7 +1556,7 @@
     version: '1.0.0',
     estado: 'completa',
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/arit-datos.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js', '/nucleo/estadistica3d.js', '/nucleo/kit/piezas/arit-estadistica-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-datos.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js', '/nucleo/estadistica3d.js', '/nucleo/kit/piezas/arit-estadistica-3d.js', '/app/sala/holo-tienda.js', '/app/sala/holo-censo.js', '/contenido/escenas/aritmetica/estadistica.js'],
     letras: {
       x: 'un dato: lo que se anotó de cada uno', f: 'frecuencia: cuántas veces sale un valor', h: 'frecuencia relativa: qué parte del total es', F: 'frecuencia acumulada: cuántos hay hasta ese valor',
       n: 'cuántos datos hay', N: 'cuántos datos hay cuando están todos', w: 'el peso: cuánto cuenta un dato',

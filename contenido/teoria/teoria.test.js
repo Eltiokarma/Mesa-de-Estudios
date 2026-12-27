@@ -31,7 +31,7 @@ for (const [curso, archivo] of archivos) {
       // app/sala/holo-lab.js es el laboratorio que comparten las escenas de Química, y holo-mecanica.js, el taller de las de Física;
       // solo los baja quien abre una de esas unidades.
       // app/teoria.js carga los requiere en orden (async = false), así que el motor va antes que la pieza que lo usa.
-      assert.match(r, /^\/(nucleo\/kit\/piezas\/[a-z0-9-]+|plantillas\/[a-z0-9-]+\/motor|nucleo\/elementos|nucleo\/[a-z0-9-]+3d|contenido\/escenas\/[a-z0-9-]+\/[a-z0-9-]+|contenido\/cuentos\/[a-z0-9-]+\/[a-z0-9-]+(\.guion)?|app\/sala\/holo-(lab|mecanica|avenida|tiro|giro|vaiven|onda|circuito|iman|electro|cielo|optica|medida|luz|puesto|tienda|feria|azar))\.js$/,
+      assert.match(r, /^\/(nucleo\/kit\/piezas\/[a-z0-9-]+|plantillas\/[a-z0-9-]+\/motor|nucleo\/elementos|nucleo\/[a-z0-9-]+3d|contenido\/escenas\/[a-z0-9-]+\/[a-z0-9-]+|contenido\/cuentos\/[a-z0-9-]+\/[a-z0-9-]+(\.guion)?|app\/sala\/holo-(lab|mecanica|avenida|tiro|giro|vaiven|onda|circuito|iman|electro|cielo|optica|medida|luz|puesto|tienda|feria|azar|oficina|kermes|censo))\.js$/,
         `requiere solo piezas del kit, motores de plantilla, nucleo/elementos.js, un módulo 3D de nucleo/, la escena o el cuento de la unidad, o el laboratorio y el taller del holograma: ${r}`);
       require(path.join(RAIZ, r));
     }
