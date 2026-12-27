@@ -15,6 +15,7 @@
  *   lamina  p = [x, y, z, …] (polígono)              a relleno · borde
  *   punto   p = [x, y, z, r px]
  *   letra   p = [x, y, z]                            partes [{ t, c, i }] · tam px · ancla · siempre de frente
+ *                                                    clavada: no se corre si otra la pisa (las cifras de una cuenta en columnas)
  *   poli    p = [x, y, z, …] (vértices)              caras [[i, j, k…]] (antihorarias vistas de afuera)
  *   esfera  p = [x, y, z, r]                         txt en el centro
  *   capsula p = [x, y, z, r, x, y, z, r]             enlaces, varillas y globos
@@ -274,7 +275,7 @@
     }
     // Un texto escrito sobre una hoja acostada (`cabe`: cuánto mide su renglón en la escena) crece y se achica con la hoja.
     const renglon = (c, q) => { const r = pr([c.p[0], c.p[1] + c.cabe, c.p[2]]); return Math.min(1.35, Math.max(0.74, (q[1] - r[1]) / (c.salto || 17))); };
-    for (const c of cuerpos) if (c.t === 'letra' && op(c) > 0.01) { const q = (c.fija ? quieto : pr)(c.p); const f = c.cabe ? renglon(c, q) : 1; letras.push({ x: q[0] + (c.dx || 0), y: q[1] + (c.dy || 0) * f, tam: (c.tam || 16) * f, partes: c.partes, ancla: c.ancla, a: op(c), peso: c.peso, dentro: true, sola: !!o.orden }); }
+    for (const c of cuerpos) if (c.t === 'letra' && op(c) > 0.01) { const q = (c.fija ? quieto : pr)(c.p); const f = c.cabe ? renglon(c, q) : 1; letras.push({ k: c.k, quieta: !!(c.dentro || c.fija || c.clavada || c.cabe), x: q[0] + (c.dx || 0), y: q[1] + (c.dy || 0) * f, tam: (c.tam || 16) * f, partes: c.partes, ancla: c.ancla, a: op(c), peso: c.peso, dentro: true, sola: !!o.orden && !c.clavada }); }
     // Las asas: un anillo claro con dos puntas, en la dirección en que se puede jalar.
     const asas = []; for (const c of cuerpos) if (c.t === 'asa') {
       const q = pr(c.p), ejes = (c.mueve || []).map(m => { const r = pr(c.p.map((v, i) => v + m.dir[i])); return { control: m.control, dx: r[0] - q[0], dy: r[1] - q[1] }; }); asas.push({ x: q[0], y: q[1], ejes }); ti = tinta(c);
@@ -283,6 +284,33 @@
     }
     return { toques, letras, asas, W, H, orden: orden.map(x => x.c.k) };
   }
+  // Dónde caben las letras. Antes de pintar una escena se mira dónde cae cada letra y cada línea; la letra que pisa a otra, o a la
+  // que una línea le pasa por encima, se corre lo mínimo hasta un sitio libre. No se tocan las que van escritas en una cara
+  // (dentro, fija, clavada, cabe, o un rótulo sobre un aparato chico). Devuelve { k: [dx, dy] }, que `mover` suma al escribir.
+  const MUDO = new Proxy({}, { get: (t, k) => (k in t ? t[k] : () => ({ addColorStop() {}, width: 0 })), set: (t, k, v) => { t[k] = v; return true; } });
+  function acomodar(ctx, cam, cuerpos, o, W, fuente, techo) {
+    const sale = {}, letras = pintar(MUDO, cam, cuerpos, o).letras.filter(l => l.a > 0.3 && l.partes.some(p => String(p.t).trim())); if (!letras.length || !o.orden) return sale;
+    const pr = mundo(cam, o.giro || 0, o.esc || 1, o.alza === undefined ? LENTE.z : o.alza, o.vuelca || 0), trazos = [], chicos = [], bolas = [], asas = [], de3 = (p, i) => pr([p[i], p[i + 1], p[i + 2]]);
+    for (const c of cuerpos) { if (op(c) < 0.25) continue; const p = c.p;
+      if (c.t === 'linea' && (c.g || 2) >= 1.6 || c.t === 'flecha') { const q = []; for (let i = 0; i + 2 < p.length; i += 3) q.push(de3(p, i)); trazos.push(q); }
+      else if (c.t === 'capsula' && Math.max(p[3], p[7]) < 0.08) trazos.push([de3(p, 0), de3(p, 4)]);
+      else if (c.t === 'asa') { const q = pr(p); asas.push([q[0] - 15, q[1] - 15, q[0] + 15, q[1] + 15]); }
+      else if (c.t === 'esfera' && !c.vidrio) { const q = pr(p), z = pr([p[0] + p[3], p[1], p[2]]), R = Math.abs(z[0] - q[0]); if (R > 6 && R < 60) bolas.push([q[0] - R, q[1] - R, q[0] + R, q[1] + R]); }
+      else if ((c.t === 'caja' || c.t === 'poli' || c.t === 'torno' || c.t === 'cil') && c.vidrio === undefined && !c.hueco) { const q = c.t === 'caja' ? esquinas(p).map(pr) : c.t === 'poli' ? p.reduce((a, _, i) => (i % 3 ? a : [...a, de3(p, i)]), []) : []; if (c.t === 'torno' || c.t === 'cil') { const R = c.t === 'cil' ? Math.max(p[3], p[4]) : Math.max(...p.filter((_, i) => i > 2 && i % 2)), h = p[p.length - 1]; for (const x of [-R, R]) for (const z of [0, h]) q.push(pr([p[0] + x, p[1], p[2] + z])); }
+        const xs = q.map(v => v[0]), ys = q.map(v => v[1]), b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; if (b[2] - b[0] < 120 && b[3] - b[1] < 74) chicos.push(b); } }
+    const f = (l, p) => `${p.i ? 'italic ' : ''}${p.peso || l.peso || 700} ${(p.sub ? l.tam * 0.64 : l.tam).toFixed(1)}px ${fuente}`, puestas = [];
+    for (const l of letras) { l.w = l.partes.reduce((a, p) => { ctx.font = f(l, p); return a + ctx.measureText(p.t).width; }, 0); l.x0 = l.ancla === 'izq' ? l.x : l.ancla === 'der' ? l.x - l.w : l.x - l.w / 2; l.x0 = Math.max(10, Math.min(W - 10 - l.w, l.x0)); l.h = l.tam * 0.52; l.firme = l.quieta || !l.sola || chicos.some(b => l.x > b[0] && l.x < b[2] && l.y > b[1] && l.y < b[3] && b[2] - b[0] > l.w * 0.6); }
+    const pisa = (l, x, y, r) => { const a = Math.min(x + l.w, r[2]) - Math.max(x, r[0]) + 3, b = Math.min(y + l.h, r[3]) - Math.max(y - l.h, r[1]) + 0.5; return a > 0 && b > 0 ? Math.min(a, 60) * b : 0; }, caja = l => [l.x0, l.y - l.h, l.x0 + l.w, l.y + l.h];
+    // Cuántos px de línea pasan por dentro de la caja de la letra (se le quita el borde: tocarla apenas no estorba).
+    const cruza = (x0, y0, x1, y1) => { let n = 0; for (const q of trazos) for (let i = 1; i < q.length; i++) { const [ax, ay] = q[i - 1], bx = q[i][0] - ax, by = q[i][1] - ay; let u = 0, v = 1; for (const [d, e, g] of [[bx, x0 - ax, x1 - ax], [by, y0 - ay, y1 - ay]]) { if (Math.abs(d) < 1e-6) { if (e > 0 || g < 0) { u = 2; break; } } else { const m = e / d, w = g / d; u = Math.max(u, Math.min(m, w)); v = Math.min(v, Math.max(m, w)); } } if (v > u) n += (v - u) * Math.hypot(bx, by); } return n; };
+    for (const l of letras) if (l.firme) puestas.push(caja(l));
+    for (const l of letras) { if (l.firme) continue; const nuevas = [...chicos, ...bolas].filter(b => !pisa(l, l.x0, l.y, b)), faltan = letras.filter(m => m !== l && !m.firme && !m.ya).map(caja), costo = (dx, dy) => { const x = l.x0 + dx, y = l.y + dy; if (x < 8 || x + l.w > W - 8 || (techo && y - l.h < techo)) return 1e6; let c = Math.abs(dx) * 0.7 + Math.abs(dy); for (const r of puestas) { const a = pisa(l, x, y, r); if (a) c += 60 + a; } for (const r of asas) if (pisa(l, x, y, r)) c += 40; for (const r of nuevas) if (pisa(l, x, y, r) > 40) c += 26; for (const r of faltan) { const a = pisa(l, x, y, r); if (a) c += 12 + a * 0.2; } const n = cruza(x + 2, y - l.h * 0.72, x + l.w - 2, y + l.h * 0.72); return n > 3 ? c + 14 + Math.min(n, 40) * 0.9 : c; };
+      let mejor = [0, 0], m = costo(0, 0); if (m > 0) for (let dy = -30; dy <= 30; dy += 3) for (let dx = -64; dx <= 64; dx += 8) { if (Math.abs(dx) * 0.7 + Math.abs(dy) >= m) continue; const c = costo(dx, dy); if (c < m) { m = c; mejor = [dx, dy]; } }
+      l.ya = true; l.x0 += mejor[0]; l.y += mejor[1]; puestas.push(caja(l)); if (mejor[0] || mejor[1]) sale[l.k] = mejor; }
+    return sale;
+  }
+  // Suma lo que se corrió cada letra; de una escena a la siguiente pasa de un sitio al otro sin saltar (u de 0 a 1).
+  const mover = (letras, a, b, u) => { for (const l of letras) { const v = (a && a[l.k]) || [0, 0], w = (b && b[l.k]) || (a && a[l.k] && !b ? v : [0, 0]); l.x += v[0] + (w[0] - v[0]) * u; l.y += v[1] + (w[1] - v[1]) * u; } return letras; };
   // Las letras van después del resplandor, para que nada las lave. En una escena con orden, dos letras no se pisan: la que
   // llega después se corre hacia arriba o hacia abajo lo justo.
   function escribir(ctx, letras, W, fuente, techo) {
@@ -337,5 +365,5 @@
   // Lo que cambia sin parar (un ángulo que gira solo, un control bajo el dedo) no se anima: se sigue. Con una transición
   // por cuadro, cada una empezaría de cero antes de avanzar y el dibujo se quedaría quieto mientras los números corren.
   const seguido = (u, t) => { u.racha = t - (u.antes === undefined ? -Infinity : u.antes) < 260 ? (u.racha || 0) + 1 : 0; u.antes = t; return u.racha >= 2; };
-  return { CAMARAS, LENTE, COLOR, PIEL, MATERIAL, ELEMENTO, camara, entre, con, seguido, pintar, escribir, haz, sombra, encuadrar, apilar, tocado, suave, casco, clon };
+  return { CAMARAS, LENTE, COLOR, PIEL, MATERIAL, ELEMENTO, camara, entre, con, seguido, pintar, acomodar, mover, escribir, haz, sombra, encuadrar, apilar, tocado, suave, casco, clon };
 });

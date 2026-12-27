@@ -32,7 +32,7 @@
     setTimeout(() => { if (e && e.n === n && !e.llego) H.llego(true); }, enAula() ? 1700 : quieto() ? 0 : 200);
     e = { n, llego: false, base: n.querySelector('.h-base'), lz: n.querySelector('canvas'), cam: null, de: null, a: null, t0: 0, giro: 0, enc: 0, raf: 0, toques: [], modo: '', escena: '' };
     e.ctx = e.lz.getContext('2d'); e.ro = () => medir(); root.addEventListener('resize', e.ro);
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => pedir());
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => { if (e) e.fuentes = 1; pedir(); });
     return e;
   }
   // Dónde va cada cosa. Celular: la figura arriba, sobre el disco, y el texto en el tapete. Pantalla ancha: la figura a la
@@ -81,15 +81,24 @@
       if (e.a) H.sombra(c, e.cam, e.a.ancho * esc, (e.a.caja ? e.a.caja[1] + 0.2 * e.a.ancho : e.a.ancho) * esc, luz); H.haz(c, e.cam, alto + 0.03, (e.a ? e.a.ancho : 0.15) * esc, luz);
       if (e.a) {
         const v0 = e.vu === undefined ? e.a.vuelca || 0 : e.vu, lista = H.entre(e.de, e.a.cuerpos, pasa(e.a, k), modoDe(e.a)), vu = v0 + ((e.a.vuelca || 0) - v0) * (quieto() ? 1 : H.suave(k)), o = { giro: (e.a.giro || 0) + e.giro, vuelca: vu + (e.alzado || 0), esc, alza: e.a.caja ? e.alza : H.LENTE.z + 0.022, orden: !!e.a.caja };
+        const ancho = e.cam.vista === 'pc' ? e.cam.lente[0] * 2 : an, sitio = sitioDe(e.a, esc, ancho);
         // Se prende de abajo hacia arriba, desde la lente.
         const top = y0 + 60 - (y0 + 60 - 40) * H.suave((en - 0.2) / 0.8);
         c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); }
         const r = H.pintar(c, e.cam, lista, o); c.restore(); e.toques = r.toques; e.asas = r.asas;
         if (en < 1) { const g = c.createLinearGradient(0, top - 14, 0, top + 14); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(e.cam.lente[0] - 170 * esc, top - 14, 340 * esc, 28); }
-        c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); } H.escribir(c, r.letras, e.cam.vista === 'pc' ? e.cam.lente[0] * 2 : an, 'Archivo, system-ui, sans-serif', e.a.caja ? 88 : 0); c.restore();
+        c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); } H.mover(r.letras, e.de === e.a.cuerpos ? null : e.sitioDe, sitio, H.suave(k)); H.escribir(c, r.letras, ancho, LETRA, e.a.caja ? 88 : 0); c.restore();
       }
     }
     if (k < 1 || en < 1) pedir(); else { e.de = e.a && e.a.cuerpos; e.vu = e.a && e.a.vuelca; } if (k >= 1 && e.fin) { const f = e.fin; e.fin = null; f(); }
+  }
+  // Dónde cabe cada letra de una escena ya quieta (Holo.acomodar). Se calcula una vez por escena y por tamaño de pantalla; mientras la escena cambia, cada
+  // letra va de su sitio anterior al nuevo.
+  const LETRA = 'Archivo, system-ui, sans-serif';
+  function sitioDe(a, esc, ancho) {
+    const v = `${e.cam.an}x${e.cam.al}·${e.cam.lente[1].toFixed(0)}·${e.fuentes ? 1 : 0}`; if (a._sitio && a._sitio.v === v) return a._sitio.s;
+    if (e.ultimo && e.ultimo !== a) e.sitioDe = e.ultimo._sitio && e.ultimo._sitio.s; e.ultimo = a;
+    a._sitio = { v, s: a.caja ? H.acomodar(e.ctx, e.cam, a.cuerpos, { giro: a.giro || 0, vuelca: a.vuelca || 0, esc, alza: e.alza, orden: true }, ancho, LETRA, 88) : {} }; return a._sitio.s;
   }
   // ---------- quién sale a la mesa y cuándo ----------
   // Un personaje puede dirigir los objetos de la escena que está puesta (docs/holograma.md, «Objetos con señal»):
