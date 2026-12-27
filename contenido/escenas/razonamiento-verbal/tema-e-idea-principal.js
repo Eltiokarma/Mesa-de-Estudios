@@ -34,7 +34,7 @@
 
   // La hoja: cada oración es una tabla; la que la frase cubre se levanta, la que queda fuera se hunde.
   const W = 3.2, PIE = 40; function hoja(marcas = {}, tenue = [], tachar = []) {
-    const F = []; let n = 0; S.hojas.forEach(h => { if (h.chica) F.push({ id: h.id, ids: h.oraciones.map(o => o.id), t: [h.titulo], chica: true }); else h.oraciones.forEach(o => F.push({ id: o.id, ids: [o.id], t: parte(o.t, 41), n: ++n })); });
+    const F = []; let n = 0; S.hojas.forEach(h => { if (h.chica) F.push({ id: h.id, ids: h.oraciones.map(o => o.id), t: [h.titulo], chica: true }); else h.oraciones.forEach(o => F.push({ id: o.id, ids: [o.id], t: parte(o.t, 39), n: ++n })); });
     const al = f => 0.36 * f.t.length + 0.22, tot = F.reduce((s, f) => s + al(f) + (f.chica ? 0.42 : 0.08), 0), Y = {}; let y = tot / 2; out.push(b('piso', -W - 0.1, -tot / 2 - 0.06, -0.14, W + 0.1, tot / 2 + 0.06, -0.02, undefined, { m: 'madera', sinFilo: true }));
     F.forEach(f => { if (f.chica) y -= 0.34; const h = al(f), ym = y - h / 2, c = f.ids.map(i => marcas[i]).find(Boolean), fuera = f.ids.some(i => tenue.includes(i)), cae = f.ids.some(i => tachar.includes(i)), z = cae ? 0.02 : c ? 0.34 : fuera ? 0.05 : 0.14; Y[f.id] = [y, y - h, z];
       out.push(b(`f${f.id}`, -W, y - h, 0, W, y, z, c, { m: c ? undefined : 'papel', g: 1.1, toca: f.id })); if (f.n) out.push(l(`n${f.id}`, [-W + 0.24, ym, z + 0.01], String(f.n), { tam: 15, peso: 700, cabe: 0.36 })); f.t.forEach((t, j) => out.push(l(`t${f.id}${j}`, [-W + 0.5, ym, z + 0.01], t, { ancla: 'izq', tam: 14.2, peso: c === 'f' ? 700 : 500, op: fuera || cae ? 0.72 : 1, dy: (j - (f.t.length - 1) / 2) * 17, cabe: 0.36 })));
