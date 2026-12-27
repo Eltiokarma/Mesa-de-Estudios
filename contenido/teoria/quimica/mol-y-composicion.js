@@ -663,6 +663,7 @@
     mira: {
       datos: { unidad: 'g', numeros: false, balanzas: [{ izq: { saco: 18 }, der: { saco: 18 }, estado: 'equilibrio' }], alt: 'Balanza con 18 g de agua a la izquierda y 18 g de azúcar a la derecha, en equilibrio.' },
       voz: 'Separemos contar de pesar.',
+      haz: ['Pesa los dos vasos', 'Pon al lado un mol de azúcar', 'Cuenta las moléculas del agua', 'Cuenta las del azúcar', 'Compara una molécula con otra'],
       pasos: [
         { estado: { rastros: { 0: ['izquierda: agua · derecha: azúcar'] } }, texto: 'Un mol de cualquier sustancia tiene el mismo número de entidades, el número de Avogadro, así como una docena de huevos y una de naranjas tienen 12 cada una.', ecuacion: [NA, ' = 6,02 × 10²³ por mol'] },
         { estado: { rastros: { 0: [{ t: 'agua: 1 mol', c: 'f' }] } }, texto: 'La masa molar del agua es 18 g/mol, es decir, un mol de agua pesa 18 g. Así que los 18 g del vaso son justo un mol.', ecuacion: [n_, ' = ', { frac: ['18', '18'] }, ' = ', Mo('1 mol')] },
@@ -1831,7 +1832,7 @@
         pista: 'Compara los rótulos naranjas de las cinco balanzas.' },
       { texto: 'Con igual masa, consigue justo 5 mol de agua.',
         logrado: v => v.caso === 'masas' && v.sus === 'H2O' && Math.abs(mol3(v).item.n - 5) < 1e-9,
-        bien: 'La columna muestra cinco marcas: 90 g entre 18 g/mol dan 5 mol.',
+        bien: 'El vaso muestra cinco marcas: 90 g entre 18 g/mol dan 5 mol.',
         pista: 'Cada mol de agua pesa 18 g: ¿cuánto pesan cinco?' },
       { texto: 'Guarda dos sustancias con la misma masa y distinto número de moles.',
         logrado: (v, gs) => { const n3 = q => (mol3(q).item || {}).n; return v.caso === 'masas' && n3(v) > 0 && gs.some(q => igual3(q, v)) && gs.some(q => q.caso === 'masas' && q.m === v.m && n3(q) > 0 && Math.abs(n3(q) - n3(v)) > 1e-6); },
@@ -1881,7 +1882,7 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/plantillas/mol-composicion/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/balanza.js', '/nucleo/kit/piezas/quim-composicion.js', '/nucleo/kit/piezas/quim-mol.js',
-      '/nucleo/mol3d.js', '/nucleo/kit/piezas/quim-mol-3d.js'],
+      '/nucleo/mol3d.js', '/nucleo/kit/piezas/quim-mol-3d.js', '/contenido/escenas/quimica/mol-y-composicion.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: { n: 'cantidad de sustancia, en mol', m: 'masa de una muestra, en g', M: 'masa molar, en g/mol', N: 'número de entidades (no los neutrones)',
       k: 'veces que la empírica cabe en la molecular', x: 'átomos de carbono del hidrocarburo', y: 'átomos de hidrógeno del hidrocarburo',
