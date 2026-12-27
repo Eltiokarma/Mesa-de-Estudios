@@ -15,7 +15,7 @@ const P = Object.assign({}, W.piezas, {
   ...partes('s', '[e:80] ÷ 20 = 4', [], CX, 11, 't', CA), ...partes('w', '[v:v] × [v:v] = 4 = [v:2 × 2]', [5], CX, 2.4, 't', CA),
   c1: texto('más masa que mover', BX, 59.4, 't', 4.4), c2: texto('aprieta más', BX, 51.8, 'n', 4.4), c3: texto('frena más', BX, 44.2, 'i', 4.4),
 });
-const INI = { pc: [0, 4, 150, 70], cel: [0, -16, 150, 76] }, DIST = { pc: [0, 0, 112, 64], cel: [8, -12, 102, 78] }, CERCA = { pc: [0, 0, 112, 63], cel: [3, -17, 85, 65] }, COEF = { pc: CERCA.pc, cel: [28, 0, 110, 80] }, BLOQ = { pc: [6, 4, 112, 86], cel: [15, -4, 97, 78] }, SIGUE = { pc: BLOQ.pc, cel: [29, -9, 110, 72] }, ANCHO = { pc: [0, 6, 146, 86], cel: [2, 0, 146, 92] }, RAP = { pc: [146, 32, 226, 94], cel: [148, 34, 222, 94] }, CTA1 = { pc: [150, 34, 214, 90], cel: [150, 26, 214, 90] }, CTA2 = { pc: [150, 0, 226, 57], cel: [150, -2, 226, 58] };
+const INI = { pc: [0, 4, 150, 70], cel: [0, -16, 150, 76] }, DIST = { pc: [0, 0, 112, 64], cel: [8, -12, 102, 78] }, CERCA = { pc: [0, 2, 88, 53], cel: [3, -17, 85, 65] }, COEF = { pc: [3, 2, 109, 60], cel: [28, 0, 110, 80] }, BLOQ = { pc: [6, 6, 104, 82], cel: [15, -4, 97, 78] }, CARRO = { pc: [6, 6, 92, 58], cel: [15, -4, 97, 78] }, SIGUE = { pc: [16, 6, 112, 60], cel: [29, -9, 110, 72] }, ANCHO = { pc: [0, 6, 146, 86], cel: [2, 0, 146, 92] }, RAP = { pc: [146, 32, 226, 94], cel: [148, 34, 222, 94] }, CTA1 = { pc: [150, 34, 214, 90], cel: [150, 26, 214, 90] }, CTA2 = { pc: [150, 0, 226, 57], cel: [150, -2, 226, 58] };
 const piezas = Object.assign({ f20j: franja(P, 'ho_3', undefined, undefined, 'e'), f80: franja(P, 'n3'), fi: franja(P, 'i2', 6, 9, 'e'), fv: franja(P, 'v2'), ff: franja(P, 'f40'), ffb: franja(P, 'f40b') }, P);
 const def = { mira: INI, w: 236, h: 90, magia: true, sitios: [[146, 128], [999, 246]], inicio: Object.assign({}, W.V0, { ent: 240 }), hay: ['rosa', 'carro', 'cuad'], piezas };
 delete piezas.beto;
@@ -31,8 +31,8 @@ const frases = {
   h2: [DIBUJA('roz', 0), ESCRIBE('frena', 'frena'), ESCRIBE('fro', undefined, undefined, A1), ESCRIBE('fq')],
   h40: bien('la décima'), h20: corrige('f20', 0, 'si aprieta', 'cuarenta'), h4: corrige('f4', 0, 'no es', 'cuarenta'), hns: bien('cuarenta'),
   '~limpia': S => [BORRA(hay(S, 'apr', 'coe', 'fro', 'f40', 'f20', 'f4', 'tacha', 'f40b', 'ff', 'ffb'), 0, { rapidez: 2 }), CAMARA(CERCA), BORRA(hay(S, 'peso', 'nm', 'np'), undefined, { rapidez: 2 }), DIBUJA('metros', undefined, undefined, A1)],
-  i1: [CAMARA(BLOQ, 0), ...W.avanza(1, { mueve: 'un metro', entran: 'rosa', van: 'el rozamiento', lleva: 'quedan', dura: .8 }), ...[0, 1, 2].map(i => ESCRIBE('ho_' + i, undefined, undefined, A2))],
-  i2: [ESCRIBE('ho_3', 0, undefined, A2), ESCRIBE('an', 'la otra', undefined, A1), RESALTA('f20j', 'y queda')],
+  i1: [CAMARA(CARRO, 0), ...W.avanza(1, { mueve: 'un metro', entran: 'rosa', van: 'el rozamiento', lleva: 'quedan', dura: .8 })],
+  i2: [CAMARA(BLOQ, 0), ESCRIBE('an', 'la otra', undefined, A2), ...[0, 1, 2, 3].map(i => ESCRIBE('ho_' + i, i ? undefined : 'ahora', undefined, A2)), RESALTA('f20j', 'y queda')],
   i3: [CAMARA(SIGUE, 0), RECORRE([[X(1) + 2, PISO + 3], [X(4) + 1, PISO + 3]], 0, 'metros'), ESCRIBE('jq', 'cuánta')],
   i80: dice('p80'), i240: dice('p240'), i160: dice('p160'), ins: [],
   i4: S => [...W.avanza(2, { junto: 1, mueve: 0, lleva: 'cuarenta', dura: .8 }), ...W.avanza(3, { junto: 1, mueve: 'tres', lleva: 'sesenta', dura: .8 }), ...W.avanza(4, { junto: 1, mueve: 'cuatro', lleva: 'ochenta', dura: .8 }).flatMap(a => (a.que === 'j4' && S.u.jq > 0 ? [BORRA(['jq']), a] : [a])), ...(hay(S, 'p240', 'p160').length ? [DIBUJA('tachaP')] : [])],
