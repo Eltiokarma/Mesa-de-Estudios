@@ -2,7 +2,7 @@
    o cambiar la velocidad los mueve juntos. Sin sonido corre el mismo reloj, con los subtítulos prendidos. */
 (function () {
   'use strict';
-  const $ = id => document.getElementById(id), LS = window.LECCIONES, V = window.PizarraViva, M = window.PizarraMagica, G = window.GUION, PAL = window.PALABRAS || {}; let L = LS[(location.hash || '').slice(1)] || Object.values(LS)[0], U = L.pasos;
+  const $ = id => document.getElementById(id), LS = window.LECCIONES, V = window.PizarraViva, M = window.PizarraMagica, G = window.GUION, PAL = window.PALABRAS || {}; let L = LS[(location.hash || '').slice(1)] || Object.values(LS).find(l => l.def.magia) || Object.values(LS)[0], U = L.pasos;
   const FR = {}; for (const f of G.frases) FR[f.id] = Object.assign({ palabras: PAL[f.id] }, f); const frase = id => FR[id] || (FR[id] = { id, dur: 0, sub: '', mudo: true });
   let quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); const ancha = () => !!(window.matchMedia && matchMedia('(min-width:900px)').matches), cual = () => (ancha() ? 'pc' : 'cel');
   const guardar = (k, v) => { try { localStorage.setItem('pizarra-' + k, v); } catch (e) { /* sin almacenamiento */ } }, leer = (k, d) => { try { return localStorage.getItem('pizarra-' + k) || d; } catch (e) { return d; } }, ahora = () => performance.now() / 1000;
