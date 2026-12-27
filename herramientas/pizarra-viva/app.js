@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id), LS = window.LECCIONES, V = window.PizarraViva, M = window.PizarraMagica, G = window.GUION, PAL = window.PALABRAS || {}; let L = LS[(location.hash || '').slice(1)] || Object.values(LS).find(l => l.def.magia) || Object.values(LS)[0], U = L.pasos;
-  const FR = {}; for (const f of G.frases) FR[f.id] = Object.assign({ palabras: PAL[f.id] }, f); const frase = id => FR[id] || (FR[id] = { id, dur: 0, sub: '', mudo: true });
+  const FR = {}; for (const f of G.frases) FR[f.id] = Object.assign({ palabras: PAL[f.id] }, f); const frase = id => FR[id] || (FR[id] = { id, dur: 0, sub: '', mudo: true }); for (const l of Object.values(LS)) for (const f of l.guion || []) FR[f.id] = f; const nombre = () => (L.quien ? L.quien.nombre : 'Tilo');
   let quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); const ancha = () => !!(window.matchMedia && matchMedia('(min-width:900px)').matches), cual = () => (ancha() ? 'pc' : 'cel');
   const guardar = (k, v) => { try { localStorage.setItem('pizarra-' + k, v); } catch (e) { /* sin almacenamiento */ } }, leer = (k, d) => { try { return localStorage.getItem('pizarra-' + k) || d; } catch (e) { return d; } }, ahora = () => performance.now() / 1000;
   const inicial = () => ({ V: Object.assign({}, L.def.inicio), u: Object.fromEntries(L.def.hay.map(i => [i, 1])), c: L.def.mira });
@@ -55,9 +55,9 @@
   function boton(id, i, t, aria, pres) { const b = $(id); b.innerHTML = `${i}<span>${t}</span>`; b.setAttribute('aria-label', aria); if (pres !== undefined) b.setAttribute('aria-pressed', String(pres)); }
   function estado() {
     $('escena').classList.toggle('mirar', !ancha() && !L.def.magia && (modo === 'quieto' || modo === 'pausa')); if (modo === 'suena') aula.arrastra(0);
-    const corre = modo === 'suena' || modo === 'hueco', ver = sub || mudo || sinAudio; if (corre) boton('b-pausa', ico('pausa'), 'Pausar', 'Pausar'); else boton('b-pausa', ico('sigue'), 'Seguir', 'Seguir'); $('b-pausa').disabled = modo === 'quieto';
+    const corre = modo === 'suena' || modo === 'hueco', ver = sub || mudo || sinAudio || !!L.sinVoz; if (corre) boton('b-pausa', ico('pausa'), 'Pausar', 'Pausar'); else boton('b-pausa', ico('sigue'), 'Seguir', 'Seguir'); $('b-pausa').disabled = modo === 'quieto';
     boton('b-frase', ico('frase'), 'Repetir', 'Repetir la última frase'); boton('b-vel', `<b>${String(vel).replace('.', ',')}×</b>`, 'Velocidad', `Velocidad ${String(vel).replace('.', ',')}. Tocar para cambiarla`); boton('b-mudo', ico(mudo ? 'mudo' : 'son'), mudo ? 'Sin voz' : 'Con voz', 'Silenciar la voz', mudo); boton('b-sub', ico('sub'), 'Subtítulos', 'Mostrar los subtítulos', ver);
-    $('sub').hidden = !ver || !$('sub').textContent; $('b-saltar').hidden = !(luego && modo !== 'quieto');
+    $('b-mudo').hidden = $('b-sub').hidden = !!L.sinVoz; $('sub').hidden = !ver || !$('sub').textContent; $('b-saltar').hidden = !(luego && modo !== 'quieto');
   }
   $('b-pausa').onclick = () => (modo === 'pausa' ? seguir() : pausar()); $('b-frase').onclick = repetir;
   $('b-vel').onclick = () => { if (modo === 'suena' && !reloj.audio) segundo(); vel = VEL[(VEL.indexOf(vel) + 1) % VEL.length]; audio.defaultPlaybackRate = audio.playbackRate = vel; guardar('vel', vel); estado(); };
@@ -73,11 +73,11 @@
   function antesDe(id) { let s = inicial(); for (const q of ruta()) { if (q === id) break; s = alFinal(s, q); } return s; }
   const donde = id => U.pasos.findIndex(q => (q.d && q.d.includes(id)) || (q.luego && q.luego.includes(id)));
   function ir(p) { cortar(); luego = null; const id = U.ini[p], i = donde(id), q = U.pasos[i], l = q.d || q.luego; S = antesDe(id); pintar(); panel(''); $('mandos').hidden = false; tocar(l.slice(l.indexOf(id)), () => paso(i + 1)); }
-  function elegir(id) { cortar(); luego = null; L = LS[id]; U = L.pasos; parteVista = -2; vista = window.PizarraVista.abrir($('dib'), L.def); aula.modo(L.def); tilo = aula.leccion(L.def) || solo(); inicio(); try { history.replaceState(null, '', '#' + id); } catch (e) { /* nada */ } }
+  function elegir(id) { cortar(); luego = null; L = LS[id]; U = L.pasos; parteVista = -2; vista = window.PizarraVista.abrir($('dib'), L.def); aula.modo(L.def); tilo = aula.leccion(L.def) || solo(); inicio(); if (!aula.actor) { const l = L; aula.traer(L.def).then(() => { if (l === L) llega(); }).catch(() => { /* sin 3D */ }); } try { history.replaceState(null, '', '#' + id); } catch (e) { /* nada */ } }
   function inicio() {
     $('titulo').textContent = L.nombre; $('lecciones').innerHTML = Object.values(LS).map((x, i) => `<button type="button" data-l="${x.id}"${x === L ? ' aria-current="true"' : ''}>${i + 1}. ${x.corto}</button>`).join(''); for (const x of $('lecciones').querySelectorAll('button')) x.onclick = () => { if (x.dataset.l !== L.id) elegir(x.dataset.l); };
-    cortar(); luego = null; S = inicial(); pintar(); parte(-1); aula.camara({ u: 1 }, 'cuenta'); $('mandos').hidden = true; $('sub').textContent = ''; tilo.cara('calma', 'saluda'); ultima = null; estado(); panel(`<p class="enun">${U.enunciado}</p>${btn('b-voz', 'Cargando la voz…')}${btn('b-sinvoz', 'Ver sin sonido', 1)}`);
-    const va = m => { mudo = m; audio.muted = m; $('mandos').hidden = false; paso(0); }, x = $('b-voz'); x.disabled = true; cargarVoz(bien => { if (!x.isConnected) return; x.disabled = !bien; x.textContent = bien ? 'Que Tilo lo haga en la pizarra' : 'La voz no cargó'; }); x.onclick = () => va(false); $('b-sinvoz').onclick = () => va(true);
+    cortar(); luego = null; S = inicial(); pintar(); parte(-1); aula.camara({ u: 1 }, 'cuenta'); $('mandos').hidden = true; $('sub').textContent = ''; tilo.cara('calma', 'saluda'); ultima = null; estado(); panel(`<p class="enun">${U.enunciado}</p>${L.sinVoz ? btn('b-sinvoz', `Que ${nombre()} lo haga en la pizarra`) + '<p class="chico">Esta lección todavía no tiene voz: va con subtítulos.</p>' : btn('b-voz', 'Cargando la voz…') + btn('b-sinvoz', 'Ver sin sonido', 1)}`); $('dib').setAttribute('aria-label', `La pizarra donde ${nombre()} dibuja y escribe`); $('quien').textContent = nombre();
+    const va = m => { mudo = m; audio.muted = m; $('mandos').hidden = false; paso(0); }; $('b-sinvoz').onclick = () => va(true); if (L.sinVoz) return; const x = $('b-voz'); x.disabled = true; cargarVoz(bien => { if (!x.isConnected) return; x.disabled = !bien; x.textContent = bien ? `Que ${nombre()} lo haga en la pizarra` : 'La voz no cargó'; }); x.onclick = () => va(false);
   }
   function paso(i) {
     const q = U.pasos[i], sig = () => paso(i + 1); pendiente = null; if (!q) return fin(); if (q.d) { panel(''); return tocar(q.d, sig); }
@@ -97,5 +97,6 @@
   window.Muestra = { get def() { return L.def; }, get estado() { return { modo, k, cola, frase: act && act.id, S, plan, t: reloj.t, vel, mudo, sub, sinAudio }; }, elegir, get pasos() { return U; }, desde(id) { cortar(); luego = null; const l = ruta(), q = U.pasos.find(p => p.op && p.ops.some(o => p.op + o[0] === id)); S = antesDe(q ? q.op + q.ok : id); pintar(); $('mandos').hidden = false; tocar(l.includes(id) ? l.slice(l.indexOf(id)) : [id]); }, ruta, antesDe, saltar, audio, aula, get tilo() { return tilo; }, frase, inicio };
   const aviso = () => { $('aviso').hidden = !quieto; }; $('mover').onclick = () => { quieto = false; aviso(); aula.despierta(); }; aviso();
   inicio(); requestAnimationFrame(cuadro);
-  aula.cargar().then(() => { tilo = aula.leccion(L.def); if (modo === 'quieto') { if (!$('mandos').hidden) tilo.espera(); else tilo.cara('calma', 'saluda'); } else if (act) { plan = tilo.frase(act, L.frases[act.id] || [], S0); } }).catch(e => { console.warn(e); $('tilo').hidden = true; });
+  const llega = () => { tilo = aula.leccion(L.def); if (modo === 'quieto') { if (!$('mandos').hidden) tilo.espera(); else tilo.cara('calma', 'saluda'); } else if (act) { plan = tilo.frase(act, L.frases[act.id] || [], S0); } };
+  { const l = L; aula.cargar(L.def).then(() => (l === L ? llega() : aula.traer(L.def).then(llega))).catch(e => { console.warn(e); $('tilo').hidden = true; }); }
 })();
