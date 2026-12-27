@@ -51,3 +51,11 @@ test('se asienta solo a los pocos segundos: la lección puede dejar de pintar', 
 test('el lienzo pinta el cuerpo entero dentro del cuadro de la lección y con fondo transparente', () => {
   for (const id of IDS) { const f = F[id], m = malla(id, 1, f), a = P.actor(f, { quieto: true }); a.paso(.02); const r = L.pintar(m, a, { ojo: [.07 * f.alto, f.alto * .8, 3], a: [.07 * f.alto, f.alto * .645, 0], campo: Math.max(f.alto * 15.6, f.ancho * 24) }, 72, { bordes: 1, giro: .24 }); let n = 0, arriba = 0; for (let i = 0; i < 72 * 72; i++) { if (r.data[4 * i + 3] > 200) { n++; if (i < 72) arriba++; } } assert.ok(n > 1000 && n < 3600, `${id}: ${n} puntos`); assert.equal(arriba, 0, id + ' se corta por arriba'); assert.equal(r.data[3], 0); }
 });
+
+test('vuela: se impulsa, llega justo a tiempo, cuelgan las piernas y aterriza de pie', () => {
+  const a = P.actor(F.tilo, { semilla: 8 }), corre = s => { for (let i = 0; i < s / .02; i++) a.paso(.02); }; a.asentar(1); const h0 = a.info.hombro.I[1]; a.vuela({ x: .8, y: .5, z: .25, g: -.9, r: .6 }, { dura: 1 }); corre(.12); assert.ok(a.info.hombro.I[1] < h0 - .01, 'primero se agacha'); corre(.94);
+  assert.ok(Math.hypot(a.lugar.x - .8, a.lugar.y - .5) < .03, `${a.lugar.x} ${a.lugar.y}`); corre(.6); assert.ok(Math.abs(a.lugar.r - .6) < .06); for (const l of ['I', 'D']) assert.ok(a.info['pie' + l][1] > .3, 'los pies, en el aire'); assert.ok(a.volando);
+  a.vuela({ x: -.4 }, { dura: .8 }); let paso = 0, x = a.lugar.x; for (let i = 0; i < 60; i++) { a.paso(.02); paso = Math.max(paso, Math.abs(a.lugar.x - x)); x = a.lugar.x; } assert.ok(paso < .075, `sin saltos: ${paso}`); assert.ok(Math.abs(a.lugar.x + .4) < .01);
+  a.vuela(null); corre(2); assert.equal(a.volando, false); assert.ok(Math.abs(a.info.pieI[1] - F.tilo.j.pieI[1]) < .004); assert.ok(Math.abs(a.info.hombro.I[1] - h0) < .03);
+});
+test('con movimiento reducido, volar es aparecer allá', () => { const a = P.actor(F.tilo, { quieto: true }); a.vuela({ x: .5, y: .4, z: .2, g: 0, r: .3 }, { dura: 1 }); a.paso(.02); assert.deepEqual([a.lugar.x, a.lugar.y, a.lugar.r], [.5, .4, .3]); const h = a.info.hombro.I[1]; a.paso(.5); assert.equal(a.info.hombro.I[1], h); });

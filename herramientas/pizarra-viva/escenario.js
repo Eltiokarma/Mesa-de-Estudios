@@ -6,10 +6,10 @@
   const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   const malla = async u => { const [d] = await json(u), b = Uint8Array.from(atob(d.gzip), c => c.charCodeAt(0)); return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); };
   const SOL = [-.62, .62, .48], LUZ = { sol: [.8, .69, .52], cielo: [.6, .635, .7], piso: [.42, .3, .19], borde: [.44, .46, .52] }, TINTA = { t: '#2d2340', o: '#a95300', e: '#1c719c', h: '#c02a5c', i: '#0c7a72', n: '#6b46b8', v: '#8c1d18', m: '#a97c50' };
-  const NH = P.NB * 3;
+  const NH = P.NB * 3, TAM = window.PizarraViva.TAM;      // Tilo va a escala: todo lo suyo vive en un grupo más chico que el salón
 
   function abrir(op) {
-    const lienzo = $('tilo'), caja = $('escena'), plano = $('plano'), quieto = op.quieto; let F = null, r = null, esc, cam, som, nodo, pared, plumon, mota, uH, uB, actor = null, dir = null, ficha = null, antes = 0, ve = true, sucio = true, lento = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), hora = 0, agarre = 0, tinta = '', borrando = 0;
+    const lienzo = $('tilo'), caja = $('escena'), plano = $('plano'), quieto = op.quieto; let F = null, r = null, esc, suyo, cam, som, nodo, pared, plumon, mota, uH, uB, actor = null, dir = null, ficha = null, antes = 0, ve = true, sucio = true, lento = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), hora = 0, agarre = 0, tinta = '', borrando = 0;
     // ---------- La cámara: el ojo no se mueve; se corre y se acerca el encuadre ----------
     // Lo que se quiere ver sale del guion: { de, a, u } entre dos partes de la pizarra. «todo» es la foto entera en PC y, en celular, la mitad donde está trabajando.
     let zona = 'cuenta', pide = { de: 'todo', a: 'todo', u: 1 }, clave = '', ver = null, va = null, corre = 0; const ojo = () => F.ojo, celular = () => !op.ancha();
@@ -45,7 +45,7 @@
     function arrastra(dx) { if (!F || !dx) { if (corre) corre = 0; return; } const v = encuadre(cual(pide.a)); corre = lim(corre - dx * (v[1] - v[0]) / caja.clientWidth, F.ver[0] - v[0], F.ver[1] - v[1]); clave = JSON.stringify([cual(pide.a), cual(pide.a) === 'todo' && zona, corre]); }
 
     // ---------- Del dibujo al salón ----------
-    const mundo = (x, y, z) => [F.pizarra[0] + x / 100, F.pizarra[1] + y / 100, z], alumno = () => { const c = ver ? (ver[0] + ver[1]) / 2 : 0; return [ojo()[0] * .5 + c * .5, ojo()[1] + .1, ojo()[2]]; };
+    const mundo = (x, y, z) => [(F.pizarra[0] + x / 100) / TAM, (F.pizarra[1] + y / 100) / TAM, z / TAM], alumno = () => { const c = ver ? (ver[0] + ver[1]) / 2 : 0; return [(ojo()[0] * .5 + c * .5) / TAM, (ojo()[1] + .1) / TAM, ojo()[2] / TAM]; };
 
     // ---------- Lo que lleva en la mano ----------
     const color = c => new T.Color(c), basico = c => new T.MeshBasicMaterial({ color: color(c) });
@@ -54,7 +54,7 @@
       plumon = new T.Group(); const cu = new T.Mesh(torno([[0, .022], [.0085, .022], [.0115, .034], [.0118, .185], [0, .185]]), basico('#f6f1e7')), pu = new T.Mesh(torno([[.0015, 0], [.0042, .004], [.0045, .012], [.0085, .022]]), basico('#2d2340')), ta = new T.Mesh(torno([[0, .18], [.0124, .18], [.0124, .222], [.0095, .23], [0, .23]]), basico('#2d2340')), an = new T.Mesh(torno([[.0122, .046], [.0122, .06]]), basico('#2d2340')); an.material.side = T.DoubleSide; plumon.add(cu, pu, ta, an); plumon.tinta = c => { for (const m of [pu, ta, an]) m.material.color.set(c); };
       // Un sombreado simple: el lado de abajo del cuerpo, más oscuro.
       cu.material.onBeforeCompile = s => { s.vertexShader = 'varying float vY;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vY = normalize(mat3(modelMatrix) * normal).y;'); s.fragmentShader = 'varying float vY;\n' + s.fragmentShader.replace('#include <map_fragment>', 'diffuseColor.rgb *= .86 + .14 * vY;'); };
-      mota = new T.Group(); const fi = new T.Mesh(new T.BoxGeometry(.105, .045, .02), basico('#5b5670')), ma = new T.Mesh(new T.BoxGeometry(.105, .038, .026), basico('#c99a5f')), bo = new T.Mesh(new T.BoxGeometry(.105, .006, .027), basico('#dcb27a')); fi.position.z = .01; ma.position.z = .033; bo.position.set(0, .0165, .0335); mota.add(fi, ma, bo); mota.visible = false; for (const g of [plumon, mota]) { g.traverse(m => { m.frustumCulled = false; }); esc.add(g); }
+      mota = new T.Group(); const fi = new T.Mesh(new T.BoxGeometry(.105, .045, .02), basico('#5b5670')), ma = new T.Mesh(new T.BoxGeometry(.105, .038, .026), basico('#c99a5f')), bo = new T.Mesh(new T.BoxGeometry(.105, .006, .027), basico('#dcb27a')); fi.position.z = .01; ma.position.z = .033; bo.position.set(0, .0165, .0335); mota.add(fi, ma, bo); mota.visible = false; for (const g of [plumon, mota]) { g.traverse(m => { m.frustumCulled = false; }); suyo.add(g); }
     }
     const v = (a, b, c) => new T.Vector3(a, b, c), ARR = () => v(0, 1, 0);
     function enMano(p, q) { const M = actor.huesos, o = P.N['man' + q] * 12, l = actor.lugar, C = Math.cos(l.g), S = Math.sin(l.g), x = M[o] * p[0] + M[o + 1] * p[1] + M[o + 2] * p[2] + M[o + 3], y = M[o + 4] * p[0] + M[o + 5] * p[1] + M[o + 6] * p[2] + M[o + 7], z = M[o + 8] * p[0] + M[o + 9] * p[1] + M[o + 10] * p[2] + M[o + 11]; return v(l.x + x * C + z * S, y, l.z - x * S + z * C); }
@@ -79,24 +79,26 @@
     function pintar() {
       const l = actor.lugar; for (const n of [nodo, pared]) { n.position.set(l.x, 0, l.z); n.rotation.y = l.g; } uH.value.set(actor.huesos); uB.value.set(actor.boca); const C = Math.cos(l.g), S = Math.sin(l.g);
       ['I', 'D'].forEach((q, j) => { const p = actor.info['pie' + q], x = p[0], z = p[2] + .022, al = Math.max(0, p[1] - ficha.suela), k = .125 + al * .5; som.pon(0, j, l.x + x * C + z * S, l.z - x * S + z * C, C * k, -S * k, S * k * 1.32, C * k * 1.32, .5 / (1 + al * 13)); });
-      const h = Math.hypot(SOL[0], SOL[2]), dx = -SOL[0] / h, dz = -SOL[2] / h, L = .4; som.pon(0, 2, l.x + dx * L * .6, l.z + dz * L * .3, dx * L, dz * L, dz * .24, -dx * .24, .24); r.render(esc, cam);
+      const h = Math.hypot(SOL[0], SOL[2]), dx = -SOL[0] / h, dz = -SOL[2] / h, L = .4; som.pon(0, 2, l.x + dx * L * .6, l.z + dz * L * .3, dx * L, dz * L, dz * .24, -dx * .24, .24 / (1 + l.y * 1.6)); r.render(esc, cam);
     }
-    let habia = '';
+    let habia = '', donde = null;
     function paso(t) {
       const dt = antes ? t - antes : .016; antes = t; hora += Math.min(dt, .1); if (!ve || !F) return; enfoca(); if (!actor) return;
       if (dt < .2) { lento += (dt - lento) * .04; if (lento > .036 && dpr > 1 && hora > 3) { dpr = Math.max(1, dpr - .35); lento = .016; colocar(); } }
       const x = Math.min(.1, Math.max(.001, dt)); let vivo = actor.paso(Math.min(.05, x)); if (x > .05) vivo = actor.paso(x - .05) || vivo; utiles(x);
+      // Con movimiento reducido no vuela: aparece donde hace falta, con un fundido corto.
+      { const l = actor.lugar, d = donde ? Math.hypot(l.x - donde[0], l.y - donde[1]) : 0; if (quieto() && d > .06 && lienzo.animate) lienzo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); donde = [l.x, l.y]; }
       const q = quieto() ? actor.boca[4] + ',' + actor.huesos.slice(36, 48).join() + actor.huesos.slice(240, 300).join() + tinta : ''; if (!vivo && !sucio && q === habia) return; habia = q; sucio = false; pintar();
     }
     async function cargar() {
       F = (await json('fondo.json')).viva; $('fondo').src = 'fondo-viva.webp'; const [x0, x1, y0, y1] = F.ver, [a, b, w, h] = F.pizarra; Object.assign($('dib').style, { left: (a - x0) / (x1 - x0) * 100 + '%', top: (y1 - b - h) / (y1 - y0) * 100 + '%', width: w / (x1 - x0) * 100 + '%', height: h / (y1 - y0) * 100 + '%' }); colocar(); ficha = await json('app/personajes/tilo.json');
-      r = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' }); r.outputColorSpace = T.SRGBColorSpace; r.setClearColor(0, 0); esc = new T.Scene(); cam = new T.PerspectiveCamera(); som = A.sombras(T, 1); esc.add(som.nodo);
+      r = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' }); r.outputColorSpace = T.SRGBColorSpace; r.setClearColor(0, 0); esc = new T.Scene(); cam = new T.PerspectiveCamera(); som = A.sombras(T, 1); suyo = new T.Group(); suyo.scale.setScalar(TAM); esc.add(suyo); suyo.add(som.nodo);
       const v3 = q => v(...q); uH = { value: new Float32Array(P.NB * 12) }; uB = { value: new Float32Array(P.NBOCA * 3) }; const geo = A.geometria(T, P.abrir(Object.assign({}, ficha.niveles[0], { colores: ficha.colores }), await malla('app/personajes/tilo-0.json')));
-      nodo = new T.Mesh(geo, A.material(T, { uH, uB, uSol: { value: v3(SOL).normalize() }, uColorSol: { value: v3(LUZ.sol) }, uCielo: { value: v3(LUZ.cielo) }, uPiso: { value: v3(LUZ.piso) }, uBorde: { value: v3(LUZ.borde) }, uDaSol: { value: 1 } })); nodo.frustumCulled = false; nodo.renderOrder = 2; pared = sombraPared(geo); esc.add(pared, nodo); hacerUtiles();
+      nodo = new T.Mesh(geo, A.material(T, { uH, uB, uSol: { value: v3(SOL).normalize() }, uColorSol: { value: v3(LUZ.sol) }, uCielo: { value: v3(LUZ.cielo) }, uPiso: { value: v3(LUZ.piso) }, uBorde: { value: v3(LUZ.borde) }, uDaSol: { value: 1 } })); nodo.frustumCulled = false; nodo.renderOrder = 2; pared = sombraPared(geo); suyo.add(pared, nodo); hacerUtiles();
       actor = P.actor(ficha, { quieto, semilla: 8 }); colocar();
     }
     /** Tilo se prepara para una lección. Sin 3D no hay actor, y la pizarra se hace sola. */
-    function leccion(def) { if (!actor) return null; dir = window.PizarraViva.director(actor, def, { mundo, alumno, quieto }); dir.ponte(def.sitios[1][1], false, true); actor.mirar(alumno()); if (quieto()) actor.paso(.02); else actor.asentar(1); sucio = true; return dir; }
+    function leccion(def) { if (!actor) return null; dir = window.PizarraViva.director(actor, def, { mundo, alumno, quieto, vista: () => (celular() ? 'cel' : 'pc') }); dir.ponte(def.sitios[1][1], false, true); actor.mirar(alumno()); if (quieto()) actor.paso(.02); else actor.asentar(1); sucio = true; return dir; }
     new ResizeObserver(colocar).observe(caja); if (window.IntersectionObserver) new IntersectionObserver(e => { ve = e[e.length - 1].isIntersecting; }).observe(caja);
     return { cargar, leccion, paso, camara, arrastra, colocar, get dir() { return dir; }, get actor() { return actor; }, get zona() { return zona; }, get ver() { return ver; }, get F() { return F; }, despierta() { if (actor) actor.asentar(.3); sucio = true; } };
   }

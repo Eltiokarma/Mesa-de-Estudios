@@ -66,23 +66,27 @@ Un grano puede ser un recorte en vez de un cuadradito: con `formas: { o: '<svg�
 
 **4. Los números**, desde el motor de la unidad, con una prueba que los compare. Ver `leccion-rampa.test.js` y `leccion-rosa.test.js`.
 
-**5. Que cumpla las reglas.** `node --test herramientas/pizarra-viva/lecciones.test.js` recorre la lección con cada respuesta, en PC y en celular. Avisa si algo aparece solo, si la mano sale de la vista, si un texto cae sobre otro, si la letra queda chica o si él tapa lo escrito.
+**5. Que cumpla las reglas.** `node --test herramientas/pizarra-viva/lecciones.test.js` recorre la lección con cada respuesta, en PC y en celular. Avisa si algo aparece solo, si la mano sale de la vista, si un texto cae sobre otro, si la letra queda chica, si algo va apretado o si él tapa lo escrito.
 
 ## Reglas
 
 - **El reloj es la voz.** La mano avanza mientras habla y casi se detiene en sus pausas. Si la voz terminó y le falta, acaba en silencio y recién después sigue la otra frase.
-- **Se para a un costado de la punta**, así el renglón no queda detrás de él. Los trazos largos los hace caminando, y lo muy ancho no se borra más rápido de lo que él camina.
+- **Vuela, no está pegado al piso.** Antes de cada trazo el motor prueba lugares alrededor de la punta, a distinta altura y con el cuerpo echado hacia un lado o hacia el otro, y se queda con el que menos tapa y menos lo hace viajar. Una postura es `[x, y, giro]`: el hombro, en centímetros de la pizarra, y cuánto va echado, en radianes.
+- **El vuelo tiene peso.** Se agacha antes de despegar, se inclina hacia donde va, frena pasándose un poquito, y las piernas y la cola llegan después. Quieto en el aire, flota. Es `actor.vuela({ x, y, z, g, r }, { dura })` en `nucleo/personaje.js`; con `null`, baja y se para.
+- **Mide un 20 % menos que parado en el aula** (`TAM`), para que quepa entre las cosas.
+- **La punta queda delante de él**, nunca encima de su cabeza ni a su espalda. Los trazos largos los sigue volando.
 - **La cara siempre se ve.** Mira la punta mientras escribe y al alumno cuando le habla.
 - **La pregunta queda escrita** y la respuesta del alumno también: si marcó 50 N, Tilo escribe 50, lo tacha y pone 40 N al lado.
 - **La misma escala para todas las flechas.** Si una mide el doble, es el doble.
-- **No tapa lo que hay que leer.** Se para lo más lejos que le da el brazo, pasa al otro costado y usa la otra mano si ahí tapa menos, y se aparta apenas termina el trazo. De cerca, muchas veces entra solo el brazo. Cada lección lo mide (`cubierto`): menos del 12 % de lo ya escrito mientras trabaja, y menos del 6 % al terminar.
+- **No tapa lo que hay que leer.** Usa la mano que estorba menos y se aparta apenas termina. De cerca, muchas veces entra solo el brazo. Cada lección lo mide (`cubierto`): menos del 8 % de lo ya escrito mientras trabaja, y menos del 1 % al terminar.
+- **Nada va apretado.** Un texto queda al menos a 1,1 cm (o a la cuarta parte de su letra, si es más) de cualquier línea, flecha o dibujo. Cada flecha lleva su nombre o su valor suelto al lado. Si una pieza va encima de otra a propósito, como el camino que se pinta sobre la rampa, se marca con `encima: 1`. Lo que ya no se usa, se va: el camión se aleja apenas descarga.
 - **Lo que ya se vio despacio, después va de un solo empujón.** El primer metro de Rosa se hace paso por paso; los últimos, de corrido.
 - **La cuenta va en renglones cortos**, y lo secundario («≈ sen 37°»), chico y debajo de su número. Así, al empezar un renglón no tapa el final del anterior.
 - **Se acerca para leer un detalle y se aleja para ver la relación.** Siempre de corrido, nunca de golpe, y una sola vez por idea. Si dos cosas se comparan, tienen que entrar juntas.
 - **La letra chica solo se escribe con la cámara cerca.** En celular no baja de 14,5 px; lo comprueba la prueba de cada lección, igual que la mano siempre esté a la vista.
 - **Un color por idea**, el mismo en la flecha, la palabra y la cuenta. Nunca solo el color: cada número va con su palabra o su unidad.
 - **En el celular**, con la vista en «todo», la cámara se corre a la mitad donde está trabajando. Mientras él espera, el alumno la corre con el dedo.
-- **Con movimiento reducido** no camina, no traza ni se acerca: cada cosa aparece entera, y la vista cambia con un fundido corto.
+- **Con movimiento reducido** no vuela, no traza ni se acerca: cada cosa aparece entera, y él y la vista cambian de lugar con un fundido corto.
 - **Sin 3D**, la pizarra se hace igual, sin Tilo. **Sin voz**, corre el mismo reloj con subtítulos.
 
 ## Lo que falta

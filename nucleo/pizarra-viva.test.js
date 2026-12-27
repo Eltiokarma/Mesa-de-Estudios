@@ -20,8 +20,13 @@ test('escribe al ritmo de la voz: no se adelanta y casi se detiene en las pausas
 test('las anclas son palabras que se dicen, marcas o segundos; una que no se dice avisa', () => {
   assert.equal(V.cuando(F, 'cuatro da'), 1.1); assert.equal(V.cuando(F, 'cuatro da', true), 1.8); assert.equal(V.cuando(F, 'a'), 4); assert.equal(V.cuando(F, ['fin', .5]), 6.5); assert.throws(() => V.cuando(F, 'ocho'), /no se dice/);
 });
-test('se para a un costado de lo que hace: el renglón nunca queda detrás de él', () => {
-  const p = V.planear(def, S0(), F, todo, { x: 246 }); let x = 246, k = 0; for (let t = 0; t < p.dur; t += .02) { while (k < p.pasos.length && p.pasos[k].t <= t) x = p.pasos[k++].x; } for (const r of p.l) if (r.x !== null) for (const q of r.xs.slice(-2)) assert.ok((r.x - q[0]) * (r.lado === 'D' ? -1 : 1) > 14, `${r.haz} ${r.x} ${q[0]}`);
+test('se pone donde llega y donde no tapa: ni la punta, ni lo que acaba de escribir', () => {
+  const p = V.planear(def, S0(), F, todo, { x: 246 }), R = V.alcance('plumon') * 1.15; for (const r of p.l) for (const u of [.02, .5, .98]) { let t = r.t0; while (r.u(t) < u && t < r.t1) t += .02; const q = r.punta(u), d = V.donde(p, t), z = Math.hypot(q.x - d[0], q.y - d[1]); assert.ok(z < R && z > 9, `${r.haz} ${u}: ${z.toFixed(1)}`); for (const [x, y, w] of V.silueta(d)) assert.ok(Math.hypot(q.x - x, q.y - y) > w * .9, `${r.haz} ${u}: tapa la punta`); }
+  assert.ok(V.cubierto(p, p.fin + 3) < .02);
+});
+test('vuela por donde haga falta, sin meterse en el piso ni salirse por arriba', () => {
+  const alto = { haz: 'toca', p: [20, 84] }, bajo = { haz: 'toca', p: [200, 5] }, p = V.planear(def, S0(), F, [alto, bajo, alto], { x: 246 }), C = V.CUERPO; assert.ok(p.l[0].p[1] > C.hombro + 15, 'se eleva para lo que está arriba'); for (let t = 0; t < p.dur + 1; t += .05) for (const [, y, w] of V.silueta(V.donde(p, t))) assert.ok(y - w > C.suelo - 6 && y < 137, `${y}`);
+  for (const r of p.l) { const k = p.pasos.findIndex(q => q.p === r.p), q = p.pasos[k]; assert.ok(q.t + q.dur <= r.t0 + .15, 'llega antes de empezar'); }
 });
 test('pausar, volver atrás o saltar da siempre la misma pizarra', () => { const p = V.planear(def, S0(), F, todo, { x: 246 }), a = JSON.stringify(V.en(p, 3.3).S); V.en(p, 6); V.en(p, .1); assert.equal(JSON.stringify(V.en(p, 3.3).S), a); });
 test('con movimiento reducido cada cosa aparece entera, y la mano ya está en su final', () => { const p = V.planear(def, S0(), F, todo, { x: 246 }), e = V.en(p, p.l[0].t0 + .01, true); assert.equal(e.S.u.cuenta, 1); const f = p.l[0].punta(1); assert.deepEqual([e.punta.x, e.punta.y], [f.x, f.y]); });

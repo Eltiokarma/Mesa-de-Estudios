@@ -72,6 +72,8 @@ Lo que fallaba y cómo quedó. Si se cambia un modelo, se revisa esta lista.
 
 Al caminar los brazos se sueltan solos, menos el que carga algo o va a la espalda (`caracter.lleva`).
 
+También vuelan: `actor.vuela({ x, y, z, g, r }, { dura })` los lleva a cualquier punto, con el cuerpo echado `r` radianes, y `actor.vuela(null)` los baja. Con movimiento reducido aparecen ahí. Hoy lo usa Tilo en la pizarra; ver `docs/pizarra-viva.md`.
+
 ## En la lección
 
 `mascota.json` trae `"cuerpo": "<id>"`. Primero se pinta el SVG de siempre; cuando el navegador está libre llega el 3D y lo reemplaza. Si algo falla, queda el SVG. `data-expresion` (E0 a E9, ya lo pone `app/teoria.js`) manda sobre la cara; la pose es la de siempre. Pinta a 30 cuadros mientras reacciona, de dos a tres segundos, y se apaga. Para volver al SVG basta con borrar `cuerpo`.
