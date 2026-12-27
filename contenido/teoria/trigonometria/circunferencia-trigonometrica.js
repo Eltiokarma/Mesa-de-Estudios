@@ -405,6 +405,7 @@
       noCoincide: 'Revisemos: media vuelta mide π ≈ 3,14 y tres cuartos, unos 4,71; 4 queda entre los dos.',
     },
     mira: {
+      haz: ['Sigue hasta media vuelta', 'Sigue tres cuartos de vuelta', 'Enrolla los 4 cm', 'Prueba con un largo negativo'],
       pieza: PZ,
       datos: ct({
         objeto: { tipo: 'carrete' },
@@ -758,6 +759,7 @@
       noCoincide: 'Revisemos: las dos flechas apuntan a la izquierda, al lado negativo.',
     },
     mira: {
+      haz: ['Pasa a 170°', 'Lleva los dos a la recta', 'Haz lo mismo con el seno'],
       pieza: PZ,
       datos: ct({
         ventana: { x: [-1.45, 1.45], y: [-1.85, 1.45] },
@@ -1082,6 +1084,7 @@
       noCoincide: 'Revisemos: la recta OP sube hacia la izquierda.',
     },
     mira: {
+      haz: ['Compara los dos triángulos', 'Traza la recta de arriba', 'Busca el corte Q', 'Prueba con 120°'],
       pieza: PZ,
       datos: ct({
         ventana: VT, objeto: { tipo: 'pared', paredes: ['x', 'y'], lampara: 40 },
@@ -1397,6 +1400,7 @@
       noCoincide: 'Revisemos: con cos θ = 0,5, M queda en 2, fuera de la pileta.',
     },
     mira: {
+      haz: ['Busca el ángulo recto', 'Despeja OM', 'Haz lo mismo hacia arriba', 'Prueba con 60°'],
       pieza: PZ,
       datos: ct({
         ventana: VS, objeto: { tipo: 'pileta' },
@@ -1696,6 +1700,7 @@
       noCoincide: 'Revisemos: los puntos T van subiendo hacia A.',
     },
     mira: {
+      haz: ['Avanza a 135°', 'Acércate a 180°', 'Mira entre qué valores queda', 'Cambia el signo del factor'],
       pieza: PZ,
       datos: ct({
         ventana: { x: [-1.3, 1.6], y: [-3, 1.3] }, rectas: [{ x: 1 }],
@@ -2014,6 +2019,7 @@
       noCoincide: 'Revisemos: la altura es una distancia, el largo de sen 240° sin su signo.',
     },
     mira: {
+      haz: ['Mide la altura', 'Calcula el área', 'Mueve P por debajo del eje', 'Cambia la base al eje y'],
       pieza: PZ,
       datos: Object.assign(areaFig(240, { rotTheta: '240°', alt: 'El vidrio OAP con P a 240 grados, la base OA y la altura de P al eje x' }), {
         segmentos: [{ de: [0, 0], a: [1, 0], grosor: 'variable', desde: 1 }, { de: [-0.5, 0], a: [-0.5, -Math.sqrt(3) / 2], color: 'o', desde: 2 }],
@@ -2198,7 +2204,7 @@
       x: 'la abscisa de P', y: 'la ordenada de P', T: 'el corte de la recta OP con la recta x = 1', Q: 'el corte de la recta OP con la recta y = 1',
       M: 'el corte con el eje x de la recta que toca la C.T. en P', N: 'el corte con el eje y de la recta que toca la C.T. en P', n: 'un número entero de vueltas',
       k: 'un número real que se busca en una condición' },
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/plantillas/circunferencia-trig/motor.js', '/nucleo/kit/piezas/trig-noria-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/plantillas/circunferencia-trig/motor.js', '/nucleo/kit/piezas/trig-noria-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-noria.js', '/app/sala/holo-ronda.js', '/contenido/escenas/trigonometria/circunferencia-trigonometrica.js'],
     // Laboratorio (docs/teoria.md §4b): tres mesas sin preguntas. La primera junta las seis líneas de un mismo P (las
     // ideas las muestran por pares); la segunda compara una línea en dos arcos a la vez, con signo; la tercera suelta el
     // número real hasta casi dos vueltas en cada sentido (la idea 1 llega a ±3). Las ideas 5 y 6 aportan su juego.

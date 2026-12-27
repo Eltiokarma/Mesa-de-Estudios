@@ -468,6 +468,7 @@
       noCoincide: 'Revisemos: al elevar al cuadrado, los signos se van; los cuadrados suman 1.',
     },
     mira: {
+      haz: ['Prueba en 180°', 'Vuelve del cuadrado', 'Deja que elija el cuadrante'],
       pieza: 'trig-pos',
       datos: MIRA1,
       voz: 'Mira qué hace el cuadrado con los signos, y qué pasa al volver.',
@@ -818,6 +819,7 @@
       noCoincide: 'Revisemos: en 180° los haces no llegan a la pared de arriba. cot 180° no existe.',
     },
     mira: {
+      haz: ['Mira la pared de arriba', 'Mide los haces', 'Prueba en 180°'],
       pieza: 'trig-ct',
       datos: MIRA2,
       voz: 'Compara el triángulo chico con el grande.',
@@ -1110,6 +1112,7 @@
       noCoincide: 'Revisemos: el haz hasta Q es el lado largo, y el cateto vertical mide 1. La resta da 1.',
     },
     mira: {
+      haz: ['Comprueba en 60°', 'Divide entre cos²x', 'Busca dónde no vale'],
       pieza: 'trig-ct',
       datos: MIRA3,
       voz: 'Primero Pitágoras en la pared; después, sin pared.',
@@ -1402,6 +1405,7 @@
       noCoincide: 'Revisemos: en 45° la suma es √2, no 1. Dos giros buenos no la salvan.',
     },
     mira: {
+      haz: ['Transforma un solo lado', 'Mira entre qué divides', 'Escribe su dominio'],
       pieza: 'trig-pos',
       datos: MIRA4,
       voz: 'Un giro malo refuta; para demostrar, se transforma.',
@@ -1698,6 +1702,7 @@
       noCoincide: 'Revisemos: con la resta, las piezas violetas se quitan de 1. Queda 1 − √3/2, unos 0,13.',
     },
     mira: {
+      haz: ['Suma los dos cuadrados', 'Eleva la suma al cuadrado', 'Despeja el producto'],
       pieza: 'alg-baldosas',
       datos: vitral(30, { alt: 'El vitral de sen x y cos x con x = 30°: dos cuadrados y dos rectángulos violetas' }),
       voz: 'El término doble aparece en cada cuadrado.',
@@ -1864,7 +1869,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/nucleo/kit/piezas/alg-baldosas.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/nucleo/kit/piezas/alg-baldosas.js', '/app/sala/holo-plano.js', '/app/sala/holo-noria.js', '/app/sala/holo-ronda.js', '/contenido/escenas/trigonometria/identidades-fundamentales.js'],
     glosario: GLOSARIO,
     laboratorio: LAB,
     historia: {

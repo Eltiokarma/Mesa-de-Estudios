@@ -13,7 +13,7 @@
   'use strict';
   const PI = Math.PI, rad = g => g * PI / 180;
   // El lugar del objeto en la figura: centro, radio y el punto a un ángulo (en grados) y a una fracción del radio.
-  const lugar = T => { const g = T.P.geometria(T.d), o = T.d.objeto, X = g.X(0), Y = g.Y(0), R = (o.r || 1) * g.k; return { g, o, X, Y, R, C: [X, Y], en: (a, f = 1) => [X + R * f * Math.cos(rad(a)), Y - R * f * Math.sin(rad(a))] }; };
+  const lugar = T => { if (T.lugar) return T.lugar; const g = T.P.geometria(T.d), o = T.d.objeto, X = g.X(0), Y = g.Y(0), R = (o.r || 1) * g.k; return { g, o, X, Y, R, C: [X, Y], en: (a, f = 1) => [X + R * f * Math.cos(rad(a)), Y - R * f * Math.sin(rad(a))] }; };
   const cerca = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
   // Los ángulos de los puntos de color que la figura pone sobre el aro, los que ya se ven en este paso.
   const alAro = (T, o) => { const c = (T.q.estado || {}).corte || 0; return (T.d.puntos || []).filter(p => p.color === 'h' && (p.desde || 0) <= c && !(p.hasta < c) && Math.abs(Math.hypot(p.x, p.y) - (o.r || 1)) < 0.02 * (o.r || 1)).map(p => Math.atan2(p.y, p.x) * 180 / PI); };
@@ -67,11 +67,13 @@
       for (let k = 0; k < 4; k++) { const a = rad(b + 90 * k), p = (f, w) => [X + R * (f * Math.cos(a) + w * Math.sin(a)), Y - R * (f * Math.sin(a) - w * Math.cos(a))]; out.push(T.placa(`as${k}`, [p(0.16, 0.05), p(0.3, 0.1), p(0.88, 0.13), p(0.97, 0.08), p(1, 0), p(0.97, -0.08), p(0.88, -0.13), p(0.3, -0.1), p(0.16, -0.05)], -0.26, -0.18, k ? 'madera' : 'tabla', { atras: 10, op: k > 1 ? 0.6 : 1 }), T.vara(`br${k}`, p(0, 0), p(0.34, 0), 0.05, 't', 'bronce', -0.14, { atras: 9, op: k > 1 ? 0.7 : 1 })); }
       return [...out, T.placa('mo', T.circulo(X, Y, R * 0.17), -0.4, -0.06, 'bronce', { atras: 8 }), aro(T, 'mb', C, R * 0.17, 'hierro', 1.6, -0.05, { atras: 7 })];
     },
+    // Si la figura traza la recta que pasa por el eje, la lámpara mira a lo largo de ella.
     // La pared a una unidad del eje y la lámpara que gira en el origen: el haz sale por la boca y mancha la pared.
     pared: T => {
-      const { g, o, X, Y, R } = lugar(T), out = [], a = rad(o.lampara || 0), p = (f, w = 0) => [X + f * Math.cos(a) + w * Math.sin(a), Y - f * Math.sin(a) + w * Math.cos(a)], suelo = Y + 23;
+      const { g, o, X, Y, R } = lugar(T), out = [], larga = T.L.filter(q => q.t === 'trazo' && !q.obj && q.guion && q.L[0].pts.length === 2).map(q => q.L[0].pts).filter(([a, b]) => T.largo(a, b) > R * 1.8 && Math.abs((a[0] - X) * (b[1] - Y) - (a[1] - Y) * (b[0] - X)) / T.largo(a, b) < 1 && (a[0] - X) * (b[0] - X) + (a[1] - Y) * (b[1] - Y) < 0), l = larga[larga.length - 1], a = l ? Math.atan2(Y - (l[0][1] < l[1][1] ? l[0] : l[1])[1], (l[0][1] < l[1][1] ? l[0] : l[1])[0] - X) : rad(o.lampara || 0), p = (f, w = 0) => [X + f * Math.cos(a) + w * Math.sin(a), Y - f * Math.sin(a) + w * Math.cos(a)], suelo = Y + 23;
       for (const w of o.paredes || ['x']) out.push(w === 'x' ? T.placa('px', [[X + R, g.y0], [X + R + 11, g.y0], [X + R + 11, g.y1], [X + R, g.y1]], -1.15, -0.02, 'ladrillo', { atras: 12 }) : T.placa('py', [[g.x0, Y - R - 11], [g.x1, Y - R - 11], [g.x1, Y - R], [g.x0, Y - R]], -1.15, -0.02, 'ladrillo', { atras: 13 }));
-      T.grupo.filter(q => q.t === 'trazo' && q.L[0].cerrada && !q.raya).forEach((q, i) => out.push(T.M.lamina(`hz${i}`, q.L[0].pts.map(z => T.F(z[0], z[1], -0.06)), undefined, { m: 'queso', a: 0.6, a0: 0.6, borde: 0, atras: 8 })));
+      const da = a - rad(o.lampara || 0), gira = z => [X + (z[0] - X) * Math.cos(da) + (z[1] - Y) * Math.sin(da), Y - (z[0] - X) * Math.sin(da) + (z[1] - Y) * Math.cos(da)];
+      T.grupo.filter(q => q.t === 'trazo' && q.L[0].cerrada && !q.raya).forEach((q, i) => out.push(T.M.lamina(`hz${i}`, q.L[0].pts.map(z => T.F(...gira(z), -0.06)), undefined, { m: 'queso', a: 0.6, a0: 0.6, borde: 0, atras: 8 })));
       if (o.foco) out.push(piso(T, suelo, 'losa', -0.4, 1.3), T.vara('pt', [X, Y], [X, suelo], 0.05, 't', 'hierro', -0.24, { atras: 7 }), T.O.torno('bs', ...T.F(X, suelo, -0.24), [[0.3, 0], [0.26, 0.08], [0.06, 0.1]], 'hierro', { atras: 7 }), T.vara('fc', p(-9), p(9), 0.17, 't', 'noche', -0.16, { atras: 6 }), T.vara('fb', p(9), p(13), 0.23, 't', 'bronce', -0.16, { atras: 5.5 }));
       else out.push(T.vara('lm', p(-13), p(13), 0.17, 't', 'noche', -0.16, { atras: 6 }), ...[-1, 1].map(s => T.vara(`lb${s}`, p(12 * s), p(16 * s), 0.22, 't', 'bronce', -0.16, { atras: 5.5 })));
       return out;
@@ -117,5 +119,5 @@
   }
   const PARADO = { pie: true, vuelca: 0.14, h: 0.1 }, MODO = { rueda: { ...PARADO, vuelca: 0.18, baja: 4, mueve: aparta }, bici: { ...PARADO, baja: 12, mueve: aparta }, reloj: { ...PARADO, mueve: aparta }, ventilador: PARADO, pared: { ...PARADO, vuelca: 0.12, mueve: (p, d) => (d === 'haz doble' ? [-84, 0] : null) }, veleta: { suelo: 'losa', vuelca: 1.1, h: 0.14, mueve: (p, d) => (/^no está/.test(d) ? [-4, 11] : null) }, plano: { suelo: 'pista', vuelca: 0.95, h: 0.3 } };
   const de = q => ({ ...(MODO[(q.datos.objeto || {}).tipo] || IDEAS[q.idea] || { suelo: 'papel' }), objetos: OBJETOS });
-  return { OBJETOS, MODO, de, lugar };
+  return { OBJETOS, MODO, de, lugar, aro };
 });

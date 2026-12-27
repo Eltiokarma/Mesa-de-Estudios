@@ -415,6 +415,7 @@
       noCoincide: 'Revisemos: en x = 0 la canastilla está a la derecha, a 1 del eje; en π, a la izquierda, a −1.',
     },
     mira: {
+      haz: ['Da una segunda vuelta', 'Anota el avance', 'Mira la banda'],
       pieza: PZ,
       datos: ONDA({
         x: { min: 0, max: 4 * PI, cada: 2 },
@@ -699,6 +700,7 @@
       noCoincide: 'Revisemos: cuando sen x vale −1, la expresión vale −3 · (−1) + 1, que es 4.',
     },
     mira: {
+      haz: ['Multiplica por 3', 'Suma 1', 'Cambia el signo del 3'],
       pieza: PZ,
       datos: {
         x: { min: 0, max: DOSPI, cada: 2 }, y: { min: -3, max: 5, paso: 1 },
@@ -994,6 +996,7 @@
       noCoincide: 'Revisemos: para que x/2 llegue a 2π, x tiene que llegar a 4π.',
     },
     mira: {
+      haz: ['Gira el doble de rápido', 'Gira a la mitad', 'Estira y sube la onda', 'Suma dos ondas'],
       pieza: PZ,
       datos: {
         x: { min: 0, max: 4 * PI, cada: 2 }, y: { min: -2.5, max: 3.5, paso: 1 },
@@ -1290,6 +1293,7 @@
       noCoincide: 'Revisemos: cerca de π/2 el coseno es diminuto, y el cociente crece tanto como se quiera.',
     },
     mira: {
+      haz: ['Acércate a la asíntota', 'Avanza media vuelta', 'Pasa a la cotangente', 'Gira el doble de rápido'],
       pieza: PZ,
       datos: {
         x: { min: -PI / 2, max: 3 * PI / 2, cada: 2 }, y: { min: -3, max: 3, paso: 1 },
@@ -1585,6 +1589,7 @@
       noCoincide: 'Revisemos: allí el coseno es negativo y vale como poco −1; 1 entre él es −1 o menos.',
     },
     mira: {
+      haz: ['Busca las puntas', 'Mira la franja vacía', 'Pasa a la cosecante', 'Estira y sube las copas'],
       pieza: PZ,
       datos: {
         x: { min: -PI / 2, max: 3 * PI / 2, cada: 2 }, y: { min: -4, max: 4, paso: 1 },
@@ -1904,6 +1909,7 @@
       noCoincide: 'Revisemos: el tramo contiene π/2, la cresta, donde sen x vale 1; el valor más bajo está en el borde π/6.',
     },
     mira: {
+      haz: ['Busca la cresta', 'Escribe el rango', 'Aplica la cuenta por pasos', 'Prueba con una cuadrática'],
       pieza: PZ,
       datos: ONDA({
         franjas: [{ de: PI / 6, a: 2 * PI / 3, color: 'h', desde: 1 }, { eje: 'y', de: 0.5, a: 1, color: 'f', desde: 3 }],
@@ -2252,7 +2258,7 @@
       A: 'el número que multiplica a la función', B: 'el número que multiplica a x', C: 'el número que se suma a Bx dentro de la función',
       D: 'el número que se suma al final: la altura de la línea media', T: 'el periodo', f: 'la frecuencia', k: 'un número entero',
       u: 'un valor de sen x o de cos x que se acota', a: 'el borde de inicio de un tramo', b: 'el borde final de un tramo', t: 'el tiempo, en segundos', h: 'la altura de una canastilla, en metros' },
-    requiere: ['/nucleo/kit/piezas/trig-onda.js', '/nucleo/kit/piezas/trig-fn.js', '/plantillas/circunferencia-trig/motor.js', '/nucleo/kit/piezas/trig-helice-3d.js', '/nucleo/ondas3d.js', '/nucleo/kit/piezas/trig-ondas-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-onda.js', '/nucleo/kit/piezas/trig-fn.js', '/plantillas/circunferencia-trig/motor.js', '/nucleo/kit/piezas/trig-helice-3d.js', '/nucleo/ondas3d.js', '/nucleo/kit/piezas/trig-ondas-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-noria.js', '/app/sala/holo-ronda.js', '/contenido/escenas/trigonometria/funciones-trigonometricas.js'],
     // Laboratorio (docs/teoria.md §4b), sin preguntas: «onda-completa» junta A (también negativa), B fraccionaria y D;
     // «cuatro-funciones» acerca x a las asíntotas de 5° en 5°; «suma-de-ondas» prueba el periodo común con cualquier m
     // y n; «helice-sombra» muestra la onda como la sombra de una hélice; «ondas-3d» da un lugar real a A, B, C y D.

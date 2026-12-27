@@ -447,6 +447,7 @@
       noCoincide: 'Revisemos: la recta corta en dos puntos, y solo el de −30° está en la mitad derecha.',
     },
     mira: {
+      haz: ['Corta a la altura −1/2', 'Quédate con el de la rama', 'Prueba la altura opuesta', 'Prueba con altura 2'],
       pieza: 'trig-pos',
       datos: RUEDA({
         arcos: [ramaArco('sen', { desde: 1 }), giro(-30, { desde: 3 }), giro(30, { desde: 4, r: 0.45 })],
@@ -772,6 +773,7 @@
       noCoincide: 'Revisemos: en la mitad de arriba la canastilla va del avance 1 al −1 sin volver atrás.',
     },
     mira: {
+      haz: ['Corta en el avance −1/2', 'Quédate con el de arriba', 'Prueba el avance opuesto', 'Suma los dos arcos'],
       pieza: 'trig-pos',
       datos: RUEDA({
         arcos: [ramaArco('cos', { desde: 1 }), giro(120, { desde: 3, rotulo: undefined }), giro(60, { desde: 4, r: 0.52, rotulo: undefined }), { de: 60, a: 90, r: 0.75, espiral: 0, flecha: false, color: 'o', desde: 5 }],
@@ -1079,6 +1081,7 @@
       noCoincide: 'Revisemos: el haz que mira a la pared barre de −90° a 90°, y en los bordes va paralelo a ella.',
     },
     mira: {
+      haz: ['Baja la mancha a −√3', 'Quédate con el de la rama', 'Lleva la mancha más lejos'],
       pieza: 'trig-ct',
       datos: Object.assign(lampara3(0, { arcos: [] }), {
         objeto: { tipo: 'pared', paredes: ['x'], lampara: -60 },
@@ -1382,6 +1385,7 @@
       noCoincide: 'Revisemos: una cosecante de 2 es un seno de 1/2, y en la rama del arco seno ese giro es 30°.',
     },
     mira: {
+      haz: ['Busca su rama', 'Pasa a la secante', 'Suma los dos arcos', 'Pasa a la cotangente'],
       pieza: 'trig-ct',
       datos: esquina4(30, { paredes: ['y'], rotulo: false, extra: {
         ventana: { x: [-1.3, 2], y: [-1.3, 1.6] },
@@ -1711,6 +1715,7 @@
       noCoincide: 'Revisemos: se pide −1 ≤ 2x − 1 ≤ 1; sumando 1 y dividiendo entre 2, x va de 0 a 1.',
     },
     mira: {
+      haz: ['Pon 2x − 1 adentro', 'Estira y sube el rango', 'Prueba con los otros arcos'],
       pieza: 'trig-ct',
       datos: GRAF({
         curvas: [base('sen', { desde: 1 }), { puntos: muestra(x => Math.asin(2 * x - 1), 0, 1), color: 'o', desde: 2 }, { puntos: muestra(x => 2 * Math.asin(2 * x - 1) + PI / 2, 0, 1), color: 'o', desde: 3 }],
@@ -2015,6 +2020,7 @@
       noCoincide: 'Revisemos: el avance es 1/2, y el giro de la mitad de arriba con avance 1/2 es 60°.',
     },
     mira: {
+      haz: ['Busca en la rama', 'Mira el giro que sale', 'Cambia el orden', 'Mezcla dos funciones'],
       pieza: 'trig-pos',
       datos: RUEDA({
         objeto: { tipo: 'rueda', r: 1, cabina: -60 },
@@ -2278,7 +2284,7 @@
       x: 'la variable de una función como y = arcsen(2x − 1)', y: 'el valor de esa función: un ángulo',
       a: 'el número que multiplica a la inversa', b: 'el número que multiplica a x', c: 'el número que se suma a bx', d: 'el número que se suma al final',
       P: 'la canastilla de la rueda', g: 'la gravedad', R: 'el radio' },
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/app/sala/holo-plano.js', '/app/sala/holo-noria.js', '/app/sala/holo-ronda.js', '/contenido/escenas/trigonometria/funciones-trigonometricas-inversas.js'],
     glosario: GLOSARIO,
     laboratorio: LAB,
     historia: {

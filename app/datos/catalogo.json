@@ -7804,7 +7804,11 @@
        "/nucleo/kit/piezas/trig-pos.js",
        "/nucleo/kit/piezas/trig-ct.js",
        "/plantillas/circunferencia-trig/motor.js",
-       "/nucleo/kit/piezas/trig-noria-3d.js"
+       "/nucleo/kit/piezas/trig-noria-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-noria.js",
+       "/app/sala/holo-ronda.js",
+       "/contenido/escenas/trigonometria/circunferencia-trigonometrica.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7868,7 +7872,11 @@
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
        "/nucleo/kit/piezas/trig-ct.js",
-       "/nucleo/kit/piezas/alg-baldosas.js"
+       "/nucleo/kit/piezas/alg-baldosas.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-noria.js",
+       "/app/sala/holo-ronda.js",
+       "/contenido/escenas/trigonometria/identidades-fundamentales.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -8135,7 +8143,11 @@
        "/plantillas/circunferencia-trig/motor.js",
        "/nucleo/kit/piezas/trig-helice-3d.js",
        "/nucleo/ondas3d.js",
-       "/nucleo/kit/piezas/trig-ondas-3d.js"
+       "/nucleo/kit/piezas/trig-ondas-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-noria.js",
+       "/app/sala/holo-ronda.js",
+       "/contenido/escenas/trigonometria/funciones-trigonometricas.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -8199,7 +8211,11 @@
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
-       "/nucleo/kit/piezas/trig-ct.js"
+       "/nucleo/kit/piezas/trig-ct.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-noria.js",
+       "/app/sala/holo-ronda.js",
+       "/contenido/escenas/trigonometria/funciones-trigonometricas-inversas.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -8264,7 +8280,11 @@
        "/nucleo/kit/piezas/trig-ct.js",
        "/nucleo/kit/piezas/trig-fn.js",
        "/nucleo/soluciones3d.js",
-       "/nucleo/kit/piezas/trig-solucion-3d.js"
+       "/nucleo/kit/piezas/trig-solucion-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-noria.js",
+       "/app/sala/holo-ronda.js",
+       "/contenido/escenas/trigonometria/ecuaciones-trigonometricas.js"
       ],
       "ideas": 6,
       "titulos": {

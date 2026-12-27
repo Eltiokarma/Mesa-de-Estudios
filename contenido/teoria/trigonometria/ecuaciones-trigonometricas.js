@@ -423,6 +423,7 @@
       noCoincide: 'Revisemos: la cinta de abajo corta la rueda en dos puntos, 210° y 330°.',
     },
     mira: {
+      haz: ['Baja la cinta a −1/2', 'Sube la cinta a 1', 'Sube la cinta un poco más'],
       pieza: 'trig-pos',
       datos: BICI({
         rectas: [cintaH(0.5, { desde: 1, hasta: 1 }), cintaH(-0.5, { desde: 2, hasta: 2 }), cintaH(1, { desde: 3, hasta: 3 }), cintaH(1.3, { desde: 4 })],
@@ -745,6 +746,7 @@
       noCoincide: 'Revisemos: media vuelta después, el haz de atrás pone la mancha en el mismo lugar, con 210°.',
     },
     mira: {
+      haz: ['Lleva la cinta a −1/2', 'Lleva la cinta a 1', 'Cambia la cinta por la lámpara', 'Aleja la mancha'],
       pieza: 'trig-pos',
       datos: BICI({
         rectas: [cintaV(0.5, { desde: 1, hasta: 1 }), cintaV(-0.5, { desde: 2, hasta: 2 }), cintaV(1, { desde: 3, hasta: 3 }), { x: 1, desde: 4, color: 'o' }],
@@ -1043,6 +1045,7 @@
       noCoincide: 'Revisemos: el coseno repite su valor en el espejo de abajo, 300°, y en cada vuelta entera, como 420°.',
     },
     mira: {
+      haz: ['Suma y quita vueltas', 'Junta las dos familias', 'Prueba con k par e impar', 'Pasa al coseno y la tangente'],
       pieza: 'trig-fn',
       datos: { x: VX3, y: VY, curvas: [{ puntos: curvaSen(-2 * PI, 4 * PI), color: 'o' }], rectas: [{ y: 0.5, color: 'o' }],
         puntos: [
@@ -1340,6 +1343,7 @@
       noCoincide: 'Revisemos: son 0°, 180°, 360°, 540° y 720°. El 720° entra por el corchete.',
     },
     mira: {
+      haz: ['Prueba los valores de k', 'Quita los extremos', 'Suma la lista'],
       pieza: 'trig-fn',
       datos: { x: VX4, y: VY, franjas: [{ de: 0, a: 4 * PI, eje: 'x', color: 'h' }], curvas: [{ puntos: curvaSen(0, 4 * PI), color: 'o' }],
         puntos: [0, 180, 360, 540, 720].map((g, i) => ({ x: rad(g), y: 0, color: 'h', abierto: false, desde: 1, hasta: i === 0 || i === 4 ? 2 : undefined })).concat([0, 720].map(g => ({ x: rad(g), y: 0, color: 'h', abierto: true, desde: 3 }))),
@@ -1626,6 +1630,7 @@
       noCoincide: 'Revisemos: la rueda da tres vueltas, y en cada una la válvula toca la cinta dos veces: seis.',
     },
     mira: {
+      haz: ['Resuelve para 2x', 'Despeja x', 'Cuenta los valores de k', 'Agrega una suma adentro'],
       pieza: 'trig-fn',
       datos: { x: VX5, y: VY, curvas: [{ puntos: curvaN(3), color: 'o', hasta: 1 }, { puntos: curvaN(2), color: 'o', desde: 2 }], rectas: [{ y: 0.5, color: 'o' }],
         puntos: conN('sen', 0.5, 3).map(g => ({ x: rad(g), y: 0.5, color: 'h', hasta: 1 })).concat(conN('sen', 0.5, 2).map(g => ({ x: rad(g), y: 0.5, color: 'h', desde: 4 }))),
@@ -1923,6 +1928,7 @@
       noCoincide: 'Revisemos: además de 30° y 150°, cumplen 0° y 180°, donde sen x vale cero.',
     },
     mira: {
+      haz: ['Iguala cada factor a cero', 'Mira qué borra dividir', 'Factoriza una cuadrática', 'Descarta la que se sale'],
       pieza: 'trig-pos',
       datos: BICI({
         rectas: [cintaH(0, { hasta: 3 }), cintaH(0.5, { hasta: 4 }), cintaH(1, { desde: 4 })],
@@ -2189,7 +2195,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/nucleo/kit/piezas/trig-fn.js', '/nucleo/soluciones3d.js', '/nucleo/kit/piezas/trig-solucion-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/nucleo/kit/piezas/trig-fn.js', '/nucleo/soluciones3d.js', '/nucleo/kit/piezas/trig-solucion-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-noria.js', '/app/sala/holo-ronda.js', '/contenido/escenas/trigonometria/ecuaciones-trigonometricas.js'],
     glosario: GLOSARIO,
     laboratorio: LAB,
     historia: {
