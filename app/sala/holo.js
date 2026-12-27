@@ -203,9 +203,10 @@
       if (hay) { ctx.shadowColor = 'rgba(58,40,24,.34)'; ctx.shadowBlur = 7 * m; ctx.shadowOffsetX = LEJOS * m; ctx.shadowOffsetY = 0; ctx.fillStyle = '#000'; ctx.fill(); } ctx.restore();
     };
     // Va encima de la hoja o del tablero donde están las cosas y debajo de todo lo que se levanta de él.
-    let faltaSombra = !!o.orden && !o.sinSombra;
+    // Un tablero parado (más alto que hondo) también se levanta: la sombra no le cae encima.
+    let faltaSombra = !!o.orden && !o.sinSombra; const parado = c => { const b = cajaDe(c); return b[5] - b[2] > 2 * (b[4] - b[1]); };
     for (const { c } of orden) {
-      if (faltaSombra && !(c.atras > 0) && DA[c.t] && cajaDe(c)[5] > suelo + 0.004 / pr.esc) { faltaSombra = false; sombras(); }
+      if (faltaSombra && (!(c.atras > 0) || parado(c)) && DA[c.t] && cajaDe(c)[5] > suelo + 0.004 / pr.esc) { faltaSombra = false; sombras(); }
       const a = op(c), col = color(c), p = c.p; ti = tinta(c);
       if (c.t === 'caja' || c.t === 'barra' || c.t === 'poli') {
         const pts = c.t === 'caja' ? esquinas(p) : c.t === 'barra' ? barraPts(p) : Array.from({ length: p.length / 3 }, (_, i) => [p[i * 3], p[i * 3 + 1], p[i * 3 + 2]]), v = solido(pts, c.t === 'poli' ? c.caras : SEIS, col, a, c);
