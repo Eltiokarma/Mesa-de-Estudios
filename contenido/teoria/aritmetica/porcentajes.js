@@ -254,6 +254,7 @@
       noCoincide: 'Revisemos: el 25 % es 25 de cada 100. ¿De qué total son 9 alumnos ese 25 %?',
     },
     mira: {
+      haz: ['Divide la parte', 'Convierte la división', 'Comprueba con el aula'],
       pieza: PZ,
       datos: { escenas: [{ escena: 'aula', alumnos: 36, marcados: 9, restoDesde: 2, cajaTexto: 'el resto del aula: ?', titulo: 'Otra aula', rotulo: { t: 'B = 36', papel: 'seguro', desde: 2 }, pie: 'A = 9 con lentes' }],
         nota: [{ t: '25 % de 36 = 9', desde: 3 }] },
@@ -620,6 +621,7 @@
       noCoincide: 'Revisemos: ahora la base es la grande. ¿Qué parte de S/ 125 son S/ 25?',
     },
     mira: {
+      haz: ['Cambia la base', 'Calcula por 100', 'Hazlo con el factor'],
       pieza: PZ,
       datos: { escenas: [{ escena: 'etiquetas', items: [{ titulo: 'Chica', monto: 'S/ 100' }, { titulo: 'Grande', monto: 'S/ 125' }], flechas: [{ t: '+25 %', papel: 'factor' }] },
         { escena: 'barras', barras: [{ rotulo: 'Grande', valor: 125, texto: 'S/ 125', tramo: { desde: 100, hasta: 125 }, desde: 1 }, { rotulo: 'Chica', valor: 100, papel: 'dato', texto: 'S/ 100' }] }],
@@ -989,6 +991,7 @@
       noCoincide: 'Revisemos: tras subir, el celular cuesta S/ 600. ¿Cuánto es el 20 % de 600?',
     },
     mira: {
+      haz: ['Baja el precio de ahora', 'Compara con el inicio', 'Hazlo con factores'],
       pieza: PZ,
       datos: { escena: 'etiquetas', items: [{ titulo: 'P₀', monto: { t: 'S/ 500', papel: 'dato' }, pie: 'inicio' }, { titulo: 'P₁', monto: { t: 'S/ 600', desde: 0 }, pie: 'tras subir' }, { titulo: 'P₂', monto: { t: 'S/ 480', papel: 'seguro', desde: 2 }, pie: 'al final' }],
         flechas: [{ t: '+20 %', papel: 'factor' }, { t: '−20 %', papel: 'factor', desde: 1 }], nota: [{ t: '1,2 × 0,8 = 0,96', desde: 3 }] },
@@ -1356,6 +1359,7 @@
       noCoincide: 'Revisemos: piden el porcentaje de la venta. ¿Qué parte de S/ 60 son S/ 20?',
     },
     mira: {
+      haz: ['Elige la base', 'Calcula por 100', 'Compara las dos bases'],
       pieza: PZ,
       datos: { escenas: [{ escena: 'barras', max: 60, barras: [{ rotulo: 'Costo', valor: 40, papel: 'dato', texto: 'S/ 40' }, { rotulo: 'Venta', valor: 60, texto: 'S/ 60', tramo: { desde: 40, hasta: 60 } }] }],
         nota: [{ t: 'Ganancia: S/ 20', desde: 0 }, { t: 'S/ 20 de S/ 60: ≈ 33,3 %', papel: 'seguro', desde: 2 }] },
@@ -1731,6 +1735,7 @@
       noCoincide: 'Revisemos: cuenta alumnos, no porcentajes. ¿Cuántos llevan lonchera en cada colegio?',
     },
     mira: {
+      haz: ['Cuenta en Juliaca', 'Junta las dos aulas', 'Mira cuál pesa más'],
       pieza: PZ,
       datos: { escena: 'tabla', columnas: [{ t: 'Colegio' }, { t: 'Alumnos', papel: 'dato' }, { t: 'Lonchera' }], filas: [['Ayaviri', '20', '4'], { celdas: ['Juliaca', '80', '32'], desde: 1 }, { celdas: ['Juntos', '100', { t: '36: 36 %', papel: 'seguro' }], desde: 2 }] },
       voz: 'Primero cantidades, después el porcentaje.',
@@ -2084,6 +2089,7 @@
       noCoincide: 'Revisemos: el 18 % se toma del valor sin IGV. ¿Qué valor, por 1,18, da 59?',
     },
     mira: {
+      haz: ['Quita el IGV', 'Separa el impuesto', 'Comprueba la boleta'],
       pieza: PZ,
       datos: { escena: 'boleta', filas: [{ t: 'Valor de venta (V)', monto: { t: 'S/ 50', papel: 'dato', desde: 1 } }, { t: 'IGV 18 % (I)', monto: { t: 'S/ 9', papel: 'seguro', desde: 2 } }, { t: 'Total (T)', monto: 'S/ 59', negrita: true }] },
       voz: 'Para quitar el IGV, se divide.',
@@ -2452,7 +2458,7 @@
     version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-porcentaje.js', '/nucleo/porcentajes3d.js', '/nucleo/kit/piezas/ari-porcentaje-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-porcentaje.js', '/nucleo/porcentajes3d.js', '/nucleo/kit/piezas/ari-porcentaje-3d.js', '/app/sala/holo-tienda.js', '/contenido/escenas/aritmetica/porcentajes.js'],
     letras: {
       B: 'la base: la cantidad que vale el 100 %',
       A: 'la parte: el p % de la base',

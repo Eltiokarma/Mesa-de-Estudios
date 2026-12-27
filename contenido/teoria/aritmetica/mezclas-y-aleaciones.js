@@ -259,6 +259,7 @@
       noCoincide: 'Revisemos: ¿cuántos soles costó todo lo que hay en el saco, y entre cuántos kilos se reparte?',
     },
     mira: {
+      haz: ['Agrega el café nuevo', 'Junta los dos sacos', 'Reparte el costo total'],
       pieza: PZ,
       datos: { escena: 'tabla', columnas: [{ t: '' }, { t: 'Kilos', papel: 'dato' }, { t: 'Precio', papel: 'factor' }, { t: 'Costo' }],
         filas: [['Mezcla', '10', 'S/ 30', { t: 'S/ 300', desde: 0 }], ['Café nuevo', '5', 'S/ 42', { t: 'S/ 210', desde: 1 }],
@@ -668,6 +669,7 @@
       noCoincide: 'Revisemos: ¿cuántos kilos de azúcar había al inicio, y cuántos hay después de hervir?',
     },
     mira: {
+      haz: ['Hierve el almíbar', 'Compara con el total de ahora'],
       pieza: PZ,
       datos: { escena: 'tiras', max: 20, tiras: [{ rotulo: 'Antes: 20 kg al 30 %', total: 20, puro: 6, texto: '6 kg de azúcar' }, { rotulo: 'Después: 15 kg', total: 15, puro: 6, texto: '6 kg de azúcar', desde: 1 }], nota: [S('6 de 15: el 40 %', 2)] },
       voz: 'Lo puro se queda; el total cambia.',
@@ -1024,6 +1026,7 @@
       noCoincide: 'Revisemos: ¿de cuál de los dos precios está más cerca la meta de S/ 13?',
     },
     mira: {
+      haz: ['Equilibra lo que falta y sobra', 'Escríbelo en aspa', 'Reparte los 30 kg'],
       pieza: PZ,
       datos: aspaFig('S/ 9', 'S/ 15', 'S/ 13', { da: D('15 − 13 = 2', 2), db: D('13 − 9 = 4', 2), pie: { t: '2 + 4 = 6 partes para 30 kg', desde: 3 } }),
       voz: 'Lo que falta se paga con lo que sobra.',
@@ -1353,6 +1356,7 @@
       noCoincide: 'Revisemos: después de la primera vez, ¿cuánto zumo hay en el bidón? De ahí sale la segunda mitad.',
     },
     mira: {
+      haz: ['Saca 10 L y completa con agua', 'Repite el cambio', 'Mide lo que quedó'],
       pieza: PZ,
       datos: { escena: 'tiras', max: BT, tiras: [{ rotulo: 'Al inicio: 20 L al 40 %', total: BT, puro: 8, texto: '8 L de zumo' }, { rotulo: 'Tras la primera vez', total: BT, puro: 4, texto: '4 L de zumo', desde: 1 }, { rotulo: 'Tras la segunda vez', total: BT, puro: 2, texto: '2 L de zumo', desde: 2 }], nota: [S('2 de 20: el 10 %', 3)] },
       voz: 'Cada vez sale la mitad de lo que hay.',
@@ -1682,6 +1686,7 @@
       noCoincide: 'Revisemos: ¿cuántos soles se pagaron en total, y cuántos litros hay ahora para vender?',
     },
     mira: {
+      haz: ['Agrega el agua', 'Junta los litros', 'Reparte el costo'],
       pieza: PZ,
       datos: { escena: 'tabla', columnas: [{ t: '' }, { t: 'Litros', papel: 'dato' }, { t: 'Precio', papel: 'factor' }, { t: 'Costo' }],
         filas: [['Zumo', '12', 'S/ 10', { t: 'S/ 120', desde: 0 }], ['Agua', '3', 'S/ 0', { t: 'S/ 0', desde: 1 }],
@@ -2067,6 +2072,7 @@
       noCoincide: 'Revisemos: si 24 quilates es todo oro, ¿qué fracción del anillo es oro con 18 quilates?',
     },
     mira: {
+      haz: ['Mira el anillo por dentro', 'Pesa el oro del anillo'],
       pieza: PZ,
       datos: { escena: 'tiras', max: 24, tiras: [{ rotulo: 'Oro puro: 24 de 24 partes', total: 24, puro: 24, texto: '24 quilates' }, { rotulo: 'El anillo: 18 de 24 partes', total: 24, puro: 18, texto: '18 quilates', desde: 1 }], nota: [S('3/4 de 8 g: 6 g de oro', 2)] },
       voz: 'Dieciocho partes de veinticuatro.',
@@ -2403,7 +2409,7 @@
     version: '0.2.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-mezcla.js', '/nucleo/mezclas3d.js', '/nucleo/kit/piezas/arit-mezclas-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-mezcla.js', '/nucleo/mezclas3d.js', '/nucleo/kit/piezas/arit-mezclas-3d.js', '/app/sala/holo-tienda.js', '/contenido/escenas/aritmetica/mezclas-y-aleaciones.js'],
     letras: {
       C_1: 'la cantidad del primer ingrediente (kilos, litros o gramos)',
       C_2: 'la cantidad del segundo ingrediente',
