@@ -258,6 +258,7 @@
       noCoincide: 'Revisemos: divide cada cobro entre sus km. ¿Sale el mismo número?',
     },
     mira: {
+      haz: ['Busca el cargo fijo', 'Cobra solo los kilómetros', 'Mira la gráfica'],
       pieza: PZ,
       datos: { escenas: [
         { escena: 'tabla', icono: 'taxi', columnas: [{ t: 'km', papel: 'dato' }, { t: 'cobro (S/)', papel: 'factor' }], filas: [['2', '8'], ['4', '12'], { celdas: ['8', { t: '20', papel: 'seguro' }], desde: 2 }] },
@@ -638,6 +639,7 @@
       noCoincide: 'Revisemos: ¿cuántos litros por minuto echa el primer caño?',
     },
     mira: {
+      haz: ['Compara los dos tanques', 'Abre más el caño', 'Mira la gráfica', 'Mide lo que falta llenar'],
       pieza: PZ,
       datos: { escenas: [
         { escena: 'tabla', columnas: [{ t: 'tanque' }, { t: 'caudal', papel: 'dato' }, { t: 'tiempo', papel: 'factor' }],
@@ -1022,6 +1024,7 @@
       noCoincide: 'Revisemos: ¿cuántas medidas del queso se duplican?',
     },
     mira: {
+      haz: ['Corta el queso grande', 'Divide entre el cubo', 'Vuelve a la olla común'],
       pieza: PZ,
       datos: { escena: 'quesos', escala: 3, quesos: [{ ancho: 15, alto: 6, rotulo: '15 cm × 6 cm', pie: '1 kg' }, { ancho: 30, alto: 12, rotulo: '30 cm × 12 cm', pie: { t: '8 kg', papel: 'seguro', desde: 1 } }] },
       voz: 'Cuenta cuántas medidas crecen y cuántas veces.',
@@ -1395,6 +1398,7 @@
       noCoincide: 'Revisemos: ¿cuánto del muro ya estaba hecho al irse los 4?',
     },
     mira: {
+      haz: ['Cuenta lo que ya hicieron', 'Termina con los que quedan', 'Cuenta por horas'],
       pieza: PZ,
       datos: { escena: 'tabla', columnas: [{ t: 'obreros', papel: 'dato' }, { t: 'días' }, { t: 'días-obrero' }],
         filas: [['12', '10', '120'], { celdas: ['12', '4', '48'], desde: 1 }, { celdas: ['8', { t: '9', papel: 'seguro' }, '72'], desde: 2 }] },
@@ -1772,6 +1776,7 @@
       noCoincide: 'Revisemos: ¿qué fracción del tiempo total atendió cada grupo?',
     },
     mira: {
+      haz: ['Llena los sobres', 'Pasa las horas a minutos', 'Quita las fracciones'],
       pieza: PZ,
       datos: { escena: 'sobres', total: { t: 'Premio: S/ 1000', papel: 'factor' }, sobres: [2, 3, 5].map((h, i) => ({ titulo: `Grupo ${'ABC'[i]}`, icono: 'grupo', indice: { t: `${h} h: ${h * 60} min`, papel: 'dato' }, monto: { t: sol(100 * h), papel: 'seguro', desde: 1 } })) },
       voz: 'Lo que importa es la fracción de cada uno.',
@@ -2136,6 +2141,7 @@
       noCoincide: 'Revisemos: lo directo multiplica y lo inverso divide. ¿Cuánto pesa cada uno?',
     },
     mira: {
+      haz: ['Reparte según el peso', 'Dale la vuelta a los índices', 'Reparte entre socios'],
       pieza: PZ,
       datos: { escena: 'tabla', columnas: [{ t: '' }, { t: 'aciertos', papel: 'dato' }, { t: 'errores', papel: 'dato' }, { t: 'peso' }],
         filas: [['Rosa', '9', '3', '3'], ['Iván', '4', '1', { t: '4', papel: 'seguro' }]] },
@@ -2480,7 +2486,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-magnitudes.js', '/nucleo/proporcion3d.js', '/nucleo/kit/piezas/ari-proporcion-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-magnitudes.js', '/nucleo/proporcion3d.js', '/nucleo/kit/piezas/ari-proporcion-3d.js', '/app/sala/holo-tienda.js', '/app/sala/holo-feria.js', '/contenido/escenas/aritmetica/magnitudes-proporcionales.js'],
     letras: {
       x: 'la magnitud que se elige o se da primero',
       y: 'la magnitud que responde: la que se estudia',
