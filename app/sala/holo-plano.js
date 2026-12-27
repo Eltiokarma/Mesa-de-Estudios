@@ -7,6 +7,7 @@
  *   Holo.plano(M, q, o).escena()
  *   o.pie: true, la figura se mira de frente (un tijeral, una escalera); si no, está acostada y se mira desde arriba
  *   o.suelo: el material de lo que hay debajo · o.vuelca, o.tam (letra) · o.objetos: { nombre: (T) → cuerpos }, los de la escena
+ *   o.mueve: (texto, dice) → [dx, dy], para correr un rótulo que en 3D quedaría debajo de un asa o de un objeto
  *   T: { L, grupo, F, U, placa, cinta, punto, … }: los trazos de ese objeto y las herramientas para reemplazarlos
  */
 (function (root, fabrica) {
@@ -59,7 +60,8 @@
 
   function plano(M, q, o = {}) {
     const O = M.cosas, Kit = typeof module === 'object' && module.exports ? require('../../nucleo/kit/kit.js') : root.Kit, P = Kit && Kit.piezas && Kit.piezas[q.pieza]; if (!P) return { escena: () => null };
-    const { L, vb } = leer(P.dibujar(q.datos, q.estado || {})), pie = !!o.pie, J = q.momento === 'juega', mira = q.momento === 'mira';
+    const { L, vb } = leer(P.dibujar(q.datos, q.estado || {})); if (o.mueve) for (const p of L) if (p.t === 'texto') { const d = o.mueve(p, p.partes.map(z => z.t).join('')); if (d) { p.x += d[0]; p.y += d[1]; } }
+    const pie = !!o.pie, J = q.momento === 'juega', mira = q.momento === 'mira';
     // Lo que ocupa la figura de verdad: el fondo pintado (un rectángulo casi de borde a borde) no cuenta.
     const tela = p => p.t === 'trazo' && p.L.length === 1 && p.L[0].rect && p.ro <= 0.12 && p.L[0].pts[1][0] - p.L[0].pts[0][0] > 200 && !p.raya;
     const B = [1e9, 1e9, -1e9, -1e9], suma = b => { B[0] = Math.min(B[0], b[0]); B[1] = Math.min(B[1], b[1]); B[2] = Math.max(B[2], b[2]); B[3] = Math.max(B[3], b[3]); };
