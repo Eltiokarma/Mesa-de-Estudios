@@ -1,0 +1,6 @@
+// «Hacia dónde va la idea»: el conector que Iris escribe en la pizarra es el de la respuesta, y cada opción tiene su porqué.
+const test = require('node:test'), assert = require('node:assert'), L = require('./leccion-conectores.js'), P = L.def.piezas, Q = L.pasos.pasos, op = id => Q.find(q => q.op === id), buena = id => op(id).ops.find(o => o[0] === op(id).ok)[1];
+const frase = (...k) => k.map(x => P[x].t).join(' ');
+test('la frase de la pizarra, con el conector que escribe, es la de la pregunta ya resuelta', () => { for (const [id, t] of [['q', frase('l1', 'l2', 'con1', 'd1', 'd2', 'd3')], ['r', frase('l1', 'l2', 'con2', 'd1', 'd2', 'd4')], ['t', frase('m1', 'm2', 'm3', 'con3', 'n1', 'n2')]]) assert.equal(op(id).preg.replace('___', buena(id)).replace(' ¿Qué conector va?', ''), t); });
+test('cada opción tiene su respuesta, y las que no van la explican nombrando el conector', () => { const G = Object.fromEntries(L.guion.map(f => [f.id, f.sub])); for (const q of Q.filter(q => q.op)) for (const [k, t] of q.ops) { assert.ok(G[q.op + k], q.op + k); if (k !== q.ok && k !== 'ns') assert.ok(G[q.op + k].toLowerCase().includes(`«${t}»`), `${q.op + k}: ${G[q.op + k]}`); } });
+test('el resumen trae los conectores de las tres respuestas', () => { assert.ok(P.g1.t.startsWith(buena('q')) && P.g2.t.startsWith(buena('r')) && P.g3.t.startsWith(buena('t'))); });

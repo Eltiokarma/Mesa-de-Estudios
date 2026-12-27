@@ -1,0 +1,7 @@
+// «Dos que se contradicen»: con lo que dice cada letrero, el premio solo puede estar donde dice Faro.
+const test = require('node:test'), assert = require('node:assert'), L = require('./leccion-letreros.js'), P = L.def.piezas, { dicen, dicen2, marcas } = L.geo, cuantos = (l, d) => l.filter(f => f(d)).length, Q = id => L.pasos.pasos.find(q => q.op === id);
+test('solo un caso deja una sola verdad: la caja azul y Caro', () => { assert.deepEqual([0, 1, 2].filter(d => cuantos(dicen, d) === 1), [1]); assert.deepEqual([0, 1, 2].filter(d => cuantos(dicen2, d) === 1), [2]); assert.equal(Q('t').ok, 'car'); });
+test('en los casos que descarta hay dos verdades, como dice', () => { for (const [l, d] of [[dicen, 0], [dicen, 2], [dicen2, 0], [dicen2, 1]]) assert.equal(cuantos(l, d), 2); assert.equal(Q('q').ok, 'dos'); });
+test('la roja y la verde siempre se contradicen, y Ana y Beto también', () => { for (const d of [0, 1, 2]) { assert.notEqual(dicen[0](d), dicen[2](d)); assert.notEqual(dicen2[0](d), dicen2[1](d)); } });
+test('las marcas que dibuja son las de cada caso', () => { assert.deepEqual(marcas(0), ['si0', 'si1', 'no2']); assert.deepEqual(marcas(2), ['no0', 'si1', 'si2']); assert.deepEqual(marcas(1), ['no0', 'no1', 'si2']); });
+test('los letreros dicen lo que se está evaluando', () => { assert.equal(P.l0.t, 'Está aquí.'); assert.equal(`${P.l1.t} ${P.l1b.t}`, 'No está aquí.'); assert.equal(`${P.l2.t} ${P.l2b.t}`, 'No está en la roja.'); assert.deepEqual([P.d0.t, P.d1.t, P.d2.t], ['Fue Beto.', 'No fui yo.', 'Yo no fui.']); });

@@ -76,8 +76,10 @@ main{padding:6px 0 24px}
   #cual{font-size:15px}
   #sub{font-size:18px;margin:10px 0 0}
 }
-#lecciones{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto}
-#lecciones button{flex:0 0 auto;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:15px}
+#lecciones{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto;position:relative}
+#lecciones button{flex:0 0 auto;min-height:52px;padding:4px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:600;font-size:15px;line-height:1.25;text-align:left}
+#lecciones small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+#lecciones [aria-current] small{color:inherit}
 #lecciones [aria-current]{border-color:var(--brand);background:var(--brand-soft);color:#4b2fa8}
 .fila{display:flex;gap:10px;align-items:center;justify-content:center}
 .fila button{width:56px;height:56px;border:2px solid var(--ink);border-radius:16px;background:var(--card);font-size:26px;font-weight:700;box-shadow:0 3px 0 var(--base)}

@@ -1,0 +1,8 @@
+// «Los tres ángulos, en una recta»: lo que Neri dice que pasa al girar y trasladar tiene que pasar de verdad en el dibujo.
+const test = require('node:test'), assert = require('node:assert'), L = require('./leccion-angulos.js'), { A, B, C, MA, MB, rot, dir, ang, A2, B2, C2, M2 } = L.geo, casi = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-6, `${m}: ${a} y ${b}`), INI = L.def.inicio;
+const FORMAS = [INI, { cx: 104, cy: 54 }, { cx: 76, cy: 77 }, { cx: 83, cy: 50 }, { cx: 73, cy: 64 }];
+test('en cualquier triángulo, media vuelta lleva A y B junto a C, y los bordes caen en una sola recta paralela a la base', () => { for (const V of FORMAS) {
+  const c = C(V), p = rot(A, MA(V), 180), q = rot(B, MB(V), 180), b1 = rot(B, MA(V), 180), a2 = rot(A, MB(V), 180); casi(p[0], c[0], 'A llega a C'); casi(p[1], c[1], 'A llega a C'); casi(q[0], c[0], 'B llega a C'); casi(b1[1], c[1], 'borde izquierdo'); casi(a2[1], c[1], 'borde derecho'); assert.ok(b1[0] < c[0] && a2[0] > c[0]);
+  casi(dir(A, c) + (180 - dir(B, c)) + (dir(B, c) - dir(A, c)), 180, 'suma'); assert.equal(ang(V).reduce((s, x) => s + x), 180); } });
+test('al empezar miden 60°, 45° y 75°', () => assert.deepEqual(ang(INI), [60, 45, 75]));
+test('el ángulo de afuera es 50° + 60°: uno se traslada y el otro gira media vuelta', () => { casi(dir(A2, C2), 50, 'A'); casi(180 - dir(B2, C2), 70, 'el vecino'); casi(dir(B2, C2), 110, 'x'); const c = rot(C2, M2, 180); casi(c[0], B2[0], 'cae en el vértice'); casi(c[1], B2[1], 'cae en el vértice'); casi(180 + 230 - 360, 50, 'empieza donde termina el de 50°'); casi(180 + 290 - 360, 110, 'termina donde termina x'); assert.equal(L.def.piezas.cta.t, 'x = 50° + 60° = 110°'); });
