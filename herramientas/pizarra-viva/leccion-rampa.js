@@ -35,46 +35,46 @@ const pesito = (y, g) => { const z = Math.sin(g * Math.PI / 180), c = Math.cos(g
 const Y3 = [60, 38, 17];
 
 const def = {
-  w: W, h: H, sitios: [[146, 118], [999, 246]],
+  w: W, h: H, magia: true, sitios: [[146, 118], [999, 246]],
   // cam: por dónde va el camión · sub: el cajón, de la tolva a la rampa · ang: la rampa · x: metros resbalados · b: Beto, de la tolva al suelo
   inicio: { cam: 150, sub: 0, ang: A0, x: 0, b: 0, q1: 0, z1: 0, q2: 0, z2: 0 },
   hay: ['camion', 'beto', 'cajon'],
   piezas: {
     camion: { tipo: 'imagen', w: 66, h: 67, svg: camion, en: V => [V.cam + 33, PISO, 0] },
-    beto: { tipo: 'imagen', w: 14, h: 28, svg: beto, en: V => { const u = V.b, fuera = V.cam > 200, a = fuera ? [-12, PISO] : [V.cam + 11, PISO + CUB], b = [6.5, PISO]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + Math.sin(Math.PI * Math.min(1, u)) * (fuera ? 2 : 8), 0]; } },
+    beto: { tipo: 'imagen', w: 14, h: 28, svg: beto, en: V => { const u = V.b, fuera = V.cam > 200, a = fuera ? [-46, PISO] : [V.cam + 11, PISO + CUB], b = [6.5, PISO]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + Math.sin(Math.PI * Math.min(1, u)) * (fuera ? 2 : 8), 0]; } },
     piso: trazo([[[2, PISO], [112, PISO]]], 't', .8),
     rampa: trazo(V => [[en(V, 0, -1.3), en(V, LR, -1.3)]], 'm', 2.5, { dice: 'La rampa' }),
     cajon: { tipo: 'imagen', w: 12.4, h: 12.4, svg: cajon, en: V => { const u = V.sub, a = [V.cam + 33, PISO + CUB], b = en(V, S0 + V.x * M, 0), g = Math.sin(Math.PI * Math.min(1, u)) * 7; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u + g, V.ang * u]; } },
-    arco: trazo(V => arco(en(V, LR), 12, 0, V.ang), 't', .7), t37: texto(V => `${Math.round(V.ang)}°`, V => en(V, LR)[0] + 18, V => en(V, LR)[1] + 1.9 - 12 * (1 - V.ang / A0), 't', 5),
-    kg: texto('20 kg', 32, 74, 't', 5), v0: texto('[v:v = 0]', 32, 66, 'v', 5), cota: trazo(V => [[en(V, S0, 18), en(V, S0 + 2 * M, 18)], [en(V, S0, 16), en(V, S0, 20)], [en(V, S0 + 2 * M, 16), en(V, S0 + 2 * M, 20)]], 'o', .9), m2: texto('2 m', 8, 48, 'o', 5),
+    arco: trazo(V => arco(en(V, LR), 12, 0, V.ang), 't', .7), t37: texto(V => `${Math.round(V.ang)}°`, V => en(V, LR)[0] + 18.2, V => en(V, LR)[1] + 1.9 - 12 * (1 - V.ang / A0), 't', 5.7),
+    kg: texto('20 kg', 31, 75, 't', 5.7), v0: texto('[v:v = 0]', 31, 66, 'v', 5.7), cota: trazo(V => [[en(V, S0, 18), en(V, S0 + 2 * M, 18)], [en(V, S0, 16), en(V, S0, 20)], [en(V, S0 + 2 * M, 16), en(V, S0 + 2 * M, 20)]], 'o', .9), m2: texto('2 m', 6.5, 48, 'o', 5.7),
     poste: trazo(V => { const q = en(V, 0, -1.3); return [[[q[0], q[1] - 1.6], [q[0], PISO]]]; }, 'm', 1.6),
     // las fuerzas, todas a la misma escala
-    peso: trazo(V => flecha(caja(V), ...peso()), 'h', 1.3), ngm: texto('20 kg × 10 =', V => caja(V)[0] - 7.6, 3, 'h', 5, { fin: 1 }), n200: texto('200 N', V => caja(V)[0] - 5.6, 3, 'h', 5),
-    jala: trazo(V => flecha(caja(V), ...jala(V)), 'o', 1.3), tjala: texto('jala', 21, 44, 'o', 5), n120: texto('120 N', 16, 44, 'o', 5),
-    aprieta: trazo(V => flecha(caja(V), ...aprieta(V)), 'n', 1.3), taprieta: texto('aprieta', 61, 19.4, 'n', 4.8), n160: texto('160 N', 61.6, 19.4, 'n', 5), n200b: texto('200 N', V => caja(V)[0] + 4.4, V => caja(V)[1] - 22.6, 'n', 5),
+    peso: trazo(V => flecha(caja(V), ...peso()), 'h', 1.3), ngm: texto('20 kg × 10 =', V => caja(V)[0] - 7.6, 2.8, 'h', 5.4, { fin: 1 }), n200: texto('200 N', V => caja(V)[0] - 5.6, 2.8, 'h', 5.4),
+    jala: trazo(V => flecha(caja(V), ...jala(V)), 'o', 1.3), tjala: texto('jala', 19.6, 44, 'o', 5.4), n120: texto('120 N', 14.4, 44, 'o', 5.4),
+    aprieta: trazo(V => flecha(caja(V), ...aprieta(V)), 'n', 1.3), taprieta: texto('aprieta', 60.9, 18.7, 'n', 5.4), n160: texto('160 N', 61.4, 19, 'n', 5.4), n200b: texto('200 N', V => caja(V)[0] + 4.4, V => caja(V)[1] - 22.6, 'n', 5.4),
     // la rampa cortada en cinco
-    c5: trazo(V => cortes(en(V, 0, -1.3), en(V, LR, -1.3), 5, 2.4), 't', .8), x5: texto('5', 17, 27, 't', 5.4), l3: trazo([[[TX + 3.4, PISO], [TX + 3.4, PISO + CUB]]], 'o', 1.2), x3: texto('sube 3', TX + 6, 36, 'o', 5), l4: trazo([[[TX + 3.4, PISO - 2.2], [PX, PISO - 2.2]]], 'n', 1.2), x4: texto('avanza 4', 38, 2.6, 'n', 5),
+    c5: trazo(V => cortes(en(V, 0, -1.3), en(V, LR, -1.3), 5, 2.4), 't', .8), x5: texto('5', 17, 27, 't', 5.4), l3: trazo([[[TX + 3.4, PISO], [TX + 3.4, PISO + CUB]]], 'o', 1.2), x3: texto('sube 3', TX + 6, 36, 'o', 5.4), l4: trazo([[[TX + 3.4, PISO - 2.2], [PX, PISO - 2.2]]], 'n', 1.2), x4: texto('avanza 4', 38, 2.2, 'n', 5.4),
     // el triángulo de las flechas
     recto: trazo(V => { const s = S0; return [[en(V, s - 4, 0), en(V, s - 4, -4), en(V, s, -4)]]; }, 't', .7), a37: trazo(V => arco(caja(V), 16, -90, -90 + V.ang), 't', .7), g37: texto('37°', 54.6, 26.2, 't', 3.1),
     tri: trazo(V => { const c = caja(V), P = suma(c, ...peso()); return [...rayitas(suma(c, ...jala(V)), P), ...rayitas(suma(c, ...aprieta(V)), P, 5)]; }, 'h', .7),
     f5: trazo(V => cortes(caja(V), suma(caja(V), ...peso()), 5, 1.9), 'h', .7), y5: texto('5', 46, 26, 'h', 3.3), f3: trazo(V => cortes(caja(V), suma(caja(V), ...jala(V)), 3, 1.9), 'o', .7), y3: texto('3', 33.5, 45.5, 'o', 4.6), f4: trazo(V => cortes(caja(V), suma(caja(V), ...aprieta(V)), 4, 1.9), 'n', .7), y4: texto('4', 61.8, 37, 'n', 4.6),
-    roz: trazo(V => { const [c, z] = eje(V); return flecha(en(V, S0 + V.x * M - 7.4, 3.4), c * 40 * N, z * 40 * N, 3.4); }, 'i', 1.4), n40: texto('40 N', 52.5, 63, 'i', 5),
+    roz: trazo(V => { const [c, z] = eje(V); return flecha(en(V, S0 + V.x * M - 7.4, 3.4), c * 40 * N, z * 40 * N, 3.4); }, 'i', 1.4), n40: texto('40 N', 52.5, 63, 'i', 5.4),
     // la cuenta de las fuerzas
     v: texto(VQ, CX, REN[0], 'v', 6.4), vq: texto('?', xv, REN[0], 'v', 6.4), v4: texto('4 m/s', xv, REN[0], 'v', 6.4),
     s7: texto('[o:3] + [n:4] = 7', CX, REN[1], 't', 5.6), no7: trazo([[[CX + 21.5, REN[1] - 1], [CX + 28.5, REN[1] + 6.5]]], 'h', 1, { encima: 1 }), s25: texto('[o:9] + [n:16] = [h:25]', CX, REN[2], 't', 5.6), s55: texto('[h:5 × 5] = [h:25]', CX, REN[2] - 10, 't', 5.6),
-    r1: ren('[o:3] ÷ [h:5] = [o:0,6]', REN[1], 't'), r1b: texto('≈ sen 37°', CX + 11.5, REN[1] - 6, 't', 3.6), r2: ren('[o:jala: 0,6] × [h:200 N] = [o:120 N]', REN[2], 't'),
-    r3: ren('[n:4] ÷ [h:5] = [n:0,8]', REN[3], 't'), r3b: texto('≈ cos 37°', CX + 11.5, REN[3] - 6, 't', 3.6), r4: ren('[n:aprieta: 0,8] × [h:200 N] = [n:160 N]', REN[4], 't'),
+    r1: ren('[o:3] ÷ [h:5] = [o:0,6]', REN[1], 't'), r1b: texto('≈ sen 37°', CX + 11.5, REN[1] - 6.6, 't', 4.4), r2: ren('[o:jala: 0,6] × [h:200 N] = [o:120 N]', REN[2], 't'),
+    r3: ren('[n:4] ÷ [h:5] = [n:0,8]', REN[3], 't'), r3b: texto('≈ cos 37°', CX + 11.5, REN[3] - 6.6, 't', 4.4), r4: ren('[n:aprieta: 0,8] × [h:200 N] = [n:160 N]', REN[4], 't'),
     r5: ren('[i:frena: 0,25] × [n:160 N] =', REN[5], 't'), rq: texto('?', xf, REN[5], 'i', CA), r40: texto('40 N', xf, REN[5], 'i', CA), r50: texto('50', xf, REN[5], 't', CA), r30: texto('30', xf, REN[5], 't', CA), tacha: trazo([[[xf - 1, REN[5] + .6], [xf + 7, REN[5] + 4]]], 'h', .9, { encima: 1 }), r40b: texto('40 N', xf + 8.6, REN[5], 'i', CA),
     // la energía, metro a metro
-    cua: { tipo: 'granos', n: 1, q: Q, tinta: 'e', en: () => [5, 80, 'e'] }, cual: texto('= 10 J de energía', 9.5, 78, 't', 4.4),
+    cua: { tipo: 'granos', n: 1, q: Q, tinta: 'e', en: () => [5, 80, 'e'] }, cual: texto('= 10 J de energía', 9.5, 77.6, 't', 5.3),
     g1: { tipo: 'granos', n: 12, q: Q, tinta: 'o', en: reparte(1, 0) }, g2: { tipo: 'granos', n: 12, q: Q, tinta: 'o', en: reparte(2, 8) },
-    j40: texto('−40 J', 60.5, 28, 'i', 4.8), j40b: texto('−40 J', 43, 15.6, 'i', 4.8), j80: texto('80 J', V => caja(V)[0] + 11, V => caja(V)[1] + 14, 'e', 5), j160: texto('160 J', V => caja(V)[0] + 11, V => caja(V)[1] + 17, 'e', 5),
+    j40: texto('−40 J', 60.5, 28, 'i', 5.3), j40b: texto('−40 J', 42, 15.4, 'i', 5.3), j80: texto('80 J', V => caja(V)[0] + 11, V => caja(V)[1] + 14, 'e', 5.3), j160: texto('160 J', V => caja(V)[0] + 11, V => caja(V)[1] + 17, 'e', 5.3),
     e1: ren('peso', TAB[1], 'o'), e1n: ren('240 J', TAB[1], 'o', { x: CX + 38, fin: 1 }), e2: ren('frena', TAB[2], 'i'), e2n: ren('−80 J', TAB[2], 'i', { x: CX + 38, fin: 1 }), raya: trazo([[[CX, TAB[3] + 8.6], [CX + 39, TAB[3] + 8.6]]], 't', .7), e3: ren('neto', TAB[3], 'e'), e3n: ren('160 J', TAB[3], 'e', { x: CX + 38, fin: 1 }),
-    nor: trazo(V => { const [c, z] = eje(V); return flecha(en(V, S0 + V.x * M, 0), -z * 160 * N, c * 160 * N); }, 'n', 1.3), nre: trazo(V => { const s = S0 + V.x * M; return [[en(V, s - 4, 0), en(V, s - 4, 4), en(V, s, 4)]]; }, 't', .7), n0: texto('normal: 0 J', 2, 47, 'n', 5),
-    e4: ren('10 · [v:v] · [v:v] = [e:160]', TAB[4], 't', { letras: [0, 2] }), e4b: ren('10 · [v:v] · [v:v] = [e:160]', TAB[4], 't', { letras: [2, 4] }), e4c: ren('10 · [v:v] · [v:v] = [e:160]', TAB[4], 't', { letras: [4, 6] }), e4d: ren('10 · [v:v] · [v:v] = [e:160]', TAB[4], 't', { letras: [6, 10] }), n10: texto('20 kg ÷ 2', CX, TAB[4] - 5.6, 't', 3.4), e5: ren('[v:v] · [v:v] = 16', TAB[5], 't'), e6: ren('= [v:4 × 4]', TAB[5], 't', { x: CX + ancho('v · v = 16') }),
+    nor: trazo(V => { const [c, z] = eje(V); return flecha(en(V, S0 + V.x * M, 0), -z * 160 * N, c * 160 * N); }, 'n', 1.3), nre: trazo(V => { const s = S0 + V.x * M; return [[en(V, s - 4, 0), en(V, s - 4, 4), en(V, s, 4)]]; }, 't', .7), n0: texto('normal: 0 J', 0, 47, 'n', 5.3),
+    e4: ren('10 · [v:v] · [v:v] = [e:160]', TAB[4], 't', { letras: [0, 2] }), e4b: ren('10 · [v:v] · [v:v] = [e:160]', TAB[4], 't', { letras: [2, 4] }), e4c: ren('10 · [v:v] · [v:v] = [e:160]', TAB[4], 't', { letras: [4, 6] }), e4d: ren('10 · [v:v] · [v:v] = [e:160]', TAB[4], 't', { letras: [6, 10] }), n10: texto('20 kg ÷ 2', CX, TAB[4] - 6.6, 't', 4.4), e5: ren('[v:v] · [v:v] = 16', TAB[5], 't'), e6: ren('= [v:4 × 4]', TAB[5], 't', { x: CX + ancho('v · v = 16') }),
     // de subida, y los tres casos
-    sube: trazo(V => { const a = en(V, S0 + 1.8 * M, 17), b = en(V, S0 + .7 * M, 17); return flecha(a, b[0] - a[0], b[1] - a[1]); }, 't', 1.2), pcm: texto('en cada metro', 3, 82, 't', 4.4), m120: texto('peso −120 J', 3, 73.5, 'o', 4.8), m40: texto('frena −40 J', 3, 65, 'i', 4.8),
-    c1: trazo(caso(Y3[0], 0), 't', .9), w1: trazo(pesito(Y3[0], 0), 'h', 1.2), s1: texto('en lo plano', 184, Y3[0] + 8, 't', 4), k1: texto('0 J', 184, Y3[0], 'o', 5), c2: trazo(caso(Y3[1], 25), 't', .9), w2: trazo(pesito(Y3[1], 25), 'h', 1.2), s2: texto('de bajada', 184, Y3[1] + 3 + 8, 't', 4), k2: texto('+120 J', 184, Y3[1] + 3, 'o', 5), c3: trazo(caso(Y3[2], 25), 't', .9), w3: trazo(pesito(Y3[2], 25), 'h', 1.2), s3: texto('de subida', 184, Y3[2] + 3 + 8, 't', 4), k3: texto('−120 J', 184, Y3[2] + 3, 'o', 5),
+    sube: trazo(V => { const a = en(V, S0 + 1.8 * M, 17), b = en(V, S0 + .7 * M, 17); return flecha(a, b[0] - a[0], b[1] - a[1]); }, 't', 1.2), pcm: texto('en cada metro', 3, 81.6, 't', 5.6), m120: texto('peso −120 J', 3, 73, 'o', 5.6), m40: texto('frena −40 J', 3, 64.4, 'i', 5.6),
+    c1: trazo(caso(Y3[0], 0), 't', .9), w1: trazo(pesito(Y3[0], 0), 'h', 1.2), s1: texto('en lo plano', 184, Y3[0] + 8, 't', 4.4), k1: texto('0 J', 184, Y3[0], 'o', 5), c2: trazo(caso(Y3[1], 25), 't', .9), w2: trazo(pesito(Y3[1], 25), 'h', 1.2), s2: texto('de bajada', 184, Y3[1] + 3 + 8, 't', 4.4), k2: texto('+120 J', 184, Y3[1] + 3, 'o', 5), c3: trazo(caso(Y3[2], 25), 't', .9), w3: trazo(pesito(Y3[2], 25), 'h', 1.2), s3: texto('de subida', 184, Y3[2] + 3 + 8, 't', 4.4), k3: texto('−120 J', 184, Y3[2] + 3, 'o', 5),
     alto: trazo(rayitas([CX + 24.5, Y3[2]], [CX + 24.5, Y3[2] + 10], 4), 'e', .9), pot: texto('energía potencial', CX, 5, 'e', 4.6),
     roz3: trazo([...flecha([CX + 1, Y3[0] - 2.6], 9, 0, 2.6), ...flecha([CX + 1, Y3[1] - 2.6], 8.2, 3.8, 2.6), ...flecha([CX + 12, Y3[2] + 1.9], -8.2, -3.8, 2.6)], 'i', 1),
   },
@@ -83,8 +83,8 @@ const def = {
 const PIEZAS = def.piezas; def.piezas = Object.assign({ f1: franja(PIEZAS, 'r1b'), f2: franja(PIEZAS, 'r3b'), f120: Object.assign(franja(PIEZAS, 'r2', 14, 18), { tinta: 'o' }), f160: Object.assign(franja(PIEZAS, 'r4', 17, 21), { tinta: 'n' }), f40: franja(PIEZAS, 'r40'), f40b: franja(PIEZAS, 'r40b'), fe: franja(PIEZAS, 'e3n'), fv: franja(PIEZAS, 'v4') }, PIEZAS);
 
 // ---------- A dónde se acerca la cámara. En celular la ventana es casi cuadrada, así que la parte es más angosta ----------
-const TODO = 'todo', RAMPA = { pc: [0, 0, 142, 84], cel: [0, 0, 126, 90] }, CAJON = { pc: [4, 0, 134, 72], cel: [6, 0, 112, 84] }, FUERZA = { pc: [4, 10, 104, 66], cel: [10, 8, 88, 72] }, SUBE = { pc: [0, 0, 142, 88], cel: [0, 0, 112, 90] }, ENERGIA = { pc: [0, 4, 142, 88], cel: [0, 4, 104, 88] };
-const CTA1 = { pc: [146, 24, 260, 88], cel: [147, 6, 233, 90] }, CTA2 = { pc: [146, 2, 260, 60], cel: [147, 2, 233, 80] }, TODO1 = { pc: 'todo', cel: CTA1.cel }, CASOS = { pc: [146, 4, 262, 88], cel: [147, 2, 233, 82] }, SUBIDA = { pc: [146, -4, 250, 58], cel: [147, 0, 228, 64] };
+const TODO = 'todo', RAMPA = { pc: [0, -1, 152, 96], cel: [0, -21, 114, 94] }, PLANA = { pc: [-4, 0, 136, 76], cel: [2, 0, 104, 80] }, CAJON = { pc: [4, 0, 134, 72], cel: [6, 0, 112, 84] }, FUERZA = { pc: [4, 4, 114, 68], cel: [18, 6, 78, 60] }, SUBE = { pc: [-14, 0, 134, 88], cel: [0, 0, 112, 90] }, ENERGIA = { pc: [-8, 4, 134, 88], cel: [0, 4, 104, 88] };
+const CTA1 = { pc: [146, 24, 260, 88], cel: [147, 6, 233, 90] }, CTA2 = { pc: [146, 2, 260, 60], cel: [147, -22, 233, 62] }, CTA3 = { pc: CTA1.pc, cel: [147, -10, 233, 72] }, TODO1 = { pc: 'todo', cel: CTA1.cel }, CASOS = { pc: [146, 4, 262, 88], cel: [147, 2, 233, 82] }, SUBIDA = { pc: [146, -4, 250, 58], cel: [147, 0, 228, 64] };
 
 // ---------- Lo que hace en cada frase. `en` y `hasta` son palabras que dice; si no van, sigue apenas termina lo anterior ----------
 const empuja = V => [V.cam + 67, PISO + 36], tomaCajon = V => { const q = def.piezas.cajon.en(V); return V.sub < 1 && V.sub > 0 ? [q[0] + 4, q[1] + 10] : [q[0] + 3.5, q[1] + 9]; }, punta = V => en(V, .5, 1), tomaBeto = V => { const q = def.piezas.beto.en(V); return [Math.max(3, q[0] + 2), q[1] + 17]; };
@@ -94,21 +94,21 @@ const final = [CAMARA(CTA1), BORRA(['vq']), ESCRIBE('v4', undefined, undefined, 
 const frases = {
   k1: [{ haz: 'mueve', V: { cam: TX }, agarra: empuja, en: 0, dura: 1.9 }, DIBUJA('rampa', 'rampa', 'madera'), CAMARA(RAMPA, 'inclinada'), DIBUJA('piso', undefined, undefined, { rapidez: 1.3 }), DIBUJA('arco', 'inclinada'), ESCRIBE('t37', 'treinta')],
   k2: [{ haz: 'mueve', V: { sub: 1 }, agarra: tomaCajon, en: 0, dura: .9 }, ESCRIBE('kg', 'veinte', 'kilogramos'), ESCRIBE('v0', 'lo suelta', 'arriba'), DIBUJA('cota', 'resbala', 'solo'), ESCRIBE('m2', 'dos metros', 'dos metros')],
-  k3: [CAMARA(TODO, 0), DIBUJA('poste', 0), { haz: 'corre', V: t => ({ cam: TX + 82 * t * t }), dura: 1.42, agarra: V => [V.cam + 40, PISO + 30] }, ESCRIBE('v'), ESCRIBE('vq')],
-  l1: [BORRA(['kg', 'v0', 'cota', 'm2'], 0), CAMARA(CAJON, 'el peso'), DIBUJA('peso', 'el peso')],
+  k3: [CAMARA(TODO, 0), DIBUJA('poste', 0), { haz: 'corre', V: t => ({ cam: TX + 82 * t * t }), dura: 1.65, agarra: V => [V.cam + 40, PISO + 30], luego: { camion: 0 } }, CAMARA(TODO1), ESCRIBE('v'), ESCRIBE('vq')],
+  l1: [CAMARA({ pc: 'todo', cel: CAJON.cel }, 0), BORRA(['kg', 'v0', 'cota', 'm2'], 0), CAMARA(CAJON, 'el peso'), DIBUJA('peso', 'el peso')],
   l2: [{ haz: 'recorre', camino: V => [en(V, S0, 9), en(V, S0 + 2 * M, 9)], en: 'aquí', hasta: 'baja' }],
   l3: [ESCRIBE('ngm', 'veinte', 'kilogramos'), ESCRIBE('n200', 'doscientos', 'niutons'), { haz: 'recorre', camino: V => [en(V, 4, 7), en(V, LR - 6, 7)], en: 'la rampa', hasta: 'inclinada' }, DIBUJA('jala', 'una parte'), ESCRIBE('tjala', 'jala', 'abajo'), DIBUJA('aprieta', 'y otra'), ESCRIBE('taprieta', 'aprieta')],
   l3b: [BORRA(['ngm', 'n200'], 0, { rapidez: 1.7 }), DIBUJA('c5', 'cinco', 'iguales'), ESCRIBE('x5'), DIBUJA('l3', 'con'), ESCRIBE('x3', 'sube', 'tres'), DIBUJA('l4', 'de esas'), ESCRIBE('x4', 'avanza', 'cuatro')],
   l3c: [CAMARA(FUERZA, 'aprieta'), DIBUJA('recto', 'ángulo', 'recto'), DIBUJA('a37', 'por eso', 'peso'), ESCRIBE('g37', 'treinta')],
   l3d: [DIBUJA('tri', 'triángulo', 'rampa', { rapidez: 1.2 }), DIBUJA('f5', 'si el', 'mide'), ESCRIBE('y5', 'cinco'), DIBUJA('f3', 'la que jala', 'mide#2'), ESCRIBE('y3', 'tres'), DIBUJA('f4', 'y la que', 'aprieta'), ESCRIBE('y4', 'cuatro')],
   l5c: [CAMARA(TODO1, 0), ESCRIBE('s7', 0, 'siete'), DIBUJA('no7', 'no'), ESCRIBE('s25', 'nueve', 'veinticinco'), ESCRIBE('s55', 'que es', 'por cinco'), BORRA(['s7', 'no7', 's25', 's55'], ['fin', .5], { ancho: 13, rapidez: 1.6 })],
-  l4: [ESCRIBE('r1', 0, 'seis'), CAMARA(CTA1, 'el seno'), ESCRIBE('r1b', 'el seno', 'grados'), ESCRIBE('r2', 'jala', 'niutons'), RESALTA('f120')],
-  l5: [ESCRIBE('r3', 0, 'ocho'), ESCRIBE('r3b', 'el coseno', 'coseno'), ESCRIBE('r4', 'aprieta', 'niutons'), RESALTA('f160')],
+  l4: [CAMARA(CTA1, 0), ESCRIBE('r1', 0, 'seis'), ESCRIBE('r1b', 'el seno', 'grados'), ESCRIBE('r2', 'jala', 'niutons'), RESALTA('f120')],
+  l5: [ESCRIBE('r3', 0, 'ocho'), ESCRIBE('r3b', 'el coseno', 'coseno'), CAMARA(CTA3), ESCRIBE('r4', 'aprieta', 'niutons'), RESALTA('f160')],
   l5b: [RESALTA('f1', 'valores'), RESALTA('f2', 'aproximados')],
   '~limpia': [CAMARA(CAJON), BORRA(TRIANGULO, 0, { ancho: 15, rapidez: 2 }), ESCRIBE('n200', undefined, undefined, { rapidez: 1.6 }), ESCRIBE('n120', undefined, undefined, { rapidez: 1.2 }), ESCRIBE('n160', undefined, undefined, { rapidez: 1.2 })],
   l5d: [TOCA(punta, 'la rampa', .8), TOCA([67, 18], 'la parte', .8)],
   smas: [BORRA(['n120', 'n160'], 0, { rapidez: 1.2 })], smenos: [BORRA(['n120', 'n160'], 0)], sigual: [BORRA(['n120', 'n160'], 0)], sns: [BORRA(['n120', 'n160'], 0, { rapidez: 1.2 })],
-  l6: [CAMARA(RAMPA, 0), { haz: 'mueve', V: { ang: 0 }, agarra: punta, en: 0, hasta: 'grados', dura: 2.2 }, ESCRIBE('n200b', 'doscientos', 'niutons')],
+  l6: [CAMARA(PLANA, 0), { haz: 'mueve', V: { ang: 0 }, agarra: punta, en: 0, hasta: 'grados', dura: 2.2 }, ESCRIBE('n200b', 'doscientos', 'niutons')],
   l7: [BORRA(['n200b'], 0), { haz: 'mueve', V: { ang: A0 }, agarra: punta, en: 'volvamos', dura: 1.7 }, ESCRIBE('n160', 'ciento', 'niutons'), ESCRIBE('n120', undefined, undefined, { rapidez: 1.6 })],
   l8: [CAMARA(CTA2, 0), BORRA(['f160'], 0), ESCRIBE('r5', 'cero', 'parte'), ESCRIBE('rq', 'cuánto')],
   l40: [BORRA(['rq'], 0), ESCRIBE('r40', 'cuarenta'), RESALTA('f40'), RESALTA('f160', 'ciento sesenta'), ...friccion],

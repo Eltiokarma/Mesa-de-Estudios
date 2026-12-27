@@ -13,7 +13,7 @@ test('los números de la cuenta son los del motor', () => {
 });
 test('las flechas miden lo que dicen, todas a la misma escala', () => { const l = k => { const t = V.trazosDe(D.piezas[k], D.inicio)[0]; return Math.hypot(t[1][0] - t[0][0], t[1][1] - t[0][1]); }, e = l('peso') / 200; for (const [k, v] of [['jala', 120], ['aprieta', 160], ['roz', 40]]) assert.ok(Math.abs(l(k) / v - e) < .01 * e, k); });
 test('nada aparece ni desaparece sin una acción que lo nombre, con cualquier respuesta', () => {
-  for (const cambia of [{}, { smas: 'smenos', l40: 'l50', n4: 'n16' }, { smas: 'sigual', l40: 'l30', n4: 'n49' }, { smas: 'sns', l40: 'lns', n4: 'nns' }]) { const r = corre(cambia); for (const [id, p] of Object.entries(r)) { const toca = new Set(p.l.flatMap(q => [].concat(q.a.que || []))); for (const k of Object.keys(D.piezas)) if ((p.S0.u[k] || 0) !== (p.S1.u[k] || 0)) assert.ok(toca.has(k), `${id}: ${k} cambió solo`); } 
+  for (const cambia of [{}, { smas: 'smenos', l40: 'l50', n4: 'n16' }, { smas: 'sigual', l40: 'l30', n4: 'n49' }, { smas: 'sns', l40: 'lns', n4: 'nns' }]) { const r = corre(cambia); for (const [id, p] of Object.entries(r)) { const toca = new Set(p.l.flatMap(q => [].concat(q.a.que || [], Object.keys(q.a.luego || {})))); for (const k of Object.keys(D.piezas)) if ((p.S0.u[k] || 0) !== (p.S1.u[k] || 0)) assert.ok(toca.has(k), `${id}: ${k} cambió solo`); } 
     assert.equal(r.n4.S1.u.v4, 1); assert.equal(r.n4.S1.u.vq, 0); assert.equal(r.p4.S1.u.pot, 1); }
 });
 test('una respuesta equivocada se escribe, se tacha y se corrige al lado', () => { for (const [q, mal] of [['l50', 'r50'], ['l30', 'r30']]) { const S = corre({ l40: q }).l40.S1.u; assert.deepEqual([S[mal], S.tacha, S.r40b, S.rq], [1, 1, 1, 0]); } });

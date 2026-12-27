@@ -36,7 +36,9 @@ function abrir(svg, def) {
     const r = {}; for (const [k, p] of Object.entries(def.piezas)) { if (p.tipo !== 'texto' || !(S.u[k] >= 1)) continue; const c = P.cajaDe(def, k, S.V), t = typeof p.t === 'function' ? p.t(S.V) : p.t; let q = t; if (p.letras) { let i = -1; q = [...t].filter(x => (x !== ' ' && i++, i >= p.letras[0] && i < p.letras[1])).join(''); } const y = Math.round(p.x && typeof p.y === 'number' ? p.y : c[1]); (r[y] = r[y] || []).push([c[0], q.trim()]); }
     const l = Object.keys(r).map(Number).sort((x, y) => y - x).map(y => r[y].sort((a, b) => a[0] - b[0]).map(q => q[1]).join(' ')).join('. '); if (l === dicho) return null; return dicho = l;
   }
-  return { pinta, texto, piezas: N };
+  let marco = ''; /** Qué parte de lo escrito llena la pizarra: [x0, y0, x1, y1]. Con la mano mágica es esto lo que se desplaza y se acerca. */
+  function encuadra(w) { const v = `${r2(w[0])} ${r2(H - w[3])} ${r2(w[2] - w[0])} ${r2(w[3] - w[1])}`; if (v !== marco) { marco = v; svg.setAttribute('viewBox', v); } }
+  svg.style.overflow = def.magia ? 'hidden' : ''; return { pinta, texto, encuadra, piezas: N };
 }
 return { abrir };
 });

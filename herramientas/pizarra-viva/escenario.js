@@ -6,9 +6,10 @@
   const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   const malla = async u => { const [d] = await json(u), b = Uint8Array.from(atob(d.gzip), c => c.charCodeAt(0)); return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); };
   const SOL = [-.62, .62, .48], LUZ = { sol: [.8, .69, .52], cielo: [.6, .635, .7], piso: [.42, .3, .19], borde: [.44, .46, .52] }, TINTA = { t: '#2d2340', o: '#a95300', e: '#1c719c', h: '#c02a5c', i: '#0c7a72', n: '#6b46b8', v: '#8c1d18', m: '#a97c50' };
-  const NH = P.NB * 3, TAM = window.PizarraViva.TAM;      // Tilo va a escala: todo lo suyo vive en un grupo más chico que el salón
+  const NH = P.NB * 3, Mg = window.PizarraMagica;      // Tilo va a escala: todo lo suyo vive en un grupo más chico que el salón
 
   function abrir(op) {
+    let magia = false, TAM = window.PizarraViva.TAM;      // con la mano mágica la cámara no se mueve y él mide otra cosa: lo dice PizarraMagica.PLANO
     const lienzo = $('tilo'), caja = $('escena'), plano = $('plano'), quieto = op.quieto; let F = null, r = null, esc, suyo, cam, som, nodo, pared, plumon, mota, uH, uB, actor = null, dir = null, ficha = null, antes = 0, ve = true, sucio = true, lento = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), hora = 0, agarre = 0, tinta = '', borrando = 0;
     // ---------- La cámara: el ojo no se mueve; se corre y se acerca el encuadre ----------
     // Lo que se quiere ver sale del guion: { de, a, u } entre dos partes de la pizarra. «todo» es la foto entera en PC y, en celular, la mitad donde está trabajando.
@@ -21,7 +22,9 @@
     }
     /** De una ventana a otra. El tamaño cambia en proporción, para que se acerque parejo y no de golpe al final. */
     function entre(p, q, u) { if (u <= 0) return p; if (u >= 1) return q; const a = p[1] - p[0], b = q[1] - q[0], s = Math.abs(b - a) < .02 ? u : (a * Math.pow(b / a, u) - a) / (b - a); return p.map((x, i) => x + (q[i] - x) * s); }
-    function quiere() { const v = entre(encuadre(cual(pide.de)), encuadre(cual(pide.a)), pide.u); if (corre) { const d = lim(corre, F.ver[0] - v[0], F.ver[1] - v[1]); v[0] += d; v[1] += d; } return v; }
+    function quiere() { if (magia) { const z = Mg.PLANO[celular() ? 'cel' : 'pc'].ver, [bx, by] = F.pizarra; return [bx + z[0] / 100, bx + z[2] / 100, by + z[1] / 100, by + z[3] / 100]; } const v = entre(encuadre(cual(pide.de)), encuadre(cual(pide.a)), pide.u); if (corre) { const d = lim(corre, F.ver[0] - v[0], F.ver[1] - v[1]); v[0] += d; v[1] += d; } return v; }
+    /** Antes de abrir una lección: cómo se mira y de qué tamaño es él. */
+    function modo(def) { magia = !!(def && def.magia); TAM = magia ? Mg.PLANO[celular() ? 'cel' : 'pc'].tam : window.PizarraViva.TAM; caja.classList.toggle('magia', magia); if (suyo) suyo.scale.setScalar(TAM); clave = ''; corre = 0; colocar(); }
     function camara(c, z) { if (z && celular()) zona = z; pide = c; }
     let velo = 0; const tela = $('velo');
     function enfoca() {
@@ -40,7 +43,7 @@
       plano.style.transform = `translate3d(${((f[0] - x0) * k).toFixed(2)}px,${((y1 - f[3]) * k).toFixed(2)}px,0) scale(${(k / K).toFixed(5)})`; plano.style.willChange = andando ? 'transform' : 'auto';
       if (cam) { const [X, Y, D] = ojo(), n = .3, q = n / D; cam.position.set(X, Y, D); cam.projectionMatrix.makePerspective((x0 - X) * q, (x1 - X) * q, (y1 - Y) * q, (y0 - Y) * q, n, 20); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); } sucio = true;
     }
-    function colocar() { if (!F) return; const w = caja.clientWidth, h = caja.clientHeight; if (r && w && h) { r.setPixelRatio(dpr); r.setSize(w, h, false); } ver = quiere(); va = null; andando = 0; aplica(); }
+    function colocar() { if (!F) return; const w = caja.clientWidth, h = caja.clientHeight; if (r && w && h) { r.setPixelRatio(dpr); r.setSize(w, h, false); } if (magia) { const t = Mg.PLANO[celular() ? 'cel' : 'pc'].tam; if (t !== TAM) { TAM = t; if (suyo) suyo.scale.setScalar(t); if (dir) dir.ponte(0, false, true); } } ver = quiere(); va = null; andando = 0; aplica(); }
     /** En celular, cuando él espera, el alumno corre la vista con el dedo para mirar el resto. En pantalla se mide en metros. */
     function arrastra(dx) { if (!F || !dx) { if (corre) corre = 0; return; } const v = encuadre(cual(pide.a)); corre = lim(corre - dx * (v[1] - v[0]) / caja.clientWidth, F.ver[0] - v[0], F.ver[1] - v[1]); clave = JSON.stringify([cual(pide.a), cual(pide.a) === 'todo' && zona, corre]); }
 
@@ -59,6 +62,7 @@
     const v = (a, b, c) => new T.Vector3(a, b, c), ARR = () => v(0, 1, 0);
     function enMano(p, q) { const M = actor.huesos, o = P.N['man' + q] * 12, l = actor.lugar, C = Math.cos(l.g), S = Math.sin(l.g), x = M[o] * p[0] + M[o + 1] * p[1] + M[o + 2] * p[2] + M[o + 3], y = M[o + 4] * p[0] + M[o + 5] * p[1] + M[o + 6] * p[2] + M[o + 7], z = M[o + 8] * p[0] + M[o + 9] * p[1] + M[o + 10] * p[2] + M[o + 11]; return v(l.x + x * C + z * S, y, l.z - x * S + z * C); }
     function utiles(dt) {
+      if (dir && dir.magia) return conMagia(dt);
       const u = dir && dir.util, q = u ? u.lado : dir ? dir.lado : 'I', J = ficha.j, palma = q => { const m = J['man' + q], d = J['ded' + q]; return [m[0] + (d[0] - m[0]) * .62, m[1] + (d[1] - m[1]) * .62, m[2] + (d[2] - m[2]) * .62]; }, pa = palma(q), C = enMano(pa, q), escribe = u && u.que === 'plumon', borra = u && u.que === 'mota';
       agarre = lim(agarre + (escribe ? dt : -dt) / (quieto() ? .001 : .16), 0, 1); borrando = lim(borrando + (borra ? dt : -dt) / (quieto() ? .001 : .12), 0, 1); const k = agarre * agarre * (3 - 2 * agarre);
       // En reposo sale del puño, hacia adelante y un poco arriba; al escribir, la punta manda.
@@ -66,6 +70,35 @@
       if (escribe || k > 0) { const w = escribe ? v(...u.T) : plumon.ultima || punta; plumon.ultima = w; const e = C.clone().sub(w).normalize(); eje.lerp(e, k).normalize(); punta.lerp(w, k); }
       plumon.position.copy(punta); plumon.quaternion.setFromUnitVectors(ARR(), eje); const c = TINTA[u && escribe ? u.tinta : tinta || 't'] || TINTA.t; if (u && escribe && u.tinta !== tinta) tinta = u.tinta; if (plumon._c !== c) { plumon._c = c; plumon.tinta(c); } const s = 1 - borrando; plumon.visible = s > .02; plumon.scale.setScalar(Math.max(.02, s) * 1.22);
       mota.visible = borrando > .02; if (mota.visible) { const q = borra ? v(...u.T) : C; mota.position.set(q.x, q.y, borra ? Math.max(.004, q.z - .012) : q.z); mota.scale.setScalar(Math.max(.05, borrando)); mota.rotation.z = -.12; }
+    }
+
+    // ---------- La magia: se ve que el trazo sale de su plumón y que la pizarra va con su mano ----------
+    let brillo = null; const PRIMOR = [.72, .28, .005];
+    function hacerBrillo() { const N = 1500, g = new T.BufferGeometry(), p = new T.Float32BufferAttribute(new Float32Array(N * 9), 3), c = new T.Float32BufferAttribute(new Float32Array(N * 12), 4); g.setAttribute('position', p); g.setAttribute('color', c); const m = new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: T.DoubleSide })); m.frustumCulled = false; m.renderOrder = 4; suyo.add(m); let n = 0;
+      const pon = (q, k, a) => { p.array.set(q, n * 3); c.array.set([k[0], k[1], k[2], a], n * 4); n++; }, tri = (a, b, d, k, x, y, z) => { if (n < N * 3 - 3) { pon(a, k, x); pon(b, k, y); pon(d, k, z); } };
+      const en = (o, r, a) => [o[0] + r * Math.cos(a), o[1] + r * Math.sin(a), o[2]];
+      return { m, limpia() { n = 0; }, disco(o, r, k, a, borde = 0) { for (let i = 0; i < 14; i++) tri(o, en(o, r, i * Math.PI / 7), en(o, r, (i + 1) * Math.PI / 7), k, a, a * borde, a * borde); },
+        aro(o, r, w, k, a) { for (let i = 0; i < 28; i++) { const x = i * Math.PI / 14, y = (i + 1) * Math.PI / 14; for (const [s, q] of [[r - w, r], [r + w, r]]) { tri(en(o, s, x), en(o, q, x), en(o, q, y), k, 0, a, a); tri(en(o, s, x), en(o, q, y), en(o, s, y), k, 0, a, 0); } } },
+        estrella(o, r, k, a, g = 0) { for (let i = 0; i < 4; i++) { const x = g + i * Math.PI / 2; tri(en(o, r, x), en(o, r * .2, x + .785), en(o, r * .2, x - .785), k, a, a, a); } tri(en(o, r * .2, .785 + g), en(o, r * .2, 2.356 + g), en(o, r * .2, 3.927 + g), k, a, a, a); tri(en(o, r * .2, .785 + g), en(o, r * .2, 3.927 + g), en(o, r * .2, 5.498 + g), k, a, a, a); },
+        cinta(l, w, k) { for (let i = 0; i + 1 < l.length; i++) { const [a, b] = [l[i], l[i + 1]], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = -(b[1] - a[1]) / d, y = (b[0] - a[0]) / d, h = q => w * (.35 + .65 * q[3]), s = (q, z) => [q[0] + x * z * h(q), q[1] + y * z * h(q), q[2]]; for (const z of [1, -1]) { tri(a.slice(0, 3), b.slice(0, 3), s(b, z), k, a[4], b[4], 0); tri(a.slice(0, 3), s(b, z), s(a, z), k, a[4], 0, 0); } } },
+        listo() { g.setDrawRange(0, n); p.needsUpdate = c.needsUpdate = true; m.visible = n > 0; } }; }
+    const hex = c => { const n = parseInt(c.slice(1), 16), l = x => Math.pow(x / 255, 2.2); return [l(n >> 16), l(n >> 8 & 255), l(n & 255)]; }; let hilo = 0, garra = 0, punteado = [], ultT = null, ultM = null;
+    function conMagia(dt) {
+      const J = ficha.j, palma = q => { const m = J['man' + q], d = J['ded' + q]; return [m[0] + (d[0] - m[0]) * .62, m[1] + (d[1] - m[1]) * .62, m[2] + (d[2] - m[2]) * .62]; }, u = dir.util.I, d = dir.util.D, ya = quieto(), pa = palma('I'), C = enMano(pa, 'I');
+      agarre = lim(agarre + (u ? dt : -dt) / (ya ? .001 : .2), 0, 1); const k = agarre * agarre * (3 - 2 * agarre), suelto = enMano([pa[0], pa[1] + .3, pa[2] + 1], 'I').sub(C).normalize();
+      // El plumón apunta a donde escribe, un poco alzado: así se le ve entero y se entiende a dónde va.
+      const eje = suelto.clone(); if (u) ultT = v(...u.T); if (ultT && k > 0) { const a = ultT.clone().sub(C).normalize().multiplyScalar(.8).add(v(-.1, .5, .3)).normalize(); eje.lerp(a, k).normalize(); } const punta = C.clone().addScaledVector(eje, .15);
+      if (u && u.tinta && u.aire < .5) tinta = u.tinta; const c = TINTA[tinta || 't'] || TINTA.t; if (plumon._c !== c) { plumon._c = c; plumon.tinta(c); } plumon.position.copy(punta); plumon.quaternion.setFromUnitVectors(ARR(), eje.clone().negate()); plumon.visible = true; plumon.scale.setScalar(1.3); mota.visible = false;
+      brillo = brillo || hacerBrillo(); brillo.limpia(); const col = hex(c), e = celular() ? 1.5 : 1, t = hora, blanco = [1, 1, 1]; hilo = lim(hilo + (u && u.aire < .35 ? dt / .07 : -dt / .16), 0, 1); garra = lim(garra + ((d ? d.k : 0) - garra) * (ya ? 1 : 1 - Math.exp(-dt * 14)), 0, 1);
+      if (hilo > .02 && ultT) { // el hilo de luz: nace en la punta del plumón y termina donde nace el trazo
+        const a = punta.toArray(), b = ultT.toArray(), L = Math.hypot(b[0] - a[0], b[1] - a[1]), al = x => [a[0] + (b[0] - a[0]) * x, a[1] + (b[1] - a[1]) * x + Math.sin(Math.PI * x) * L * .07, a[2] + (b[2] + .03 - a[2]) * x], l = []; for (let i = 0; i <= 16; i++) { const x = i / 16; l.push([...al(x), 1 - x * .75, hilo * (.5 - .34 * Math.sin(Math.PI * Math.min(1, x * 1.1)))]); } brillo.cinta(l, .014 * e, col);
+        if (!ya) for (let i = 0; i < 3; i++) { const x = (t * 1.5 + i / 3) % 1, q = al(x); brillo.estrella(q, .021 * e * Math.sin(Math.PI * x), col, hilo * .85, t * 3 + i); }
+        brillo.disco(a, .034 * e, col, .45 * hilo); brillo.estrella([a[0], a[1], a[2] + .01], .04 * e, [1, .86, .45], hilo, t * 1.4); brillo.disco([b[0], b[1], .03], .04 * e, col, .34 * hilo); brillo.disco([b[0], b[1], .034], .012 * e, blanco, hilo, .8);
+      }
+      if (d) ultM = d; if (garra > .02 && ultM) { // la mano que toma de lejos: un aro en la palma y otro, igual, en lo que tomó
+        const q = enMano(palma('D'), 'D').toArray(), s = ultM.T, pu = ultM.puño === undefined ? (ultM.limpia ? 0 : 1) : ultM.puño, r = .1 - .03 * pu; q[2] += .05; brillo.disco(q, .15, [1, .8, .35], .5 * garra); brillo.aro(q, r, .016, PRIMOR, garra); for (let i = 0; i < 4; i++) { const x = t * 1.9 + i * Math.PI / 2, o = [q[0] + Math.cos(x) * r * 1.3, q[1] + Math.sin(x) * r * 1.3, q[2]]; brillo.estrella(o, .024, PRIMOR, garra, x); }
+        const o = [s[0], s[1], .03], R = (ultM.limpia ? .1 : .085 - .02 * pu) * e; brillo.disco(o, R * 1.5, [1, .8, .35], .42 * garra); brillo.aro(o, R, .012 * e, PRIMOR, garra); for (let i = 0; i < 4; i++) { const x = t * 1.9 + i * Math.PI / 2; brillo.estrella([o[0] + Math.cos(x) * R * 1.3, o[1] + Math.sin(x) * R * 1.3, .032], .02 * e, PRIMOR, garra, x); }
+      } brillo.listo(); void punteado;
     }
 
     // ---------- La sombra de Tilo sobre la pizarra ----------
@@ -98,9 +131,9 @@
       actor = P.actor(ficha, { quieto, semilla: 8 }); colocar();
     }
     /** Tilo se prepara para una lección. Sin 3D no hay actor, y la pizarra se hace sola. */
-    function leccion(def) { if (!actor) return null; dir = window.PizarraViva.director(actor, def, { mundo, alumno, quieto, vista: () => (celular() ? 'cel' : 'pc') }); dir.ponte(def.sitios[1][1], false, true); actor.mirar(alumno()); if (quieto()) actor.paso(.02); else actor.asentar(1); sucio = true; return dir; }
+    function leccion(def) { modo(def); if (brillo) { brillo.limpia(); brillo.listo(); } if (!actor) return null; dir = (magia ? Mg : window.PizarraViva).director(actor, def, { mundo, alumno, quieto, vista: () => (celular() ? 'cel' : 'pc') }); dir.ponte(def.sitios[1][1], false, true); actor.mirar(alumno()); if (quieto()) actor.paso(.02); else actor.asentar(1); sucio = true; return dir; }
     new ResizeObserver(colocar).observe(caja); if (window.IntersectionObserver) new IntersectionObserver(e => { ve = e[e.length - 1].isIntersecting; }).observe(caja);
-    return { cargar, leccion, paso, camara, arrastra, colocar, get dir() { return dir; }, get actor() { return actor; }, get zona() { return zona; }, get ver() { return ver; }, get F() { return F; }, despierta() { if (actor) actor.asentar(.3); sucio = true; } };
+    return { cargar, leccion, modo, paso, camara, get magia() { return magia; }, arrastra, colocar, get dir() { return dir; }, get actor() { return actor; }, get zona() { return zona; }, get ver() { return ver; }, get F() { return F; }, despierta() { if (actor) actor.asentar(.3); sucio = true; } };
   }
   window.Escenario = { abrir };
 })();

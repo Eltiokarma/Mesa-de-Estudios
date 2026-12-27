@@ -184,8 +184,8 @@ function actor(f, op = {}) {
   let extra = {}; const postura = q => { q = q || {}; const l = new Set([...Object.keys(q), ...Object.keys(extra)]); let hay = false; for (const k of l) if (abs((q[k] || 0) - (extra[k] || 0)) > (/^(c[xyz]|h[xz]|est)$/.test(k) ? .002 : .4)) hay = true; if (hay) { extra = q; apuntar(); sigue = true; } };
   const expresion = n => { if (!EXPRESIONES[n] || n === expr) return; expr = n; apuntar(); if (!quieto() && parp - reloj > .3) parp = reloj + .02; sigue = true; };   // la cara cambia con el párpado cerrado
   const propios = f.gestos || {}, pasosDe = n => (propios[n] || GESTOS[n] || []).map(([t, q]) => [t / (car.brio || 1), q]);
-  /* La mano que toca de verdad: `toca('D', [x, y, z])` lleva la muñeca a un punto del salón y la deja ahí, sin resortes, con los dedos cerrados si va `cierra` (0 a 1); `toca('D', null)` la suelta. Entra y sale en una fracción de segundo. */
-  const llega = {}; function toca(l, q, cierra = 0) { const a = llega[l]; if (q) { if (a) { a.q = q; a.va = 1; a.c = cierra; } else llega[l] = { q, k: quieto() ? 1 : 0, va: 1, c: cierra }; } else if (a) a.va = 0; sigue = true; }
+  /* La mano que toca de verdad: `toca('D', [x, y, z])` lleva la muñeca a un punto del salón y la deja ahí, sin resortes, con los dedos cerrados si va `cierra` (0 a 1); `toca('D', null)` la suelta. Entra y sale en `tarda` segundos. */
+  const llega = {}; function toca(l, q, cierra = 0, tarda = .22) { const a = llega[l]; if (a) a.d = tarda; if (q) { if (a) { a.q = q; a.va = 1; a.c = cierra; } else llega[l] = { q, k: quieto() ? 1 : 0, va: 1, c: cierra, d: tarda }; } else if (a) a.va = 0; sigue = true; }
   /** Empieza un gesto y corta el que hubiera. lado: 'I' lo hace con el otro brazo. */
   function gesto(n, o = {}) {
     let l = pasosDe(n); if (!l.length) return false; if (o.lado === 'I') l = l.map(([t, q]) => [t, espejo(q)]);
@@ -287,7 +287,8 @@ function actor(f, op = {}) {
     // Lo que cuelga llega tarde: siente cuánto se acelera el cuerpo.
     if (!q && dt > 0) { const h = E.info.cabeza ? enSalon(p.cx, p.cz) : [lugar.x, lugar.z], now = [h[0], h[1], p.pi * G]; if (xAntes) { const ve = now.map((x, i) => (x - xAntes[i]) / dt), ac = ve.map((x, i) => lim((x - vAntes[i]) / dt, -9, 9)); vAntes = ve; const C = cos(lugar.g), S = sin(lugar.g), az2 = ac[0] * S + ac[1] * C, ax = ac[0] * C - ac[1] * S; golpeT = [az2 * .5 - ac[2] * .02, -ax * .5]; } xAntes = now;
       for (let i = 0; i < 2; i++) { const a = -78 * tela[i] - 5.4 * vt[i] + golpeT[i] * 6; vt[i] += a * dt; tela[i] = lim(tela[i] + vt[i] * dt, i ? -.4 : -.5, i ? .4 : .12); } p.qg += lim(-tela[1] * 60, -20, 20); p.oIr += tela[1] * 14; p.oDr -= tela[1] * 14; p.oIa -= tela[0] * 16; p.oDa -= tela[0] * 16; }
-    let ll = null; for (const l of ['I', 'D']) { const a = llega[l]; if (!a) continue; a.k = q ? a.va : lim(a.k + (a.va ? dt : -dt) / .22, 0, 1); if (!a.va && a.k <= 0) { delete llega[l]; continue; } const e = enCuerpo(a.q[0], a.q[2]); (ll = ll || {})[l] = { p: [e[0], a.q[1], e[1]], k: suave(a.k), cierra: a.c * suave(a.k) }; vivo = true; }
+    let ll = null; for (const l of ['I', 'D']) { const a = llega[l]; if (!a) continue; a.k = q ? a.va : lim(a.k + (a.va ? dt : -dt) / a.d, 0, 1); const z = suave(a.k); a.s = q || a.d < .3 || a.s === undefined && a.k > .9 ? z : (a.s || 0) + (z - (a.s || 0)) * (1 - exp(-dt * 16)); if (!a.va && a.k <= 0 && a.s < .004) { delete llega[l]; continue; }      // con calma, si cambia de idea a medio camino no pega un tirón
+      const e = enCuerpo(a.q[0], a.q[2]); (ll = ll || {})[l] = { p: [e[0], a.q[1], e[1]], k: a.s, cierra: a.c * a.s }; vivo = true; }
     E.poner(p, pa, [tela[0] + max(0, p.pi) * -.35 * G, tela[1]], ll, vu); sigue = false; calma = !vivo && !anda && !va && !golpe && !cola.length && !(reloj > parp && reloj < parp + .17); return !calma || !q;
   }
   let posa = 0, calma = false, suelto = 0, brazoAnda = 0; apuntar(); for (const k of LLAVES) { c[k] = meta[k]; desde[k] = -9; }

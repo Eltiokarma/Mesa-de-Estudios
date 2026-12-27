@@ -89,6 +89,19 @@ Un grano puede ser un recorte en vez de un cuadradito: con `formas: { o: '<svg�
 - **Con movimiento reducido** no vuela, no traza ni se acerca: cada cosa aparece entera, y él y la vista cambian de lugar con un fundido corto.
 - **Sin 3D**, la pizarra se hace igual, sin Tilo. **Sin voz**, corre el mismo reloj con subtítulos.
 
+## De lejos, con la mano mágica
+
+Es la forma que pidió Karma el 27 de diciembre: lo importante es que no tape. Una lección la usa con `magia: true` en su `def`; por ahora, solo la rampa. Las otras tres siguen con el vuelo hasta que él vea la rampa.
+
+- **Se para al costado, de cuerpo entero**, y no pasa por delante de lo escrito. La cámara no se mueve: se mueve lo que está escrito (`nucleo/pizarra-magica.js`, `ventana` y `cuadro`). `PLANO` dice qué se ve en PC y en celular, en qué parte de la pizarra se escribe y de qué tamaño es él.
+- **Es diestro.** El plumón va siempre en su derecha, que queda del lado de la pizarra. La izquierda es la mágica. En el código, su derecha es `'I'`: el lado que se ve a la izquierda.
+- **La mano mágica** hace cada `camara`: se alza medio segundo antes, se cierra, barre en arco y suelta. Lo escrito va con ella, y un aro igual en la palma y en lo que tomó dice que es él. También arrastra, siembra y borra.
+- **El plumón mágico** escribe en el aire lo mismo que aparece allá. Un hilo de luz, del color de la tinta, va de la punta al trazo solo mientras escribe.
+- **Los brazos giran desde el hombro**, así las manos viajan en arco, llegan con peso y se asientan. El pecho y la cadera acompañan. Para girar o correrse da pasos: cerca para trabajar, un paso atrás para ver el conjunto.
+- **Ninguna mano hace dos cosas a la vez.** `planear` espera a que la izquierda suelte la pizarra antes de darle otra cosa.
+- **Las zonas** (`camara`) se eligen para que al borde no quede un renglón cortado. En celular su esquina, abajo a la derecha, queda libre.
+- La prueba «de lejos» de `lecciones.test.js` cuida todo eso y que la letra no baje de 14,3 px. Medido píxel a píxel, en PC su cuerpo no tapa nada.
+
 ## Lo que falta
 
 Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Los otros siete pueden hacerlo (es la misma ficha), pero solo Tilo tiene voz grabada, y el largo del brazo está medido en él (`CUERPO`).

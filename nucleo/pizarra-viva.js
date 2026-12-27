@@ -150,26 +150,30 @@ const vuela = (a, b) => (a ? lim(.14 + hypot(a.x - b.x, a.y - b.y) / 150, .16, .
 /** acciones: [{ haz, que, en, hasta, … }] en el orden en que se hacen, o S => […] si dependen de cómo quedó la pizarra (lo que respondió el alumno). op.p: su pose; op.vista: 'pc' o 'cel', para saber qué deja ver la cámara. */
 function planear(def, S0, f, acciones = [], op = {}) {
   if (typeof acciones === 'function') acciones = acciones(S0);
+  // Con `def.magia` él no viaja: trabaja de lejos (nucleo/pizarra-magica.js). La izquierda mueve la pizarra y las cosas; la derecha escribe.
+  const magia = !!def.magia; let izq = 0, zona = S0.c;
   let S = S0, fin = 0, X = op.p || DEPIE(op.x === undefined ? def.sitios[1][1] : op.x), hace = !!op.hace, lado = op.lado || 'I', antes = null, mitad = 0; const l = [], pasos = [], cam = [], ve = (t, x) => { let c = S0.c; for (const q of cam) if (q.t < t + .6) c = q.a; return ventana(c, op.vista, x); };
   const va = (t, q, mas) => { pasos.push(Object.assign({ t, p: q, x: q[0], hace: true, lado, dur: tarda(viaje(q, X)) }, mas)); X = q; };
   // Primero se arma todo, porque para elegir dónde ponerse mira también lo que viene.
   const arm = []; { let Q = S0; for (const a of acciones) if (a.haz !== 'camara') { const q = arma(def, Q, a); arm.push(q); Q = q.S1; } } let ia = 0;
   for (const a of acciones) {
+    if (a.haz === 'camara' && magia) { const u = cam[cam.length - 1], de = zona, cel = op.vista === 'cel', cual = c => JSON.stringify((c && !Array.isArray(c) && typeof c === 'object' ? c[cel ? 'cel' : 'pc'] || c.pc : c) || 'todo'); zona = a.a; if (cual(de) === cual(a.a)) continue; const dura = a.dura || ACERCA; cam.push({ t: max(.5, u ? u.t + u.dura + .45 : 0, l.length ? fin - .1 : 0, izq ? izq + .3 : 0, a.en === undefined ? fin + .1 : cuando(f, a.en) - .5), dura, de, a: a.a }); continue; }
     if (a.haz === 'camara') { const u = cam[cam.length - 1], de = u ? u.a : S0.c || 'todo', dura = a.dura || ACERCA; if (!mismo(de, a.a)) cam.push({ t: max(u ? u.t + u.dura : 0, l.length ? fin - .15 : 0, a.en === undefined ? fin : cuando(f, a.en) - .5), dura, de, a: a.a }); continue; }
     const r = arm[ia++], sig = arm[ia], p0 = r.punta(0), x = r.xs.length ? r.xs.reduce((s, q) => s + q[0], 0) / r.xs.length : mitad; let t0 = a.en === undefined ? (l.length ? fin + .02 : 0) : cuando(f, a.en); mitad = x;
-    const pa = r.xs.length ? paradas(r, X, def, lado, ve(max(fin, t0), x), sig && sig.xs.length ? sig : null) : { st: [], lado }, st = pa.st; if (st.length === 1 && hace && viaje(st[0][1], X) < 7) st[0][1] = X; const d = st.length ? tarda(viaje(st[0][1], X)) + (enPiso(X) ? .2 : 0) : 0; r.lado = pa.lado;
-    if (p0) t0 = max(t0, fin + max(vuela(antes, p0), d * (d > .6 ? .94 : .8))); else t0 = max(t0, fin); { const c = cam[cam.length - 1]; if (c && c.t <= t0 + .4) t0 = max(t0, c.t + c.dura * .6); }
+    const pa = r.xs.length && !magia ? paradas(r, X, def, lado, ve(max(fin, t0), x), sig && sig.xs.length ? sig : null) : { st: [], lado }, st = pa.st; if (st.length === 1 && hace && viaje(st[0][1], X) < 7) st[0][1] = X; const d = st.length ? tarda(viaje(st[0][1], X)) + (enPiso(X) ? .2 : 0) : 0; r.lado = pa.lado;
+    if (magia && r.util !== 'plumon') { const c = cam[cam.length - 1]; if (c) t0 = max(t0, c.t + c.dura + .3); }
+    if (p0) t0 = max(t0, fin + max(vuela(antes, p0), d * (d > .6 ? .94 : .8))); else t0 = max(t0, fin); { const c = cam[cam.length - 1]; if (c && c.t <= t0 + .4) t0 = max(t0, c.t + c.dura * (magia ? .92 : .6)); }
     const tarde = a.en === undefined ? 0 : max(0, t0 - cuando(f, a.en) - .3); let t1 = a.hasta === undefined ? t0 + max(r.poco, r.gusto - tarde) : max(t0 + r.poco, min(cuando(f, a.hasta, true), t0 + r.gusto * (a.lento || 2.2))); if (r.fijo) t1 = t0 + r.gusto;
     r.t0 = t0; r.t1 = t1; r.p = st.length ? st[st.length - 1][1] : null; r.x = r.p && r.p[0]; r.u = r.fijo || r.haz === 'mueve' ? t => lim((t - t0) / (t1 - t0), 0, 1) : compas(f, t0, t1);
     // Si hubo un buen rato libre, en medio se aparta para que se lea.
-    if (l.length && (t0 - fin > VUELVE + .5 || t0 - fin > 1.2 && tapado(porVer(def, S), X) > TAPA)) { const q = aparte(def, S, X, ve(fin, x)); if (viaje(q, X) > 6) va(fin + .15, q, { hace: false }); hace = false; }
+    if (!magia && l.length && (t0 - fin > VUELVE + .5 || t0 - fin > 1.2 && tapado(porVer(def, S), X) > TAPA)) { const q = aparte(def, S, X, ve(fin, x)); if (viaje(q, X) > 6) va(fin + .15, q, { hace: false }); hace = false; }
     lado = r.lado; const en1 = u => { let t = t0; while (t < t1 && r.u(t) < u) t += .04; return t; };
     if (st.length && (viaje(st[0][1], X) > 1 || !hace)) { const D = tarda(viaje(st[0][1], X)) + (enPiso(X) ? .2 : 0); va(max(l.length ? fin : 0, t0 - D * 1.02), st[0][1], { dur: D }); hace = true; }
     if (st.length > 1) { va(max(t0, pasos.length ? pasos[pasos.length - 1].t + pasos[pasos.length - 1].dur : 0), st[st.length - 1][1], { riel: { r, st }, dur: t1 - t0 }); }
-    l.push(r); fin = t1; S = r.S1; antes = r.haz === 'corre' ? null : r.punta(1); void en1;
+    l.push(r); fin = t1; if (r.util !== 'plumon') izq = t1; S = r.S1; antes = r.haz === 'corre' ? null : r.punta(1); void en1;
   }
-  const zu = cam[cam.length - 1]; if (zu) { S = copia(S); S.c = zu.a; }
-  const dur = max(f.dur || 0, fin + (l.length ? .12 : 0), zu ? zu.t + zu.dura : 0); if (l.length && (dur - fin > VUELVE || tapado(porVer(def, S), X) > TAPA)) { const q = aparte(def, S, X, ve(dur, mitad)); if (viaje(q, X) > 6) va(fin + .12, q, { hace: false }); }
+  const zu = cam[cam.length - 1]; if (zu || magia && zona !== S0.c) { S = copia(S); S.c = magia ? zona : zu.a; }
+  const dur = max(f.dur || 0, fin + (l.length ? .12 : 0), zu ? zu.t + zu.dura : 0); if (!magia && l.length && (dur - fin > VUELVE || tapado(porVer(def, S), X) > TAPA)) { const q = aparte(def, S, X, ve(dur, mitad)); if (viaje(q, X) > 6) va(fin + .12, q, { hace: false }); }
   return { f, l, pasos, cam, dur, S0, S1: S, fin, def, lado, p0: op.p || DEPIE(op.x === undefined ? def.sitios[1][1] : op.x), p1: X, mitad };
 }
 /** Por dónde va el cuerpo cuando sigue una cosa larga. */
@@ -251,5 +255,5 @@ function cubierto(P, t, w) {
   const r = [...P.l].reverse().find(z => z.t0 <= t), S = r ? (t < r.t1 ? r.S0 : r.S1) : P.S0; w = w || [-99, -99, 999, 999]; const c = escrito(P.def, S).flatMap(enPuntos).filter(q => q[0] > w[0] && q[0] < w[2] && q[1] > w[1] && q[1] < w[3]), T = c.reduce((s, b) => s + b[2], 0); return T ? tapado(c, donde(P, t)) / T : 0;
 }
 
-return { planear, en, donde, camara, ventana, cubierto, aparte, conTinta, tapado, escrito, enPuntos, silueta, viaje, TAM, CUERPO, DEPIE, director, trazosDe, cajaDe, ruta, enRuta, hasta, vaiven, cuando, compas, arma, alcance, MOTA };
+return { planear, en, porVer, donde, camara, ventana, cubierto, aparte, conTinta, tapado, escrito, enPuntos, silueta, viaje, TAM, CUERPO, DEPIE, director, trazosDe, cajaDe, ruta, enRuta, hasta, vaiven, cuando, compas, arma, alcance, MOTA };
 });
