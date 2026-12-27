@@ -5,7 +5,7 @@
  */
 (function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./pizarra-viva.js') : root.PizarraViva); if (n) module.exports = api; else root.PizarraVista = api; })(typeof self !== 'undefined' ? self : this, function (P) {
 'use strict';
-const NS = 'http://www.w3.org/2000/svg', r2 = x => Math.round(x * 100) / 100;
+const APAGADA = .1, NS = 'http://www.w3.org/2000/svg', r2 = x => Math.round(x * 100) / 100;
 function abrir(svg, def) {
   const H = def.h, doc = svg.ownerDocument || document, nuevo = (t, a, en) => { const e = doc.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (en) en.appendChild(e); return e; };
   const camino = l => l.map(t => 'M' + t.map(p => `${r2(p[0])} ${r2(H - p[1])}`).join('L')).join('');
@@ -37,7 +37,9 @@ function abrir(svg, def) {
     const l = Object.keys(r).map(Number).sort((x, y) => y - x).map(y => r[y].sort((a, b) => a[0] - b[0]).map(q => q[1]).join(' ')).join('. '); if (l === dicho) return null; return dicho = l;
   }
   let marco = ''; /** Qué parte de lo escrito llena la pizarra: [x0, y0, x1, y1]. Con la mano mágica es esto lo que se desplaza y se acerca. */
-  function encuadra(w) { const v = `${r2(w[0])} ${r2(H - w[3])} ${r2(w[2] - w[0])} ${r2(w[3] - w[1])}`; if (v !== marco) { marco = v; svg.setAttribute('viewBox', v); } }
+  let foco = {}; /** `luz`: de 0 a 1, cuánto le toca a cada pieza. Lo que quedó fuera de la zona se apaga, para que no compita ni se lea cortado en el borde. */
+  function alumbra(l) { for (const k in N) { const o = N[k].ver && l && l[k] !== undefined ? Math.round((APAGADA + (1 - APAGADA) * l[k]) * 50) / 50 : 1; if (foco[k] !== o) { foco[k] = o; if (o === 1) N[k].g.removeAttribute('opacity'); else N[k].g.setAttribute('opacity', o); } } }
+  function encuadra(w, luz) { alumbra(luz); const v = `${r2(w[0])} ${r2(H - w[3])} ${r2(w[2] - w[0])} ${r2(w[3] - w[1])}`; if (v !== marco) { marco = v; svg.setAttribute('viewBox', v); } }
   svg.style.overflow = def.magia ? 'hidden' : ''; return { pinta, texto, encuadra, piezas: N };
 }
 return { abrir };

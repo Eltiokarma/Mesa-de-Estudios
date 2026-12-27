@@ -21,17 +21,18 @@ function mundo(o) {
     beto: { tipo: 'imagen', w: 12, h: 27, svg: BETO, en: V => [143 + (V.b || 0), PISO, 0] }, rosa: { tipo: 'imagen', w: 13, h: 27, svg: ROSA, en: V => [X(quien(V)) - 24 + (V.ent || 0), PISO + bota(V) * .7 * (V.x < o.d ? 1 : 0), 0] },
     carro: { tipo: 'imagen', w: 16, dx: -8, h: o.doble ? 20 : 13, svg: carro(o.doble), en: V => [x(V), PISO, 0] },
     // Las fuerzas, a la misma escala, pegadas al carrito
-    F: trazo(V => flecha([x(V) + 1, PISO + 6], o.F * N, 0, 3), 'o', 1.2), nF: texto(`${num(o.F)} N`, V => x(V) + o.F * N + 3.4, PISO + 4.6, 'o', 4.4),
+    F: trazo(V => flecha([x(V) + 1, PISO + 6], o.F * N, 0, 3), 'o', 1.2), nF: texto(`${num(o.F)} N`, V => x(V) + o.F * N + 3.4, PISO + 4.5, 'o', 4.7),
     roz: trazo(V => flecha([x(V) - 1, PISO - 2], -o.f * N, 0, 1.7), 'i', 1.1), frena: texto('frena', V => x(V) + 1.5, PISO - 7, 'i', 4.1), nroz: texto(`${num(o.f)} N`, V => x(V) + 15.5, PISO - 7, 'i', 4.1),
     peso: trazo(V => flecha([x(V) - 7, PISO + 7], 0, -P * N, 3.6), 'h', 1.2), nm: texto(`${num(o.m)} kg × 10`, V => x(V) - 9.4, 13.4, 'h', 4.1, { fin: 1 }), np: texto(`${num(P)} N`, V => x(V) - 11, 6, 'h', 4.4, { fin: 1 }),
     normal: trazo(V => flecha([x(V) - 10.5, PISO], 0, P * N, 3.6), 'n', 1.2), nn: texto(`normal: ${num(P)} N`, V => x(V) - 6, PISO + P * N - 3, 'n', 4.4),
   };
-  for (let k = 1; k <= o.d; k++) { piezas['g' + k] = { tipo: 'granos', n: ent, q: Q, tinta: 'o', en: metro(k) }; piezas['r' + k] = texto(`−${num(o.f)} J`, X(k - .5) - 13.4, PISO - (sal > 2 ? 13.4 : 10), 'i', 3.9); piezas['j' + k] = texto(`${num(k * neto * 10)} J`, V => x(V) + 2.5, PISO + 19, 'e', 4.8); }
+  for (let k = 1; k <= o.d; k++) { piezas['g' + k] = { tipo: 'granos', n: ent, q: Q, tinta: 'o', en: metro(k) }; piezas['r' + k] = texto(`−${num(o.f)} J`, X(k - .5) - 14, PISO - (sal > 2 ? 13.4 : 10), 'i', 4.05); piezas['j' + k] = texto(`${num(k * neto * 10)} J`, V => x(V) + 2.5, PISO + 19, 'e', 4.8); }
   const V0 = { ent: 0, b: 0, x: 0, l: 0 }; for (let k = 1; k <= o.d; k++) { V0['q' + k] = 0; V0['z' + k] = 0; }
-  const toma = V => [x(V) + 1, PISO + 9], tomaBeto = V => [143 + V.b - 2, PISO + 17], arriba = k => V => { const q = pila(V, (k - 1) * neto); return [q[0] + neto * Q + 2 * Math.sin(V['z' + k] * 9), q[1] + V['z' + k] * 3]; };
+  const toma = V => [x(V) + 1, PISO + 9], tomaBeto = V => [Math.min(141, 143 + V.b - 2), PISO + 17], arriba = k => V => { const q = pila(V, (k - 1) * neto); return [q[0] + neto * Q + 2 * Math.sin(V['z' + k] * 9), q[1] + V['z' + k] * 3]; };
   /** Un metro más, entero: avanza, entran unos, se van otros y lo que queda se vuelve energía de movimiento. Con «junto», todo en un solo empujón: para cuando ya se vio despacio. */
   const avanza = (k, a = {}) => a.junto ? [K.SIEMBRA('g' + k, a.mueve, undefined, { rapidez: 2.6 }), K.MUEVE({ x: k, ['q' + k]: 1, ['z' + k]: 1 }, toma, undefined, a.dura || 1), ...(k > 1 ? [K.BORRA(['j' + (k - 1)], undefined, { rapidez: 1.8 })] : []), K.ESCRIBE('j' + k, a.lleva, undefined, { rapidez: 1.6 }), K.ESCRIBE('r' + k, undefined, undefined, { rapidez: 2.4 })] : [K.MUEVE({ x: k }, toma, a.mueve, a.dura || 1), ...(k > 1 ? [K.BORRA(['j' + (k - 1)])] : []), K.SIEMBRA('g' + k, a.entran, undefined, { rapidez: 1.5 }), K.MUEVE({ ['q' + k]: 1 }, V => metro(k)(ent - 1, V), a.van, .75), K.ESCRIBE('r' + k, undefined, undefined, { rapidez: 1.8 }), K.MUEVE({ ['z' + k]: 1 }, arriba(k), undefined, .4), K.ESCRIBE('j' + k, a.lleva, undefined, { rapidez: 1.3 })];
-  return { piezas, V0, pila, piso, x, toma, tomaBeto, avanza, alto, neto, ent, sal, P };
+  const llega = V => [Math.min(136, x(V) + 1), PISO + 9];      // cuando entra, lo jala desde el borde
+  return { piezas, V0, llega, pila, piso, x, toma, tomaBeto, avanza, alto, neto, ent, sal, P };
 }
 /** Un cuadrado de l por l, hecho de cuadraditos: la rapidez por sí misma. Crece por la esquina. */
 const LQ = 4.2, GX = 203, GY = 33, cuadrado = { tipo: 'granos', n: 25, q: LQ - .4, tinta: 'e', en: (i, V) => { const s = Math.floor(Math.sqrt(i)), j = i - s * s, [a, b] = j <= s ? [s, j] : [j - s - 1, s]; return s < V.l - .4 ? [GX + (a + .5) * LQ, GY + (b + .5) * LQ, 'e'] : null; } }, esquina = V => [GX + V.l * LQ, GY + V.l * LQ];
