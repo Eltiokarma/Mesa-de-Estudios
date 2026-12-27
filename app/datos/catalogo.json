@@ -1491,7 +1491,10 @@
        "/nucleo/fisica3d.js",
        "/nucleo/kit/piezas/fis-espacio-3d.js",
        "/nucleo/ondasem3d.js",
-       "/nucleo/kit/piezas/fis-ondas-em-3d.js"
+       "/nucleo/kit/piezas/fis-ondas-em-3d.js",
+       "/app/sala/holo-lab.js",
+       "/app/sala/holo-luz.js",
+       "/contenido/escenas/fisica/ondas-electromagneticas.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -1625,7 +1628,10 @@
        "/nucleo/kit/piezas/recta.js",
        "/plantillas/fisica-moderna/motor.js",
        "/nucleo/fotoelectrico3d.js",
-       "/nucleo/kit/piezas/fis-foto-3d.js"
+       "/nucleo/kit/piezas/fis-foto-3d.js",
+       "/app/sala/holo-lab.js",
+       "/app/sala/holo-luz.js",
+       "/contenido/escenas/fisica/fisica-moderna.js"
       ],
       "ideas": 6,
       "titulos": {

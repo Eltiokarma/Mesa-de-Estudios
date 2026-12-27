@@ -200,6 +200,7 @@
       coincide: 'Coincide: por debajo de la frecuencia umbral, ningún brillo arranca electrones.',
     },
     mira: {
+      haz: ['Lee la pendiente', 'Baja hasta el umbral', 'Prolonga la recta', 'Frena los electrones'],
       pieza: 'ejes',
       datos: {
         x: { min: 0, max: 12, paso: 2, nombre: 'f', unidad: '×10¹⁴ Hz', decimales: 0, color: 'h' },
@@ -365,6 +366,7 @@
       coincide: `Coincide: el rojo manda unas ${f((HC / 450) / (HC / 650), 2)} veces más fotones por segundo.`,
     },
     mira: {
+      haz: ['Cuenta los fotones', 'Cambia al láser azul'],
       datos: haz(650, 10, `rojo: ${f(HC / 650, 2)} eV`).datos,
       pasos: [
         { estado: {}, texto: 'Un fotón lleva h por c entre λ: la constante de Planck por la rapidez de la luz, entre su longitud de onda. En eV·nm, hc vale 1240.', ecuacion: ['E = ', frac('1240', '650'), ` ≈ ${f(HC / 650, 2)} eV ≈ `, ...cientP(fotJ(650)), ' J'] },
@@ -546,6 +548,7 @@
       coincide: 'Coincide: el pico está en 2900 nm, lejos de la franja visible.',
     },
     mira: {
+      haz: ['Marca el pico', 'Explica la forma'],
       datos: negro([5800], { curvas: negro([5800]).curvas.map((c, i) => Object.assign({}, c, { desde: i < 2 ? 0 : 1 })), puntos: [Object.assign({}, curvaT(5800).punto, { desde: 2 })] }),
       pasos: [
         { estado: { corte: 1 }, texto: 'El Sol se parece a un cuerpo negro a unos 5800 K.', ecuacion: [T, ' = 5800 K'] },
@@ -742,6 +745,7 @@
       coincide: 'Coincide: así se suman fotones iguales y el haz del láser crece.',
     },
     mira: {
+      haz: ['Calcula la λ mínima', 'Reparte la energía', 'Compáralo con un láser'],
       datos: espectroX(40, { desdeMin: 2 }),
       pasos: [
         { estado: { corte: 1 }, texto: 'Con 40 kV, cada electrón llega con 40 000 eV.', ecuacion: ['E = e·', V, ' = 40 000 eV'] },
@@ -935,6 +939,7 @@
       coincide: 'Coincide: Nadia y su reloj viajan juntos, y él marca su tiempo propio.',
     },
     mira: {
+      haz: ['Mira el reloj de Nadia', 'Mira el reloj de Beto', 'Mide la nave', 'Suma su energía'],
       datos: curvaG([{ x: 0.6, y: 1.25, color: 'o', rotulo: 'γ = 1,25', guias: true, desde: 1 }]),
       pasos: [
         { estado: { corte: 1 }, texto: 'A 0,6c, el factor de Lorentz vale 1,25.', ecuacion: ['γ = ', frac('1', { raiz: ['1 − ', sup('0,6', '2')] }), ' = ', frac('1', '0,8'), ' = 1,25'] },
@@ -1117,6 +1122,7 @@
       coincide: 'Coincide: para la pelota la dispersión es tan chica que no se nota; para el electrón, enorme.',
     },
     mira: {
+      haz: ['Encierra al electrón', 'Calcula su rapidez'],
       datos: curvaI([{ x: 1, y: dvMin(1) / 1000, color: 'o', rotulo: `${f(dvMin(1) / 1000, 0)} km/s`, guias: true, desde: 2 }]),
       pasos: [
         { estado: { corte: 1 }, texto: 'El producto de las dos dispersiones tiene un piso, ħ/2. La letra ħ («hache barra») es h entre 2π.', ecuacion: [dx, ' · Δp ≥ ', frac('ħ', '2'), ' ≈ ', ...cientP(HBAR / 2, 1), ' J·s'] },
@@ -1287,7 +1293,8 @@
       'Δt₀': 'tiempo propio', L: 'longitud medida', 'L₀': 'longitud propia', m: 'masa', 'E₀': 'energía en reposo', 'Δx': 'dispersión de la posición',
       'Δp': 'dispersión de la cantidad de movimiento', 'Δv': 'dispersión de la velocidad', p: 'cantidad de movimiento', m_e: 'masa del electrón' },
     requiere: ['/nucleo/kit/piezas/fis-fotones.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js',
-      '/plantillas/fisica-moderna/motor.js', '/nucleo/fotoelectrico3d.js', '/nucleo/kit/piezas/fis-foto-3d.js'],
+      '/plantillas/fisica-moderna/motor.js', '/nucleo/fotoelectrico3d.js', '/nucleo/kit/piezas/fis-foto-3d.js',
+      '/app/sala/holo-lab.js', '/app/sala/holo-luz.js', '/contenido/escenas/fisica/fisica-moderna.js'],
     // Glosario del tema (docs/teoria.md, 4d). Rapidez de la luz y espectro vienen de ondas electromagnéticas; cantidad
     // de movimiento, de impulso y choques; diferencia de potencial, de electrostática.
     glosario: [

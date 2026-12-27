@@ -208,6 +208,7 @@
       coincide: 'Coincide: lo que oscila son los campos, y los campos existen también donde no hay aire.',
     },
     mira: {
+      haz: ['Suma el campo magnético', 'Junta las crestas', 'Usa la mano derecha', 'Compara E con B'],
       datos: ondaEM(300, 4),
       pasos: [
         { estado: { paso: 1 }, texto: 'El campo eléctrico oscila arriba y abajo. Su mayor valor es la amplitud.', ecuacion: [E0, ' = 300 V/m'] },
@@ -415,6 +416,7 @@
       coincide: 'Coincide: en el vacío, ni la frecuencia ni la intensidad cambian la rapidez, por lejos que esté la estrella.',
     },
     mira: {
+      haz: ['Envíala a la Luna', 'Hazla regresar', 'Cambia de onda'],
       datos: rectaC([{ x: 1.28, y: 3.84, color: 'tinta', rotulo: 'Luna: 1,28 s', guias: true, desde: 2 }]),
       pasos: [
         { estado: { corte: 1 }, texto: 'En el vacío, toda onda electromagnética recorre 3 × 10⁸ m cada segundo. Por eso una sola recta sirve para todas.', ecuacion: ['c = 3 × 10⁸ m/s'] },
@@ -605,6 +607,7 @@
       coincide: 'Coincide: 3 × 10⁸ m repartidos entre 10⁸ ondas dan 3 m por onda. Cae en la banda de radio.',
     },
     mira: {
+      haz: ['Busca la luz visible', 'Acorta la onda', 'Mide una onda de FM'],
       datos: Object.assign(reglaEsp(), { elementos: reglaEsp().elementos.map(e => Object.assign({}, e, { desde: e.color === 'h' ? 2 : 1 })).concat([{ tipo: 'salto', a: 2, b: -11, color: 'h', rotulo: 'sube la frecuencia', fila: 3, desde: 3 }]) }),
       pasos: [
         { estado: { corte: 1 }, texto: 'De la radio a los rayos gamma, todas son ondas de campos y en el vacío todas avanzan c.', ecuacion: ['c = ', lam, '·', fr] },
@@ -802,6 +805,7 @@
       coincide: 'Coincide: cada cresta que llega a la superficie la cruza, así que pasan las mismas por segundo. Por eso tampoco cambia el color.',
     },
     mira: {
+      haz: ['Cuenta las crestas', 'Hazla entrar al vidrio', 'Mide la onda adentro'],
       datos: Object.assign(medio(600, 1.5, false), { puntos: [{ x: 0.6, y: -1.8, color: 'd', rotulo: 'λ₀ = 600 nm', desde: 1 }, { x: 10.6, y: -1.8, color: 'd', rotulo: 'λ = 400 nm', desde: 3 }] }),
       pasos: [
         { estado: { corte: 1 }, texto: 'En el aire, una luz naranja tiene ondas de 600 nm.', ecuacion: [lam0, ' = 600 nm'] },
@@ -997,7 +1001,8 @@
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/fis-onda-em.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/recta.js',
       '/plantillas/ondas-electromagneticas/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js',
-      '/nucleo/ondasem3d.js', '/nucleo/kit/piezas/fis-ondas-em-3d.js'],
+      '/nucleo/ondasem3d.js', '/nucleo/kit/piezas/fis-ondas-em-3d.js',
+      '/app/sala/holo-lab.js', '/app/sala/holo-luz.js', '/contenido/escenas/fisica/ondas-electromagneticas.js'],
     letras: { E: 'campo eléctrico', 'E₀': 'amplitud del campo eléctrico', B: 'campo magnético', 'B₀': 'amplitud del campo magnético',
       'λ': 'longitud de onda', 'λ₀': 'longitud de onda en el aire', f: 'frecuencia', c: 'rapidez de la luz en el vacío', v: 'rapidez de la luz en un medio',
       n: 'índice de refracción', d: 'distancia recorrida', t: 'tiempo', T: 'período', I: 'intensidad', 'ε₀': 'constante eléctrica del vacío' },
