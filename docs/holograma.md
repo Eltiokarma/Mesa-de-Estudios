@@ -57,7 +57,8 @@ Reglas:
 Si la explicación nombra una cosa que existe (agua, sal, un caramelo, el mercado), se dibuja esa cosa. Una caja pintada no dice de qué se habla y obliga a leer el rótulo. La caja se queda cuando la forma es el tema: un cubo de arista a, una franja de área, un poliedro.
 
 - **Color.** Los colores vivos son de las variables. La cosa lleva su material, `m`, en lugar de `c`: `madera`, `carton`, `papel`, `vidrio`, `agua`, `hierro`, `acero`, `cobre`, `adobe`, `teja`, `pasto`… (lista en `MATERIAL`, `app/sala/holo.js`). Son tonos apagados para que no se confundan con una variable, y `holo.test.js` lo mide. Si un cuerpo lleva `c` y `m`, manda `c`.
-- **Objetos ya hechos.** `M.cosas` (`app/sala/holo-objetos.js`): vaso, plato, botella, salero, bolsa, tizas, pesa, olla, termómetro, caño, peine, huevo, árbol, casa, mercado, colegio, paradero, plaza, dron, combi, manzana, bici, caramelo, caja de cartón, cajón, queso, cuy, tornillo, libro, camino, balsa, balanza, balanza de cocina, probeta, lingote, medalla, piedra, ladrillo, dinamómetro, jarra, hornilla, balón de gas, cubito, polo, clavo, hueso, gotas, buzo, auto, mano, balde y `recipiente`, que se llena por capas. Antes de dibujar uno nuevo se busca ahí.
+- **Objetos ya hechos.** `M.cosas` (`app/sala/holo-objetos.js`): vaso, plato, botella, salero, bolsa, tizas, pesa, olla, termómetro, caño, peine, huevo, árbol, casa, mercado, colegio, paradero, plaza, dron, combi, manzana, bici, caramelo, caja de cartón, cajón, queso, cuy, tornillo, libro, camino, balsa, balanza, balanza de cocina, probeta, lingote, medalla, piedra, ladrillo, dinamómetro, jarra, hornilla, balón de gas, cubito, polo, clavo, hueso, gotas, buzo, auto, mano, balde, cilindro graduado, matraz aforado, erlenmeyer, bureta, bolsa de suero, jeringa, manómetro, rueda, inflador, globo, pelota, tanque de buceo, extintor, cuchara, bloque de hielo, vaso roto y `recipiente`, que se llena por capas. Antes de dibujar uno nuevo se busca ahí.
+- **Laboratorio.** `Holo.lab` (`app/sala/holo-lab.js`, va en `requiere` antes de la escena) lleva a la mesa los datos de `quim-particulas` y `ejes`: las moléculas dentro de un vaso, una jeringa o un globo (`dentro`), en una lupa que sale de la cosa (`lupa`), con su clave al pie (`clave`), y las gráficas en una pizarra (`grafica`). Cuenta y ubica las mismas partículas que la figura plana. `adentro: true` marca lo que guarda un recipiente de vidrio: se pinta antes que él.
 - **Tamaño.** Si el tamaño dice algo, se calcula: en «Mol y masa molar» el volumen sale de la masa entre la densidad. Si no dice nada, el objeto no lleva cifra.
 - **Formas nuevas.** `torno` gira un perfil (vasos, ollas, pesas). `esfera` con `lazo: 1` es un caramelo envuelto. `junto: 'nombre'` pinta varios cuerpos como un solo objeto, para que el fondo de una caja no tape lo que guarda.
 - **Sombra.** Cada cuerpo deja su sombra en el piso sin pedirla. Es lo que despega un objeto de la hoja; un cuerpo que flota se nota por la distancia a la suya.
@@ -65,7 +66,7 @@ Si la explicación nombra una cosa que existe (agua, sal, un caramelo, el mercad
 
 ### Objetos con señal
 
-Una escena puede decir de qué objetos está hecha, para que un personaje los haga aparecer uno por uno mientras explica. La unidad la arma con `M.actos([['la olla', cuerpos], ['la lupa 1', cuerpos]])` y agrega su `caja`. Ya lo hacen Materia y energía y Fluidos, en todos sus momentos.
+Una escena puede decir de qué objetos está hecha, para que un personaje los haga aparecer uno por uno mientras explica. La unidad la arma con `M.actos([['la olla', cuerpos], ['la lupa 1', cuerpos]])` y agrega su `caja`. Ya lo hacen Materia y energía, Fluidos, Soluciones, Gases y Líquidos y sólidos, en todos sus momentos.
 
 | Llamada | Qué hace |
 | --- | --- |
@@ -88,6 +89,9 @@ Qué dice la profundidad en cada unidad hecha:
 | Física, vectores | El plano se acuesta y el producto vectorial sale de él |
 | Física, fluidos | Dónde está el líquido y qué sostiene: el buzo se hunde, la piedra desplaza agua y el aceite empuja los dos émbolos |
 | Química, materia y energía | Lo que se ve y lo que no: la cosa en la mesa y, en la lupa que sale de ella, sus partículas |
+| Química, soluciones | Lo disuelto está en todo el líquido y no en una cara: las mismas bolitas en más agua quedan más separadas |
+| Química, gases | Un gas llena su recipiente también hacia el fondo; cada globo y cada émbolo tienen su volumen a escala |
+| Química, líquidos y sólidos | Moléculas que se tocan, se ordenan o se separan en un cuerpo entero, con la cosa al lado |
 | Química, geometría molecular | La molécula deja el papel: los ángulos reales solo caben en el espacio |
 | Razonamiento matemático, traslados | Lo que se deshace: el tramo contrario se monta sobre el que anula |
 | Razonamiento verbal, tema e idea principal | Qué sostiene a qué: la frase se posa sobre el texto y se ve si le queda chica o grande |

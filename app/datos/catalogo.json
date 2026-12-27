@@ -2386,7 +2386,9 @@
        "/nucleo/kit/piezas/quim-gases.js",
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/quim-cilindro-3d.js"
+       "/nucleo/kit/piezas/quim-cilindro-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/gases.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2458,7 +2460,9 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/quim-red-3d.js",
        "/nucleo/cristal3d.js",
-       "/nucleo/kit/piezas/quim-cristal-3d.js"
+       "/nucleo/kit/piezas/quim-cristal-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/liquidos-y-solidos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2480,7 +2484,7 @@
         "gas-humedo": "k"
        }
       },
-      "terminos": 56
+      "terminos": 57
      }
     },
     {
@@ -2528,7 +2532,9 @@
        "/nucleo/kit/piezas/quim-soluciones.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/disoluciones3d.js",
-       "/nucleo/kit/piezas/quim-soluciones-3d.js"
+       "/nucleo/kit/piezas/quim-soluciones-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/soluciones.js"
       ],
       "ideas": 6,
       "titulos": {
