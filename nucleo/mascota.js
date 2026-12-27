@@ -317,7 +317,7 @@
       const lienzo = document.createElement('canvas'), g = lienzo.getContext('2d'); if (!g) return;
       const lado = Math.round((e.el.clientWidth || 72) * Math.min(2, window.devicePixelRatio || 1)); lienzo.width = lienzo.height = lado; lienzo.className = 'm-lienzo'; lienzo.setAttribute('aria-hidden', 'true');
       e.lienzo = lienzo; e.g = g; e.cuerpo = c; e.actor = c.P.actor(c.f, { quieto: reducido, semilla: 3 });
-      const al = c.f.alto, dx = (e.el.dataset.mira === 'izquierda' ? -1 : 1) * .07 * al; e.camara = { ojo: [dx, al * .8, 3], a: [dx, al * .645, 0], campo: Math.max(al * 15.6, c.f.ancho * 24) };
+      const al = c.f.alto, dx = (e.el.dataset.mira === 'izquierda' ? -1 : 1) * .07 * al; e.camara = { ojo: [dx, al * .8, 3], a: [dx, al * .645, 0], campo: Math.max(al * 15.6, c.f.ancho * 31) };
       actuar(e, poseActual, true); if (reducido()) e.actor.paso(.02); else e.actor.asentar(1.2); pintar3d(e, true);
       e.modo = '3d'; e.el.appendChild(lienzo); e.el.classList.remove('m-actua', 'm-vida'); e.el.classList.add('m-con-3d');
       // La página cambia la expresión con el atributo; aquí se nota y la cara la sigue.
