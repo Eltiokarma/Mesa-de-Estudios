@@ -205,7 +205,7 @@
     let base = TP.dibujar(d, estado);
     const i = base.indexOf('>') + 1, marca = ' data-prueba="objetos de prueba de las cónicas"';
     if (s) base = `${base.slice(0, i)}<g class="kit-fondo"${marca}>${s}</g>${base.slice(i)}`;
-    if (o2) base = base.replace(/<\/svg>$/, `<g class="kit-objetos"${marca}>${o2}</g></svg>`);
+    if (o2) base = base.replace(/<\/svg>$/, `<g class="kit-objetos"${marca} data-objeto="conica">${o2}</g></svg>`);
     return cederNumeros(cederRotulos(base, d), d, g, ob);
   }
   // Si dos rótulos se pisan, cede el de menos rango: primero el de un tramo (d, PF, PF₁…), después un rótulo fijo o el

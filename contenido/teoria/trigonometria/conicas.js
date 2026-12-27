@@ -350,6 +350,7 @@
       noCoincide: 'Revisemos: de (x; y) a (3; −2) las restas son x − 3 e y − (−2) = y + 2. Al quitar la raíz, el 5 pasa a 25.',
     },
     mira: {
+      haz: ['Quita el doble signo', 'Eleva al cuadrado', 'Comprueba con P(6; 2)'],
       voz: 'Fíjate en el signo de la y de la estaca.',
       datos: { ventana: V(-3, 9, -8, 4), numeros: 1, curvas: [circ(3, -2, 5, { desde: 3 })], segmentos: [{ de: [3, -2], a: [6, 2], color: 'f', rotulo: 'd', desde: 1 }, { de: [3, -2], a: [6, -2], color: 'tinta', discontinua: true, rotulo: 'x − 3', lado: 'adentro', desde: 2 }, { de: [6, -2], a: [6, 2], color: 'tinta', discontinua: true, rotulo: 'y + 2', desde: 2 }],
         puntos: [{ x: 6, y: 2, rotulo: 'P(x; y)', lado: 'ne', desde: 1 }], objetos: [{ tipo: 'estaca', x: 3, y: -2 }], alt: 'La estaca en (3; −2), un punto P del borde y sus dos avances' },
@@ -532,6 +533,7 @@
       noCoincide: 'Revisemos: el foco está 2 debajo del vértice, así que p = −2. La x va al cuadrado, y 4p = −8.',
     },
     mira: {
+      haz: ['Iguala las dos distancias', 'Cancela lo que se repite', 'Comprueba con P(4; −2)'],
       voz: 'Fíjate en qué se cancela al restar.',
       datos: { ventana: V(-5, 5, -5, 3.6), numeros: 1, rectas: [{ y: 2, color: 'tinta', rotulo: 'directriz y = 2' }], curvas: [parab(-2, 'y', 4.4, { desde: 3 })],
         segmentos: [{ de: [4, -2], a: [0, -2], color: 'i', rotulo: 'PF', desde: 1 }, { de: [4, -2], a: [4, 2], color: 'o', rotulo: 'PD', desde: 1 }], puntos: [{ x: 0, y: -2, rotulo: 'F', lado: 'so' }, { x: 4, y: -2, rotulo: 'P(x; y)', lado: 'se', desde: 1 }], alt: 'El foco (0; −2), la directriz y = 2 y un punto P con sus dos distancias' },
@@ -716,6 +718,7 @@
       noCoincide: 'Revisemos: la cuerda da a = 5 y los clavos, c = 4. En el costado, b² = 25 − 16 = 9, y el 25 va debajo de y² porque la elipse es alta.',
     },
     mira: {
+      haz: ['Lleva el lápiz al costado', 'Busca el triángulo', 'Escribe la ecuación'],
       voz: 'Sigue la cuerda: primero los clavos, después el punto del costado.',
       datos: { ventana: V(-6, 6, -5.8, 5.8), numeros: 1, curvas: [elip(0, 0, 5, 3, true, { desde: 4 })], segmentos: [{ de: [3, 0], a: [0, 4], color: 'i', rotulo: 'a', desde: 2 }, { de: [3, 0], a: [0, -4], color: 'o', desde: 2 }, { de: [0, 0], a: [0, 4], color: 'h', rotulo: 'c', lado: 'adentro', desde: 3 }, { de: [0, 0], a: [3, 0], color: 'tinta', rotulo: 'b', lado: 'adentro', desde: 3 }],
         puntos: [{ x: 0, y: 4, rotulo: 'F₁', lado: 'no' }, { x: 0, y: -4, rotulo: 'F₂', lado: 'so' }, { x: 3, y: 0, rotulo: '(b; 0)', lado: 'e', desde: 2 }], objetos: [{ tipo: 'clavo', x: 0, y: 4 }, { tipo: 'clavo', x: 0, y: -4 }], alt: 'Los clavos en (0; 4) y (0; −4), el punto del costado y el triángulo de lados a, b y c' },
@@ -898,6 +901,7 @@
       noCoincide: 'Revisemos: con a = 3 y c = 5, b = 4. Lejos del centro, la rama casi coincide con y = (4/3)x o con y = −(4/3)x.',
     },
     mira: {
+      haz: ['Despeja y', 'Mira qué pasa lejos', 'Traza las asíntotas'],
       voz: 'Fíjate en qué número deja de importar cuando x es enorme.',
       datos: { ventana: V(-16, 16, -16, 16), numeros: 4, curvas: [hiper(3, 4, false, tMax(3, 4, 15.8, 15.8), { desde: 1 })], segmentos: [recta(4 / 3, 0, V(-16, 16, -16, 16), { color: 'f', discontinua: true, rotulo: 'y = (4/3)x', desde: 3 }), recta(-4 / 3, 0, V(-16, 16, -16, 16), { color: 'f', discontinua: true, desde: 3 })],
         puntos: [{ x: -5, y: 0, rotulo: 'F₁', lado: 's' }, { x: 5, y: 0, rotulo: 'F₂', lado: 's' }], alt: 'Las ramas de x²/9 − y²/16 = 1 y sus asíntotas' },
@@ -1078,6 +1082,7 @@
       noCoincide: 'Revisemos: la recta y = 2 es paralela al eje de la parábola. Entra por (1; 2) y se queda adentro: la cruza. La tangente ahí es y = x + 1.',
     },
     mira: {
+      haz: ['Mira si la cruza', 'Prueba con y = x + 1', 'Calcula el discriminante'],
       voz: 'Compara las dos ecuaciones que salen al sustituir.',
       datos: { ventana: V(-1.5, 6.5, -4.6, 4.6), numeros: 1, curvas: [parab(1, 'x', 4.5)], segmentos: [recta(0, 2, V(-1.5, 6.5, -4.6, 4.6), { color: 'h', rotulo: 'y = 2', desde: 1 }), recta(1, 1, V(-1.5, 6.5, -4.6, 4.6), { color: 'f', discontinua: true, rotulo: 'y = x + 1', desde: 3 })], puntos: [{ x: 1, y: 2, rotulo: '(1; 2)', lado: 'se' }], alt: 'La parábola y² = 4x con la recta y = 2 y la tangente y = x + 1' },
       pasos: [
@@ -1258,6 +1263,7 @@
       noCoincide: 'Revisemos: al girar 45° queda 3x′² − y′² = 1. Los dos cuadrados tienen signos opuestos: es una hipérbola.',
     },
     mira: {
+      haz: ['Gira los ejes 45°', 'Agrupa los cuadrados', 'Comprueba sin girar'],
       voz: 'Fíjate en el signo del número de y′².',
       datos: { ventana: V(-3, 3, -2.7, 2.7), numeros: 1, curvas: [general([...curva(t => { const u = Math.cosh(t) / Math.sqrt(3), w = Math.sinh(t); return [S2 * (u - w), S2 * (u + w)]; }, -1.75, 1.75, 90), null, ...curva(t => { const u = -Math.cosh(t) / Math.sqrt(3), w = Math.sinh(t); return [S2 * (u - w), S2 * (u + w)]; }, -1.75, 1.75, 90)], 1, 4, 1, 0, 0, -1, { desde: 3 })],
         segmentos: [{ de: [-2.4 * S2, -2.4 * S2], a: [2.4 * S2, 2.4 * S2], color: 'i', rotulo: 'x′', rotuloEn: 'punta', desde: 1 }, { de: [2.4 * S2, -2.4 * S2], a: [-2.4 * S2, 2.4 * S2], color: 'o', rotulo: 'y′', rotuloEn: 'punta', desde: 1 }], alt: 'Los ejes girados 45° y la hipérbola x² + 4xy + y² = 1' },
@@ -1503,7 +1509,7 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-conica.js', '/plantillas/conicas/motor.js', '/nucleo/kit/piezas/trig-cono-3d.js',
-      '/nucleo/dandelin3d.js', '/nucleo/kit/piezas/trig-dandelin-3d.js'],
+      '/nucleo/dandelin3d.js', '/nucleo/kit/piezas/trig-dandelin-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-traza.js', '/contenido/escenas/trigonometria/conicas.js'],
     colores: COLORES,
     letras: LETRAS,
     glosario: GLOSARIO,

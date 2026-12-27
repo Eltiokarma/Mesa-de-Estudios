@@ -159,7 +159,7 @@
     if ((o.desde || 0) > corte || o.hasta < corte) return svg;
     // El objeto va detrás de todo: justo después de la etiqueta <svg …>.
     const i = svg.indexOf('>') + 1;
-    return `${svg.slice(0, i)}<g data-prueba="1" class="kit-objeto">${OBJETOS[o.tipo](o, TP.geometria(d))}</g>${svg.slice(i)}`;
+    return `${svg.slice(0, i)}<g data-prueba="1" data-objeto="${o.tipo}" class="kit-objeto">${OBJETOS[o.tipo](o, TP.geometria(d))}</g>${svg.slice(i)}`;
   }
   const alt = d => (d.mundo ? d.alt || 'Dibujo de «En el mundo»' : TP.alt(d));
 

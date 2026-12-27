@@ -121,7 +121,7 @@
     if (!lista.length) return '';
     const g = TP.geometria(d);
     const s = lista.map(o => uno(g, o)).join('');
-    return s ? `<g data-prueba="1" class="kit-objeto">${s}</g>` : '';
+    return s ? `<g data-prueba="1" data-objeto="${lista[0].tipo}" class="kit-objeto">${s}</g>` : '';
   }
   function uno(g, o) {
     return o.tipo === 'laptop' ? laptop(g, o) : o.tipo === 'terreno' ? terreno(g, o, false) : o.tipo === 'chacra' ? terreno(g, o, true)

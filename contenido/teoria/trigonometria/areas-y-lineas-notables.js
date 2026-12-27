@@ -505,6 +505,7 @@
       noCoincide: 'Mira las dos alturas: las dos puntas suben unos 12,9 cm sobre la mesa. Con la misma base, el área es la misma.',
     },
     mira: {
+      haz: ['Baja la altura', 'Busca el mismo seno', 'Calcula el área', 'Pon c sen A en vez de h'],
       datos: laptop(140, { desdeH: 2, h: 'h', ang: '140°', arcos: [arcoEn([0, 0], [-6, 0], [LC * cos(140), LC * sen(140)], 3.4, '40°', { desde: 2 })],
         rotulos: [{ x: 15, y: 14, texto: 'S ≈ 154,3 cm²', color: 'f', desde: 4 }, { x: 4.6, y: 7.9, texto: 'a', color: 'i', desde: 4 }],
         alt: 'La laptop abierta 140 grados: la altura de la punta cae fuera de la base, sobre su prolongación, donde la pantalla forma 40 grados con la mesa' }),
@@ -817,6 +818,7 @@
       noCoincide: 'Mira las cuerdas: la de 7 y la de 8, una tras otra, cubren justo la de 15. Las estacas quedan en línea y el área es 0.',
     },
     mira: {
+      haz: ['Resta cada lado de p', 'Aplica la fórmula de Herón', 'Comprueba con base por altura', 'Halla el ángulo sin medirlo'],
       datos: miraHeron,
       voz: 'Primero p; después, lo que le falta a cada lado.',
       pasos: [
@@ -1111,6 +1113,7 @@
       noCoincide: 'Mira las piletas: la de 13, 14 y 15 m tiene radio 4 m; la alargada, solo 3 m.',
     },
     mira: {
+      haz: ['Parte la plaza en tres', 'Despeja el radio r', 'Traza la circunscrita', 'Mira la exinscrita'],
       datos: miraRadios,
       voz: 'Parte la plaza desde el centro de la pileta.',
       pasos: [
@@ -1399,6 +1402,7 @@
       noCoincide: 'Mira el pie D: queda a unos 2,69 m de B y 4,31 m de C. El lado corto se lleva el trozo corto.',
     },
     mira: {
+      haz: ['Usa el cerco como lado', 'Divide las dos áreas', 'Halla el largo del cerco', 'Prueba con la mediana'],
       datos: miraCev,
       voz: 'Las dos parcelas comparten la altura.',
       pasos: [
@@ -1718,6 +1722,7 @@
       noCoincide: 'Mira las dos cometas: las dos usan unos 1039,2 cm². Correr el amarre no cambia el papel.',
     },
     mira: {
+      haz: ['Mira los cuatro triángulos', 'Suma las cuatro áreas', 'Saca factor común', 'Pon las medidas'],
       datos: miraCuad,
       voz: 'Cuatro triángulos alrededor del amarre.',
       pasos: [
@@ -2097,7 +2102,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-area.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-area.js', '/app/sala/holo-plano.js', '/app/sala/holo-traza.js', '/contenido/escenas/trigonometria/areas-y-lineas-notables.js'],
     glosario: GLOSARIO,
     laboratorio: laboratorioViejo(),
     historia: {

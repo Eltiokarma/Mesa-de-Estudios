@@ -337,6 +337,7 @@
       noCoincide: 'Revisemos los catetos: de −2 a 4 hay 6 y de 3 a −5 hay 8. La hipotenusa es la raíz de 36 + 64, que es 10.',
     },
     mira: {
+      haz: ['Resta las y', 'Halla la hipotenusa', 'Hazlo de B a A'],
       voz: 'Fíjate en el signo de cada avance.',
       datos: avances([-2, 3], [4, -5], { base: cuadricula([-4, 6], [-7, 5]), dx: '6', dy: '8', d: 'd', c: { x: 1, y: 2, d: 3 }, alt: 'De A(−2; 3) a B(4; −5): 6 a la derecha, 8 hacia abajo y la hipotenusa' }),
       pasos: [
@@ -511,6 +512,7 @@
       noCoincide: 'Revisemos: 1 parte y 3 partes son 4. Un cuarto de 8 es 2 y un cuarto de 4 es 1, así que P está en (3; 3).',
     },
     mira: {
+      haz: ['Pon los pesos', 'Promedia las x', 'Promedia las y', 'Prueba con pesos iguales'],
       voz: 'Fíjate en qué extremo queda más cerca de P.',
       datos: tramo([1, 2], [9, 6], { base: cuadricula([-1, 11], [-1, 8]), Pp: [3, 3], partes: 4, c: { r: 1, p: 2 }, alt: 'El segmento de A(1; 2) a B(9; 6), partido en cuatro; P(3; 3) está en la primera marca' }),
       pasos: [
@@ -684,6 +686,7 @@
       noCoincide: 'Revisemos: los lados que salen de P avanzan (1; 5) y (4; 1). El determinante es 1 · 1 − 4 · 5 = −19, y la mitad de su valor absoluto es 9,5.',
     },
     mira: {
+      haz: ['Resta los productos', 'Comprueba con un rectángulo', 'Compara las dos cuentas'],
       voz: 'Sigue los dos lados que salen de P.',
       datos: tri(PQR, { base: cuadricula([-1, 7], [-1, 8]), nombres: 'PQR', c: { a: 1 }, otros: [mudo('E1', [1, 6]), mudo('E2', [5, 6]), mudo('E3', [5, 1])],
         segmentos: [['P', 'E1'], ['E1', 'E2'], ['E2', 'E3'], ['E3', 'P']].map(([a, b]) => ({ de: a, a: b, grosor: 'fino', discontinua: true, desde: 2 })), alt: 'El triángulo PQR y el rectángulo de 4 por 5 que lo contiene' }),
@@ -860,6 +863,7 @@
       noCoincide: 'Revisemos: la tangente de 60° es √3. Con el signo menos, la recta baja y su inclinación es el suplemento: 180° − 60° = 120°.',
     },
     mira: {
+      haz: ['Busca el ángulo agudo', 'Mide la inclinación', 'Prueba con una vertical'],
       voz: 'Fíjate desde dónde se mide el ángulo.',
       datos: inclinada([2, 2 * Math.sqrt(3)], [4, 0], { base: { vista: { x: [-1, 7], y: [-1, 4.5] }, ejes: true }, A: '', B: '', dx: '2', dy: '2√3', ancho: 2, th: '120°', c: { x: 1, t: 2 }, alt: 'Recta de pendiente −√3 con su triángulo de avances y su inclinación de 120°' }),
       pasos: [
@@ -1045,6 +1049,7 @@
       noCoincide: 'Revisemos: el punto cumple la ecuación, así que 1 = 3 · 2 + b. De ahí b = −5, y la recta es y = 3x − 5.',
     },
     mira: {
+      haz: ['Pon el punto en la ecuación', 'Escribe la ecuación', 'Hazlo sin hallar b'],
       voz: 'Sigue cómo el punto da el número que falta.',
       datos: conEcuacion(3, -5, { base: cuadricula([-2, 7], [-6, 4]), dx: '1', dy: '3', rb: '−5', c: { b: 2, r: 3, u: 3 }, otros: [pt('D', [2, 1], { rotulo: '(2; 1)', lado: 0 })], alt: 'El punto (2; 1), el corte −5 y la recta y = 3x − 5' }),
       pasos: [
@@ -1234,6 +1239,7 @@
       noCoincide: 'Revisemos: al girar 90°, el avance de 3 pasa a ser vertical y el de 2, horizontal y hacia la izquierda. La nueva pendiente es 3 entre −2, es decir, −3/2.',
     },
     mira: {
+      haz: ['Gira el triángulo 90°', 'Traza la perpendicular', 'Multiplica las pendientes'],
       voz: 'Sigue el triángulo mientras gira.',
       datos: giro(1),
       pasos: [
@@ -1588,7 +1594,7 @@
     // Las seis ideas pasaron el lector en frío y el auditor (23 dic): calidad 2, y el validador común lo exige.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/trig-plano.js', '/nucleo/recta3d.js', '/nucleo/kit/piezas/trig-pendiente-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/trig-plano.js', '/nucleo/recta3d.js', '/nucleo/kit/piezas/trig-pendiente-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-traza.js', '/contenido/escenas/trigonometria/recta-en-el-plano.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

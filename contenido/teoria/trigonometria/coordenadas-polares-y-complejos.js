@@ -336,6 +336,7 @@
       noCoincide: 'Revisemos el segmento naranja: sale del polo hacia el lado contrario del rayo de 30°.',
     },
     mira: {
+      haz: ['Avanza al revés del rayo', 'Haz la cuenta con el signo', 'Llega por el otro lado'],
       datos: polar(-2, 30, { extra: {
         circulos: [{ r: 2, discontinua: true }],
         rayos: [{ ang: 30, largo: 2.3, grosor: 'contorno', discontinua: true, punta: false, desde: 1 }],
@@ -516,6 +517,7 @@
       noCoincide: 'Revisemos el arco: pasa la media vuelta y gira 45° más, hasta el III cuadrante.',
     },
     mira: {
+      haz: ['Busca el ángulo de referencia', 'Ubica el cuadrante', 'Escríbelo de la otra forma'],
       datos: complejo(-2, -2, { extra: {
         numeros: 0,
         segmentos: [{ de: [0, 0], a: [-2, 0], color: 'i', discontinua: true, desde: 1 }, { de: [-2, 0], a: [-2, -2], color: 'i', discontinua: true, desde: 1 }, { de: [0, 0], a: [-2, -2], color: 'o', punta: true, desde: 1 }],
@@ -691,6 +693,7 @@
       noCoincide: 'Revisemos la flecha violeta: mide 6 y, después de una vuelta entera, apunta a 60°.',
     },
     mira: {
+      haz: ['Suma los dos giros', 'Multiplica los largos'],
       datos: Object.assign({}, vP3, { nombres: ['Re', 'Im'],
         segmentos: [flecha(2, 300, undefined, undefined, { desde: 1 }), flecha(3, 120, undefined, undefined, { desde: 1 }), flecha(6, 60, 'f', undefined, { desde: 3 })],
         rotulos: [...R3, Object.assign({}, G120, { desde: 2 }), Object.assign(nombre(6, 60, 'z · w', 'f', vP3), { desde: 3 })],
@@ -870,6 +873,7 @@
       noCoincide: 'Revisemos la figura: el cuarto punto cae sobre el eje real, a 4 del origen y a la izquierda.',
     },
     mira: {
+      haz: ['Repite el giro cuatro veces', 'Multiplica el largo'],
       datos: escalera(Math.SQRT2, 135, 4, { v: vP4, extra: {
         curvas: [{ puntos: P4.slice(0, 3), color: null, discontinua: true, desde: 2 }, { puntos: P4.slice(2), color: null, discontinua: true, desde: 3 }],
         rotulos: [{ x: -1.9, y: -0.95, texto: '540°', color: 'h', desde: 2 }],
@@ -1039,6 +1043,7 @@
       noCoincide: 'Revisemos el arco: π radianes son media vuelta, y el punto termina en −1.',
     },
     mira: {
+      haz: ['Gira π radianes', 'Lee las dos partes'],
       datos: expo(1, 12, { extra: {
         segmentos: [{ de: [0, 0], a: [1, 0], color: 'o', punta: true, desde: 1, hasta: 1 }, { de: [0, 0], a: [-1, 0], color: 'o', punta: true, desde: 2 }],
         arcos: [{ de: 0, a: 180, r: 0.5, color: 'h', desde: 2 }],
@@ -1322,7 +1327,7 @@
     version: '0.2.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-polares.js', '/nucleo/polares3d.js', '/nucleo/kit/piezas/trig-polares-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-polares.js', '/nucleo/polares3d.js', '/nucleo/kit/piezas/trig-polares-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-traza.js', '/contenido/escenas/trigonometria/coordenadas-polares-y-complejos.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

@@ -7606,7 +7606,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/recta3d.js",
-       "/nucleo/kit/piezas/trig-pendiente-3d.js"
+       "/nucleo/kit/piezas/trig-pendiente-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-traza.js",
+       "/contenido/escenas/trigonometria/recta-en-el-plano.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -8412,7 +8415,10 @@
       "archivo": "/contenido/teoria/trigonometria/areas-y-lineas-notables.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/kit/piezas/trig-area.js"
+       "/nucleo/kit/piezas/trig-area.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-traza.js",
+       "/contenido/escenas/trigonometria/areas-y-lineas-notables.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -8432,7 +8438,7 @@
         "area-cuadrilatero": "t"
        }
       },
-      "terminos": 53
+      "terminos": 54
      },
      "camino": "/contenido/camino/trigonometria/areas-y-lineas-notables.js"
     },
@@ -8474,7 +8480,10 @@
        "/plantillas/conicas/motor.js",
        "/nucleo/kit/piezas/trig-cono-3d.js",
        "/nucleo/dandelin3d.js",
-       "/nucleo/kit/piezas/trig-dandelin-3d.js"
+       "/nucleo/kit/piezas/trig-dandelin-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-traza.js",
+       "/contenido/escenas/trigonometria/conicas.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -8496,7 +8505,7 @@
         "rotacion-ecuacion-general": "t"
        }
       },
-      "terminos": 68
+      "terminos": 69
      }
     },
     {
@@ -8532,7 +8541,10 @@
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-polares.js",
        "/nucleo/polares3d.js",
-       "/nucleo/kit/piezas/trig-polares-3d.js"
+       "/nucleo/kit/piezas/trig-polares-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-traza.js",
+       "/contenido/escenas/trigonometria/coordenadas-polares-y-complejos.js"
       ],
       "ideas": 5,
       "titulos": {
