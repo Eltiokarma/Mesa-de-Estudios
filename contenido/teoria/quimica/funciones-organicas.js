@@ -399,6 +399,7 @@
       noCoincide: 'El anillo del ciclohexanol no es aromático: es un alcohol.',
     },
     mira: {
+      haz: ['Cuenta los vecinos', 'Ponlo en un anillo', 'Mete el O al medio', 'Dilo en una frase'],
       datos: figura([[est({ fila: ['CH₃', 'CH₂', 'OH'], dx: 1.45 }), 0, 0, 'a', { desde: 1 }], [MOL.metoximetano.m, 0, 2.1, 'b', { desde: 3 }], [MOL.fenol.m, 5, 0.6, 'c', { desde: 2 }]], {
         escala: 38, alto: 270,
         resaltos: [{ atomos: ['af1', 'af2'], color: 'i', texto: 'alcohol', desde: 1 }, { atomos: ['cr3', 'cs3'], color: 'i', texto: 'fenol', desde: 2 }, { atomos: ['bf0', 'bf1', 'bf2'], color: 'i', texto: 'éter', desde: 3 }],
@@ -510,6 +511,7 @@
       noCoincide: 'Con dos carbonos vecinos, el C=O es de cetona: ciclohexanona.',
     },
     mira: {
+      haz: ['Corre el C=O al medio', 'Cuenta los átomos'],
       datos: figura([[MOL.propanal.m, 0, 0, 'a', { desde: 1 }], [MOL.propanona.m, 0.6, 3.0, 'b', { desde: 2 }]], {
         escala: 40, alto: 260,
         resaltos: [{ atomos: ['af2', 'aa2'], color: 'i', texto: 'aldehído', desde: 1 }, { atomos: ['bf1', 'ba1'], color: 'i', texto: 'cetona', desde: 2 }],
@@ -612,6 +614,7 @@
       noCoincide: 'El OH del ácido y el H del alcohol forman agua.',
     },
     mira: {
+      haz: ['Junta el OH y el H', 'Únelos', 'Ponle nombre'],
       datos: (() => {
         const d = esterificacion(true).datos;
         d.atomos.forEach(a => { a.desde = a.id.startsWith('c') || a.id.startsWith('d') ? 3 : 1; });
@@ -717,6 +720,7 @@
       noCoincide: 'El carbono vecino del NH₂ tiene un C=O: es una amida.',
     },
     mira: {
+      haz: ['Cuenta los carbonos del N', 'Ponle un C=O al lado', 'Mira quién jala'],
       datos: figura([[MOL.etilamina.m, 0, 0, 'a', { desde: 1 }], [MOL.propanamida.m, -0.6, 2.9, 'b', { desde: 2 }]], {
         escala: 40, alto: 260,
         resaltos: [{ atomos: ['af1', 'af2'], color: 'i', texto: 'amina', desde: 1 }, { atomos: ['bf2', 'ba2', 'bf3'], color: 'i', texto: 'amida', desde: 2 }],
@@ -844,6 +848,7 @@
     // Hallazgo 9: la misma pieza con otro dibujo, a propósito. El juego compara el par (dos grupos); «Mira» pone dos
     // moléculas de etanol juntas porque la ebullición depende de lo que une a las moléculas entre sí.
     mira: {
+      haz: ['Acércale otra igual', 'Compara con el éter', 'Mira los termómetros'],
       datos: (() => { const d = puentes(true).datos; d.enlaces[d.enlaces.length - 1].desde = 2; d.textos[0].desde = 2; return d; })(),
       voz: 'Miremos dos moléculas de etanol juntas.',
       pasos: [
@@ -953,6 +958,7 @@
     // Hallazgo 9: «Mira» pasa del pentanol del juego al caso reservado (la cadena más larga sin el OH), que es el que
     // la predicción acaba de revelar; la pieza y los colores del número (c-d) son los mismos.
     mira: {
+      haz: ['Numera la cadena', 'Mira la rama', 'Júntalo todo'],
       datos: figura([[rama(), 0, 0, '']], {
         escala: 40, alto: 230,
         resaltos: [{ atomos: ['o', 'c1', 'c2', 'c3', 'c4'], color: 'i', desde: 1 }, { atomos: ['e1', 'e2'], color: 'f', desde: 3 }],
@@ -1084,7 +1090,8 @@
     estado: 'completa',
     calidad: 2,
     letras: { R: 'una cadena de carbonos', 'R′': 'otra cadena de carbonos, igual o distinta', C: 'átomo de carbono', H: 'átomo de hidrógeno', O: 'átomo de oxígeno', N: 'átomo de nitrógeno' },
-    requiere: ['/plantillas/funciones-organicas-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/funciones-organicas/motor.js', '/nucleo/organica3d.js', '/nucleo/kit/piezas/quim-organica-3d.js'],
+    requiere: ['/plantillas/funciones-organicas-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/plantillas/funciones-organicas/motor.js', '/nucleo/organica3d.js', '/nucleo/kit/piezas/quim-organica-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/funciones-organicas.js'],
     historia: {
       texto: 'Para ordenar las sustancias orgánicas había que mirar más allá de la fórmula completa. En 1832, Liebig y Wöhler notaron que un grupo de átomos pasaba intacto de una sustancia a otra en varias reacciones. Esa búsqueda de partes que conservan su identidad llevó, con el tiempo, a la idea actual de grupo funcional: alcoholes, ácidos o amidas se comportan de forma parecida.',
       pregunta: '¿Qué parte de una molécula conviene mirar primero?',

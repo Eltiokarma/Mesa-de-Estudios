@@ -318,6 +318,7 @@
       noCoincide: 'El carbono del CH₃ solo tiene enlaces simples: 109,5°, aunque su vecino tenga un doble.',
     },
     mira: {
+      haz: ['Pon un enlace doble', 'Pon un triple', 'Mira los ángulos', 'Separa σ de π'],
       datos: (() => {
         const ps = [mover(dos('etano'), 0, 0, 'a', { desde: 1 }), mover(dos('eteno'), 0, 2.4, 'b', { desde: 2 }), mover(dos('etino'), 0, 4.6, 'c', { desde: 3 })];
         return figura(ps, { escala: 36, textos: [{ x: 4.4, y: 0, t: 'C₂H₆ · sp³', desde: 1 }, { x: 4.4, y: 2.4, t: 'C₂H₄ · sp²', desde: 2 }, { x: 4.4, y: 4.6, t: 'C₂H₂ · sp', desde: 3 }] }).datos;
@@ -497,6 +498,7 @@
       noCoincide: 'Cada extremo suelta un hidrógeno para cerrar el anillo: C₅H₁₂ pasa a C₅H₁₀.',
     },
     mira: {
+      haz: ['Suelta un H de cada punta', 'Cierra el anillo', 'Compáralo con un doble', 'Cuenta los pares que faltan'],
       datos: figura([
         mover(zig(['CH₃', 'CH₂', 'CH₂', 'CH₃']), -1.7, 0, 'a', { desde: 1, hasta: 2 }),
         mover(anillo(['CH₂', 'CH₂', 'CH₂', 'CH₂'], 1.35), 0, 2.6, 'b', { desde: 3 }),
@@ -640,6 +642,7 @@
       noCoincide: 'Medidos, los seis enlaces son iguales: 140 pm, entre el simple y el doble.',
     },
     mira: {
+      haz: ['Corre los dobles', 'Mide los enlaces', 'Sigue a los electrones π', 'Ponle nombre'],
       datos: figura([mover(ANILLOS['kekule-a'].est, 0, 0, 'a', { desde: 1 }), mover(ANILLOS['kekule-b'].est, 0, 3.6, 'b', { desde: 2 })], {
         escala: 40,
         flechas: [{ de: [0, 1.25], a: [0, 2.35], doble: true, desde: 2 }],
@@ -790,6 +793,7 @@
       noCoincide: 'Siguiendo las uniones salen cinco carbonos en fila: es el mismo pentano.',
     },
     mira: {
+      haz: ['Cuelga un carbono', 'Numera la fila', 'Cuelga dos', 'Cuenta los átomos', 'Busca al repetido'],
       datos: figura([mover(EST.pentano, 0, 0, 'a', { desde: 1 }), mover(EST.metilbutano, -0.1, 2.0, 'b', { desde: 2 }), mover(EST.dimetilpropano, 0.5, 5.3, 'c', { desde: 3 })], {
         escala: 40,
         resaltos: [{ atomos: ['ak0', 'ak1', 'ak2', 'ak3', 'ak4'], color: 'i', desde: 1 }, { atomos: ['bk0', 'bk1', 'bk2', 'bk3'], color: 'i', desde: 2 }, { atomos: ['ck0', 'ck1', 'ck2'], color: 'i', desde: 3 }],
@@ -954,6 +958,7 @@
       noCoincide: 'El enlace simple gira y lleva de un dibujo al otro. El doble no gira: por eso hay cis y trans.',
     },
     mira: {
+      haz: ['Mira cada carbono', 'Intenta girarlo', 'Cuenta los cuatro grupos', 'Ponlo ante el espejo'],
       datos: figura([
         mover(alqueno(ALQ.cis.g, null), 0, 0, 'a', { desde: 1 }), mover(alqueno(ALQ.trans.g, null), 4.3, 0, 'b', { desde: 1 }),
         mover(QUIRAL(true), 1.0, 3.4, 'c', { desde: 3 }), mover(QUIRAL(false), 4.6, 3.4, 'd', { desde: 3 }),
@@ -1151,6 +1156,7 @@
       noCoincide: 'Cuenta los átomos: C₂H₄ + H₂O → C₂H₆O. No sobra ninguno.',
     },
     mira: {
+      haz: ['Acerca el hidrógeno', 'Rompe el π', 'Cuenta los átomos', 'Haz el camino contrario', 'Quémalo todo'],
       datos: (() => {
         const f1 = reaccion('adicion');
         const d = f1.datos;
@@ -1367,7 +1373,8 @@
     estado: 'completa',
     calidad: 2,
     requiere: ['/nucleo/kit/piezas/quim-molecula.js', '/plantillas/hidrocarburos/motor.js', '/plantillas/hidrocarburos-practica/motor.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-molecula-3d.js',
-      '/nucleo/hidrocarburos3d.js', '/nucleo/kit/piezas/quim-hidrocarburos-3d.js'],
+      '/nucleo/hidrocarburos3d.js', '/nucleo/kit/piezas/quim-hidrocarburos-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/hidrocarburos.js'],
     letras: { n: 'número de carbonos de la molécula', C: 'átomo de carbono', H: 'átomo de hidrógeno', Cₙ: 'los n carbonos de una fórmula general', σ: 'enlace sigma', π: 'enlace pi', φ: 'ángulo de giro alrededor de un enlace simple, en grados' },
     historia: {
       texto: 'Conocer la composición de una sustancia orgánica no bastaba para explicar sus propiedades: dos sustancias podían tener la misma fórmula y comportarse distinto. En 1874, van ’t Hoff propuso que los cuatro enlaces del carbono apuntan a los vértices de un tetraedro. Esa idea espacial ayudó a explicar los isómeros. Las fórmulas de cadenas que usamos hoy recogen esa historia.',

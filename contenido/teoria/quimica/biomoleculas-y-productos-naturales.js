@@ -258,6 +258,7 @@
       noCoincide: `Cortar un enlace gasta un agua, que queda repartida entre los dos trozos: juntos pesan ${AGUA} u más que la cadena.`,
     },
     mira: {
+      haz: ['Cuenta los carbonos', 'Trae dos glucosas', 'Únelas', 'Haz una más larga', 'Córtala con agua', 'Piensa en el almidón'],
       datos: mol(juntar(
         // Ampliación (24 dic): antes de unirlas, la glucosa y la fructosa en cadena abierta (corte 0), para clasificarlas.
         abiertas(),
@@ -437,6 +438,7 @@
       noCoincide: 'La grasa tiene tres ésteres. Cada uno se corta con un agua: entran tres.',
     },
     mira: {
+      haz: ['Une los tres ácidos', 'Cuenta las aguas', 'Súmalo todo', 'Córtala con agua', 'Hazla con soda', 'Ponle nombre'],
       datos: (() => {
         const g = grasa('palmitico', { desde: 2 });
         g.textos.forEach(t => { t.desde = 3; });
@@ -579,6 +581,7 @@
       noCoincide: 'Se pierden las atracciones punteadas. Los cinco enlaces verdes siguen.',
     },
     mira: {
+      haz: ['Échala a la sartén', 'Córtala con agua'],
       datos: (() => {
         const a = plegada(1, 1);
         const b = cadena(SEC, { paso: 1.5, aguas: false, desde: 2, hasta: 2, pref: 'q', x0: -2.15, y: 0.85 });
@@ -746,6 +749,7 @@
       noCoincide: 'Lo único que no cambió fue el orden de los aminoácidos. Ese orden decide dónde se forma cada hélice.',
     },
     mira: {
+      haz: ['Enróllala', 'Pliega toda la cadena', 'Junta dos cadenas', 'Caliéntala', 'Córtala con agua'],
       datos: (() => {
         const e1 = centrar(tramoAa(8, 'estirada', undefined, { pref: 'a', desde: 1, hasta: 1 }));
         const e2 = centrar(tramoAa(8, 'helice', undefined, { pref: 'b', desde: 2, hasta: 2 }));
@@ -894,6 +898,7 @@
       noCoincide: 'Cada A tiene una T enfrente, así que T también es 30 %. Queda 40 % para G y C, mitad para cada una.',
     },
     mira: {
+      haz: ['Une el que sigue', 'Pon la otra hebra', 'Cuenta las parejas', 'Enrosca las dos hebras', 'Cambia de azúcar', 'Cambia T por U'],
       datos: (() => {
         const at = (id, t, x, y, desde, hasta) => ({ id, t, x, y, desde, hasta });
         // La hebra baja en columna: fosfato, azúcar, fosfato, azúcar. Cada base sale a la derecha de su azúcar.
@@ -1062,6 +1067,7 @@
       noCoincide: 'La parte grande decide: con 29 carbonos y un solo OH, se va al aceite.',
     },
     mira: {
+      haz: ['Mira de qué están hechas', 'Cuenta los OH', 'Piensa en la energía'],
       datos: columnas,
       voz: 'Leamos las dos columnas de arriba abajo.',
       pasos: [
@@ -1256,6 +1262,7 @@
     // Hallazgo 9: dos representaciones a propósito. El juego muestra el rasgo de estructura (quim-molecula); la
     // predicción y «Mira» pasan a la gráfica λ contra dobles alternados porque el color es una medida, no un dibujo.
     mira: {
+      haz: ['Suma dobles', 'Llega hasta once'],
       pieza: 'ejes',
       // Los tres primeros puntos quedan muy juntos: su rótulo va aparte, a la derecha, en renglones que no se pisan.
       datos: (() => {
@@ -1450,7 +1457,8 @@
     estado: 'completa',
     letras: { n: 'número de unidades en una cadena: azúcares o aminoácidos', M: 'masa molecular, en u', L: 'largo de la molécula en la maqueta, en nm', 'λ': 'longitud de onda de la luz que se absorbe, en nm', C: 'átomo de carbono; en una fila de bases, la citosina', H: 'átomo de hidrógeno', O: 'átomo de oxígeno', N: 'átomo de nitrógeno',
       A: 'adenina, una base del ADN y del ARN', T: 'timina, una base del ADN', G: 'guanina, una base del ADN y del ARN', U: 'uracilo, una base del ARN' },
-    requiere: ['/plantillas/biomoleculas-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/biomoleculas3d.js', '/nucleo/kit/piezas/quim-biomoleculas-3d.js'],
+    requiere: ['/plantillas/biomoleculas-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/biomoleculas3d.js', '/nucleo/kit/piezas/quim-biomoleculas-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/biomoleculas-y-productos-naturales.js'],
     historia: {
       texto: 'Saber que una proteína está hecha de aminoácidos no dice en qué orden van. Ese orden se llama secuencia. Frederick Sanger tuvo un papel decisivo en que hoy se pueda leer: creó técnicas para determinar la secuencia de las cadenas de los seres vivos, pieza por pieza. Romper enlaces, cambiar el plegado y leer el orden resultaron ser preguntas distintas.',
       pregunta: '¿Cómo sabrías el orden de las piezas de una cadena que no ves?',

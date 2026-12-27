@@ -2903,7 +2903,9 @@
        "/nucleo/elementos.js",
        "/nucleo/kit/piezas/quim-molecula-3d.js",
        "/nucleo/hidrocarburos3d.js",
-       "/nucleo/kit/piezas/quim-hidrocarburos-3d.js"
+       "/nucleo/kit/piezas/quim-hidrocarburos-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/hidrocarburos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2973,7 +2975,9 @@
        "/nucleo/kit/piezas/quim-molecula.js",
        "/plantillas/funciones-organicas/motor.js",
        "/nucleo/organica3d.js",
-       "/nucleo/kit/piezas/quim-organica-3d.js"
+       "/nucleo/kit/piezas/quim-organica-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/funciones-organicas.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3047,7 +3051,9 @@
        "/nucleo/kit/piezas/quim-particulas.js",
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/biomoleculas3d.js",
-       "/nucleo/kit/piezas/quim-biomoleculas-3d.js"
+       "/nucleo/kit/piezas/quim-biomoleculas-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/biomoleculas-y-productos-naturales.js"
       ],
       "ideas": 7,
       "titulos": {
