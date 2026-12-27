@@ -9,6 +9,7 @@
  *   L.lupa(k, centro, R, foco, caja, s)   las mismas, en una lupa que sale de una cosa
  *   L.pie(k, x, líneas) · L.clave(k, x, cuenta, fila)      los rótulos al pie, en filas
  *   L.grafica(ejes, sitio)        los datos de la pieza «ejes» en una pizarra
+ *   L.repisa(k, x0, x1, z, eje) · L.reglon(recta, x0, x1, z)      una recta numérica de madera, y la pieza «recta» sobre ella
  */
 (function (root, fabrica) {
   const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.Holo = Object.assign(root.Holo || {}, { lab: api });
@@ -63,6 +64,15 @@
       (e.puntos || []).forEach((p, i) => { if (!ve(p)) return; const P = [X(p.x), y - 0.2, Z(p.y)], c = p.color === 'tinta' ? 't' : p.color || 't'; if (p.guias) out.push(M.linea(`gh${i}`, [[x0, y - 0.1, P[2]], P, [P[0], y - 0.1, z0]], c, { g: 1.2, guion: [4, 3], halo: 0, atras: -0.5 })); out.push(M.punto(`gq${i}`, P, c, { r: 5, hueco: p.abierto, atras: -2 })); if (p.rotulo) out.push(M.l(`gs${i}`, P, [{ t: p.rotulo, c }], { tam: 14, dy: -13, sola: true, dentro: true, ancla: (p.x - e.x.min) / (e.x.max - e.x.min) > 0.6 ? 'der' : 'izq', dx: (p.x - e.x.min) / (e.x.max - e.x.min) > 0.6 ? -4 : 6 })); });
       return { cuerpos: out, X, Z };
     };
+    // ---------- rectas numéricas de madera ----------
+    // La repisa: una tabla con marcas de `e.min` a `e.max`; X(valor) dice dónde pararse encima.
+    const repisa = (k, x0, x1, z, e, o = {}) => { const n = Math.round((e.max - e.min) / e.paso), cada = e.cada || 1, X = v => x0 + (x1 - x0) * (v - e.min) / (e.max - e.min), g = o.g || 0.16; return { X, cuerpos: [O.caja(`${k}t`, x0 - 0.3, -0.45, z - g, x1 + 0.3, 0.45, z, 'madera'), ...Array.from({ length: n + 1 }, (_, i) => O.raya(`${k}r${i}`, [[X(e.min + i * e.paso), -0.46, z], [X(e.min + i * e.paso), -0.46, z - g * (i % cada ? 0.4 : 0.85)]], 'noche', { g: i % cada ? 1 : 1.8, halo: 0 })), ...(o.mudo ? [] : Array.from({ length: Math.floor(n / cada) + 1 }, (_, i) => M.l(`${k}n${i}`, [X(e.min + i * cada * e.paso), -0.46, z - g], M.num(e.min + i * cada * e.paso, e.decimales || 0), { tam: 13, dy: 10 })))] }; };
+    // Los datos de la pieza «recta» sobre una repisa: un punto es una bolita, o una estaca si `o.estaca(punto)`; un salto, un arco con flecha.
+    const reglon = (e, x0, x1, z, o = {}) => { const R = repisa('rg', x0, x1, z, e, { g: 0.24 }), out = [...R.cuerpos]; (e.elementos || []).filter(ve).forEach((p, i) => { const c = p.color || 't';
+      if (p.tipo === 'salto') { const a = R.X(p.a), b = R.X(p.b), h = 0.55 + Math.abs(b - a) * 0.12, pts = Array.from({ length: 17 }, (_, j) => [a + (b - a) * j / 16, -0.35, z + 0.32 + h * Math.sin(PI * j / 16)]); out.push(M.linea(`rs${i}`, pts.slice(0, 15), c, { g: 3, halo: 0, atras: -2 }), M.flecha(`rf${i}`, pts[13], pts[16], c, { g: 3, atras: -2 })); if (p.rotulo) out.push(M.l(`rl${i}`, pts[8], [{ t: p.rotulo, c }], { tam: 15, peso: 700, dy: -12 })); return; }
+      const x = R.X(p.x), es = o.estaca && o.estaca(p), alto = es ? (p.fila === 3 ? 1.75 : 1.05) : 0, orilla = x > x1 - 1 ? 1 : x < x0 + 1 ? -1 : 0; if (es) out.push(M.vara(`rp${i}`, [x, 0, z], [x, 0, z + alto], 0.05, c), M.esfera(`rb${i}`, [x, 0, z + alto], 0.13, c)); else out.push(M.esfera(`rb${i}`, [x, -0.35, z + 0.17], 0.17, o.bola ? undefined : c, o.bola ? { m: o.bola } : undefined));
+      if (p.rotulo) out.push(M.l(`re${i}`, [x, es ? 0 : -0.45, z + alto], [{ t: p.rotulo, c: p.color }], { tam: 16, peso: 700, dy: es ? -18 : 33, ancla: orilla > 0 ? 'der' : orilla < 0 ? 'izq' : undefined, dx: 14 * orilla })); }); return out; };
+
     // ---------- uno, dos o tres recipientes con lo que guardan ----------
     // El nivel es la fracción de la caja; una caja sin nivel es un frasco tapado, con su contenido repartido en todo el alto.
     // Da los actos (objeto por objeto) y necesita E(W, H + 0.25, …).
@@ -77,6 +87,6 @@
     const platillos = (izq, der, w, o = {}) => { const a = masaDe(izq), b = masaDe(der), dif = (b - a) / Math.max(a, b, 1), g = !izq.length || !der.length || Math.abs(dif) < 1e-6 ? (o.vacia && !der.length ? 0 : Math.sign(b - a) * (Math.abs(dif) < 1e-6 ? 0 : 13)) : Math.sign(dif) * Math.max(4, Math.min(13, 26 * Math.abs(dif))), B = O.balanza('ba', [0, 0, 0], w, g, { h: w * 1.42, cuelga: w * 0.92 });
       const pone = (l, [x, , z], k) => { const s = u * (o.s || 0.86), n = {}, filas = [[]]; let an = 0; const ancho = B.r * 1.72; l.forEach(e => { const q = largo(e) * 2 * s * 1.06; if (an + q > ancho && filas[filas.length - 1].length) { filas.push([]); an = 0; } filas[filas.length - 1].push([e, q]); an += q; }); let zz = z + B.r * 0.12; return filas.flatMap((f, i) => { const tot = f.reduce((t, q) => t + q[1], 0), alto = Math.max(...f.map(q => q[1])) * 0.72; let px = x - tot / 2; zz += alto / 2; const out = f.flatMap(([e, q]) => { n[e] = (n[e] || 0) + 1; const c = molecula(`${k}${e}${n[e]}`, e, [px + q / 2, -B.r * 0.2 + i * B.r * 0.16, zz], s, { viene: [0, 0, 30 * u] }); px += q; return c; }); zz += alto / 2; return out; }); };
       return { balanza: [...B.cuerpos, ...(der.length || !o.duda ? [] : [M.l('bq', [B.der[0], -B.r * 0.4, B.der[2] + B.r * 0.5], '?', { tam: 36 })])], izq: pone(izq, B.izq, 'bi'), der: pone(der, B.der, 'bd'), xi: B.izq[0], xd: B.der[0], r: B.r, alto: B.alto, nivel: g === 0 && der.length > 0, masas: [a, b] }; };
-    return { O, u, ve, dos, pie, molecula, vivas, dentro, lupa, clave, grafica, hash, aroDe, vasos, masaDe, platillos };
+    return { O, u, ve, repisa, reglon, dos, pie, molecula, vivas, dentro, lupa, clave, grafica, hash, aroDe, vasos, masaDe, platillos };
   };
 });
