@@ -51,7 +51,8 @@
     const gas = f => { const i = orden.indexOf(f.et), x = X(i), falta = f.oculto === 'der', n = falta ? 0 : num(f.der), z = n * hz, por = 2;
       const dentro = Array.from({ length: n }, (_, j) => { const c = Math.floor(j / por), e = j % por; return a.molecula(`${f.et}${j}`, f.et, [(e ? 1 : -1) * r * 0.43, (e ? 1 : -1) * r * 0.2 * (c % 2 ? 1 : -1), (c + 0.5) * hz * por], s, { adentro: true, viene: [0, 0, 0.8] }); }).flat();
       return [f.et, [...O.pon(`c${i}`, [x, 0, 0], [...dentro, O.torno('v', 0, 0, 0, [[r, 0], [r, H]], 'vidrio', { vidrio: 0.14, abierto: true }), ...(falta ? [] : [O.torno('t', 0, 0, z, [[r * 0.96, 0], [r * 0.96, 0.16]], 'acero'), O.palo('b', [0, 0, z + 0.16], [0, 0, Math.max(H, z) + 0.25], 0.07, 'acero')])]), ...(falta ? [l(`q${i}`, [x, -r, H * 0.42], '?', { tam: 40 })] : []),
-        ...a.pie(`n${i}`, x, [{ t: f.et, peso: 600 }, falta ? '? mol' : { t: [{ t: mira && corte >= 4 && ['NH₃', 'H₂O'].includes(f.et) ? `${n} mol, ${n} L` : `${n} mol`, c: 'f' }], peso: 600 }, `ecuación: ${texto(f.izq)}`], { y: -r, tam: 14 })]]; };
+        // El nombre va con su coeficiente, así que los cuatro juntos se leen como la ecuación.
+        ...a.pie(`n${i}`, x, [{ t: [{ t: texto(f.izq), c: 'f' }, { t: ` ${f.et}` }], peso: 600 }, falta ? '? mol' : { t: `${n} mol`, c: 'f', peso: 600 }, mira && corte >= 4 && ['NH₃', 'H₂O'].includes(f.et) ? `${n} L` : null], { y: -r, tam: 15 })]]; };
     return E(W, H + 0.35, [...F.map(gas), ['la flecha', mira && F.length < 4 ? [] : [flecha('fl', 0, 1.6)]]].filter(p => p[1].length), { aire: 4 });
   }
 
