@@ -339,6 +339,7 @@
       noCoincide: `La balanza marca ${P1.total} g: el azúcar no se ve, pero sigue dentro y pesa.`,
     },
     mira: {
+      haz: ['Mira la leche con la lupa', 'Mira el agua del río', 'Déjalos quietos una hora', 'Pesa el azúcar disuelto'],
       datos: lupa([
         { titulo: 'Agua con sal', forma: 'vaso', nivel: 0.9, particulas: [{ e: 'Na', n: 5, desde: 1 }, { e: 'Cl', n: 5, desde: 1 }], rotulo: '< 1 nm' },
         { titulo: 'Leche', forma: 'vaso', nivel: 0.9, particulas: [{ e: 'grasa', n: 4, desde: 2 }], rotulo: '1–1000 nm' },
@@ -527,6 +528,7 @@
       noCoincide: `Agitar solo apura: a ${P2.T} °C caben ${f(P2.cabe, 0)} g, y los ${f(P2.sobra, 0)} g que sobran siguen en el fondo.`,
     },
     mira: {
+      haz: ['Agítalo con la cuchara', 'Calienta el vaso con KNO₃', 'Enfríalo a 20 °C', 'Cambia los gramos de agua'],
       datos: ejesSol({
         puntos: [{ x: 20, y: P2.sal, rotulo: `${P2.sal} g`, guias: true, desde: 1 }, { x: 20, y: P2.cabe, abierto: true, desde: 1 },
           { x: 60, y: S('KNO3', 60), rotulo: 'saturada', desde: 3 }, { x: 20, y: S('KNO3', 20), desde: 4 }],
@@ -702,6 +704,7 @@
       noCoincide: `Los ${P3.V} mL pesan ${P3.masa} g: ${P3.sal} / ${P3.masa} · 100 da unos ${f(P3.pct, 1)} %.`,
     },
     mira: {
+      haz: ['Mídela en una probeta', 'Pesa cada mililitro', 'Prueba con vinagre', 'Busca una pizca en un kilo'],
       pieza: 'quim-soluciones',
       datos: { vista: 'barra', sto: P3.sal, ste: P3.agua, nombre: 'sal' },
       voz: 'Una misma salmuera, contada de varias maneras.',
@@ -872,6 +875,7 @@
       noCoincide: `${f(P4.n, 1)} mol a ${f(P4.Mb, 1)} mol/L ocupan ${f(P4.Vb, 2)} L; a ${f(P4.Ma, 1)} mol/L, solo ${f(P4.Va, 2)} L.`,
     },
     mira: {
+      haz: ['Reparte los moles en el agua', 'Llena los dos frascos', 'Cuenta por kilo de agua', 'Calcula desde el porcentaje'],
       datos: lupa([
         { titulo: 'Matraz', forma: 'vaso', nivel: nivel4(V4), rotulo: '0,25 L', particulas: [{ e: 'glu', n: 5, desde: 1 }] },
         { titulo: 'A', forma: 'vaso', nivel: nivel4(P4.Va), rotulo: `${f(P4.Va, 2)} L`, particulas: [{ e: 'glu', n: 4, desde: 3 }] },
@@ -1036,6 +1040,7 @@
       noCoincide: `Quedan ${P5.k - P5.ks} bolitas en ${P5.queda} mL: la misma proporción que ${P5.k} en ${P5.V} mL, ${f(P5.M, 2)} mol/L.`,
     },
     mira: {
+      haz: ['Échale agua', 'Compara molaridad y volumen', 'Saca una parte', 'Mezcla dos soluciones'],
       datos: lupa([
         vaso5('Inicio', 100, 8, { particulas: [{ e: 'glu', n: 8, desde: 1 }] }),
         vaso5('Con agua', 400, 8, { particulas: [{ e: 'glu', n: 8, desde: 2 }] }),
@@ -1200,6 +1205,7 @@
       noCoincide: `${f(P6.na, 1)} mmol de H₂SO₄ piden el doble de NaOH, ${f(P6.nb, 0)} mmol: a ${f(P6.Mb, 2)} mol/L son ${f(P6.Vb, 0)} mL.`,
     },
     mira: {
+      haz: ['Cuenta la base que hace falta', 'Mide cuánta base echar', 'Cuenta los H⁺ que entrega', 'Hazlo con normalidades'],
       datos: lupa([{ titulo: 'H₂SO₄', forma: 'vaso', nivel: 0.5, particulas: [{ e: 'H', n: 10, desde: 1 }], cuenta: [{ e: 'H', texto: `${f(P6.nb, 0)} mmol H⁺`, desde: 2 }] },
         { titulo: 'NaOH', forma: 'vaso', nivel: 0.5, particulas: [{ e: 'OH', n: 10, desde: 3 }], cuenta: [{ e: 'OH', texto: `${f(P6.nb, 0)} mmol OH⁻`, desde: 3 }] }],
         { separacion: 22, alt: 'Lupa (un modelo): el ácido sulfúrico con sus H⁺ y la base con sus OH⁻, en la misma cantidad.' }).datos,
@@ -1547,7 +1553,8 @@
     estado: 'completa',
     requiere: ['/plantillas/soluciones/motor.js', '/plantillas/soluciones-practica/motor.js', '/nucleo/elementos.js',
       '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-soluciones.js', '/nucleo/kit/piezas/ejes.js',
-      '/nucleo/disoluciones3d.js', '/nucleo/kit/piezas/quim-soluciones-3d.js'],
+      '/nucleo/disoluciones3d.js', '/nucleo/kit/piezas/quim-soluciones-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/soluciones.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,

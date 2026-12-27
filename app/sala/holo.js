@@ -21,8 +21,10 @@
  *   flecha  p = [x, y, z, x, y, z]                   g grueso, en metros de la escena
  *   helice  p = [x, y, z, r, desde, hasta, sube]     grados · plano 'v' (de pie, frente al alumno) o 'h' (echada) · punta
  *   torno   p = [x, y, z, r, alto, r, alto, …]       cuerpo redondo de pie (vaso, botella, olla) · abierto: se le ve el borde
+ *                                                    liso: true, o los aros donde cambia de forma (globo, matraz): sin un filo por tramo
  *   asa     p = [x, y, z]                            mueve [{ control, dir }]: lo que se arrastra (docs/holograma.md)
- * Cualquiera acepta: m material (madera, vidrio, cobre…: MATERIAL) en vez de c · junto (piezas de un mismo objeto, en orden).
+ * Cualquiera acepta: m material (madera, vidrio, cobre…: MATERIAL) en vez de c · junto (piezas de un mismo objeto, en orden) ·
+ * adentro (lo que guarda ese objeto: se pinta primero, de atrás hacia adelante, y se ve a través de él).
  * También: op · hueco (a trazos) · vidrio (se ve a través) · toca · cuando [de, a] y arco (cómo viaja).
  */
 (function (root, fabrica) {
@@ -47,6 +49,7 @@
     barro: [[186, 134, 106], [92, 54, 38], 0.1], adobe: [[198, 170, 138], [102, 76, 54], 0], teja: [[170, 112, 90], [84, 46, 34], 0], pared: [[242, 236, 222], [112, 102, 88], 0], piedra: [[184, 180, 172], [84, 80, 74], 0], pista: [[128, 126, 122], [58, 56, 54], 0], losa: [[214, 209, 198], [118, 110, 98], 0],
     pasto: [[172, 186, 142], [84, 100, 62], 0], hoja: [[126, 148, 106], [58, 76, 44], 0], caucho: [[168, 166, 162], [58, 56, 54], 0], burro: [[172, 160, 148], [70, 58, 48], 0], naranja: [[226, 172, 112], [132, 82, 34], 0.2], queso: [[240, 222, 168], [136, 108, 54], 0.1], jabon: [[222, 230, 220], [98, 116, 104], 0.4], tela: [[190, 184, 196], [84, 78, 92], 0], noche: [[70, 84, 100], [30, 38, 48], 0.5], mojada: [[132, 128, 150], [58, 54, 72], 0],
     arena: [[222, 202, 166], [122, 98, 66], 0], aceite: [[232, 214, 152], [140, 112, 44], 0.7], chicha: [[214, 186, 130], [116, 86, 44], 0.5], hueso: [[240, 230, 208], [128, 112, 88], 0.1], ladrillo: [[190, 128, 104], [96, 52, 38], 0], oxido: [[158, 104, 80], [82, 46, 32], 0], piel: [[206, 164, 136], [108, 72, 52], 0], mercurio: [[176, 182, 190], [58, 64, 74], 1], llama: [[176, 202, 226], [84, 118, 152], 0.6],
+    leche: [[246, 243, 234], [124, 118, 104], 0.2], turbia: [[188, 166, 132], [104, 82, 54], 0], vinagre: [[232, 222, 196], [128, 112, 78], 0.6], cartulina: [[236, 226, 206], [112, 98, 78], 0], goma: [[206, 176, 170], [104, 70, 66], 0.7],
   };
   // Los átomos llevan el color de su elemento, el mismo de toda la química (nucleo/elementos.js): la leyenda los nombra por él.
   const ELEMENTO = { H: [15, 118, 110], C: [107, 107, 107], N: [19, 108, 170], O: [196, 40, 78], Na: [63, 73, 72], Cl: [70, 109, 20], Si: [107, 58, 20], He: [179, 36, 107], Fe: [23, 104, 190] };
@@ -177,7 +180,7 @@
     const lejos = c => { let z = 0, n = 0; const p = c.p; if (c.t === 'barra') return pr([(p[0] + p[2]) / 2, p[4], (p[1] + p[3]) / 2])[2]; if (c.t === 'caja' || c.t === 'cil') return pr([p[0], p[1], p[2] + p[5] / 2])[2]; if (c.t === 'torno') return pr([p[0], p[1], p[2] + p[p.length - 1] / 2])[2]; if (c.t === 'punto' || c.t === 'letra' || c.t === 'asa') return pr(p)[2]; if (c.t === 'esfera' || c.t === 'helice') return pr(p)[2]; if (c.t === 'capsula') return (pr(p)[2] + pr([p[4], p[5], p[6]])[2]) / 2; for (let i = 0; i < p.length; i += 3) { z += pr([p[i], p[i + 1], p[i + 2]])[2]; n++; } return z / n; };
     // Las piezas de un objeto (`junto`) se ordenan entre ellas y el objeto entero, con los demás.
     const juntas = l => { const g = new Map(), out = []; for (const x of l) { if (!x.c.junto || !x.bb) { out.push(x); continue; } let u = g.get(x.c.junto); if (!u) { u = { z: 0, bb: x.bb.slice(), de: [] }; g.set(x.c.junto, u); out.push(u); } u.de.push(x); for (let i = 0; i < 3; i++) { u.bb[i] = Math.min(u.bb[i], x.bb[i]); u.bb[i + 3] = Math.max(u.bb[i + 3], x.bb[i + 3]); } }
-      for (const u of g.values()) { u.z = u.de.reduce((s, x) => s + x.z, 0) / u.de.length; u.de = apilar(u.de.sort((a, b) => a.i - b.i).map((x, i) => Object.assign({}, x, { z: -i })), pr.ojo); } return out; };
+      for (const u of g.values()) { u.z = u.de.reduce((s, x) => s + x.z, 0) / u.de.length; const den = u.de.filter(x => x.c.adentro).sort((a, b) => b.z - a.z); u.de = [...den, ...apilar(u.de.filter(x => !x.c.adentro).sort((a, b) => a.i - b.i).map((x, i) => Object.assign({}, x, { z: -i })), pr.ojo)]; } return out; };
     let orden = cuerpos.filter(c => c.t !== 'letra' && c.t !== 'asa' && op(c) > 0.01).map((c, i) => ({ c, i, z: lejos(c) + (c.atras || 0), libre: !!c.atras, bb: o.orden && !c.atras ? cajaDe(c) : null })).sort((a, b) => b.z - a.z);
     if (o.orden && pr.ojo) { const hoja = x => !x.libre && x.c.t === 'caja' && x.bb[5] <= (o.suelo || 0) + 1e-6, fondo = orden.filter(x => x.c.atras > 0 || hoja(x)), u = juntas(orden.filter(x => !x.libre && !hoja(x)));   // la hoja donde están las cosas va siempre debajo
       orden = [...fondo, ...(u.length < 260 ? apilar(u, pr.ojo) : u).flatMap(x => x.de || x), ...orden.filter(x => x.c.atras < 0)]; }   // `atras` manda: detrás de todo, o delante de todo
@@ -234,9 +237,9 @@
       } else if (c.t === 'torno') {
         // Un cuerpo de torno: los tramos del perfil comparten filo, así se lee como una sola pieza.
         const [x, y, z] = p, N = 30, an = (r, zz) => Array.from({ length: N }, (_, i) => pr([x + r * Math.cos(i * 2 * Math.PI / N), y + r * Math.sin(i * 2 * Math.PI / N), z + zz])), aros = []; for (let i = 3; i < p.length; i += 2) aros.push(an(Math.max(1e-6, p[i]), p[i + 1]));
-        const tr = aros.slice(1).map((b, i) => casco(aros[i].concat(b))), v = (c.vidrio === undefined ? 0.98 : c.vidrio) * a, br = c.m ? MATERIAL[c.m][2] : 0, tapa = aros[aros.length - 1], vid = c.vidrio !== undefined, unir = () => { ctx.beginPath(); for (const h of tr) { h.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); } };
+        const tr = c.liso ? [0, ...(c.liso === true ? [] : c.liso)].map((d, i, l) => casco(aros.slice(d, (l[i + 1] === undefined ? aros.length - 1 : l[i + 1]) + 1).flat())) : aros.slice(1).map((b, i) => casco(aros[i].concat(b))), v = (c.vidrio === undefined ? 0.98 : c.vidrio) * a, br = c.m ? MATERIAL[c.m][2] : 0, tapa = aros[aros.length - 1], vid = c.vidrio !== undefined, unir = () => { ctx.beginPath(); for (const h of tr) { h.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); } };
         const tinte = h => { let x0 = Infinity, x1 = -Infinity; for (const q of h) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); } const g = ctx.createLinearGradient(x0, 0, x1, 0); for (const [k, m2] of br ? [[0, -0.22], [0.12, 0.1], [0.24, 0.75 * br], [0.36, 0.1], [0.66, -0.08], [0.9, -0.42], [1, -0.2]] : [[0, 0.02], [0.28, 0.3], [0.6, 0], [1, -0.36]]) g.addColorStop(k, rgba(m2 >= 0 ? mezcla(col, BLANCO, m2) : mezcla(col, ti, -m2), vid && k > 0.2 && k < 0.3 ? Math.min(1, v * 1.7) : v)); return g; };
-        if (c.hueco) { ctx.setLineDash([4, 4]); unir(); ctx.fillStyle = rgba(col, 0.1 * a); ctx.fill(); filo(0.75 * a, 1.2); for (const h of [aros[0], tapa]) { camino(h, 1); ctx.stroke(); } ctx.setLineDash([]); }
+        if (c.hueco) { ctx.setLineDash([4, 4]); unir(); ctx.fillStyle = rgba(col, 0.1 * a); ctx.fill(); filo(0.75 * a, 1.2); for (const h of c.liso ? tr : [aros[0], tapa]) { camino(h, 1); ctx.stroke(); } ctx.setLineDash([]); }
         else {
           if (!c.sinFilo) { filo(0.7 * a, (c.g || 1.1) * 2); unir(); if (vid) ctx.globalAlpha = 0.45; ctx.stroke(); ctx.globalAlpha = 1; }
           if (vid) { unir(); ctx.fillStyle = tinte(tr.flat()); ctx.fill(); } else tr.forEach(h => { camino(h, 1); ctx.fillStyle = tinte(h); ctx.fill(); });
