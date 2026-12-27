@@ -45,8 +45,11 @@
     vidrio: [[216, 230, 232], [82, 106, 114], 1], agua: [[168, 206, 222], [56, 100, 122], 0.8], sal: [[244, 243, 242], [128, 122, 118], 0], azucar: [[252, 247, 234], [142, 128, 106], 0], tiza: [[246, 244, 238], [128, 122, 114], 0],
     hierro: [[142, 149, 158], [44, 50, 58], 0.8], acero: [[202, 208, 214], [70, 78, 88], 1], bronce: [[190, 168, 116], [88, 70, 36], 0.9], cobre: [[190, 132, 104], [92, 50, 32], 0.9], carbon: [[78, 74, 72], [26, 24, 24], 0.2], plastico: [[226, 226, 220], [92, 92, 90], 0.5],
     barro: [[186, 134, 106], [92, 54, 38], 0.1], adobe: [[198, 170, 138], [102, 76, 54], 0], teja: [[170, 112, 90], [84, 46, 34], 0], pared: [[242, 236, 222], [112, 102, 88], 0], piedra: [[184, 180, 172], [84, 80, 74], 0], pista: [[128, 126, 122], [58, 56, 54], 0], losa: [[214, 209, 198], [118, 110, 98], 0],
-    pasto: [[172, 186, 142], [84, 100, 62], 0], hoja: [[126, 148, 106], [58, 76, 44], 0], caucho: [[168, 166, 162], [58, 56, 54], 0], burro: [[172, 160, 148], [70, 58, 48], 0], naranja: [[226, 172, 112], [132, 82, 34], 0.2], queso: [[240, 222, 168], [136, 108, 54], 0.1], jabon: [[222, 230, 220], [98, 116, 104], 0.4], tela: [[190, 184, 196], [84, 78, 92], 0], noche: [[70, 84, 100], [30, 38, 48], 0.5],
+    pasto: [[172, 186, 142], [84, 100, 62], 0], hoja: [[126, 148, 106], [58, 76, 44], 0], caucho: [[168, 166, 162], [58, 56, 54], 0], burro: [[172, 160, 148], [70, 58, 48], 0], naranja: [[226, 172, 112], [132, 82, 34], 0.2], queso: [[240, 222, 168], [136, 108, 54], 0.1], jabon: [[222, 230, 220], [98, 116, 104], 0.4], tela: [[190, 184, 196], [84, 78, 92], 0], noche: [[70, 84, 100], [30, 38, 48], 0.5], mojada: [[132, 128, 150], [58, 54, 72], 0],
+    arena: [[222, 202, 166], [122, 98, 66], 0], aceite: [[232, 214, 152], [140, 112, 44], 0.7], chicha: [[214, 186, 130], [116, 86, 44], 0.5], hueso: [[240, 230, 208], [128, 112, 88], 0.1], ladrillo: [[190, 128, 104], [96, 52, 38], 0], oxido: [[158, 104, 80], [82, 46, 32], 0], piel: [[206, 164, 136], [108, 72, 52], 0], mercurio: [[176, 182, 190], [58, 64, 74], 1], llama: [[176, 202, 226], [84, 118, 152], 0.6],
   };
+  // Los átomos llevan el color de su elemento, el mismo de toda la química (nucleo/elementos.js): la leyenda los nombra por él.
+  const ELEMENTO = { H: [15, 118, 110], C: [107, 107, 107], N: [19, 108, 170], O: [196, 40, 78], Na: [63, 73, 72], Cl: [70, 109, 20], Si: [107, 58, 20], He: [179, 36, 107], Fe: [23, 104, 190] };
   const TINTA = COLOR.t, BLANCO = [255, 255, 255], papel = a => rgba([255, 253, 248], a);
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a < 0 ? 0 : a > 1 ? 1 : +a.toFixed(3)})`;
   const mezcla = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
@@ -149,7 +152,7 @@
   // op: { dpr, giro, vuelca, esc, alza, enc (0..1, cuánto prendió), orden }
   function pintar(ctx, cam, cuerpos, o) {
     const pr = mundo(cam, o.giro || 0, o.esc || 1, o.alza === undefined ? LENTE.z : o.alza, o.vuelca || 0), quieto = mundo(cam, 0, o.esc || 1, o.alza === undefined ? LENTE.z : o.alza, o.vuelca || 0), W = cam.an, H = cam.al, toques = [];   // letra con `fija`: la leyenda del borde, que no gira con el cuerpo
-    const de = T => c => { if (c.m && !c.c) return MATERIAL[c.m][T === PIEL ? 0 : 1]; const x = T[c.c || 't'] || T.t; return c.de ? mezcla(T[c.de] || T.t, x, c.u) : x; }, color = de(PIEL), tinta = de(COLOR);
+    const de = T => c => { if (c.el && ELEMENTO[c.el]) return T === PIEL ? mezcla(ELEMENTO[c.el], BLANCO, 0.16) : mezcla(ELEMENTO[c.el], TINTA, 0.35); if (c.m && !c.c) return MATERIAL[c.m][T === PIEL ? 0 : 1]; const x = T[c.c || 't'] || T.t; return c.de ? mezcla(T[c.de] || T.t, x, c.u) : x; }, color = de(PIEL), tinta = de(COLOR);
     const camino = (q, cierra) => { ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); if (cierra) ctx.closePath(); };
     const vert = (q, c, a0, a1) => { let y0 = Infinity, y1 = -Infinity; for (const p of q) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } const g = ctx.createLinearGradient(0, y0, 0, y1 + 0.01); g.addColorStop(0, rgba(c, a0)); g.addColorStop(1, rgba(c, a1)); return g; };
     let ti = TINTA; const filo = (a, g) => { ctx.strokeStyle = rgba(ti, a); ctx.lineWidth = g; ctx.lineJoin = ctx.lineCap = 'round'; };
@@ -162,7 +165,7 @@
       if (br) { g.addColorStop(0, rgba(k, al)); g.addColorStop(0.28, rgba(mezcla(k, BLANCO, 0.6 * br), al)); g.addColorStop(0.42, rgba(k, al)); g.addColorStop(1, rgba(mezcla(k, ti, 0.2), al)); }
       else { g.addColorStop(0, rgba(mezcla(k, BLANCO, 0.12), al)); g.addColorStop(1, rgba(mezcla(k, ti, l > 0.85 ? 0.03 : 0.15), al)); }
       ctx.fillStyle = g; ctx.fill();
-      if (!c.sinFilo) { filo((c.m ? 0.6 : 0.72) * a, c.g || (c.m ? 1 : 1.2)); ctx.stroke(); } };
+      if (!c.sinFilo) { filo((c.m ? 0.6 : 0.72) * a * (c.filo === undefined ? 1 : c.filo), c.g || (c.m ? 1 : 1.2)); ctx.stroke(); } };
     const luzDe = (a, b, c) => { const n = uno(cruz(resta(b, a), resta(c, a))); return 0.5 + 0.5 * (n[0] * SOL[0] + n[1] * SOL[1] + n[2] * SOL[2]); };
     const solido = (pts, caras, col, a, c) => {
       const q = pts.map(pr), rot = pts.map(pr.rota), fs = caras.map(f => { const r = f.map(i => q[i]); return { q: r, v: area(r) < 0, l: 0 , i: f }; });
@@ -320,8 +323,14 @@
     for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (cabe(m)) lo = m; else hi = m; }
     return { esc: lo, alza: LENTE.z + 0.004 + f * sn * lo, y0, cs };
   }
+  // Los objetos de una escena tienen nombre (`actos`, holo-taller.js). `con` deja fuera los que todavía no salen: lo que no
+  // pertenece a ningún objeto se ve siempre, y la escena no cambia de tamaño ni de sitio al ir apareciendo.
+  function con(a, guardados) {
+    if (!a || !a.actos || !guardados || !guardados.size) return a;
+    const fuera = new Set(a.actos.filter(x => guardados.has(x[0])).flatMap(x => x[1])); return Object.assign({}, a, { cuerpos: a.cuerpos.filter(c => !fuera.has(c.k)) });
+  }
   // Lo que cambia sin parar (un ángulo que gira solo, un control bajo el dedo) no se anima: se sigue. Con una transición
   // por cuadro, cada una empezaría de cero antes de avanzar y el dibujo se quedaría quieto mientras los números corren.
   const seguido = (u, t) => { u.racha = t - (u.antes === undefined ? -Infinity : u.antes) < 260 ? (u.racha || 0) + 1 : 0; u.antes = t; return u.racha >= 2; };
-  return { CAMARAS, LENTE, COLOR, PIEL, MATERIAL, camara, entre, seguido, pintar, escribir, haz, sombra, encuadrar, apilar, tocado, suave, casco, clon };
+  return { CAMARAS, LENTE, COLOR, PIEL, MATERIAL, ELEMENTO, camara, entre, con, seguido, pintar, escribir, haz, sombra, encuadrar, apilar, tocado, suave, casco, clon };
 });

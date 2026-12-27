@@ -91,8 +91,18 @@
     }
     if (k < 1 || en < 1) pedir(); else { e.de = e.a && e.a.cuerpos; e.vu = e.a && e.a.vuelca; } if (k >= 1 && e.fin) { const f = e.fin; e.fin = null; f(); }
   }
-  function poner(escena, fin) {
-    montar(); delete raiz.dataset.holoPlana; if (!e.cam) medir();
+  // ---------- quién sale a la mesa y cuándo ----------
+  // Un personaje puede dirigir los objetos de la escena que está puesta (docs/holograma.md, «Objetos con señal»):
+  //   Holo.actos()        los nombres, en orden: ['la olla', 'la lupa 1'…]
+  //   Holo.guarda(n?)     guarda uno, o todos, para que la mesa empiece vacía
+  //   Holo.saca(n?)       hace aparecer uno por su nombre o su número; sin nada, el que sigue. Devuelve su nombre
+  // Al cambiar de escena (otro paso, otra idea) todo vuelve a verse: nada queda escondido si quien dirige se calla.
+  H.actos = () => ((e && e.entera && e.entera.actos) || []).map(a => a[0]);
+  const cual = n => { const l = H.actos(); return typeof n === 'number' ? l[n] : l.includes(n) ? n : undefined; }, repone = () => poner(Object.assign({}, H.con(e.entera, e.guardados), { dura: undefined }), null, true);
+  H.guarda = n => { const l = H.actos(); if (!l.length) return false; const x = n === undefined ? l : [cual(n)].filter(Boolean); if (!x.length) return false; e.guardados = new Set([...(e.guardados || []), ...x]); repone(); return true; };
+  H.saca = n => { if (!e || !e.guardados) return null; const x = n === undefined ? H.actos().find(a => e.guardados.has(a)) : cual(n); if (!x || !e.guardados.delete(x)) return null; repone(); return x; };
+  function poner(escena, fin, senal) {
+    montar(); if (!senal) { e.entera = escena; e.guardados = null; } delete raiz.dataset.holoPlana; if (!e.cam) medir();
     const t = ahora(), medio = e.a && e.modo === 'escena' && !quieto() && t - e.t0 < duraDe(e.a) ? H.entre(e.de, e.a.cuerpos, pasa(e.a, (t - e.t0) / duraDe(e.a)), modoDe(e.a)) : e.a && e.modo === 'escena' ? e.a.cuerpos : null;
     if (e.fin) { const f = e.fin; e.fin = null; f(); } e.fin = fin || null; if (!medio) e.vu = undefined;
     e.de = medio && medio.map(H.clon); if (!e.modo) e.p0 = t; e.modo = 'escena'; e.t0 = t;

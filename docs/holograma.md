@@ -57,11 +57,25 @@ Reglas:
 Si la explicación nombra una cosa que existe (agua, sal, un caramelo, el mercado), se dibuja esa cosa. Una caja pintada no dice de qué se habla y obliga a leer el rótulo. La caja se queda cuando la forma es el tema: un cubo de arista a, una franja de área, un poliedro.
 
 - **Color.** Los colores vivos son de las variables. La cosa lleva su material, `m`, en lugar de `c`: `madera`, `carton`, `papel`, `vidrio`, `agua`, `hierro`, `acero`, `cobre`, `adobe`, `teja`, `pasto`… (lista en `MATERIAL`, `app/sala/holo.js`). Son tonos apagados para que no se confundan con una variable, y `holo.test.js` lo mide. Si un cuerpo lleva `c` y `m`, manda `c`.
-- **Objetos ya hechos.** `M.cosas` (`app/sala/holo-objetos.js`): vaso, plato, botella, salero, bolsa, tizas, pesa, olla, termómetro, caño, peine, huevo, árbol, casa, mercado, colegio, paradero, plaza, dron, combi, manzana, bici, caramelo, caja de cartón, cajón, queso, cuy, tornillo, libro, camino, balsa y balanza. Antes de dibujar uno nuevo se busca ahí.
+- **Objetos ya hechos.** `M.cosas` (`app/sala/holo-objetos.js`): vaso, plato, botella, salero, bolsa, tizas, pesa, olla, termómetro, caño, peine, huevo, árbol, casa, mercado, colegio, paradero, plaza, dron, combi, manzana, bici, caramelo, caja de cartón, cajón, queso, cuy, tornillo, libro, camino, balsa, balanza, balanza de cocina, probeta, lingote, medalla, piedra, ladrillo, dinamómetro, jarra, hornilla, balón de gas, cubito, polo, clavo, hueso, gotas, buzo, auto, mano, balde y `recipiente`, que se llena por capas. Antes de dibujar uno nuevo se busca ahí.
 - **Tamaño.** Si el tamaño dice algo, se calcula: en «Mol y masa molar» el volumen sale de la masa entre la densidad. Si no dice nada, el objeto no lleva cifra.
 - **Formas nuevas.** `torno` gira un perfil (vasos, ollas, pesas). `esfera` con `lazo: 1` es un caramelo envuelto. `junto: 'nombre'` pinta varios cuerpos como un solo objeto, para que el fondo de una caja no tape lo que guarda.
 - **Sombra.** Cada cuerpo deja su sombra en el piso sin pedirla. Es lo que despega un objeto de la hoja; un cuerpo que flota se nota por la distancia a la suya.
 - El objeto acompaña y no compite: va detrás o al costado del texto que se lee, y no lleva letras.
+
+### Objetos con señal
+
+Una escena puede decir de qué objetos está hecha, para que un personaje los haga aparecer uno por uno mientras explica. La unidad la arma con `M.actos([['la olla', cuerpos], ['la lupa 1', cuerpos]])` y agrega su `caja`. Ya lo hacen Materia y energía y Fluidos, en todos sus momentos.
+
+| Llamada | Qué hace |
+| --- | --- |
+| `Holo.actos()` | Los nombres de los objetos de la escena puesta, en orden |
+| `Holo.guarda(n)` | Guarda uno, por nombre o por número. Sin nada, guarda todos y la mesa queda vacía |
+| `Holo.saca(n)` | Lo hace aparecer. Sin nada, sale el que sigue. Devuelve su nombre, o `null` si no queda ninguno |
+
+- Se llama después de poner la escena. Cada escena nueva (otro paso, otra idea, el alumno que mueve un control) vuelve con todo a la vista: si quien dirige se calla, no falta nada.
+- El encuadre se calcula con la escena completa, así que nada salta de tamaño cuando entra otro objeto.
+- Lo que no pertenece a ningún objeto se ve siempre. Los nombres no se repiten (`holo-cuento.test.js`).
 
 Qué dice la profundidad en cada unidad hecha:
 
@@ -72,6 +86,8 @@ Qué dice la profundidad en cada unidad hecha:
 | Geometría, poliedros | Lo que el papel tapa: el sólido se abre, se corta y se mide por dentro |
 | Trigonometría, ángulo trigonométrico | El recorrido del giro: cada vuelta queda delante de la anterior, y 270° no se confunde con −90° |
 | Física, vectores | El plano se acuesta y el producto vectorial sale de él |
+| Física, fluidos | Dónde está el líquido y qué sostiene: el buzo se hunde, la piedra desplaza agua y el aceite empuja los dos émbolos |
+| Química, materia y energía | Lo que se ve y lo que no: la cosa en la mesa y, en la lupa que sale de ella, sus partículas |
 | Química, geometría molecular | La molécula deja el papel: los ángulos reales solo caben en el espacio |
 | Razonamiento matemático, traslados | Lo que se deshace: el tramo contrario se monta sobre el que anula |
 | Razonamiento verbal, tema e idea principal | Qué sostiene a qué: la frase se posa sobre el texto y se ve si le queda chica o grande |
