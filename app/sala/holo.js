@@ -293,7 +293,9 @@
       if (l.sola) { const h = l.tam * 1.12, choca = v => puestas.find(r => x < r[2] + 3 && x + w > r[0] - 3 && v - h / 2 < r[3] && v + h / 2 > r[1]); if (techo && y - h / 2 < techo) y = techo + h / 2; if (choca(y)) for (let d = 2; d < 44; d += 2) { if (!choca(y - d) && (!techo || y - d - h / 2 >= techo)) { y -= d; break; } if (!choca(y + d)) { y += d; break; } } }
       if (l.a > 0.3) puestas.push([x, y - l.tam * 0.56, x + w, y + l.tam * 0.56]);
       ctx.globalAlpha = l.a;
-      l.partes.forEach((p, i) => { ctx.font = f(p); ctx.strokeStyle = papel(0.92); ctx.lineWidth = 5; const b = y + (p.sub ? l.tam * 0.3 : 0); ctx.strokeText(p.t, x, b); ctx.fillStyle = rgba(COLOR[p.c || 't'] || TINTA, 1); ctx.fillText(p.t, x, b); x += an[i]; });
+      // Primero el halo de todas las partes y después las letras: así el halo de una no muerde la última letra de la anterior.
+      const x0 = x; ctx.strokeStyle = papel(0.92); ctx.lineWidth = 5;
+      [0, 1].forEach(tinta => { x = x0; l.partes.forEach((p, i) => { const b = y + (p.sub ? l.tam * 0.3 : 0); ctx.font = f(p); if (tinta) { ctx.fillStyle = rgba(COLOR[p.c || 't'] || TINTA, 1); ctx.fillText(p.t, x, b); } else ctx.strokeText(p.t, x, b); x += an[i]; }); });
       ctx.globalAlpha = 1;
     }
   }
