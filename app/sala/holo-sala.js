@@ -136,7 +136,7 @@
     const E = H.Escenas[P.id], propia = escenaPropia(P, datos, estado, q); let bien = !!propia; if (!bien) try { bien = !P.montar && !!(E && E.sirve(datos)); } catch { bien = false; }
     const caja = fig.closest('.te-figcaja'), cont = fig.closest('.te-idea,.te-labo'); if (caja) { caja.classList.toggle('en-luz', bien); if (!bien) { caja.classList.remove('ya-dice'); cont.classList.remove('h-ya-dice'); } }
     fig._propia = !!propia; fig.style.touchAction = propia ? 'none' : ''; if (!bien) { solo(); fig._toque = null; return false; }
-    fig.innerHTML = P.dibujar(datos, estado || {}); fig._svg = fig.firstElementChild; const es = propia || E.cuerpos(datos, estado || {}, P); fig._toque = propia ? es.toque : E.toque; fig._dice = propia ? es.dice : E.dice; fig._q = q;
+    fig.innerHTML = P.dibujar(datos, estado || {}); fig._svg = fig.firstElementChild; const es = propia || E.cuerpos(datos, estado || {}, P); fig._toque = propia ? es.toque : E.toque; fig._dice = propia ? es.dice : E.dice; fig._asa = (es.cuerpos || []).some(b => b.t === 'asa'); fig._q = q;
     if (caja) caja.classList.toggle('ya-dice', !!es.dicho || (!propia && !!es.dice)); cont.classList.toggle('h-ya-dice', !!es.dicho || (!propia && !!es.dice));
     if (propia) altoDe(q.busca ? 'busca' : q.momento); if (cont._mueve) cont._mueve();
     // Primero se mira y después se lee: mientras los cuerpos viajan, el texto del paso espera (nunca con movimiento reducido).
@@ -331,11 +331,13 @@
   // En los momentos de leer y responder ya empieza arriba.
   const LARGOS = new Set(['predice', 'regla', 'mundo', 'resuelve', 'ahora-tu']); let base = 0;
   function subir(y) { if (!e || !e.cam) return; const v = e.cam.vista === 'celular' && !e.larga ? Math.min(84, Math.max(base, y)) : 0; if (v !== (e.sube || 0)) { e.sube = v; medir(); } }
-  // Un control de pocos pasos va en una sola fila (− valor +); y si la figura se toca, se dice qué se toca.
+  // Un control de pocos pasos va en una sola fila (− valor +); si la figura se toca, se dice qué se toca, y si no tiene círculo
+  // que jalar, no se le pide.
   function mandos(raizIdea) {
     raizIdea.querySelectorAll('.te-control[data-c]').forEach(c => { const i = c.querySelector('input[type=range]'); if (i) c.classList.toggle('corto', (i.max - i.min) / (+i.step || 1) <= 6); });
     const t = raizIdea.querySelector(':scope>.h-texto'), glo = raizIdea.querySelector('.te-pista-glo'); if (t && glo && glo.parentNode !== t) t.append(glo);
     const p = raizIdea.querySelector('.te-zona .te-pista'), f = raizIdea.querySelector('.te-fig'); if (p && f && f._toque && f._dice) p.textContent = f._dice;
+    else if (p && f && f._propia && !f._asa) p.textContent = 'Cambia los valores aquí abajo y mira qué hace la figura.';
   }
   // La cabecera dice la idea; las demás ideas del tema se abren desde ahí.
   function titular(texto, ideas) {
