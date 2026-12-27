@@ -320,6 +320,7 @@
       noCoincide: 'Los tres O aportan −6, así que los dos Fe deben aportar +6 para que la suma dé 0: +3 cada uno.',
     },
     mira: {
+      haz: ['Pon los dos cromos', 'Equilibra con el cromo', 'Suma lo de todos'],
       datos: { serif: true, neta: 'suma de los EO', fichas: [{ t: 'O₇ 7·(−2)', carga: -14, n: 1, desde: 1 }, { t: 'Cr ?', carga: 0, n: 2, color: 'f', desde: 2, hasta: 2, oculta: true }, { t: 'Cr +6', carga: 6, n: 2, color: 'f', desde: 3 }] },
       voz: 'Llevemos la cuenta en un ion con dos átomos iguales.',
       pasos: [
@@ -621,6 +622,7 @@
       noCoincide: 'El IV es el EO +4 del plomo, y con dos O de −2 la fórmula es PbO₂: lo mismo que dice «dióxido de plomo».',
     },
     mira: {
+      haz: ['Calcula el EO del hierro', 'Dilo con terminación'],
       datos: tarjetaOxido('Fe', 3, { filas: [{ sistema: 'Sistemática', nombre: nombre('Fe2O3', 'sistematica'), desde: 1 }, { sistema: 'Stock', nombre: conRomano(nombre('Fe2O3', 'stock')), desde: 2 },
         { sistema: 'Tradicional', nombre: nombre('Fe2O3', 'tradicional'), desde: 3 }] }).datos,
       voz: 'Saquemos cada nombre de la fórmula.',
@@ -901,6 +903,7 @@
       noCoincide: 'El Ba solo tiene +2, así que sus dos O suman −2, con −1 cada uno: es un peróxido. El Pb sí llega a +4, y en el PbO₂ cada O tiene −2.',
     },
     mira: {
+      haz: ['Pon los dos oxígenos', 'Mira el ion entero', 'Compáralo con el NaH'],
       datos: { serif: true, neta: 'suma de los EO', fichas: [{ t: 'Na +1', carga: 1, n: 2, color: 'o', desde: 1 }, { t: 'O₂ 2·(−1)', carga: -2, n: 1, color: 'i', desde: 2 }],
         alt: 'Fichas del Na₂O₂: dos sodios con +1 y el ion O₂²⁻, con dos oxígenos a −1.' },
       voz: 'Hagamos la cuenta del peróxido de sodio.',
@@ -1191,6 +1194,7 @@
       noCoincide: 'Con cuatro EO, los nombres son hipo-⁠…-⁠oso, -⁠oso, -⁠ico y per-…-⁠ico, en ese orden. Per- marca el más alto: el +7 es el ácido perclórico.',
     },
     mira: {
+      haz: ['Junta los átomos con agua', 'Reparte en dos moléculas', 'Ordena los cuatro ácidos', 'Ármalo con un metal'],
       pieza: 'quim-cadena',
       // Auditoría conceptual (30 nov, docs/investigacion/encargo-3/A-quimica.md, ficha Q37): el paso del medio es una cuenta de átomos, no una sustancia, y el
       // hidróxido de hierro se arma por cargas: el Fe₂O₃ no reacciona con agua.
@@ -1499,6 +1503,7 @@
       noCoincide: 'Del ácido -⁠oso sale el anión -⁠ito, así que el NO₂⁻ es el nitrito y la sal, nitrito de potasio.',
     },
     mira: {
+      haz: ['Escribe la fórmula', 'Lee el nombre al revés', 'Dilo con terminación'],
       datos: { serif: true, fichas: [{ t: 'Fe³⁺', carga: 3, n: 2, color: 'o', desde: 1 }, { t: 'SO₄²⁻', carga: -2, n: 3, color: 'i', desde: 1 }],
         alt: 'Fichas: dos Fe³⁺ y tres SO₄²⁻; carga neta 0.' },
       voz: 'Juntemos un metal de dos EO con un anión del ácido sulfúrico.',
@@ -1764,6 +1769,7 @@
       noCoincide: 'Son dos moléculas de agua neutras, atrapadas en el cristal del yeso: la cuenta de cargas no cambia.',
     },
     mira: {
+      haz: ['Cambia un H⁺ por Na⁺', 'Une el H al anión'],
       datos: { serif: true, fichas: [{ t: 'H⁺', carga: 1, desde: 1, hasta: 1 }, { t: 'Na⁺', carga: 1, color: 'o', desde: 2 }, { t: 'H⁺', carga: 1, desde: 1, hasta: 2 }, { t: 'CO₃²⁻', carga: -2, color: 'i', desde: 1, hasta: 2 }, { t: 'HCO₃⁻', carga: -1, color: 'i', desde: 3 }],
         alt: 'Del ácido carbónico (dos H⁺ y un CO₃²⁻) al bicarbonato: un Na⁺ reemplaza a un H⁺ y el otro H queda en el anión HCO₃⁻.' },
       voz: 'Sigamos qué H se cambia por el sodio.',
@@ -1862,7 +1868,8 @@
     version: '0.2.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/plantillas/nomenclatura-inorganica/motor.js', '/nucleo/kit/piezas/quim-fichas.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-nomenclatura.js', '/nucleo/iones3d.js', '/nucleo/kit/piezas/quim-iones-3d.js'],
+    requiere: ['/plantillas/nomenclatura-inorganica/motor.js', '/nucleo/kit/piezas/quim-fichas.js', '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/quim-nomenclatura.js', '/nucleo/iones3d.js', '/nucleo/kit/piezas/quim-iones-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/nomenclatura-inorganica.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: { z: 'carga de la especie', n: 'número de átomos de un elemento en la fórmula' },
     // «IUPAC» lo define Funciones orgánicas, que viene después: aquí solo se nombra en la tarjeta de la convención.
