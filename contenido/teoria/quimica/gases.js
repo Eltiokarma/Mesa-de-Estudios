@@ -306,6 +306,7 @@
       noCoincide: 'Al enfriarse, las partículas se mueven más lento, pero siguen siendo las mismas y llenan toda la llanta.',
     },
     mira: {
+      haz: ['Deja la llanta en el frío', 'Mira qué cambió adentro', 'Pasa a kelvin'],
       datos: frio(true, { desde: 1 }).datos,
       voz: 'Mira qué cambia y qué no cuando el aire se enfría.',
       pasos: [
@@ -562,6 +563,7 @@
       noCoincide: `Con el émbolo libre, el volumen sigue a la temperatura en kelvin: ${f(P2.v2)} mL.`,
     },
     mira: {
+      haz: ['Mete la jeringa al frío', 'Sigue la recta hasta 0 K', 'Junta las tres leyes'],
       pieza: 'ejes',
       datos: ejesCharles({}),
       voz: 'Sigue el volumen mientras baja la temperatura.',
@@ -783,6 +785,7 @@
       noCoincide: '8 g de metano entre 16 g/mol y 22 g de CO₂ entre 44 g/mol dan 0,5 mol en los dos: a igual P y T, el mismo volumen.',
     },
     mira: {
+      haz: ['Calcula el volumen', 'Mide un mol entero', 'Suéltalos en el aire'],
       datos: globos(true, { desde: 1 }).datos,
       voz: 'Primero los moles; después la ecuación.',
       pasos: [
@@ -1017,6 +1020,7 @@
       noCoincide: 'El N₂ tiene las mismas partículas en el mismo volumen: sigue en 0,6 atm. El He suma su parte a la total.',
     },
     mira: {
+      haz: ['Reparte la presión', 'Agrega el helio', 'Saca otra vez la fracción', 'Hazlo con volúmenes'],
       datos: mezcla(6, 2, 2, { heDesde: 3 }).datos,
       voz: 'Sumemos presiones gas por gas.',
       pasos: [
@@ -1253,6 +1257,7 @@
       noCoincide: `El ${P5.a} va 4 veces más rápido, la raíz de 32 entre 2: en el mismo tiempo avanza 4 partes de 5, ${f(P5.e.desde1)} cm.`,
     },
     mira: {
+      haz: ['Reparte el tubo', 'Busca dónde se encuentran', 'Compara los tiempos'],
       datos: tubo(true, 3).datos,
       pieza: 'quim-gases',
       voz: 'Primero la razón de rapideces; después se reparte el tubo.',
@@ -1483,6 +1488,7 @@
       noCoincide: `La ecuación da ${f(P6.nO)} mol de O₂; en condiciones normales, cada mol ocupa 22,4 L: ${f(P6.V, 1)} L.`,
     },
     mira: {
+      haz: ['Infla el globo a 0 °C', 'Mide el gas a 27 °C', 'Compara solo los volúmenes'],
       pieza: 'quim-cadena',
       datos: { columnas: [{ titulo: '2 KClO₃ → 2 KCl + 3 O₂', nodos: [
         { texto: `${P6.n} mol de KClO₃` }, { texto: `× 3/2 = ${f(P6.nO)} mol de O₂`, color: 'f', desde: 1 }, { texto: `condiciones normales: ${f(P6.V, 1)} L`, color: 'i', desde: 2 },
@@ -1805,7 +1811,8 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/plantillas/gases/motor.js', '/nucleo/gases3d.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-gases.js', '/nucleo/kit/piezas/quim-cadena.js',
-      '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-cilindro-3d.js'],
+      '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-cilindro-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/gases.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,
