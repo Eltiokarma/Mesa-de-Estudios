@@ -1265,7 +1265,11 @@
        "/nucleo/kit/piezas/fis-electrico.js",
        "/plantillas/circuitos-cc/motor.js",
        "/nucleo/circuitos3d.js",
-       "/nucleo/kit/piezas/fis-tablero-3d.js"
+       "/nucleo/kit/piezas/fis-tablero-3d.js",
+       "/app/sala/holo-tiro.js",
+       "/app/sala/holo-lab.js",
+       "/app/sala/holo-circuito.js",
+       "/contenido/escenas/fisica/corriente-y-circuitos.js"
       ],
       "ideas": 6,
       "titulos": {

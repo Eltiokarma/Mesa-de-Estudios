@@ -360,6 +360,7 @@
       coincide: 'Coincide: el segundo amperímetro marca 0,6 A. El foco gasta energía, no carga.',
     },
     mira: {
+      haz: ['Mira qué se queda en el foco', 'Dibújalo como en el examen', 'Déjalo prendido 30 s', 'Cuenta los electrones', 'Mira dentro del cable'],
       pieza: 'fis-electrico',
       datos: { pasos: [
         linterna(2, { antes: '0,6 A', despues: '0,6 A', brillo: 0.45 }).datos,
@@ -707,6 +708,7 @@
       coincide: 'Coincide: con el doble de área pasa el doble de corriente, 4 A. El alambre grueso frena la mitad.',
     },
     mira: {
+      haz: ['Dibuja la recta de V e I', 'Duplica el largo', 'Cámbialo por uno más grueso', 'Junta todo en una fórmula', 'Calienta el cable'],
       pieza: 'fis-electrico',
       datos: { pasos: [
         tablero(6, 0.75).datos,
@@ -1058,6 +1060,7 @@
       coincide: 'Coincide: cada foco recibe los 12 V y deja pasar 3 A; la batería entrega 6 A.',
     },
     mira: {
+      haz: ['Mira la batería', 'Pásalo al esquema', 'Ponlos en serie', 'Cambia una resistencia', 'Regrésalos a paralelo'],
       pieza: 'fis-electrico',
       datos: { pasos: [
         enParalelo('', ['3 A', '3 A']).datos,
@@ -1409,6 +1412,7 @@
       coincide: 'Coincide: sin corriente, el voltímetro marca los 6 V de las cuatro pilas.',
     },
     mira: {
+      haz: ['Cierra el interruptor', 'Mira dentro de la pila', 'Saca la cuenta del voltaje', 'Baja R a 1 Ω', 'Revisa los medidores'],
       pieza: 'fis-electrico',
       datos: { pasos: [
         portapilas(5, { abierto: true, V: '6 V', I: '0 A' }).datos,
@@ -1770,6 +1774,7 @@
       coincide: 'Coincide: dos pilas empujan y una en contra. Queda el empuje de una: 0,3 A.',
     },
     mira: {
+      haz: ['Recorre la malla', 'Mira un nudo de cerca', 'Pon dos baterías', 'Resuelve las corrientes'],
       pieza: 'fis-electrico',
       datos: { pasos: [
         alReves('0,3 A').datos,
@@ -2117,6 +2122,7 @@
       coincide: 'Coincide: en serie brilla más el de 25 W, que tiene más resistencia y se queda con más voltaje.',
     },
     mira: {
+      haz: ['Escríbelo con la resistencia', 'Lee las placas de los focos', 'Ponlos en serie', 'Compara cuál brilla más', 'Prende el hervidor'],
       pieza: 'fis-electrico',
       datos: { pasos: [
         dosFocos(4).datos,
@@ -2465,7 +2471,8 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-electrico.js', '/plantillas/circuitos-cc/motor.js', '/nucleo/circuitos3d.js', '/nucleo/kit/piezas/fis-tablero-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-electrico.js', '/plantillas/circuitos-cc/motor.js', '/nucleo/circuitos3d.js', '/nucleo/kit/piezas/fis-tablero-3d.js',
+      '/app/sala/holo-tiro.js', '/app/sala/holo-lab.js', '/app/sala/holo-circuito.js', '/contenido/escenas/fisica/corriente-y-circuitos.js'],
     glosario: GLOSARIO,
     historia: {
       texto: 'En 1800, Alessandro Volta apiló discos de cobre y de zinc separados por cartón mojado en agua con sal: la primera pila. Por primera vez había una corriente que duraba, y no solo una chispa. Con ella, Georg Ohm midió en 1827 cómo cambia la corriente con el largo del alambre, y Gustav Kirchhoff, a los 21 años, escribió en 1845 las reglas de los circuitos.',
