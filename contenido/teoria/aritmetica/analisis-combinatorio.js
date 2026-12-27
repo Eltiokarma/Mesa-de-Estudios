@@ -248,6 +248,7 @@
       noCoincide: 'Revisemos: vas a pedir un solo plato. ¿Cuántos platos hay en la carta?',
     },
     mira: {
+      haz: ['Arma menús con la primera sopa', 'Sigue con las otras sopas'],
       pieza: PZ, voz: 'La misma carta, dos preguntas distintas.',
       datos: { escenas: [platosF(4, 6), { escena: 'cuadro', m: 4, k: 6, filas: 1, desde: 2, hasta: 2, zona: 1 }, { escena: 'cuadro', m: 4, k: 6, desde: 3, zona: 1 }] },
       pasos: [
@@ -451,6 +452,7 @@
       noCoincide: 'Revisemos: después de poner un 5 en la primera rueda, ¿cuántas cifras puede mostrar la segunda?',
     },
     mira: {
+      haz: ['Gira la segunda rueda', 'Gira la tercera rueda', 'Prohíbe repetir', 'Llena todos los puestos', 'Vuelve al podio'],
       pieza: PZ, voz: 'Lo que cambia es si se puede repetir.',
       datos: { escenas: [
         { ...claves(1, [10]), hasta: 1, zona: 0 }, { ...claves(2, [10, 10]), desde: 2, hasta: 2, zona: 0 }, { ...claves(3, [10, 10, 10]), desde: 3, zona: 0 },
@@ -655,6 +657,7 @@
       noCoincide: 'Revisemos: gira una mesa de 5 personas. ¿Cuántas veces la contarías si la leyeras como fila?',
     },
     mira: {
+      haz: ['Siéntalos en la mesa', 'Deja quieta a una persona'],
       pieza: PZ, voz: 'De la fila a la ronda.',
       datos: { escenas: [
         { escena: 'fila', personas: cinco.map(t => ({ t })), hasta: 1, zona: 0 },
@@ -869,6 +872,7 @@
       noCoincide: 'Revisemos: si las tres A llevaran número, ¿cuántas filas se leerían igual al borrarlo?',
     },
     mira: {
+      haz: ['Cambia las A entre sí', 'Cambia las N entre sí', 'Quita las repetidas'],
       pieza: PZ, voz: 'Muchas filas de fichas, una sola palabra.',
       datos: { escenas: [
         { ...fichasPal('BANANA', true), zona: 0 },
@@ -1066,6 +1070,7 @@
       noCoincide: 'Revisemos: toma a tres vecinos, A, B y C. ¿En cuántos órdenes los podrías nombrar?',
     },
     mira: {
+      haz: ['Escribe los órdenes de A, B y C', 'Quita los cargos'],
       pieza: PZ, voz: 'Primero con orden; después, sin orden.',
       datos: { escenas: [
         { escena: 'casillas', cs: [9, 8, 7].map((t, i) => ({ t: String(t), sub: orden(3)[i] })), zona: 0 },
@@ -1263,6 +1268,7 @@
       noCoincide: 'Revisemos: amarra a Ana con Beto. ¿Cuántas piezas quedan para ordenar?',
     },
     mira: {
+      haz: ['Cámbialos de lado', 'Ahora sepáralos'],
       pieza: PZ, voz: 'Primero las piezas, después lo de adentro.',
       datos: { escenas: [
         { ...enBloque(['C', 'A', 'B', 'D', 'E'], 1, 2, 'una pieza'), hasta: 1, zona: 0 },
@@ -1501,7 +1507,7 @@
     version: '1.0.0',
     estado: 'completa',
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/arit-conteo.js', '/nucleo/kit/piezas/arit-tabla.js', '/plantillas/probabilidad-dados/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/conteo3d.js', '/nucleo/kit/piezas/ari-conteo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-conteo.js', '/nucleo/kit/piezas/arit-tabla.js', '/plantillas/probabilidad-dados/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/conteo3d.js', '/nucleo/kit/piezas/ari-conteo-3d.js', '/app/sala/holo-tienda.js', '/app/sala/holo-azar.js', '/contenido/escenas/aritmetica/analisis-combinatorio.js'],
     // Glosario por tema (docs/teoria.md, 4d). «Variación» aquí es la de contar; la «variación porcentual» es de porcentajes.
     // Palabras que el curso define para otra cosa (el varón y la mujer de una mezcla, los términos de una proporción, la
     // ley de una aleación…): aquí van en su sentido corriente y no se marcan.

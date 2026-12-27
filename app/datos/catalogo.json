@@ -4914,7 +4914,10 @@
       "requiere": [
        "/nucleo/kit/piezas/arit-magnitudes.js",
        "/nucleo/proporcion3d.js",
-       "/nucleo/kit/piezas/ari-proporcion-3d.js"
+       "/nucleo/kit/piezas/ari-proporcion-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-feria.js",
+       "/contenido/escenas/aritmetica/magnitudes-proporcionales.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4979,7 +4982,9 @@
       "requiere": [
        "/nucleo/kit/piezas/arit-porcentaje.js",
        "/nucleo/porcentajes3d.js",
-       "/nucleo/kit/piezas/ari-porcentaje-3d.js"
+       "/nucleo/kit/piezas/ari-porcentaje-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/contenido/escenas/aritmetica/porcentajes.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5103,7 +5108,9 @@
       "requiere": [
        "/nucleo/kit/piezas/arit-mezcla.js",
        "/nucleo/mezclas3d.js",
-       "/nucleo/kit/piezas/arit-mezclas-3d.js"
+       "/nucleo/kit/piezas/arit-mezclas-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/contenido/escenas/aritmetica/mezclas-y-aleaciones.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5239,7 +5246,10 @@
        "/plantillas/probabilidad-dados/motor.js",
        "/nucleo/kit/piezas/ari-cubitos-3d.js",
        "/nucleo/conteo3d.js",
-       "/nucleo/kit/piezas/ari-conteo-3d.js"
+       "/nucleo/kit/piezas/ari-conteo-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-azar.js",
+       "/contenido/escenas/aritmetica/analisis-combinatorio.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5309,7 +5319,10 @@
        "/plantillas/probabilidad-dados/motor.js",
        "/nucleo/kit/piezas/ari-cubitos-3d.js",
        "/nucleo/azar3d.js",
-       "/nucleo/kit/piezas/ari-mesa-azar-3d.js"
+       "/nucleo/kit/piezas/ari-mesa-azar-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-azar.js",
+       "/contenido/escenas/aritmetica/probabilidades.js"
       ],
       "ideas": 6,
       "titulos": {

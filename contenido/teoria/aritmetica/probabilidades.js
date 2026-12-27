@@ -291,6 +291,7 @@
       noCoincide: 'Revisemos: en cada bolsa, ¿qué parte de todas las fichas son estrellas?',
     },
     mira: {
+      haz: ['Mira la bolsa 2', 'Compara las dos bolsas'],
       pieza: PZ, voz: 'Se divide entre el total de cada bolsa.',
       datos: { escenas: [{ escena: 'bolsas', bolsas: [bolsaF('Bolsa 1', 3, 2), bolsaF('Bolsa 2', 5, 4)] }, nota('bolsa 1: 3/5', 'o', { desde: 1, hasta: 1, zona: 1 }), nota('bolsa 2: 5/9', 'i', { desde: 2, hasta: 2, zona: 1 }), nota('27/45 contra 25/45', 'f', { desde: 3, zona: 1 })] },
       pasos: [
@@ -496,6 +497,7 @@
       noCoincide: 'Revisemos: los 6 de los dos talleres, ¿cuántas tarjetas tienen?',
     },
     mira: {
+      haz: ['Enciende los de danza', 'Quita los repetidos'],
       pieza: PZ, voz: 'Cada alumno se cuenta una sola vez.',
       datos: { escenas: [tarj(40, 18, 15, 6, { ver: ['AB', 'A'], hasta: 1 }), tarj(40, 18, 15, 6, { ver: ['AB', 'A', 'B'], desde: 2, hasta: 2, zona: 0 }), tarj(40, 18, 15, 6, { ver: ['AB', 'A', 'B'], marca: ['AB'], desde: 3, zona: 0 })] },
       pasos: [
@@ -696,6 +698,7 @@
       noCoincide: 'Revisemos: si ya sabes que va a ajedrez, ¿cuántas tarjetas siguen en juego?',
     },
     mira: {
+      haz: ['Busca los que van a los dos', 'Cambia la pista'],
       pieza: PZ, voz: 'Lo que se sabe va abajo.',
       datos: { escenas: [tarj(30, 12, 10, 5, { hasta: 0 }), tarj(30, 12, 10, 5, { ver: ['AB', 'A'], desde: 1, hasta: 1, zona: 0 }), tarj(30, 12, 10, 5, { ver: ['AB', 'A'], marca: ['AB'], desde: 2, hasta: 2, zona: 0 }), tarj(30, 12, 10, 5, { ver: ['AB', 'B'], marca: ['AB'], desde: 3, zona: 0 })] },
       pasos: [
@@ -899,6 +902,7 @@
       noCoincide: 'Revisemos: si la primera fue naranja y no vuelve, ¿cuántas naranjas quedan?',
     },
     mira: {
+      haz: ['Saca la segunda ficha', 'Recorre la rama'],
       pieza: PZ, voz: 'Se multiplica a lo largo de la rama.',
       datos: { escenas: [bolsaSaca(4, 2, false), bolsaSaca(4, 2, true), arbolNN(4, 2, true, '12/30')].map((e, k) => Object.assign(e, k === 0 ? { hasta: 1 } : k === 1 ? { desde: 2, zona: 0 } : { desde: 2, zona: 1 })) },
       pasos: [
@@ -1103,6 +1107,7 @@
       noCoincide: 'Revisemos: de 100 cuadernos, ¿cuántos fallados hace A y cuántos hace B?',
     },
     mira: {
+      haz: ['Suma los fallados', 'Quédate con los fallados'],
       pieza: PZ, voz: 'Primero todos los fallados; después, la parte de B.',
       datos: { escenas: [fabF(75, 4, 20, { marcas: false, hasta: 0 }), fabF(75, 4, 20, { desde: 1, zona: 0 }), Object.assign(arbolF(75, 4, 20), { desde: 2, zona: 1 }), nota('5 de 8', 'f', { desde: 3, zona: 2 })] },
       pasos: [
@@ -1309,6 +1314,7 @@
       noCoincide: 'Revisemos: si lanzas el dado muchísimas veces, ¿qué promedio de caras sale?',
     },
     mira: {
+      haz: ['Pesa cada valor', 'Súmalo todo'],
       pieza: PZ, voz: 'Cada cara pesa un sexto.',
       datos: { escenas: [caras6(false), caras6(true)].map((e, k) => Object.assign(e, k ? { desde: 1, zona: 0 } : { hasta: 0 })).concat([nota('3,5: no es ninguna cara', 'f', { desde: 3, zona: 1 })]) },
       pasos: [
@@ -1585,7 +1591,7 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/arit-azar.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/probabilidad-dados/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js',
-      '/nucleo/azar3d.js', '/nucleo/kit/piezas/ari-mesa-azar-3d.js'],
+      '/nucleo/azar3d.js', '/nucleo/kit/piezas/ari-mesa-azar-3d.js', '/app/sala/holo-tienda.js', '/app/sala/holo-azar.js', '/contenido/escenas/aritmetica/probabilidades.js'],
     // Letras de la unidad (molde §0.4). Ojo: aquí P(A) es una probabilidad, no el conjunto potencia de Conjuntos.
     letras: LETRAS,
     // Glosario por tema (docs/teoria.md, 4d). Unión, intersección, complemento y universo vienen de conjuntos; frecuencia
