@@ -1,5 +1,5 @@
 /*
- * MRUV y caída libre en 3D (docs/holograma.md, «Taller de la avenida»): la combi con sus conos de cada segundo, la pista de los
+ * MRUV y caída libre en 3D (docs/holograma.md, «Taller de la avenida»): la combi con su rastro de cada segundo, la pista de los
  * 100 m, la regla que cae entre los dedos y el patio del colegio salen de Holo.avenida. Aquí se elige quién acompaña a una
  * gráfica suelta: la pelota a la altura de ese paso, el atleta, o la combi y el mototaxi.
  */

@@ -6,7 +6,7 @@
  *   Holo.avenida(M, q, o).escena()   la escena, o null si la vista no es de aquí
  *   o.movil(datos, corte)            cuerpos que acompañan a una gráfica suelta, a su izquierda (la bici, la pelota…)
  *
- * Los conos marcan dónde estuvo la combi en cada segundo; la flecha pintada en la pista es la velocidad de ese segundo.
+ * Las combis tenues dicen dónde estuvo en cada segundo; la flecha pintada en la pista es la velocidad de ese segundo.
  */
 (function (root, fabrica) {
   const nodo = typeof module === 'object' && module.exports, api = fabrica(() => (nodo ? require('./holo-lab.js') : root.Holo.lab)); if (nodo) module.exports = api; else root.Holo = Object.assign(root.Holo || {}, { avenida: api });
@@ -16,6 +16,7 @@
   return function (M, q, op = {}) {
     const O = M.cosas, mira = q.momento === 'mira', base = q.datos || {}, est = q.estado || {}, corte = Number.isFinite(est.corte) ? est.corte : Infinity, d = base;
     const ve = x => x && (x.desde === undefined || corte >= x.desde) && !(x.hasta !== undefined && corte > x.hasta), fin = v => Math.max(-W, Math.min(W, v)), mat = (m, o) => Object.assign({ m }, o);
+    const JALA = q.momento === 'juega' && op.asas ? { dice: 'Jala los círculos, o usa − y +.' } : {};
     const E = (H, partes, o) => ({ ...M.actos(partes.filter(p => p && p[1].length)), caja: [W, 1.5, H], ancho: W, alto: H, vuelca: 0.16, giro: 0, aire: 8, dura: mira || q.real ? 1100 : 500, libre: true, ...o });
     const l = (k, p, t, o = {}) => M.l(k, p, [{ t: String(t), c: o.c }], { tam: 14.5, peso: 600, ...o, c: undefined }), col = c => (c === 'tinta' || !c ? undefined : c), num = (v, n = 2) => M.num(Math.round(v * 100) / 100, n).replace(/,?0+$/, m => (/,/.test(m) ? '' : m));
     // El mismo objeto mirando al otro lado: un espejo en x, para que sus ventanas sigan de nuestro lado.
@@ -50,10 +51,10 @@
       const largo = v => (e.crece ? Math.abs(v) * kf * sx : 1.35), fl = (k, x, v, z, y, t) => { if (!v) return t ? [l(`${k}t`, [x, y, z], t, { c: cf, peso: 700, tam: 16, dy: -12 })] : []; const s = Math.sign(v), b = Math.max(-5.1, Math.min(5.1, x + s * largo(v))); return [M.flecha(k, [x, y, z], [b, y, z], cf, { g: 0.085, atras: -2 }), ...(t ? [l(`${k}t`, [Math.max(-3.9, Math.min(3.9, (x + b) / 2)), y, z], t, { c: cf, peso: 700, tam: 16, dy: -15, atras: -3 })] : [])]; };
       const z1 = alto('combi', L) + 0.3;
       if (e.vehiculo !== false) {
-        // El rastro: un cono en cada segundo, con la velocidad de ese segundo pintada en la pista.
-        const n = dos || e.fantasmas === false ? -1 : Math.floor(Math.min(T, segs) + 1e-9), pasos = [], visto = []; for (let i = 0; i <= n && segs > 0; i++) { const s = en(i), x = V.X(s.x); pasos.push(O.torno(`co${i}`, x, V.y + 0.17, V.z, [[0.13, 0], [0.13, 0.03], [0.085, 0.03], [0.02, 0.32]], 'teja')); if (e.crece && s.v) pasos.push(M.flecha(`cv${i}`, [x, V.y + 0.42, V.z + 0.03], [x + Math.sign(s.v) * largo(s.v), V.y + 0.42, V.z + 0.03], cf, { g: 0.05, atras: -0.6 })); if (e.rotulos !== false) visto.push([i, x]); }
+        // El rastro: una combi tenue en cada segundo, con la velocidad de ese segundo pintada en la pista.
+        const n = dos || e.fantasmas === false ? -1 : Math.floor(Math.min(T, segs) + 1e-9), pasos = [], visto = []; for (let i = 0; i <= n && segs > 0; i++) { const s = en(i), x = V.X(s.x); if (Math.abs(s.x - hoy.x) > 1e-6) pasos.push(...movil(`co${i}`, 'combi', [x, yc + 0.05, V.z], L, izq).filter(b => /\.(c|b)$/.test(b.k)).map(b => ({ ...b, op: 0.42, sinSombra: true, atras: 0.6 + (n - i) * 0.02 }))); pasos.push(O.raya(`cr${i}`, [[x, V.y + 0.02, V.z + 0.012], [x, V.y + 0.34, V.z + 0.012]], 'tiza', { g: 2.6, halo: 0 })); if (e.crece && s.v) pasos.push(M.flecha(`cv${i}`, [x, V.y + 0.42, V.z + 0.03], [x + Math.sign(s.v) * largo(s.v), V.y + 0.42, V.z + 0.03], cf, { g: 0.05, atras: -0.6 })); if (e.rotulos !== false) visto.push([i, x]); }
         const pon = []; for (const [i, x] of visto.reverse()) if (pon.every(p => Math.abs(p[1] - x) > 0.82)) pon.push([i, x]);
-        if (pasos.length) out.push(['los conos de cada segundo', [...pasos, ...pon.map(([i, x]) => l(`ct${i}`, [x, V.y, V.z + 0.3], `${i} s`, { c: col(e.colorT) || 'i', peso: 700, tam: 14, dy: -9, atras: -3 }))]]);
+        if (pasos.length) out.push(['dónde estuvo en cada segundo', [...pasos, ...pon.map(([i, x]) => l(`ct${i}`, [x, V.y, V.z + 0.3], `${i} s`, { c: col(e.colorT) || 'i', peso: 700, tam: 14, dy: -9, atras: -3 }))]]);
         out.push([nombre('combi'), movil('mo', 'combi', [V.X(hoy.x), yc, V.z], L, izq)]);
         if (e.crece || e.flecha) out.push(['la velocidad', fl('ve', V.X(hoy.x), hoy.v, V.z + z1, yc - 0.3, e.flechaTexto)]);
         if (e.flechaA && a && est.flechaA !== false) { const x = V.X(hoy.x), s = Math.sign(a); out.push(['la aceleración', [M.flecha('ac', [x, yc - 0.3, V.z + z1 + 0.42], [x + s * 1.1, yc - 0.3, V.z + z1 + 0.42], col(e.colorA) || 'h', { g: 0.1, atras: -2 }), l('act', [x + s * 1.35, yc - 0.3, V.z + z1 + 0.42], e.flechaA.texto, { c: col(e.colorA) || 'h', peso: 700, tam: 17, atras: -3 })]]); }
@@ -77,6 +78,8 @@
     const pizV = (e, s, y = 0, k = '') => {
       const area = (e.areas || []).filter(ve), cs = (e.curvas || []).filter(ve).filter(c => !c.tenue), trozos = c => { const o2 = [[]]; for (const p of c.puntos) if (p) o2[o2.length - 1].push(p); else o2.push([]); return o2.filter(t => t.length > 1); };
       const B = tablero({ x: { cada: 1, ...e.x }, y: { cada: s === FONDO && (e.y.max - e.y.min) / e.y.paso > 4 ? 2 : 1, ...e.y }, curvas: cs.flatMap(c => trozos(c).map(t => ({ puntos: t, color: col(c.color) || 'tinta', discontinua: c.discontinua }))), areas: [], puntos: (e.puntos || []).filter(ve).map(p => ({ x: p.x, y: p.y, color: col(p.color) || 'tinta', guias: p.guias, abierto: p.abierto })) }, s, y), out = [...B.cuerpos];
+      // Lo que harán, tenue, para que la línea que se dibuja tenga con qué compararse.
+      (e.curvas || []).filter(c => c.tenue && ve(c)).forEach((c, i) => trozos(c).forEach((t, j) => out.push(M.linea(`tn${i}${j}`, t.filter(p => p[1] <= e.y.max + 1e-9).map(p => B.P(p[0], p[1], 0.1)), col(c.color) || 't', { g: 2, op: 0.55, halo: 0, guion: c.discontinua ? [6, 4] : undefined }))));
       area.forEach((a, i) => { const ps = [[a.puntos[0][0], 0], ...a.puntos, [a.puntos[a.puntos.length - 1][0], 0]], c = col(a.color) || 't'; out.push(M.lamina(`ar${i}`, ps.map(([u, v]) => [B.X(u), y - 0.08, B.Z(v)]), c, { a: 0.3, a0: 0.3, atras: 0.2, sinSombra: true })); if (a.rotulo) { const m = a.puntos.reduce((t, p) => [t[0] + p[0] / a.puntos.length, t[1] + p[1] / a.puntos.length], [0, 0]); out.push(l(`at${i}`, B.P(m[0], m[1] / 2, 0.4), a.rotulo, { c, peso: 700, tam: 16, atras: -4 })); } });
       cs.forEach((c, i) => c.rotulo && out.push(rot(`cr${i}`, B.P(c.en[0], c.en[1]), c.rotulo, col(c.color), (c.dy || 0) > 0 ? 'abajoDer' : 'arribaIzq')));
       (e.puntos || []).filter(ve).forEach((p, i) => p.rotulo && out.push(rot(`pr${i}`, B.P(p.x, p.y, 0.4), p.rotulo, col(p.color), 'arribaDer')));
@@ -96,7 +99,7 @@
       t.forEach((s, i) => { if (!s || !ve(s) || s.de === s.a) return; const z = 2.35 - i * 0.42, a = V.X(s.de), b = V.X(s.a), c = col(s.color); partes.push([i ? 'la vuelta' : 'la ida', [M.flecha(`tr${i}`, [a, -0.3, z], [b, -0.3, z], c || 't', { g: 0.09, atras: -2 }), l(`tt${i}`, [Math.max(-3.8, Math.min(3.8, (a + b) / 2)), -0.3, z], s.texto, { c, peso: 700, tam: 16, dy: i ? 16 : -14, atras: -3 })]]); });
       if (d.dx && ve(d.dx)) partes.push(['el desplazamiento', cota('dx', V, { de: 0, a: d.dx.a, texto: d.dx.texto, color: d.dx.color }, 30)]);
       partes.push(['los nombres', lg.map((p, i) => l(`lu${i}`, [V.X(p.en), V.y - 0.44, 0], p.texto, { dy: d.dx ? 46 : 28 }))]);
-      return E(3.5, [...partes, ...reloj(d.reloj, 2.9)]); };
+      return E(3.5, jala(V, [...partes, ...reloj(d.reloj, 2.9)]), JALA); };
 
     // ---------- dos miradas de la misma carretera ----------
     const ventana = () => { const t = Math.max(0, d.t || 0), u = 2 * W / 336, PX = 2 * u, a0 = -1.5, L = 1.45, z2 = 3.35, atras = 1.6, rel = d.vB - d.vA, f = v => `${num(Math.abs(v))} m/s`, fila = (k, z, xa, xb, corre, ta, tb, va, vb, tit) => {
@@ -146,9 +149,11 @@
       if (d.g) out.push(['la gravedad', [M.flecha('gr', [0.4, -0.95, H], [0.4, -0.95, H - 0.9], 'h', { g: 0.1, atras: -2 }), l('grt', [0.55, -0.95, H - 0.4], d.g.texto || 'g', { c: 'h', peso: 700, tam: 16, ancla: 'izq', atras: -3 })]]);
       return E(5.2, out, { vuelca: 0.08 }); };
 
+    // Las manijas de «Juega»: las que declara la unidad. dir: cuánto se corre la manija por cada unidad de su control.
+    const jala = (f, partes) => { const a = q.momento === 'juega' && op.asas ? op.asas(d, f) : null; return a && a.length ? [...partes, ['las manijas', a]] : partes; };
     const escena = () => {
-      if (d.vista === 'avenida') { const a = enAvenida(d); return E(d.flechaA ? 2.9 : 2.5, d.nota ? [...a.partes, ['la nota', [l('no', [4.7, 0, 2.6], d.nota, { ancla: 'der' })]]] : a.partes); }
-      if (d.lineas && d.t) { if (!d.avenida) return sola(s => pizXT(d, s)); const e = { ...d.avenida, t: d.instante === undefined ? d.avenida.t : d.instante }, a = enAvenida({ ...e, fantasmas: false }, { L: 1.4 }); return E(5.75, [...a.partes, ['la pizarra', pizXT(d, FONDO, yF)]], { vuelca: 0.1 }); }
+      if (d.vista === 'avenida') { const a = enAvenida(d); return E(d.flechaA ? 2.9 : 2.5, jala(a.V, d.nota ? [...a.partes, ['la nota', [l('no', [4.7, 0, 2.6], d.nota, { ancla: 'der' })]]] : a.partes), JALA); }
+      if (d.lineas && d.t) { if (!d.avenida) return sola(s => pizXT(d, s)); const e = { ...d.avenida, t: d.instante === undefined ? d.avenida.t : d.instante }, a = enAvenida({ ...e, fantasmas: false }, { L: 1.4 }); return E(5.75, jala(({ X: t => FONDO.x0 + (FONDO.x1 - FONDO.x0) * t / d.t.max, Z: x => FONDO.z0 + (FONDO.z1 - FONDO.z0) * (x - d.x.min) / (d.x.max - d.x.min), y: yF - 0.4 }), [...a.partes, ['la pizarra', pizXT(d, FONDO, yF)]]), { vuelca: 0.1, ...JALA }); }
       if (d.largo && !d.vista) return pista();
       if (d.vA !== undefined) return ventana();
       if (d.sentido) return rio();
@@ -156,7 +161,7 @@
       if (d.vista === 'tres') return tres();
       if (d.vista === 'regla') return regla();
       if (d.vista === 'pabellon') return pabellon();
-      if (d.vista === 'pista') { const V = avenida({ min: 0, max: d.largo, paso: 10, numero: 20 }, { atletismo: true, x0: -4.2, x1: 4.2 }); return E(5.75, [['la pista', V.cuerpos], ...((d.marcas || []).length ? [['los conos de cada segundo', d.marcas.map((m, i) => O.torno(`co${i}`, V.X(m), V.y + 0.17, 0, [[0.1, 0], [0.1, 0.03], [0.07, 0.03], [0.02, 0.26]], 'teja'))]] : []), ['quien corre', atleta('at', [V.X(d.x), -0.2, 0], 1.35, 1)], ['la pizarra', pizV({ y: {}, ...d.grafica }, FONDO, yF)]], { vuelca: 0.1 }); }
+      if (d.vista === 'pista') { const V = avenida({ min: 0, max: d.largo, paso: 10, numero: 20 }, { atletismo: true, x0: -4.2, x1: 4.2 }); return E(5.75, [['la pista', V.cuerpos], ...((d.marcas || []).length ? [['las rayitas de cada segundo', d.marcas.map((m, i) => O.raya(`co${i}`, [[V.X(m), -0.92, 0.014], [V.X(m), 0.92, 0.014]], 'noche', { g: 2.2, halo: 0 }))]] : []), ['quien corre', atleta('at', [V.X(d.x), -0.2, 0], 1.35, 1)], ['la pizarra', pizV({ y: {}, ...d.grafica }, FONDO, yF)]], { vuelca: 0.1 }); }
       if (d.vista === 'alcance') { const V = avenida({ min: 0, max: 200, paso: 25, numero: 50, ...d.regla, lugares: d.lugares }), L = 1.4; return E(5.75, [['la avenida', V.cuerpos], ...(d.combi ? [['la combi', movil('mo', 'combi', [V.X(d.combi.x), 0.45, 0], L)]] : []), ...(d.mototaxi ? [['el mototaxi', movil('m2', 'mototaxi', [V.X(d.mototaxi.x), -0.45, 0], L)]] : []), ['la pizarra', pizV(d.grafica, FONDO, yF)]], { vuelca: 0.1 }); }
       return null;
     };
