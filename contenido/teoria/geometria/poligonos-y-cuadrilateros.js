@@ -893,6 +893,7 @@
       noCoincide: 'Revisemos: las 5 parcelas suman 900°, pero los ángulos en O dan una vuelta, 360°, y no son del terreno.',
     },
     mira: {
+      haz: ['Mira los ángulos en O', 'Corta desde la esquina A', 'Prueba con n lados'],
       pieza: GO,
       datos: ROSA,
       voz: 'Paso a paso: ¿qué ángulos son del terreno y cuáles no?',
@@ -1277,6 +1278,7 @@
       noCoincide: `Revisemos: al volver a A, el mototaxi mira hacia donde empezó: giró una vuelta, 360°. Faltan ${QUINTO}°.`,
     },
     mira: {
+      haz: ['Da la vuelta entera', 'Resta los de adentro', 'Prueba con n esquinas', 'Iguala las esquinas'],
       pieza: GO,
       datos: PLAZA_R,
       voz: 'Sigue la nariz del mototaxi: ¿cuánto giró al volver?',
@@ -1574,6 +1576,7 @@
       noCoincide: 'Revisemos: 10 · 7 = 70 cuenta cada liga dos veces, una por cada punta: son 35.',
     },
     mira: {
+      haz: ['Pasa al clavo B', 'Cuenta las puntas', 'Prueba con n clavos'],
       pieza: GO,
       datos: GEO10,
       voz: 'Cada liga tiene dos puntas: ¿cuántas veces la cuentas?',
@@ -1971,6 +1974,7 @@
       noCoincide: 'Revisemos: los cordeles se cruzan en O, y O es la mitad de cada uno: AO = OC y BO = OD.',
     },
     mira: {
+      haz: ['Tiende el cordel AC', 'Compara los dos triángulos', 'Mira dos esquinas vecinas', 'Tiende el cordel BD'],
       pieza: GO,
       datos: MARCO_M,
       voz: 'Mira qué pasa cuando un cordel parte el marco en dos triángulos.',
@@ -2372,6 +2376,7 @@
       noCoincide: 'Revisemos: los cordeles del rombo se cruzan en ángulo recto, se incline como se incline.',
     },
     mira: {
+      haz: ['Mira la mediatriz de BD', 'Parte la esquina A', 'Pon las esquinas rectas', 'Junta las dos cosas'],
       pieza: GO,
       datos: ROMBO_M,
       voz: 'A y C están igual de lejos de B y de D.',
@@ -2715,6 +2720,7 @@
       noCoincide: 'Revisemos: MQ mide la mitad de la boca, 5 m, y MP la mitad del fondo, 2 m. PQ = 3 m.',
     },
     mira: {
+      haz: ['Mira el triángulo ABC', 'Mira el triángulo ACD', 'Tiende el otro cordel', 'Prueba con otro trapecio'],
       pieza: GO,
       datos: CANAL_M,
       voz: 'Cada cordel arma dos triángulos con bases medias.',
@@ -2930,7 +2936,7 @@
     version: '0.3.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/cuadrilateros3d.js', '/nucleo/kit/piezas/geo-cuadrilatero-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/cuadrilateros3d.js', '/nucleo/kit/piezas/geo-cuadrilatero-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-maqueta.js', '/contenido/escenas/geometria/poligonos-y-cuadrilateros.js'],
     historia: {
       texto: 'En la proposición I.34 de los Elementos, una diagonal parte el paralelogramo en dos triángulos congruentes: así se justifica que sus lados opuestos son iguales. La misma idea de descomponer en triángulos sirve para polígonos de cualquier número de lados.',
       pregunta: '¿Qué línea convierte una figura nueva en triángulos conocidos?',

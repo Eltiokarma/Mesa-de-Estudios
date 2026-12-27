@@ -1047,6 +1047,7 @@
       noCoincide: 'Revisemos: al girar en B, la punta de la viga de 5 m toca la línea en dos lugares, C₁ y C₂.',
     },
     mira: {
+      haz: ['Gira la viga de 5 m', 'Busca dónde corta', 'Arma los dos tijerales', 'Fija el ángulo del medio', 'Fija los dos ángulos', 'Usa los tres lados'],
       pieza: GO,
       datos: LLA,
       voz: 'Paso a paso: ¿en cuántos lugares puede caer la punta C?',
@@ -1586,6 +1587,7 @@
       noCoincide: 'Revisemos: en DEF, el ángulo de tres arcos está en D. El lado de enfrente, EF, mide 24 cm.',
     },
     mira: {
+      haz: ['Mira qué hay frente a C', 'Busca los tres arcos en DEF', 'Voltea y gira el banderín', 'Escribe la congruencia'],
       pieza: GO,
       datos: MIRA2,
       voz: 'Busca primero el ángulo; después, el lado de enfrente.',
@@ -2071,6 +2073,7 @@
       noCoincide: 'Revisemos: medida en perpendicular, la antena queda a 2,5 km de las dos carreteras.',
     },
     mira: {
+      haz: ['Baja a cada carretera', 'Compara el tercer ángulo', 'Usa el lado común', 'Compara PH con PK'],
       pieza: GO,
       datos: figBis(60, 5, { ph: '2,5 km', pk: '?', pkDesde: 1, pk2: '2,5 km', pk2Desde: 4, op: '5 km', mapa: true, cortes: { pk: 1, p: 2 },
         alt: 'Las carreteras forman 60° en O y la bisectriz las parte en dos de 30°. Los triángulos OHP y OKP tienen 90° en H y en K, 60° en P y el lado OP de los dos: son congruentes, y PK = PH = 2,5 km.' }),
@@ -2574,6 +2577,7 @@
       noCoincide: 'Revisemos: la paralela a BC por M llega a N, la mitad de AC: AN = 3,5 m.',
     },
     mira: {
+      haz: ['Alarga MN hasta D', 'Compara los dos triángulos', 'Mira el lado CD', 'Compara los otros dos', 'Compara MD con BC', 'Traza la paralela por M'],
       pieza: GO,
       datos: MIRA4,
       voz: 'Dos copias de triángulos hacen la prueba, sin medir.',
@@ -3029,6 +3033,7 @@
       noCoincide: `Revisemos: en el dibujo, con el pie a 2 m, CM mide unos ${f(CM110)} m. Solo con la esquina recta mide 2 m.`,
     },
     mira: {
+      haz: ['Traza la paralela al piso', 'Mira el ángulo en N', 'Reconoce la mediatriz', 'Compara MC con MA', 'Junta las tres medidas'],
       pieza: GO,
       datos: figJ5(50, { manija: false, cm: '2 m', cmDesde: 5, cb: '', mira: { N: 1, recto: 2 }, alt: 'La escalera AB de 4 m con la esquina recta en C. Por M, la paralela al piso llega a N, la mitad de la pared CA, y es perpendicular a ella: es su mediatriz. Así MC = MA = 2 m.' }),
       voz: 'Sin medir: base media y mediatriz, dos ideas que ya tienes.',
@@ -3489,6 +3494,7 @@
       noCoincide: 'Revisemos: en la de 45°, cada borde corto mide 10 ÷ √2 = 5√2 cm, unos 7,1 cm.',
     },
     mira: {
+      haz: ['Pega otra escuadra igual', 'Usa Pitágoras', 'Pon 10 cm en el borde largo', 'Junta dos de 30° y 60°'],
       pieza: GO,
       datos: (() => { const k = 5 * S2, F = figNot('45-45', k, { textos: ['k', 'k', '10 cm'], abDentro: 'Q', vista: { x: [-1.4, 8.7], y: [-1.4, 8.7] }, alto: 250,
         mas: [{ id: 'Q', x: k, y: k, sinPunto: true, desde: 1 }], segs: [{ de: 'A', a: 'Q', discontinua: true, desde: 1 }, { de: 'Q', a: 'B', discontinua: true, desde: 1 }],
@@ -3769,7 +3775,7 @@
     // Pasó el lector en frío y el auditor (19 nov): calidad 2, y el validador común lo exige.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/congruencia3d.js', '/nucleo/kit/piezas/geo-congruencia-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/congruencia3d.js', '/nucleo/kit/piezas/geo-congruencia-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-maqueta.js', '/contenido/escenas/geometria/congruencia.js'],
     historia: {
       texto: 'La proposición I.4 de los Elementos justifica el criterio lado, ángulo, lado superponiendo un triángulo sobre otro. Los comentarios modernos señalan que el texto no había declarado axiomas para ese movimiento. La pregunta sigue viva: qué datos garantizan una única forma y por qué el movimiento conserva lo necesario.',
       pregunta: '¿Qué datos bastan para que no haya dos triángulos distintos?',

@@ -835,6 +835,7 @@
       noCoincide: `Revisemos: con la regla del mapa, AB pasa de ${f(BX)} km y BC pasa de ${f(10 - BX)} km. Juntos, más de 10 km.`,
     },
     mira: {
+      haz: ['Mira el camino recto', 'Pon la regla en AB', 'Pon la regla en BC', 'Junta los dos caminos', 'Vuelve B a la carretera'],
       pieza: GO,
       datos: figP({ reglas: REGLAS_P(1, 2) }),
       voz: 'Avanza paso a paso: la regla del mapa compara cada camino con la carretera.',
@@ -1282,6 +1283,7 @@
       noCoincide: `Revisemos: de banca a banca hay ${f(MN_P)} m, la mitad de 12 m + 18 m.`,
     },
     mira: {
+      haz: ['Ve de banca a banca', 'Junta AC con BD', 'Saca la mitad', 'Mira qué pasa entre 4'],
       pieza: GO,
       datos: { objeto: 'carretera', puntos: figBancas({}).puntos,
         tramos: [tr('A', 'C', '12 m', 1), tr('B', 'D', '18 m', 2), ...igualesPaso(0, 0),
@@ -1677,6 +1679,7 @@
       noCoincide: 'Revisemos: la plaza, a la 1:00, marca 30°; la pulsera, a las 2:00, marca 60°.',
     },
     mira: {
+      haz: ['Cuenta los espacios de la plaza', 'Cuenta los de la pulsera', 'Alarga las agujas', 'Compara con 90°'],
       pieza: GO,
       datos: relojes2({ a: { texto: '30°', color: 'h', desde: 1 }, b: { texto: '60°', color: 'h', desde: 2 }, alarga: 3 }),
       voz: 'Cuenta espacios de 30°. El largo de las agujas queda fuera.',
@@ -2027,6 +2030,7 @@
       noCoincide: 'Revisemos: una mitad de cada lado, 25° + 65° = 90°.',
     },
     mira: {
+      haz: ['Parte los 50° en dos', 'Mira el otro lado', 'Parte los 130° en dos', 'Junta las dos mitades', 'Prueba con cualquier barra'],
       pieza: GO,
       datos: tranq(50, { pista: { texto: '50°', color: 'h', hasta: 0 }, bisectrices: { primera: 1, segunda: 3 }, otro: { texto: '130°', color: 'i', desde: 2, hasta: 2 },
         mitades: { texto1: '25°', texto2: '65°', color1: 'h', color2: 'i', desde1: 1, desde2: 3 }, entre: { texto: '90°', desde: 4 } }),
@@ -2368,6 +2372,7 @@
       noCoincide: 'Revisemos: abajo sigue en 60°, arriba quedan 52°. Difieren en 8°.',
     },
     mira: {
+      haz: ['Copia el ángulo en Q', 'Busca su opuesto', 'Mira los vecinos', 'Mira los de afuera'],
       pieza: GO,
       datos: { objeto: 'rieles', theta: 60, letras: true, angulos: [
         { cruce: 'P', cuad: 'ad', texto: '60°', color: 'h' }, { cruce: 'Q', cuad: 'ad', texto: '60°', color: 'h', desde: 1 }, { cruce: 'Q', cuad: 'bi', texto: '60°', color: 'h', desde: 2 },
@@ -2678,6 +2683,7 @@
       noCoincide: 'Revisemos: arriba queda la copia de a, 40°; abajo, la de b, 30°.',
     },
     mira: {
+      haz: ['Traza una paralela por V', 'Copia el ángulo de arriba', 'Copia el de abajo', 'Junta las dos partes'],
       pieza: GO,
       datos: { objeto: 'pasaje', a: 40, b: 30, aux: 1, angulos: { a: { texto: '40°', color: 'h' }, b: { texto: '30°', color: 'h' }, a2: { texto: '40°', color: 'h', desde: 2 }, b2: { texto: '30°', color: 'h', desde: 3 }, x: { texto: 'x = 70', desde: 4 } } },
       voz: 'Sigue la paralela auxiliar: ella hace el trabajo.',
@@ -2889,7 +2895,7 @@
     version: '0.4.0',
     estado: 'completa',
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/angulos3d.js', '/nucleo/kit/piezas/geo-angulo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/angulos3d.js', '/nucleo/kit/piezas/geo-angulo-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-maqueta.js', '/contenido/escenas/geometria/segmentos-y-angulos.js'],
     historia: {
       texto: 'Los Elementos de Euclides separan el objeto ideal de su dibujo: el punto no tiene tamaño y una marca de tinta solo lo representa. Una regla sirve para explorar una figura, pero su precisión no prueba una igualdad para todos los casos. Esta unidad hereda esa separación entre dibujar, medir y justificar.',
       pregunta: '¿Basta que dos líneas parezcan paralelas?',

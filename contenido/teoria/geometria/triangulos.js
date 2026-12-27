@@ -883,6 +883,7 @@
       noCoincide: 'Revisemos: 100° + 95° = 195°, más que los 180° del borde recto. Juntas, se montan.',
     },
     mira: {
+      haz: ['Corta las tres esquinas', 'Júntalas en la regla', 'Mira si dejan hueco', 'Traza una paralela por A', 'Copia B y C junto a A', 'Prueba con 100° y 95°'],
       pieza: GO,
       datos: figMira(),
       voz: 'Avanza paso a paso: las tres esquinas van a la regla.',
@@ -1330,6 +1331,7 @@
       noCoincide: 'Revisemos: los giros miden 130°, 120° y 110°; juntos, 360°: una vuelta entera.',
     },
     mira: {
+      haz: ['Suma los tres de adentro', 'Haz lo mismo en A y en B', 'Suma los tres giros'],
       pieza: GO,
       datos: PRED2(true, { exteriores: { A: t('130°', 'i', { desde: 1 }), B: t('120°', 'i', { desde: 1 }), C: t('110°', 'i') } }),
       voz: 'Primero un giro; después, los tres.',
@@ -1750,6 +1752,7 @@
       noCoincide: 'Revisemos: AB forma unos 36° con la viga y AC, unos 26°. El mayor está frente al lado mayor.',
     },
     mira: {
+      haz: ['Marca D a 3 m de A', 'Dobla el triángulo ABD', 'Compara D con C', 'Compara el ángulo B entero', 'Mira qué queda enfrente'],
       pieza: GO,
       datos: miraTecho(),
       voz: 'Para comparar, armamos un isósceles dentro del techo.',
@@ -2129,6 +2132,7 @@
       noCoincide: 'Revisemos: cerrado del todo, AC = 15 cm; estirado del todo, 65 cm. En los dos, un segmento sin triángulo.',
     },
     mira: {
+      haz: ['Cierra el codo', 'Estira la lámpara', 'Compara los dos caminos', 'Busca los dos extremos'],
       pieza: GO,
       datos: { objeto: 'lampara', g: 105, ac: false, angulos: { B: {} }, lados: { CB: { texto: '40 cm', en: 0.78 }, BA: { texto: '25 cm' } }, extremos: 1, textoExtremos: ['AC = 15 cm', 'AC = 65 cm'] },
       voz: 'Mira los dos extremos: ahí el triángulo desaparece.',
@@ -2522,6 +2526,7 @@
       noCoincide: 'Revisemos: para formar 90° con la carretera, el camino tiene que llegar más allá de B, fuera del tramo.',
     },
     mira: {
+      haz: ['Traza la mediana', 'Traza la bisectriz', 'Levanta la mediatriz', 'Compara los tres puntos'],
       pieza: GO,
       datos: { objeto: 'caserio', ax: 1.5, ay: AY5, lineas: { h: { color: 'o', desde: 1 }, m: { color: 'i', desde: 2 }, b: { color: 'h', desde: 3 }, z: { desde: 4 } } },
       voz: 'Una línea por paso. Cada una tiene su marca.',
@@ -2946,6 +2951,7 @@
       noCoincide: 'Revisemos: en E llega solo la mitad de A: 60° ÷ 2 = 30°.',
     },
     mira: {
+      haz: ['Mira el triángulo BIC', 'Junta las bisectrices de C', 'Mira el triángulo ICE', 'Cruza las dos exteriores', 'Mira el triángulo BQC', 'Pon 60° en A'],
       pieza: GO,
       datos: { objeto: 'parque', b: 65, c: 55, I: 1, E: 3, Q: 5, mitades: { B: true, C: true, Ce: true }, angulos: { A: { color: 'h' } }, BIC: { texto: '120°', desde: 2 }, ICE: { desde: 3, arcoRecto: true }, BEC: { color: 'h', desde: 4 }, BQC: { desde: 6 }, alto: 350 },
       // Q llega en «Mira» (lector en frío, ronda 2: aparecía de golpe en la regla): las dos exteriores y el triángulo BQC.
@@ -3265,7 +3271,7 @@
     version: '0.5.0',
     estado: 'completa',
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/triangulos3d.js', '/nucleo/kit/piezas/geo-triangulo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/triangulos3d.js', '/nucleo/kit/piezas/geo-triangulo-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-maqueta.js', '/contenido/escenas/geometria/triangulos.js'],
     historia: {
       texto: 'En la proposición I.32 de los Elementos, la suma de los ángulos de un triángulo no se obtiene midiendo muchos dibujos: se traza una paralela y se comparan ángulos. El mismo argumento da el ángulo exterior. Una figura auxiliar se vuelve parte de la demostración.',
       pregunta: '¿Qué línea convierte una regularidad en una prueba?',

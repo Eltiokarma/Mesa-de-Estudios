@@ -1589,7 +1589,7 @@
         T.acotar(ctr, vals);      // un control con tope (su máximo depende de otro) nunca lo pasa
         const P = Kit.piezas[j.pieza || o.piezaPorDefecto], dib = j.dibujo(vals);
         // Pieza viva (montar, como quim-molecula-3d): se monta una vez y después solo se actualiza; las demás, SVG.
-        const enSitio = o.sitio && Object.assign({ valores: Object.assign({}, vals), mano: arr.length > 0 }, o.sitio);
+        const enSitio = o.sitio && Object.assign({ valores: Object.assign({}, vals), mano: arr.length > 0, arrastres: arr, controles: ctr }, o.sitio);
         if (P.montar && !(enSitio && window.Holo && Holo.tienePropia && Holo.tienePropia(P, dib.datos, dib.estado, enSitio))) {
           if (!f._vivo || f._vivo.P !== P) { soltarVivos(f); f._vivo = { P, c: P.montar(f) }; vivos.add(f); }
           f._vivo.c.actualizar(dib.datos, dib.estado || {});
@@ -1744,7 +1744,7 @@
       const arr3 = j.arrastres3d || [];
       let tomo3 = false;
       const en3d = e => {
-        const d = e.detail || {}, a = arr3.find(x => x.id === d.id);
+        const d = e.detail || {}, a = arr3.find(x => x.id === d.id) || arr.find(x => x.id === d.id);   // una manija de la figura plana, tomada en el holograma: el punto llega en px de la figura
         if (d.punto && !a) return;
         let c = d.cambio || null;
         if (d.punto) { try { c = a.mover(d.punto, Object.assign({}, vals)); } catch (err) { c = null; } }

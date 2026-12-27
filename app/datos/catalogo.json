@@ -6085,7 +6085,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-objeto.js",
        "/nucleo/angulos3d.js",
-       "/nucleo/kit/piezas/geo-angulo-3d.js"
+       "/nucleo/kit/piezas/geo-angulo-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-maqueta.js",
+       "/contenido/escenas/geometria/segmentos-y-angulos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6152,7 +6155,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-objeto.js",
        "/nucleo/triangulos3d.js",
-       "/nucleo/kit/piezas/geo-triangulo-3d.js"
+       "/nucleo/kit/piezas/geo-triangulo-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-maqueta.js",
+       "/contenido/escenas/geometria/triangulos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6218,7 +6224,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-objeto.js",
        "/nucleo/congruencia3d.js",
-       "/nucleo/kit/piezas/geo-congruencia-3d.js"
+       "/nucleo/kit/piezas/geo-congruencia-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-maqueta.js",
+       "/contenido/escenas/geometria/congruencia.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6284,7 +6293,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-objeto.js",
        "/nucleo/cuadrilateros3d.js",
-       "/nucleo/kit/piezas/geo-cuadrilatero-3d.js"
+       "/nucleo/kit/piezas/geo-cuadrilatero-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-maqueta.js",
+       "/contenido/escenas/geometria/poligonos-y-cuadrilateros.js"
       ],
       "ideas": 6,
       "titulos": {
