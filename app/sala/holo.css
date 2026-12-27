@@ -121,7 +121,7 @@ html[data-interfaz][data-holo] #app .te-idea[data-m="juega"] .te-pista{order:3}
 html[data-interfaz][data-holo] #app .te-idea[data-m="juega"] .te-reinicio{order:6;align-self:flex-start;min-height:44px;padding:0 16px;font-size:16px}
 html[data-interfaz][data-holo] #app .te-mision p{font-weight:400}
 /* Mandos: una línea de luz con su perilla. */
-html[data-interfaz][data-holo] #app .te-control{grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"etq etq val" "menos barra mas";gap:0 8px;border:0;padding:0;background:none}
+html[data-interfaz][data-holo] #app .te-control{grid-template-columns:44px minmax(0,1fr) auto 44px;grid-template-areas:"etq etq val val" "menos barra barra mas";gap:0 8px;border:0;padding:0;background:none}
 html[data-interfaz][data-holo] #app .te-control.corto{grid-template-columns:minmax(0,1fr) 44px minmax(44px,auto) 44px;grid-template-areas:"etq menos val mas"}
 html[data-interfaz][data-holo] #app .te-control.corto input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0}
 html[data-interfaz][data-holo] #app .te-control.corto:has(input:focus-visible) output{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
