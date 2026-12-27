@@ -469,6 +469,7 @@
       noCoincide: 'Revisemos qué pasa al cortar cada porción en 5 pedazos.',
     },
     mira: {
+      haz: ['Corta cada porción en 5', 'Suma 2 arriba y abajo', 'Multiplica en cruz', 'Vuelve a 3/5'],
       pieza: QU,
       datos: { filas: 2, bandejas: [bandeja(3, 5)], pasos: [
         { bandejas: [bandeja(3, 5)] },
@@ -916,6 +917,7 @@
       noCoincide: 'Revisemos cortando los dos queques en pedazos del mismo tamaño.',
     },
     mira: {
+      haz: ['Corta en pedazos iguales', 'Compara los pedazos', 'Hazlo sin cortar'],
       pieza: QU,
       datos: { maxQueques: 1, filas: 2, bandejas: [bandeja(5, 7), bandeja(7, 9)], pasos: [
         { bandejas: [bandeja(5, 7, { rotulo: rotFr('Queque 1: ', 5, 7) }), bandeja(7, 9, { rotulo: rotFr('Queque 2: ', 7, 9) })] },
@@ -1373,6 +1375,7 @@
       noCoincide: 'Revisemos cortando la mitad que quedó en 3 pedazos.',
     },
     mira: {
+      haz: ['Vende un tercio del resto', 'Cuenta lo que queda', 'Suma lo vendido', 'Comprueba con el queque'],
       pieza: QU,
       datos: { bandejas: [venta(1, 2, 1, 3, { tarde: false })], pasos: [
         { bandejas: [venta(1, 2, 1, 3, { tarde: false })] },
@@ -1822,6 +1825,7 @@
       noCoincide: 'Revisemos los primos de cada denominador.',
     },
     mira: {
+      haz: ['Prueba con 5/24', 'Prueba con 4/15', 'Prueba con 11/30', 'Busca la regla'],
       pieza: TA,
       datos: { columnas: [{ t: 'fracción' }, { t: 'denominador' }, { t: 'decimal', color: 'f' }], filasMax: 4,
         filas: [['7/40', '2³ × 5', { t: decimal(7, 40), color: 'f' }], ['5/24', '2³ × 3', { t: decimal(5, 24), color: 'f' }], ['4/15', '3 × 5', { t: decimal(4, 15), color: 'f' }], ['11/30', '2 × 3 × 5', { t: decimal(11, 30), color: 'f' }]] },
@@ -2234,6 +2238,7 @@
       noCoincide: 'Revisemos multiplicando por 100 y restando.',
     },
     mira: {
+      haz: ['Multiplica por 100', 'Resta las colas', 'Despeja x', 'Prueba con otra cifra antes'],
       pieza: TA,
       datos: tablaGen(3, 11, 100),
       voz: 'Corre la coma y resta.',
@@ -2615,6 +2620,7 @@
       noCoincide: 'Revisemos la división en base 6, resto por resto.',
     },
     mira: {
+      haz: ['Sigue dividiendo', 'Busca un resto 0', 'Compáralo con la base 10'],
       pieza: TA,
       datos: tablaDiv(1, 5, 6, 8, true),
       voz: 'Cada resto por 6.',
@@ -2885,7 +2891,7 @@
       d: 'el denominador de la otra fracción', k: 'el número por el que se multiplican arriba y abajo', x: 'el decimal que se repite, al que se le busca la fracción',
       B: 'la base de numeración', n: 'el denominador de 1/n en otra base', N: 'una cantidad entera: kilos, panes, soles',
       L: 'cuántas cifras tiene el bloque que se repite' },
-    requiere: ['/nucleo/kit/piezas/arit-queque.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/nucleo/kit/piezas/recta.js', '/nucleo/fracciones3d.js', '/nucleo/kit/piezas/ari-fracciones-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-queque.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/nucleo/kit/piezas/recta.js', '/nucleo/fracciones3d.js', '/nucleo/kit/piezas/ari-fracciones-3d.js', '/app/sala/holo-puesto.js', '/contenido/escenas/aritmetica/numeros-racionales.js'],
     glosario: [
       // De 2 a 4 palabras por idea, con su aproximación y tres ejemplos. «fracción» es de Magnitudes proporcionales,
       // «fracción irreductible» y «PESI», de Números primos, y «productos cruzados», de Razones y proporciones: aquí no se

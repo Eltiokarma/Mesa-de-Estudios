@@ -465,6 +465,7 @@
       noCoincide: 'Revisemos qué trozos entran exacto en los dos rollos.',
     },
     mira: {
+      haz: ['Corta trozos de 12 m', 'Prueba con 18 m', 'Lista los divisores comunes', 'Hazlo con primos'],
       pieza: CI,
       datos: Object.assign(rollos([24, 36]), { pasos: [6, 12, 18, 12, 12].map(t => ({ cintas: rollos([24, 36], t).cintas })) }),
       voz: 'Prueba trozos y mira si sobra algo.',
@@ -892,6 +893,7 @@
       noCoincide: 'Revisemos los múltiplos de cada número.',
     },
     mira: {
+      haz: ['Reparte las gaseosas', 'Hazlo con primos', 'Busca los siguientes'],
       pieza: BO,
       datos: plancha(12, 18, { hasta: 40, extra: { pasos: [{ marcarPremios: 'a' }, { marcarPremios: true }, { marcarPremios: true }, { marcarPremios: 'ambos' }] } }),
       voz: 'Primero un premio, después el otro.',
@@ -1317,6 +1319,7 @@
       noCoincide: 'Revisemos qué exponente toma cada uno, fila por fila.',
     },
     mira: {
+      haz: ['Toma el menor de cada fila', 'Toma el mayor', 'Mira la fila del 2', 'Compáralo con dos números'],
       pieza: TA,
       datos: tablaTres,
       voz: 'Fila por fila: el menor al MCD, el mayor al MCM.',
@@ -1712,6 +1715,7 @@
       noCoincide: 'Revisemos qué queda si se quita el caramelo suelto.',
     },
     mira: {
+      haz: ['Empaca de 6 en 6', 'Empaca de 10 en 10', 'Quita el suelto', 'Busca los demás'],
       pieza: RP,
       datos: Object.assign(empaca(61, [4, 6, 10]), { pasos: [{ repartos: [{ d: 4 }] }, { repartos: [{ d: 4 }, { d: 6 }] }, { repartos: [{ d: 4 }, { d: 6 }, { d: 10 }] }, {}, {}] }),
       voz: 'Quita el suelto y mira qué queda.',
@@ -2113,6 +2117,7 @@
       noCoincide: 'Revisemos cuántas veces se contó cada boleto.',
     },
     mira: {
+      haz: ['Reparte las gaseosas', 'Marca los de dos premios', 'Réstalos una vez'],
       pieza: BO,
       datos: plancha(4, 6, { hasta: 120, extra: { pasos: [{ marcarPremios: 'a' }, { marcarPremios: 'b' }, { marcarPremios: 'ambos' }, { marcarPremios: true }] } }),
       voz: 'Cuenta cada premio por separado.',
@@ -2512,6 +2517,7 @@
       noCoincide: 'Revisemos qué trozos entran en los tres largos.',
     },
     mira: {
+      haz: ['Mira lo que sobra', 'Sigue con el sobrante', 'Llega al que no deja resto', 'Junta los cocientes'],
       pieza: CI,
       datos: Object.assign(filasEuclides(91, 35), { pasos: [1, 1, 3, 4, 4].map(h => ({ cintas: filasEuclides(91, 35).cintas.slice(0, h) })) }),
       voz: 'Cada fila mide con lo que sobró en la de arriba.',
@@ -2809,7 +2815,7 @@
       L: 'hasta dónde se cuenta: el último número del tramo' },
     requiere: ['/nucleo/kit/piezas/arit-cintas.js', '/nucleo/kit/piezas/arit-boletos.js', '/nucleo/kit/piezas/arit-reparto.js', '/nucleo/kit/piezas/arit-tabla.js',
       '/nucleo/kit/piezas/recta.js', '/plantillas/fracciones/motor.js',
-      '/nucleo/mcdmcm3d.js', '/nucleo/kit/piezas/arit-mcdmcm-3d.js'],
+      '/nucleo/mcdmcm3d.js', '/nucleo/kit/piezas/arit-mcdmcm-3d.js', '/app/sala/holo-puesto.js', '/contenido/escenas/aritmetica/mcd-y-mcm.js'],
     glosario: [
       // De 2 a 4 palabras por idea, con su aproximación y tres ejemplos. «divisor», «múltiplo» y «resto» son de Las cuatro
       // operaciones; «PESI» y «factor primo», de Números primos: aquí no se definen. «máximo común divisor» se mudó aquí

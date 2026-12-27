@@ -565,6 +565,7 @@
       noCoincide: 'Revisemos: con 5 sueltos ya se llena una bolsita, y con 5 bolsitas, una caja.',
     },
     mira: {
+      haz: ['Junta los sueltos', 'Sube la bolsita', 'Suma las bolsitas', 'Sube la caja', 'Compruébalo en base 10'],
       pieza: PU,
       datos: MIRA5,
       voz: 'Columna por columna, desde los sueltos.',
@@ -1116,6 +1117,7 @@
       noCoincide: 'Revisemos: un 0 no tiene qué prestar; primero se abre lo de su izquierda.',
     },
     mira: {
+      haz: ['Mira si alcanzan los sueltos', 'Abre un cajón', 'Abre una caja', 'Abre una bolsita', 'Resta cada columna', 'Mira los ceros que prestaron'],
       pieza: PU,
       datos: Object.assign({ pasos: PASOS2 }, PASOS2[0]),
       voz: 'Columna por columna, desde los sueltos.',
@@ -1516,6 +1518,7 @@
       noCoincide: 'Revisemos: la meta tiene tantos ceros como cifras tiene el número.',
     },
     mira: {
+      haz: ['Resta desde 10 000', 'Resta cada columna', 'Usa el atajo', 'Mira qué pasa con los ceros', 'Comprueba la suma'],
       pieza: PU,
       datos: { cuenta: { solo: true, sumandos: ['10000', '4073'], op: '−', resultado: '?' }, pasos: [
         {},
@@ -1966,6 +1969,7 @@
       noCoincide: 'Revisemos: las decenas pidieron prestado, así que las centenas quedan con uno menos.',
     },
     mira: {
+      haz: ['Abre una bolsita', 'Mira las decenas', 'Destapa la mancha de arriba', 'Destapa la otra', 'Comprueba la cuenta', 'Prueba con el reverso'],
       pieza: PU,
       datos: { cuenta: { solo: true, sumandos: ['8#2', '#57'], op: '−', resultado: '375', foco: 0 }, pasos: [
         {},
@@ -2390,6 +2394,7 @@
       noCoincide: 'Revisemos: cada bolsa aporta 4 a la subida; ¿cuántos 4 forman 52?',
     },
     mira: {
+      haz: ['Agrega 3 a cada bolsa', 'Junta lo agregado', 'Hazlo al revés', 'Ponlo en columnas', 'Suma lo que llevas'],
       pieza: PU,
       datos: { n: 24, bolsitas: 7, colorCifras: false, escala: ESC_M5, regla: [[['Cada bolsa: 24 caramelos']]], rotulos: { bolsitas: '7 bolsas de 24' }, pasos: [
         {},
@@ -2797,6 +2802,7 @@
       noCoincide: 'Revisemos: dar uno más a cada uno de los 7 pide 7 caramelos.',
     },
     mira: {
+      haz: ['Dale 1 más a cada uno', 'Cuenta los que faltan', 'Llena la bolsita', 'Compáralo con empacar'],
       pieza: PU,
       datos: { n: 5, bolsitas: 7, sueltos: 4, colorCifras: false, escala: ESC_D6, rotulos: { bolsitas: '7 bolsitas, una por sobrino', sueltos: '4 sueltos' }, pasos: [
         {},
@@ -3168,6 +3174,7 @@
       noCoincide: 'Revisemos: el menor cociente sale del menor A entre el mayor B.',
     },
     mira: {
+      haz: ['Multiplica los menores', 'Multiplica los mayores', 'Compara las cifras', 'Divide el menor', 'Divide el mayor'],
       pieza: CALC,
       datos: { casillas: 8, calcs: [{ cuenta: '10 000 × 100', pantalla: '?', rotulo: 'el menor' }, { cuenta: '99 999 × 999', pantalla: '?', rotulo: 'el mayor' }], pasos: [
         {},
@@ -3306,7 +3313,7 @@
     colores: COLORES,
     estado: 'completa',
     // El motor de la escena va antes que las piezas (regla 1: los juegos y las mesas cuentan con él).
-    requiere: ['/plantillas/cuatro-operaciones/motor.js', '/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/arit-tiras.js'],
+    requiere: ['/plantillas/cuatro-operaciones/motor.js', '/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/arit-tiras.js', '/app/sala/holo-puesto.js', '/contenido/escenas/aritmetica/cuatro-operaciones.js'],
     // «complemento» (el de conjuntos, lo que le falta a A para llenar U) no se marca aquí: aquí se dice «complemento
     // aritmético».
     glosarioSin: ['complemento'],

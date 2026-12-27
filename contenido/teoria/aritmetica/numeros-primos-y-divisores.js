@@ -431,6 +431,7 @@
       noCoincide: 'Revisemos cuántos divisores tiene cada boleto.',
     },
     mira: {
+      haz: ['Acomoda 2 caramelos', 'Acomoda 33', 'Acomoda 35', 'Acomoda 37', 'Elige los ganadores'],
       pieza: BA,
       datos: { n: 1, pasos: PREDICE1.map(n => ({ n })).concat([{ n: 37 }]) },
       voz: 'Cada boleto, en caramelos: cuenta sus divisores.',
@@ -806,6 +807,7 @@
       noCoincide: 'Revisemos dónde empieza a tachar cada primo.',
     },
     mira: {
+      haz: ['Tacha con el 2', 'Tacha con el 3', 'Tacha con el 5', 'Tacha con el 7', 'Mira los que quedan'],
       pieza: BO,
       datos: { desde: 1, hasta: 100, columnas: 10, cordeles: false, letrero: [['Rifa grande: del 1 al 100']],
         pasos: [[], [2], [2, 3], [2, 3, 5], [2, 3, 5, 7]].map(ps => ({ criba: { primos: ps, uno: true }, pie: [[ps.length ? `Tachados los múltiplos de ${yLista(ps)}` : 'Tachado el 1']] }))
@@ -1208,6 +1210,7 @@
       noCoincide: 'Revisemos los primos de cada número.',
     },
     mira: {
+      haz: ['Compara 8 y 15', 'Prueba con 9 y 15', 'Prueba con 7 y 21', 'Compara los tres pares'],
       pieza: AR,
       datos: { arboles: [arbolDe(8, 2), arbolDe(15, 3)], pies: [[['8']], [['15']]],
         pasos: [
@@ -1618,6 +1621,7 @@
       noCoincide: 'Revisemos qué hace el 5 con la tabla.',
     },
     mira: {
+      haz: ['Multiplica por 5', 'Cuenta las opciones', 'Suma cada fila', 'Multiplica las sumas', 'Forma las parejas'],
       pieza: TA,
       datos: PRED4,
       voz: 'El tercer primo agrega filas.',
@@ -1983,6 +1987,7 @@
       noCoincide: 'Revisemos qué parte deja cada primo.',
     },
     mira: {
+      haz: ['Tacha los pares', 'Tacha los múltiplos de 5', 'Mira los de 10', 'Cuenta los que ganan'],
       pieza: BO,
       datos: { desde: 1, hasta: 100, columnas: 10, cordeles: false, letrero: [['Rifa grande: 100 = 2² × 5²']],
         pasos: [
@@ -2408,6 +2413,7 @@
       noCoincide: 'Revisemos qué deja el día 6 con bolsitas de 7.',
     },
     mira: {
+      haz: ['Prueba con bolsitas de 101', 'Prueba con base 7', 'Prueba con bolsitas de 9', 'Multiplica del 1 al 6'],
       pieza: TA,
       datos: TABLA7,
       voz: 'Con bolsitas de 7, mira el día 6.',
@@ -2673,7 +2679,7 @@
     letras: { N: 'el número que se estudia', d: 'un divisor de N', k: 'un entero', p: 'un número primo', q: 'otro número primo, distinto de p',
       'α': 'el exponente de p en N', 'β': 'el exponente de q en N', 'φ': 'la función de Euler', a: 'la base de una potencia' },
     requiere: ['/nucleo/kit/piezas/arit-bandejas.js', '/nucleo/kit/piezas/arit-arbol.js', '/nucleo/kit/piezas/arit-boletos.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js',
-      '/nucleo/kit/piezas/arit-puesto.js', '/plantillas/divisores/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js'],
+      '/nucleo/kit/piezas/arit-puesto.js', '/plantillas/divisores/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/app/sala/holo-puesto.js', '/contenido/escenas/aritmetica/numeros-primos-y-divisores.js'],
     glosario: [
       // De 2 a 4 palabras por idea, con su aproximación y tres ejemplos. «divisor», «múltiplo» y «división exacta» son de
       // Las cuatro operaciones; «número primo», de Lógica: aquí no se definen (el lector los marca «se explica en…»).

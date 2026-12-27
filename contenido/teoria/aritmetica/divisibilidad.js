@@ -477,6 +477,7 @@
       noCoincide: 'Revisemos: cada premio cierra un grupo de 6 boletos seguidos.',
     },
     mira: {
+      haz: ['Marca el primer premio', 'Marca los demás', 'Cierra los grupos', 'Busca los que sobran', 'Empácalos en bolsitas'],
       pieza: BO,
       datos: MIRA_RIFA,
       voz: 'Cada premio cierra un grupo de 6 boletos.',
@@ -878,6 +879,7 @@
       noCoincide: 'Revisemos: se juntan los sueltos de los 5 pedidos y se vuelven a empacar.',
     },
     mira: {
+      haz: ['Junta los cinco pedidos', 'Llena más bolsitas', 'Cuenta lo que queda', 'Prueba con otro pedido'],
       pieza: PU,
       datos: MIRA_P2,
       voz: 'Los sueltos se juntan y se vuelven a empacar.',
@@ -1287,6 +1289,7 @@
       noCoincide: 'Revisemos: cada caja de 100 son 25 bolsitas de 4, sin sueltos.',
     },
     mira: {
+      haz: ['Reempaca las cajas', 'Junta lo que queda', 'Reempaca los 37', 'Mira las dos últimas cifras'],
       pieza: PU,
       datos: MIRA_P3,
       voz: 'Mira qué deja cada envase entre 4.',
@@ -1677,6 +1680,7 @@
       noCoincide: 'Revisemos: los sueltos van 2, 4, 1 y se repiten cada 3 días.',
     },
     mira: {
+      haz: ['Duplica cada día', 'Busca dónde se repite', 'Ubica el día 50', 'Compáralo con el día 2'],
       pieza: 'arit-tabla',
       datos: tablaPot(2, 7, 6, true),
       voz: 'Cuando un resto se repite, todo se repite.',
@@ -2038,6 +2042,7 @@
       noCoincide: 'Revisemos: entre 7, la decena pesa 3 y la centena pesa 2.',
     },
     mira: {
+      haz: ['Cuelga los pesos', 'Multiplica y suma', 'Reduce el 16'],
       pieza: BL,
       datos: { cifras: '415', letrero: [['¿Qué resto deja entre '], ['7', 'i', 700], ['?']], pasos: [{}, { pesos: ['2', '3', '1'] }, { pesos: ['2', '3', '1'], pie: '4 × 2 + 1 × 3 + 5 × 1 = 16' }, { pesos: ['2', '3', '1'], pie: [['16 = 7 × 2 + '], ['2', 'o', 700]] }] },
       voz: 'Cada cifra, por el peso de su lugar.',
@@ -2414,6 +2419,7 @@
       noCoincide: 'Revisemos: lo que falta después de las de S/ 5 tiene que ser par.',
     },
     mira: {
+      haz: ['Pon una de S/ 5', 'Pon dos de S/ 5', 'Busca las que sirven', 'Cuenta las maneras'],
       pieza: 'arit-tabla',
       datos: tablaPago(40, true),
       voz: 'Lo que falta tiene que ser múltiplo de 2.',
@@ -2545,7 +2551,7 @@
     // Tabla de letras de la unidad (propuesta §6): las que pueden ir en una línea de Datos sin volver a decirse.
     letras: { N: 'el número que se estudia', d: 'el divisor: lo que lleva una bolsita', k: 'el entero que multiplica al divisor', q: 'el cociente entero: las bolsitas llenas', r: 'el resto: los sueltos que sobran', r_e: 'el resto por exceso: lo que falta para otra bolsita',
       s: 'el resto del segundo número', a: 'una cifra de un numeral', b: 'una cifra de un numeral', c: 'una cifra de un numeral', x: 'cuántas hay de la primera clase', y: 'cuántas hay de la segunda clase' },
-    requiere: ['/nucleo/divisibilidad3d.js', '/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-boletos.js', '/nucleo/kit/piezas/arit-boleto.js', '/nucleo/kit/piezas/arit-monedas.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/ari-divisibilidad-3d.js'],
+    requiere: ['/nucleo/divisibilidad3d.js', '/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-boletos.js', '/nucleo/kit/piezas/arit-boleto.js', '/nucleo/kit/piezas/arit-monedas.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/ari-divisibilidad-3d.js', '/app/sala/holo-puesto.js', '/contenido/escenas/aritmetica/divisibilidad.js'],
     // Glosario: las palabras que esta unidad estrena en el curso (docs/teoria.md §4d). «número primo» se estrena
     // en lógica proposicional y conjuntos («x es primo»): aquí no se repite.
     glosario: [
