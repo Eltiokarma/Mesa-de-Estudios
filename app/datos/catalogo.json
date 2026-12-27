@@ -4856,7 +4856,10 @@
       "requiere": [
        "/nucleo/kit/piezas/arit-proporcion.js",
        "/nucleo/escalas3d.js",
-       "/nucleo/kit/piezas/ari-escala-3d.js"
+       "/nucleo/kit/piezas/ari-escala-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-bazar.js",
+       "/contenido/escenas/aritmetica/razones-y-proporciones.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5402,6 +5405,8 @@
        "/nucleo/kit/piezas/ari-cubitos-3d.js",
        "/nucleo/numeracion3d.js",
        "/nucleo/kit/piezas/ari-numeracion-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-bazar.js",
        "/contenido/escenas/aritmetica/numeracion.js",
        "/contenido/cuentos/aritmetica/numeracion.guion.js",
        "/contenido/cuentos/aritmetica/numeracion.js"
@@ -5834,7 +5839,10 @@
        "/plantillas/potenciacion/motor.js",
        "/nucleo/kit/piezas/ari-cubitos-3d.js",
        "/nucleo/cuadradoscubos3d.js",
-       "/nucleo/kit/piezas/ari-cuadrados-cubos-3d.js"
+       "/nucleo/kit/piezas/ari-cuadrados-cubos-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-coliseo.js",
+       "/contenido/escenas/aritmetica/potenciacion-y-radicacion.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5898,7 +5906,10 @@
        "/nucleo/kit/piezas/arit-sucesion.js",
        "/nucleo/kit/piezas/arit-tabla.js",
        "/nucleo/kit/piezas/arit-fichas.js",
-       "/nucleo/kit/piezas/ari-cubitos-3d.js"
+       "/nucleo/kit/piezas/ari-cubitos-3d.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-coliseo.js",
+       "/contenido/escenas/aritmetica/sucesiones-y-series.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -5953,7 +5964,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/aritmetica/razonamiento-numerico.js",
       "requiere": [
-       "/nucleo/kit/piezas/arit-razona.js"
+       "/nucleo/kit/piezas/arit-razona.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-bazar.js",
+       "/contenido/escenas/aritmetica/razonamiento-numerico.js"
       ],
       "ideas": 6,
       "titulos": {

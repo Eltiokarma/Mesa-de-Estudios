@@ -395,6 +395,7 @@
       noCoincide: 'Revisemos cuántos aumentos hay y qué pasa con la fila 1.',
     },
     mira: {
+      haz: ['Cuenta los aumentos', 'Suma la fila 1', 'Comprueba al revés'],
       pieza: SU,
       datos: grada([12, 15, null, 57], { etiquetas: ['fila 1', 'fila 2', '', 'fila 16'], corte: 30 }).datos,
       voz: 'Primero los aumentos; después, las filas.',
@@ -748,6 +749,7 @@
       noCoincide: 'Revisemos cuántas filas hay y cuánto mide el bloque.',
     },
     mira: {
+      haz: ['Junta la copia girada', 'Mide el bloque', 'Quédate con la mitad'],
       pieza: SU,
       datos: grada([3, 7, null, 39], { etiquetas: ['fila 1', 'fila 2', '', 'fila 10'], copia: true, pie: [['cada fila del bloque: 3 + 39 = 42']] }).datos,
       voz: 'Primero las filas; después el bloque, y al final la mitad.',
@@ -1094,6 +1096,7 @@
       noCoincide: 'Revisemos piso por piso.',
     },
     mira: {
+      haz: ['Suma los diez pisos', 'Compara las dos mitades', 'Usa la fórmula'],
       pieza: 'ari-cubitos-3d',
       datos: pir(10).datos,
       voz: 'Primero piso por piso; después, la fórmula.',
@@ -1456,6 +1459,7 @@
       noCoincide: 'Revisemos nivel por nivel.',
     },
     mira: {
+      haz: ['Suma los cinco niveles', 'Multiplica todo por 3', 'Resta las dos sumas'],
       pieza: SU,
       datos: cad([1, 3, 9, 27, 81], { r: 3 }).datos,
       voz: 'Primero los niveles; después, el truco de la copia.',
@@ -1833,6 +1837,7 @@
       noCoincide: 'Revisemos cómo crecen los aumentos.',
     },
     mira: {
+      haz: ['Resta los aumentos', 'Sigue hasta el día 10', 'Llega sin la lista'],
       pieza: 'arit-tabla',
       datos: tablaD(lista2o(2, 3, 2, 10)).datos,
       voz: 'Primero los aumentos; después, cuánto crecen.',
@@ -2200,6 +2205,7 @@
       noCoincide: 'Revisemos las sumas parciales una por una.',
     },
     mira: {
+      haz: ['Agrupa de dos en dos', 'Mira la tira de chocolate', 'Compara las dos razones'],
       pieza: 'arit-tabla',
       datos: tablaParciales([
         ['r = −1', ...[1, 0, 1, 0, 1].map(x => ({ t: String(x), color: 'f' }))],
@@ -2441,7 +2447,7 @@
       r: 'la razón: el número por el que se multiplica de un término al siguiente',
       S: 'la suma: Sₙ suma los n primeros términos; S∞, una suma sin fin',
     },
-    requiere: ['/nucleo/kit/piezas/arit-sucesion.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/ari-cubitos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-sucesion.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/app/sala/holo-tienda.js', '/app/sala/holo-coliseo.js', '/contenido/escenas/aritmetica/sucesiones-y-series.js'],
     glosario: [
       // Idea 1.
       { termino: 'sucesión', formas: ['sucesión', 'sucesiones'],

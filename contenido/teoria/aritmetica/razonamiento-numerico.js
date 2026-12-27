@@ -228,6 +228,7 @@
       noCoincide: 'Revisemos: si las 20 fueran gallinas habría 40 patas, y cada cuy en vez de una gallina suma 2.',
     },
     mira: {
+      haz: ['Mira cuántas patas faltan', 'Cambia una gallina por un cuy', 'Haz los canjes', 'Comprueba las patas'],
       pieza: PZ,
       datos: { escena: 'corral', meta: 'Supón que los 20 son gallinas', animales: { n: 20, k: 0 }, nota: [
         { t: '20 × 2 = 40 patas' }, { t: 'Faltan 56 − 40 = 16 patas', desde: 1 }, { t: 'Un cuy por una gallina: 4 − 2 = 2', papel: 'factor', desde: 2 }, { t: '16 ÷ 2 = 8 cuyes', papel: 'seguro', desde: 3 }] },
@@ -535,6 +536,7 @@
       noCoincide: 'Revisemos: con las 30 bien habría 120 puntos, y cada correcta que sale mal pierde 4 y además quita 1.',
     },
     mira: {
+      haz: ['Mira cuántos puntos faltan', 'Cambia una por incorrecta', 'Cuenta los errores', 'Comprueba el puntaje'],
       pieza: PZ,
       datos: { escena: 'cartilla', meta: 'Supón que las 30 están bien', marcas: 'c'.repeat(30), columnas: 10, nota: [
         { t: '30 × 4 = 120 puntos' }, { t: 'Faltan 120 − 60 = 60 puntos', desde: 1 }, { t: 'Cada error: 4 + 1 = 5 puntos menos', papel: 'factor', desde: 2 }, { t: '60 ÷ 5 = 12 incorrectas', papel: 'seguro', desde: 3 }] },
@@ -845,6 +847,7 @@
       noCoincide: 'Revisemos: lo último que pasó fue pagar S/ 6, así que eso se deshace primero.',
     },
     mira: {
+      haz: ['Devuelve lo que pagó', 'Quita lo que le dieron', 'Comprueba hacia adelante'],
       pieza: PZ,
       datos: { escena: 'cadena', meta: 'Del final al inicio', valores: [{ t: 'S/ 13', papel: 'seguro', desde: 3 }, { t: 'S/ 26', desde: 2 }, { t: 'S/ 20', papel: 'dato' }], ops: ['× 2', '− 6'], vuelta: ['÷ 2', '+ 6'], desdeVuelta: 1 },
       voz: 'Del final al inicio, un paso a la vez.',
@@ -1157,6 +1160,7 @@
       noCoincide: 'Revisemos: al final hay 40 canicas, y antes de la última partida Ana tenía la mitad de lo suyo, porque ganó.',
     },
     mira: {
+      haz: ['Completa los totales', 'Deshaz la segunda partida', 'Deshaz la primera partida', 'Comprueba hacia adelante'],
       pieza: PZ,
       datos: { escena: 'rondas', meta: 'De la última fila a la primera', jugadores: jug(2), filas: [
         { rotulo: 'Al inicio', valores: [celda(25, 0, { papel: 'seguro', desde: 3 }), celda(15, 1, { desde: 3 })], total: { t: '40', desde: 1 } },
@@ -1442,6 +1446,7 @@
       noCoincide: 'Revisemos: en la columna de las unidades, B + A puede pasar de 9 y llevar 1 a las decenas.',
     },
     mira: {
+      haz: ['Pasa a las decenas', 'Usa el valor de cada lugar', 'Divide entre once'],
       pieza: PZ,
       datos: { escena: 'pizarra', renglones: ['AB', '+BA'], resultado: '132', colores: COL5, llevadas: '1 ', llevadasDesde: 1, nota: [
         { t: 'Unidades: B + A termina en 2' }, { t: 'Con 12 se lleva 1: 12 + 1 = 13', desde: 1 }, { t: 'AB + BA = 11 × (A + B)', desde: 2 }, { t: 'A + B = 132 ÷ 11 = 12', papel: 'seguro', desde: 3 }] },
@@ -1774,6 +1779,7 @@
       noCoincide: 'Revisemos: prueba 0, 1, 2, 3 y 4 monedas de S/ 5, y mira cuándo lo que falta es par.',
     },
     mira: {
+      haz: ['Prueba con una de S/ 5', 'Prueba con dos y con tres', 'Prueba con cuatro y cinco', 'Cuenta los casos'],
       pieza: PZ,
       datos: { escena: 'alcancia', cartel: 'S/ 23', filas: [], nota: [
         { t: '0 de S/ 5: faltan 23, impar' }, { t: '1 de S/ 5: faltan 18 → 9 de S/ 2', papel: 'factor', desde: 1 }, { t: '2 de S/ 5: faltan 13, impar', desde: 2 },
@@ -2042,7 +2048,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-razona.js'],
+    requiere: ['/nucleo/kit/piezas/arit-razona.js', '/app/sala/holo-tienda.js', '/app/sala/holo-bazar.js', '/contenido/escenas/aritmetica/razonamiento-numerico.js'],
     letras: {
       x: 'la cantidad que se busca; cada ejercicio dice cuál es',
       N: 'cuántos objetos hay en total',

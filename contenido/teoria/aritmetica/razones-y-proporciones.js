@@ -228,6 +228,7 @@
       noCoincide: 'Revisemos: antes de dividir, la jarra y el vaso tienen que estar en mililitros.',
     },
     mira: {
+      haz: ['Pon la jarra arriba', 'Voltea la razón', 'Resta en vez de dividir'],
       pieza: PZ,
       datos: { escena: 'jarras', max: 4, jarras: [{ alto: 4, lleno: 4, marcas: 1, papel: 'dato', rotulo: 'Jarra: 1000 mL' }, { alto: 1, lleno: 1, forma: 'vaso', papel: 'factor', rotulo: 'Vaso: 250 mL' }] },
       voz: 'Primero la misma unidad; después, el orden.',
@@ -603,6 +604,7 @@
       noCoincide: 'Revisemos: 4 por 6 es lo mismo que 2 por 3; mira cuántas veces cabe 3 en 9.',
     },
     mira: {
+      haz: ['Triplica la receta', 'Multiplica en cruz', 'Suma lo mismo y compara', 'Mira los medios', 'Iguala dos restas'],
       pieza: PZ,
       // Sin notas debajo: repetían la ecuación del paso y dejaban un hueco («4 por 6 = 2 por 3» se leía como producto).
       datos: receta(4, 6, 6, 9, { t1: 'Receta', t2: 'Jarra nueva' }).datos,
@@ -944,6 +946,7 @@
       noCoincide: 'Revisemos: cada paquete trae 2 lápices y 5 lapiceros, 7 útiles en total.',
     },
     mira: {
+      haz: ['Cuenta los paquetes', 'Reparte los paquetes', 'Compara con el total', 'Resta las partes'],
       pieza: PZ,
       datos: paq(2, 5, 5, { meta: 'Caja de 35 útiles: ¿cuántos paquetes?', cap: 5, desdeTodos: 1 }).datos,
       voz: 'Una parte, k, y luego cada clase.',
@@ -1296,6 +1299,7 @@
       noCoincide: 'Revisemos: los claveles son 3 en una razón y 6 en la otra; hay que igualarlos.',
     },
     mira: {
+      haz: ['Iguala los claveles', 'Escribe las tres juntas', 'Comprueba cada razón', 'Vuelve a los tres ramos', 'Multiplica las tres razones'],
       pieza: PZ,
       datos: cartas([T_RC, T_CL, [{ icono: 'rosa', t: '4 rosas', papel: 'dato' }, ' por cada ', { icono: 'clavel', t: '6 claveles', papel: 'factor' }],
         [{ icono: 'rosa', t: '4', papel: 'dato' }, ' : ', { icono: 'clavel', t: '6', papel: 'factor' }, ' : ', { icono: 'lirio', t: '5' }]], [0, 0, 1, 2]).datos,
@@ -1656,6 +1660,7 @@
       noCoincide: 'Revisemos: con la misma distancia, la combi pasa más tiempo a 40 km/h que a 60 km/h.',
     },
     mira: {
+      haz: ['Calcula cada tramo', 'Divide todo entre todo', 'Ponle nombre a ese número', 'Compara con la geométrica', 'Repite el medio'],
       pieza: PZ,
       // Sin notas debajo: repetían el paso y dejaban un hueco (lector en frío, 3 dic).
       datos: viajeF(60, 40).datos,
@@ -2008,6 +2013,7 @@
       noCoincide: 'Revisemos: la resta de varones menos mujeres no cambia cuando llegan parejas.',
     },
     mira: {
+      haz: ['Suma las parejas', 'Iguala la razón final', 'Halla k'],
       pieza: PZ,
       datos: fig({ escena: 'etiquetas', desde: [0, 1, 2, 3], tarjetas: [
         ['Antes: ', { icono: 'varon', t: '4 × k', papel: 'dato' }, ' y ', { icono: 'mujer', t: 'k', papel: 'factor' }],
@@ -2347,7 +2353,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-proporcion.js', '/nucleo/escalas3d.js', '/nucleo/kit/piezas/ari-escala-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-proporcion.js', '/nucleo/escalas3d.js', '/nucleo/kit/piezas/ari-escala-3d.js', '/app/sala/holo-tienda.js', '/app/sala/holo-bazar.js', '/contenido/escenas/aritmetica/razones-y-proporciones.js'],
     letras: {
       a: 'la primera cantidad que se compara (el antecedente)',
       b: 'la segunda cantidad que se compara (el consecuente)',

@@ -476,6 +476,7 @@
       noCoincide: 'Revisemos el exponente de cada primo.',
     },
     mira: {
+      haz: ['Mira el exponente del 3', 'Mira el exponente del 5', 'Junta lo que falta'],
       pieza: TA,
       datos: tablaFact(F600, { par: true, por: true }),
       voz: 'Mira cada exponente, uno por uno.',
@@ -845,6 +846,7 @@
       noCoincide: 'Revisemos qué dice la cifra final y qué no.',
     },
     mira: {
+      haz: ['Busca las que nunca salen', 'Mira los ceros del final', 'Mira los que acaban en 5', 'Prueba con 2 021'],
       pieza: TA,
       datos: tablaCifras(),
       voz: 'Mira la columna de la derecha completa.',
@@ -1206,6 +1208,7 @@
       noCoincide: 'Revisemos el borde de la bandeja de 10 × 10.',
     },
     mira: {
+      haz: ['Llena el borde con 18', 'Cuenta el borde con lado k'],
       pieza: CU,
       datos: { bandejas: [{ k: 9, siguiente: true }], alto: 240,
         pasos: [{ bandejas: [{ k: 9, siguiente: true, rotulo: [['borde: 9 + 9 + 1 = 19']] }] }, { bandejas: [{ k: 9, sobran: 18, rotulo: [['sobran 18']] }] }, { bandejas: [{ k: 9, sobran: 18, rotulo: [['sobran 18']] }] }] },
@@ -1583,6 +1586,7 @@
       noCoincide: 'Revisemos qué partes tiene la cáscara del cubo nuevo.',
     },
     mira: {
+      haz: ['Llena las aristas', 'Busca la esquina', 'Usa una arista k'],
       pieza: 'ari-cubitos-3d',
       // Sin «r = 216»: el rótulo se encimaba y chocaba con el 217 recién predicho (lector en frío, 26 nov).
       datos: cuboDe(728, true, { sinR: true }).datos,
@@ -1935,6 +1939,7 @@
       noCoincide: 'Revisemos las bases del primero y del último.',
     },
     mira: {
+      haz: ['Busca el último', 'Cuenta las bases', 'Mira por qué se suma 1'],
       pieza: TA,
       datos: { columnas: [{ t: 'base k', color: 'f' }, { t: 'k²', color: 'o' }, { t: '¿tres cifras?' }], filasMax: 6,
         filas: [[{ t: '9', color: 'f' }, { t: '81', color: 'o' }, { t: 'no', tenue: true }], [{ t: '10', color: 'f' }, { t: '100', color: 'o' }, 'sí'], [{ t: '11', color: 'f' }, { t: '121', color: 'o' }, 'sí'],
@@ -2311,6 +2316,7 @@
       noCoincide: 'Revisemos los cuadrados de los Datos.',
     },
     mira: {
+      haz: ['Encierra por décimas', 'Encierra por centésimas', 'Mira cuánto mide el tramo'],
       pieza: 'recta',
       datos: { min: 1.9, max: 2.3, paso: 0.05, cada: 2, decimales: 2, variable: '', filas: 3, elementos: [
         { tipo: 'punto', x: 2, color: 'o', fila: 3, rotulo: 'N = 2' },
@@ -2532,7 +2538,7 @@
       a: 'el comienzo del tramo', b: 'el final del tramo',
       x: 'una aproximación de la raíz',
     },
-    requiere: ['/nucleo/kit/piezas/arit-cuadrado.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/recta.js', '/plantillas/potenciacion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/cuadradoscubos3d.js', '/nucleo/kit/piezas/ari-cuadrados-cubos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/arit-cuadrado.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/recta.js', '/plantillas/potenciacion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/cuadradoscubos3d.js', '/nucleo/kit/piezas/ari-cuadrados-cubos-3d.js', '/app/sala/holo-tienda.js', '/app/sala/holo-coliseo.js', '/contenido/escenas/aritmetica/potenciacion-y-radicacion.js'],
     glosario: [
       // Idea 1.
       { termino: 'cuadrado perfecto', formas: ['cuadrado perfecto', 'cuadrados perfectos'],

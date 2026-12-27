@@ -2182,7 +2182,7 @@
       noCoincide: 'Revisemos bloque por bloque, sin olvidar el boleto 100.',
     },
     mira: {
-      haz: ['Levanta los de dos cifras', 'Levanta el boleto 100', 'Suma los tres bloques', 'Llévalo a base n'],
+      haz: ['Cuenta los de dos cifras', 'Agrega el boleto 100', 'Suma los tres bloques', 'Llévalo a base n'],
       busca: { 1: { pregunta: '¿Cuántos boletos hay del 10 al 99?', opciones: [{ id: '89', texto: '89', no: 'Esa es la resta, 99 − 10. Falta contar el propio boleto 10.' }, { id: '90', texto: '90', si: true }, { id: '99', texto: '99', no: 'Los nueve primeros, del 1 al 9, ya están en su bloque.' }] } },
       pieza: TA,
       datos: MIRA5,
@@ -2428,7 +2428,7 @@
     // Un color fijo por magnitud (cabecera); lo comprueba numeracion.test.js.
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-talonario.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/numeracion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/numeracion3d.js', '/nucleo/kit/piezas/ari-numeracion-3d.js', '/contenido/escenas/aritmetica/numeracion.js', '/contenido/cuentos/aritmetica/numeracion.guion.js', '/contenido/cuentos/aritmetica/numeracion.js'],
+    requiere: ['/nucleo/kit/piezas/arit-puesto.js', '/nucleo/kit/piezas/arit-talonario.js', '/nucleo/kit/piezas/arit-fichas.js', '/nucleo/kit/piezas/arit-tabla.js', '/nucleo/kit/piezas/arit-tiras.js', '/plantillas/numeracion/motor.js', '/nucleo/kit/piezas/ari-cubitos-3d.js', '/nucleo/numeracion3d.js', '/nucleo/kit/piezas/ari-numeracion-3d.js', '/app/sala/holo-tienda.js', '/app/sala/holo-bazar.js', '/contenido/escenas/aritmetica/numeracion.js', '/contenido/cuentos/aritmetica/numeracion.guion.js', '/contenido/cuentos/aritmetica/numeracion.js'],
     // «muestra» es aquí el verbo («la tabla muestra»), no el término de Estadística del curso (lector en frío).
     // «base» suelta es aquí la de numeración: sin esto se marcaba con la definición de «base del porcentaje» (auditoría, 22 dic).
     glosarioSin: ['muestra', 'base del porcentaje'],
