@@ -645,6 +645,7 @@
       coincide: 'Coincide: la balanza aguanta el peso y tu empujón, 400 N + 100 N = 500 N.',
     },
     mira: {
+      haz: ['Pon el peso', 'Pon tu mano', 'Pon la balanza', 'Busca la pareja de N', 'Busca la pareja del peso', 'Busca la de tu mano'],
       pieza: 'fis-estatica',
       datos: MIRA1,
       pasos: [
@@ -1093,6 +1094,7 @@
       coincide: 'Coincide: el de 53° jala 80 N y el de 37°, 60 N. El más parado sostiene más.',
     },
     mira: {
+      haz: ['Parte cada jalón en dos', 'Suma las partes', 'Cambia los cables', 'Suma las de lado', 'Suma las de arriba'],
       pieza: 'fis-estatica',
       datos: MIRA2,
       pasos: [
@@ -1476,6 +1478,7 @@
       coincide: 'Coincide: quieto, el piso frena justo lo que empujas, 120 N. Aún le sobra para llegar a 200 N.',
     },
     mira: {
+      haz: ['Empuja con 120 N', 'Llega al tope', 'Pásate del tope', 'Mantenlo en marcha'],
       pieza: 'fis-estatica',
       datos: MIRA3,
       pasos: [
@@ -1896,6 +1899,7 @@
       coincide: 'Coincide: cada kilo lo estira 3 cm; con 3 kg se estira 9 cm y mide 12 + 9 = 21 cm.',
     },
     mira: {
+      haz: ['Cuélgale 1 kg', 'Cuélgale 2 kg', 'Cuélgale 3 kg', 'Divide F entre x'],
       pieza: 'fis-estatica',
       datos: MIRA4,
       pasos: [
@@ -2283,6 +2287,7 @@
       coincide: 'Coincide: el cepillo pesa más pero está cerca del dedo; el palo, liviano, está lejos. Sus torques se igualan.',
     },
     mira: {
+      haz: ['Calcula los torques', 'Prueba con la escoba', 'Inclina la fuerza'],
       pieza: 'fis-estatica',
       datos: MIRA5,
       pasos: [
@@ -2652,6 +2657,7 @@
       coincide: 'Coincide: A sostiene solo la mitad del tablón, 100 N; B, el pintor y la otra mitad.',
     },
     mira: {
+      haz: ['Toma torques en A', 'Suma las fuerzas', 'Compruébalo desde B', 'Lleva al pintor hasta B'],
       pieza: 'fis-estatica',
       datos: MIRA6,
       pasos: [
@@ -2907,7 +2913,8 @@
     colores: COLORES,
     notacion: { vectores: true, motivo: 'Las fuerzas son vectores: llevan flecha (F⃗, P⃗, N⃗) cuando se habla de la flecha; en las cuentas va su valor, sin flecha.' },
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/plantillas/estatica/motor.js', '/nucleo/estatica3d.js', '/nucleo/kit/piezas/fis-equilibrio-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/plantillas/estatica/motor.js', '/nucleo/estatica3d.js', '/nucleo/kit/piezas/fis-equilibrio-3d.js',
+      '/app/sala/holo-mecanica.js', '/contenido/escenas/fisica/estatica.js'],
     glosario: [
       { termino: 'fuerza', simbolo: 'F', medida: 'N', formas: ['fuerza', 'fuerzas'],
         def: 'Empujón o jalón entre dos cuerpos. Es un vector: tiene valor, en newtons, y dirección.',

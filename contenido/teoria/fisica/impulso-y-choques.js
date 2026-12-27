@@ -351,6 +351,7 @@
       coincide: 'A y B tienen el mismo módulo, 6 kg·m/s, pero sentidos opuestos, así que como vectores son distintas.',
     },
     mira: {
+      haz: ['Halla cuánto lleva A', 'Halla cuánto lleva B', 'Compara las flechas'],
       pieza: 'fis-estatica',
       datos: { alto: 320, cortes: [
         cmFigura([{ nombre: 'A', ...cmReferencia }, { nombre: 'B', ...cmPredicho }]).datos,
@@ -1388,6 +1389,7 @@
         coincide: 'Las dos pelotas empiezan y terminan igual, así que reciben el mismo impulso; como B tarda el doble, le basta la mitad de fuerza media.',
       },
       mira: {
+        haz: ['Divide entre 0,2 s', 'Repártelo en 0,4 s', 'Mira el signo'],
         pieza: 'fis-estatica', datos: { alto: 240, cortes: [icImpMira(0), icImpMira(1), icImpMira(2)], alt: 'Una pelota se detiene; se comparan dos duraciones y sus fuerzas medias.' },
         pasos: [
           { estado: { corte: 0 }, texto: 'Las dos pelotas empiezan y terminan igual, así que tienen el mismo cambio de cantidad de movimiento.', ecuacion: [icIX, ` = 0,5 · (0 − 8) = ${icFmt(icImpPredI)} N·s`] },
@@ -1449,6 +1451,7 @@
         coincide: 'B sale hacia la derecha y más despacio que A: con sus 3 kg, compensa el movimiento de A, que tiene menos masa.',
       },
       mira: {
+        haz: ['Suelta el resorte', 'Mira cuánto aporta A', 'Halla la velocidad de B'],
         pieza: 'fis-estatica', datos: { alto: 380, cortes: [icSistemaFigura({ mA: 1, mB: 3, uA: 0, uB: 0, vA: -3, resorte: true }).datos, icSistemaFigura({ mA: 1, mB: 3, uA: 0, uB: 0, vA: -3, vB: icSisPredVB, resorte: true }, true).datos], alt: 'Dos carritos parten del reposo y se separan con masas diferentes.' },
         pasos: [
           { estado: { corte: 0 }, texto: 'Al inicio, los dos carritos están en reposo, así que el total vale cero.', ecuacion: [icSub(icQ('i', 'P'), 'i,x'), ' = 1 · 0 + 3 · 0 = 0 kg·m/s'] },
@@ -1509,6 +1512,7 @@
           coincide: 'B llega con cantidad de movimiento negativa, así que el conjunto avanza más lento, y parte de la energía cinética se transforma.' };
       })(),
       mira: {
+        haz: ['Déjalos chocar', 'Calcula la energía final', 'Busca la que falta'],
         pieza: 'fis-estatica', datos: { alto: 210, cortes: [
           { ...crCarros({ a: 2, b: 4, u: 6, w: -1.5 }).datos, alto: 210 },
           { ...crCarros({ a: 2, b: 4, u: 6, w: -1.5 }, { despues: true, unido: true, va: 1 }).datos, alto: 210 },
@@ -1572,6 +1576,7 @@
           coincide: 'Los carritos se acercaban a 10 − 5 = 5 m/s y se separan a 9,5 − 5,5 = 4 m/s, así que e = 4 ÷ 5 = 0,8. Se dividen esas diferencias, no velocidades sueltas.' };
       })(),
       mira: {
+        haz: ['Mira cómo se separan', 'Divide las diferencias', 'Suelta la pelota'],
         pieza: 'fis-estatica', datos: { alto: 236, cortes: [
           { ...crCarros({ a: 1, b: 1, u: 10, w: 5 }).datos, alto: 236 },
           { ...crCarros({ a: 1, b: 1, u: 10, w: 5 }, { despues: true, va: 5.5, vb: 9.5 }).datos, alto: 236 },
@@ -1637,7 +1642,9 @@
       ],
       coincide: 'El resorte cambia la velocidad de cada carrito, pero no la cantidad de movimiento total ni la masa total, así que el centro sigue a 3 m/s.',
     },
-    mira: { pieza: 'fis-estatica', datos: { alto: 302, cortes: [ctFigura(ctPred).datos, ctFigura({ ...ctPred, resultado: ctPredVelocidad, simbolo: 'v_CM,x', unidad: 'm/s', color: 'o' }, true).datos], alt: 'Los dos carritos avanzaban hacia la derecha antes de separarse.' },
+    mira: {
+      haz: ['Suma lo que llevan', 'Divide entre la masa', 'Sepáralos'],
+      pieza: 'fis-estatica', datos: { alto: 302, cortes: [ctFigura(ctPred).datos, ctFigura({ ...ctPred, resultado: ctPredVelocidad, simbolo: 'v_CM,x', unidad: 'm/s', color: 'o' }, true).datos], alt: 'Los dos carritos avanzaban hacia la derecha antes de separarse.' },
       pasos: [
         { estado: { corte: 0 }, texto: 'La masa total es la suma de las masas de los dos carritos.', ecuacion: [ctMt, ` = 2 + 4 = ${ctFmt(ctSuma(ctPred.masas))} kg`] },
         { estado: { corte: 0 }, texto: 'Sumamos sus cantidades de movimiento, con la derecha como positiva.', ecuacion: [ctSub(ctQ('i', 'P'), 'total,x'), ` = 2 · 3 + 4 · 3 = ${ctFmt(ctSuma(ctPred.masas) * ctPredVelocidad)} kg·m/s`] },
@@ -2068,7 +2075,7 @@
   "m_total": "masa total del sistema",
   "c": "compresión del resorte"
 },
-    requiere: ["/nucleo/kit/piezas/fis-estatica.js","/nucleo/kit/piezas/ejes.js","/plantillas/choques/motor.js","/nucleo/kit/piezas/fis-mesa-aire-3d.js"],
+    requiere: ["/nucleo/kit/piezas/fis-estatica.js","/nucleo/kit/piezas/ejes.js","/plantillas/choques/motor.js","/nucleo/kit/piezas/fis-mesa-aire-3d.js","/app/sala/holo-mecanica.js","/contenido/escenas/fisica/impulso-y-choques.js"],
     glosario: [
   {
     "termino": "cantidad de movimiento",

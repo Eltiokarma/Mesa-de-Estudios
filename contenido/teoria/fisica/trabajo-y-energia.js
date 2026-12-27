@@ -689,6 +689,7 @@
       coincide: 'Coincide: tu mano empuja hacia arriba y la mochila avanza de lado, así que esa fuerza no ayuda al avance y no trabaja, aunque te canse el brazo.',
     },
     mira: {
+      haz: ['Jala la maleta', 'Pon la fuerza en contra'],
       pieza: 'ejes',
       datos: MIRA1,
       pasos: [
@@ -1119,6 +1120,7 @@
       coincide: 'Coincide: como la energía cinética va con el cuadrado de la rapidez, el doble de rapidez es cuatro veces la energía, y hace falta cuatro veces el trabajo.',
     },
     mira: {
+      haz: ['Dobla la rapidez', 'Haz que el piso frene', 'Resta los trabajos'],
       pieza: 'fis-estatica',
       datos: MIRA2,
       pasos: [
@@ -1532,6 +1534,7 @@
       coincide: 'Coincide: la referencia cambia los números, pero no cuánto cambian, porque la maceta cae los mismos 6 m. Baja 120 J con las dos.',
     },
     mira: {
+      haz: ['Mide desde la azotea', 'Mira qué hizo el peso', 'Comprime un resorte'],
       pieza: 'fis-estatica',
       datos: MIRA3,
       pasos: [
@@ -1939,6 +1942,7 @@
       coincide: 'Coincide: sin rozamiento, el peso es la única fuerza que trabaja, y su trabajo depende solo de la altura que bajó el niño, no de la forma del camino.',
     },
     mira: {
+      haz: ['Baja hasta la mitad', 'Llega abajo', 'Cancela la masa'],
       pieza: 'fis-estatica',
       datos: MIRA4,
       pasos: [
@@ -2373,6 +2377,7 @@
       coincide: 'Coincide: en la empinada la caja desliza menos metros y con menos normal, así que el rozamiento le quita menos energía y llega más rápida.',
     },
     mira: {
+      haz: ['Prueba la rampa de 53°', 'Mira con cuánto llegan', 'Compara los dos trabajos'],
       pieza: 'fis-estatica',
       datos: MIRA5,
       pasos: [
@@ -2765,6 +2770,7 @@
       coincide: 'Coincide: 500 W son el 80 % de 625 W, así que el motor consume 625 W y los otros 125 W se vuelven calor.',
     },
     mira: {
+      haz: ['Calcula lo que consume', 'Busca los 125 W', 'Hazlo con la rapidez'],
       pieza: 'fis-estatica',
       datos: MIRA6,
       pasos: [
@@ -3197,7 +3203,8 @@
     colores: COLORES,
     notacion: { vectores: true, motivo: 'Las fuerzas y la velocidad son vectores: llevan flecha (F⃗, v⃗) cuando se habla de la flecha; el trabajo, la energía y la potencia son números con signo, sin flecha.' },
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/energia/motor.js', '/nucleo/kit/piezas/fis-pista-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/energia/motor.js', '/nucleo/kit/piezas/fis-pista-3d.js',
+      '/app/sala/holo-lab.js', '/app/sala/holo-mecanica.js', '/contenido/escenas/fisica/trabajo-y-energia.js'],
     glosario: GLOSARIO,
     laboratorio,
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov).

@@ -713,6 +713,7 @@
       coincide: 'Coincide: la aceleración apunta como la fuerza neta, a la izquierda, aunque el carrito vaya a la derecha.',
     },
     mira: {
+      haz: ['Halla la fuerza neta', 'Mira el primer segundo', 'Espera hasta los 3 s', 'Sigue empujando'],
       pieza: 'fis-estatica',
       datos: MIRA1,
       pasos: [
@@ -1109,6 +1110,7 @@
       coincide: 'Coincide: de lado solo cuenta la masa, que es la misma. En la Luna acelera 2 m/s², como en la Tierra.',
     },
     mira: {
+      haz: ['Llévala a la Luna', 'Compara peso y normal', 'Empújala en los dos', 'Intenta levantarla'],
       pieza: 'fis-estatica',
       datos: MIRA2,
       pasos: [
@@ -1518,6 +1520,7 @@
       coincide: 'Coincide: el doble de rozamiento frena el doble de masa. Las dos frenan igual y se detienen a 4 m.',
     },
     mira: {
+      haz: ['Pon la de 20 kg', 'Compara cómo frenan', 'Cancela la masa', 'Mira dónde se detienen'],
       pieza: 'fis-estatica',
       datos: MIRA3,
       pasos: [
@@ -1951,6 +1954,7 @@
       coincide: 'Coincide: la cuerda solo tiene que acelerar al costal, 3 · 4 = 12 N. Es menos que el peso del balde.',
     },
     mira: {
+      haz: ['Mira solo el costal', 'Mira solo el balde', 'Compara las dos cuentas', 'Mira los dos juntos'],
       pieza: 'fis-estatica',
       datos: MIRA4,
       pasos: [
@@ -2342,6 +2346,7 @@
       coincide: 'Coincide: al frenar subiendo, la aceleración apunta hacia abajo y la balanza marca menos que tu peso.',
     },
     mira: {
+      haz: ['Dibuja tus dos fuerzas', 'Lee la balanza', 'Hazlo bajar frenando', 'Corta el cable'],
       pieza: 'fis-estatica',
       datos: MIRA5,
       pasos: [
@@ -2714,6 +2719,7 @@
       coincide: 'Coincide: abajo, el centro está arriba; la pista sostiene el peso y da 3200 N más.',
     },
     mira: {
+      haz: ['Compara las dos fuerzas', 'Ponle números', 'Súbelo a la loma', 'Suma las dos fuerzas'],
       pieza: 'fis-estatica',
       datos: MIRA6,
       pasos: [
@@ -3072,7 +3078,8 @@
     colores: COLORES,
     notacion: { vectores: true, motivo: 'Las fuerzas, la velocidad y la aceleración son vectores: llevan flecha (F⃗, a⃗) cuando se habla de la flecha; en las cuentas va su valor, sin flecha.' },
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/plantillas/dinamica/motor.js', '/nucleo/dinamica3d.js', '/nucleo/kit/piezas/fis-dinamica-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-estatica.js', '/plantillas/dinamica/motor.js', '/nucleo/dinamica3d.js', '/nucleo/kit/piezas/fis-dinamica-3d.js',
+      '/app/sala/holo-mecanica.js', '/contenido/escenas/fisica/dinamica.js'],
     glosario: GLOSARIO,
     laboratorio,
     // A qué idea pertenece cada mesa del laboratorio (Gerson, 16 nov).
