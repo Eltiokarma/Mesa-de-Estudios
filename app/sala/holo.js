@@ -205,7 +205,10 @@
         if (c.txt) { const m = c.t === 'poli' || c.cara === 'grande' ? grande(v) : c.cara === 'tapa' ? v[4] : v[0]; if (m) { const [x, y] = centro(m.q), ys = m.q.map(r => r[1]), al = Math.max(...ys) - Math.min(...ys); letras.push({ x, y, tam: c.tam || Math.max(14, al * 0.62), partes: [{ t: c.txt, c: c.ctxt || c.c, i: c.cur }], a, z: 0 }); } }
         if (c.toca || c.cerco) { const h = casco(v.flatMap(f => f.q)); tocar(c, h); if (c.cerco) cerco(h, a); }
       } else if (c.t === 'esfera') {
-        const q = pr(p), r = Math.max(1, p[3] * pr.esc * cam.f / q[2]), g = ctx.createRadialGradient(q[0] - r * 0.35, q[1] - r * 0.42, r * 0.08, q[0], q[1], r); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 7);
+        const q = pr(p), r = Math.max(1, p[3] * pr.esc * cam.f / q[2]) * (c.lazo ? 0.84 : 1);
+        // lazo: la envoltura de un caramelo, con sus dos puntas torcidas.
+        if (c.lazo && !c.hueco) for (const s of [-1, 1]) { const u = [0.86 * s, -0.51 * s], w = [0.51, 0.86], pt = (d, e) => [q[0] + r * (u[0] * d + w[0] * e), q[1] + r * (u[1] * d + w[1] * e)]; camino([pt(0.8, -0.14), pt(1.62, -0.56), pt(1.42, -0.18), pt(1.68, 0.06), pt(1.42, 0.26), pt(1.56, 0.6), pt(0.8, 0.14)], 1); ctx.fillStyle = rgba(mezcla(col, BLANCO, 0.42), a); ctx.fill(); filo(0.6 * a, 1); ctx.stroke(); }
+        const g = ctx.createRadialGradient(q[0] - r * 0.35, q[1] - r * 0.42, r * 0.08, q[0], q[1], r); ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 7);
         if (c.hueco) { ctx.setLineDash([4, 4]); ctx.fillStyle = rgba(col, 0.1 * a); ctx.fill(); filo(0.8 * a, 1.3); ctx.stroke(); ctx.setLineDash([]); }
         else { const v = (c.vidrio === undefined ? 0.97 : c.vidrio) * a; g.addColorStop(0, rgba(mezcla(col, BLANCO, 0.75), v)); g.addColorStop(0.45, rgba(col, v)); g.addColorStop(1, rgba(mezcla(col, ti, 0.45), v)); ctx.fillStyle = g; ctx.fill(); filo(0.75 * a, 1.2); ctx.stroke(); }
         if (c.cerco) { ctx.beginPath(); ctx.arc(q[0], q[1], r + 3, 0, 7); ctx.strokeStyle = rgba(TINTA, 0.9 * a); ctx.lineWidth = 2.6; ctx.stroke(); }

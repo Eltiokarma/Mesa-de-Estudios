@@ -3,6 +3,7 @@
  * Qué dice la profundidad: cada orden agrega una dirección. Un suelto es un caramelo; una bolsita, una fila que se va al
  * fondo; una caja, n filas; un cajón, n cajas apiladas. Los mismos caramelos viajan de un orden al otro: no aparece ninguno.
  * En la rifa, la altura es cuántas cifras gasta cada boleto.
+ * Son caramelos de verdad, con su papel torcido; bolsitas de celofán amarradas, cajas de cartón, cajones de madera y boletos numerados.
  * Colores: cantidad violeta, base turquesa, cifras naranja.
  */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f; else (root.EscenasDe = root.EscenasDe || {})['aritmetica.numeracion'] = f; })(typeof self !== 'undefined' ? self : this, function (q, M) {
@@ -11,6 +12,10 @@
   const { l, b, num } = M, v = q.valores || {}, mira = q.momento === 'mira', DURA = 1500;
   const tr = x => (typeof x === 'string' ? [{ t: x }] : (Array.isArray(x) ? x : [x]).map(s => (Array.isArray(s) ? { t: s[0], c: s[1] || undefined } : typeof s === 'string' ? { t: s } : s)));
 
+  // Caja de cartón o cajón de madera, con las paredes de atrás altas y la de adelante baja: se ve lo que guarda.
+  const envase = (k, x0, y0, z0, x1, y1, h, toca, o, cerco) => M.cosas.cajaCarton(k, x0, y0, z0, x1, y1, h, Object.assign({ tapas: false }, o)).map(x => Object.assign(x, { cuando: [0.55, 1], toca, junto: k, cerco: cerco && /d0$/.test(x.k) }));
+  // La punta amarrada de la bolsita, del lado del alumno.
+  const nudo = (k, x, y, z, o) => [M.esfera(`${k}n`, [x, y, z], 0.13, 'i', Object.assign({ sinSombra: true }, o)), M.globo(`${k}p`, [x, y - 0.08, z], [x, y - 0.32, z + 0.05], 0.07, 0.24, 'i', Object.assign({ vidrio: 0.6, sinSombra: true }, o))];
   // ---------- el puesto ----------
   // d: { n, cajones, cajas, bolsitas, sueltos, llega, juntar, rotulos, etiqueta, ceros }
   function puesto(d, o = {}) {
@@ -18,14 +23,14 @@
     const fila = Math.ceil(Math.max(n, Math.min(G.bolsitas, 6))), anchoB = G.bolsitas > n ? Math.min(6, Math.ceil(G.bolsitas / 3)) : Math.max(1, G.bolsitas), aS = muchos ? 5 : 1, pisosC = c => Math.floor(c / 1), P = {}; let x = 0;
     const ancho = { cajones: G.cajones * n * 0.9 + Math.max(0, G.cajones - 1), cajas: n * 1.0, bolsitas: Math.max(anchoB * 1.12, 1.6), sueltos: Math.max(aS * 0.92, 1.6) };
     for (const k of ['cajones', 'cajas', 'bolsitas', 'sueltos']) if (ver(k)) { P[k] = x; x += ancho[k] + 1; } const T = x - 1, dx = -T / 2, y0 = -n / 2 + 0.5, u = 0.92; for (const k in P) P[k] += dx;
-    for (let c = 0; c < G.cajones; c++) { const X = P.cajones + c * (n * 0.9 + 1); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let m = 0; m < n; m++) if (n < 4 || i === n - 1 || j === 0 || m === n - 1) bolas.push([X + (i + 0.5) * 0.9, y0 + j * u, r + m * 0.88]); else bolas.push(null); out.push(b(`cajon${c}`, X - 0.1, y0 - 0.5, 0, X + n * 0.9 + 0.1, y0 + (n - 1) * u + 0.5, n * 0.88, 'd', { vidrio: 0.16, cuando: [0.55, 1], toca: 'cajones' })); }
-    for (let c = 0; c < G.cajas; c++) { const z = pisosC(c) * 1.12; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) bolas.push([P.cajas + 0.5 + i, y0 + j * u, z + r + 0.06]); out.push(b(`caja${c}`, P.cajas - 0.06, y0 - 0.55, z, P.cajas + n + 0.06, y0 + (n - 1) * u + 0.55, z + 0.95, 'o', { vidrio: 0.18, cuando: [0.55, 1], toca: 'cajas', cerco: d.juntar === 'cajas' && c === 0 })); }
-    for (let c = 0; c < G.bolsitas; c++) { const X = P.bolsitas + 0.5 + (c % anchoB) * 1.12, z = Math.floor(c / anchoB) * 1.05; for (let j = 0; j < n; j++) bolas.push([X, y0 + j * u, z + r]); out.push({ k: `bol${c}`, t: 'capsula', p: [X, y0 - 0.02, z + r, 0.53, X, y0 + (n - 1) * u + 0.02, z + r, 0.53], c: 'i', vidrio: 0.3, cuando: [0.5, 0.95], toca: 'bolsitas' }); }
+    for (let c = 0; c < G.cajones; c++) { const X = P.cajones + c * (n * 0.9 + 1); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let m = 0; m < n; m++) if (n < 4 || i === n - 1 || j === 0 || m === n - 1) bolas.push([X + (i + 0.5) * 0.9, y0 + j * u, r + m * 0.88 + 0.12, `cajon${c}`]); else bolas.push(null); out.push(...envase(`cajon${c}`, X - 0.1, y0 - 0.5, 0, X + n * 0.9 + 0.1, y0 + (n - 1) * u + 0.5, n * 0.88, 'cajones', { mat: 'madera', frente: 0.25 })); }
+    for (let c = 0; c < G.cajas; c++) { const z = pisosC(c) * 1.12; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) bolas.push([P.cajas + 0.5 + i, y0 + j * u, z + r + 0.03 * n + 0.03, `caja${c}`]); out.push(...envase(`caja${c}`, P.cajas - 0.06, y0 - 0.55, z, P.cajas + n + 0.06, y0 + (n - 1) * u + 0.55, 0.95, 'cajas', { frente: 0.45 }, d.juntar === 'cajas' && c === 0)); }
+    for (let c = 0; c < G.bolsitas; c++) { const X = P.bolsitas + 0.5 + (c % anchoB) * 1.12, z = Math.floor(c / anchoB) * 1.05; for (let j = 0; j < n; j++) bolas.push([X, y0 + j * u, z + r, `bol${c}`]); out.push({ k: `bol${c}`, t: 'capsula', p: [X, y0 - 0.02, z + r, 0.53, X, y0 + (n - 1) * u + 0.02, z + r, 0.53], c: 'i', vidrio: 0.3, cuando: [0.5, 0.95], toca: 'bolsitas', junto: `bol${c}` }, ...nudo(`bol${c}`, X, y0 - 0.55, z + r, { cuando: [0.6, 1], junto: `bol${c}` })); }
     if (muchos) { const f = Math.max(5, n + 1); for (let c = 0; c < G.sueltos; c++) bolas.push([P.sueltos + 0.5 + (c % aS) * 0.92, y0 - 0.5 + (Math.floor(c / aS) % f) * u, r + Math.floor(c / (aS * f)) * 0.8]); }
     else { for (let c = 0; c < G.sueltos; c++) bolas.push([P.sueltos + 0.8, y0 + (c % n) * u, r + Math.floor(c / n) * 0.85]);
       if (P.sueltos !== undefined && !o.sinHuecos) for (let c = G.sueltos; c < n; c++) out.push(M.esfera(`h${c}`, [P.sueltos + 0.8, y0 + c * u, r], r * 0.9, 't', { hueco: true, op: 0.45 })); }
-    const total = bolas.length; bolas.forEach((p, i) => { if (p) out.push(M.esfera(`m${i}`, p, r, 'f', { arco: 1.5, toca: i >= total - G.sueltos ? 'sueltos' : undefined, cuando: [0.05 + 0.25 * (i / total), 0.6 + 0.25 * (i / total)] })); });
-    if (d.llega) out.push(M.esfera(`m${total}`, [P.sueltos + 2.7, y0 + G.sueltos * u, r], r, 'f', { cerco: true }), M.flecha('baja', [P.sueltos + 2.2, y0 + G.sueltos * u, r], [P.sueltos + 1.3, y0 + G.sueltos * u, r], 't', { g: 0.13 }));
+    const total = bolas.length; bolas.forEach((p, i) => { if (p) out.push(M.esfera(`m${i}`, p.slice(0, 3), r, 'f', { junto: p[3], lazo: 1, arco: 1.5, toca: i >= total - G.sueltos ? 'sueltos' : undefined, cuando: [0.05 + 0.25 * (i / total), 0.6 + 0.25 * (i / total)] })); });
+    if (d.llega) out.push(M.esfera(`m${total}`, [P.sueltos + 2.7, y0 + G.sueltos * u, r], r, 'f', { lazo: 1, cerco: true }), M.flecha('baja', [P.sueltos + 2.2, y0 + G.sueltos * u, r], [P.sueltos + 1.3, y0 + G.sueltos * u, r], 't', { g: 0.13 }));
     // Los lugares vacíos se ven: el 0 guarda el sitio.
     if (d.ceros) { if (!G.bolsitas && P.bolsitas !== undefined) out.push({ k: 'vb', t: 'capsula', p: [P.bolsitas + 0.6, y0, r, 0.5, P.bolsitas + 0.6, y0 + (n - 1) * u, r, 0.5], c: 'i', hueco: true, op: 0.55 }); if (!G.cajas && P.cajas !== undefined) out.push(b('vc', P.cajas, y0 - 0.5, 0, P.cajas + n, y0 + (n - 1) * u + 0.5, 0.9, 'o', { hueco: true, op: 0.45 })); }
     // Cada cifra de la etiqueta va parada sobre lo que cuenta.
@@ -54,7 +59,7 @@
       if (q.momento === 'predice' && ap && !q.real) e.cuerpos.push(l('ap', [0, p.y0 - 0.5, 0], [{ t: `serían ${ap} caramelos`, c: 'f' }], { dy: 42, tam: 18 }));
       if (q.real || (mira && q.paso === 4)) e.cuerpos.push(l('ap', [0, p.y0 - 0.5, 0], [{ t: '50 + 0 + 3 = ' }, { t: '53', c: 'f' }], { dy: 42, tam: 20 })); if (q.real && q.apuesta !== 'c') e.cuerpos.push(M.apuesta([0, p.y0 - 0.5, 0], ap, { dy: 64 }));
       // El lugar del que se habla lleva un filo claro.
-      if (mira) { const k = ['', 'caja', 'vb', 'm'][q.paso]; if (k) for (const c of e.cuerpos) if (c.k.startsWith(k) && (k !== 'm' || +c.k.slice(1) >= 50) && c.t !== 'letra') c.cerco = true; }
+      if (mira) { const k = ['', 'caja', 'vb', 'm'][q.paso]; if (k) for (const c of e.cuerpos) if (c.k.startsWith(k) && (k !== 'm' || +c.k.slice(1) >= 50) && c.t !== 'letra' && (k !== 'caja' || /d0$/.test(c.k))) c.cerco = true; }
       return e;
     }
     if (q.idea === 'cambio-base') { const { e } = arma(d, { ancho: q.momento === 'juega' ? 0 : 5, fondo: q.momento === 'juega' ? 3.2 : 0, alto: 2.4, dura: 1700 }); return e; }
@@ -62,9 +67,9 @@
       const bet = { c: { n: 8, bolsitas: 1, sueltos: 3 }, decimal: { n: 10, bolsitas: 1, sueltos: 3 }, base: { n: 8, bolsitas: 1, sueltos: 0 }, invierte: { n: 10, bolsitas: 5, sueltos: 2 } }[q.apuesta], ap = { c: 11, decimal: 13, base: 8, invierte: 52 }[q.apuesta];
       if (d.cerrado && !(bet && !q.real)) {   // el paquete cerrado: se ve cuántas bolsitas y cuántos sueltos hay, no de cuántos
         const cf = String(d.etiqueta.cifras), nB = +cf[0], out = [], st = mira ? q.paso : 0, X0 = -3.2, abre = mira && st >= 1, hay = cf === '31' ? '25 caramelos' : '17 caramelos';
-        for (let i = 0; i < nB; i++) out.push(b(`p${i}`, X0 + i * 1.7, -2, 0, X0 + i * 1.7 + 1.25, 2, 1, 'i', { txt: 'n', cara: 'tapa', tam: 26, cur: 1, toca: 'bolsa' }));
-        for (let i = 0; i < +cf[1]; i++) out.push(M.esfera(`s${i}`, [X0 + nB * 1.7 + 0.8, -1.6 + i * 0.95, 0.4], 0.4, 'f'));
-        out.push(b('paq', -4, -2.5, 0, 4, 2.5, 1.5, 'o', { vidrio: abre ? 0.1 : 0.42, op: 1 }), l('eti', [0, 2.5, 1.9], [{ t: cf, c: 'o' }, { t: '(n)', c: 'i', sub: true }], { tam: 28, dy: -10 }), l('hay', [0, -2.5, 0], mira && st === 4 ? [{ t: 'la cifra 3 cabe: ' }, { t: 'n ≥ 4', c: 'i' }] : st === 1 ? [{ t: '3 · ' }, { t: 'n', c: 'i', i: 1 }, { t: ' + 1 = ' }, { t: '25', c: 'f' }] : [{ t: 'adentro: ' }, { t: hay, c: 'f' }], { dy: 18, tam: 19 }));
+        for (let i = 0; i < nB; i++) { const x = X0 + i * 1.7 + 0.6; out.push(M.vara(`p${i}`, [x, -1.3, 0.6], [x, 1.4, 0.6], 0.6, 'i', { toca: 'bolsa' }), ...nudo(`p${i}`, x, -1.95, 0.6), l(`pt${i}`, [x, 0, 1.2], [{ t: 'n', i: 1 }], { tam: 26, dy: 0 })); }
+        for (let i = 0; i < +cf[1]; i++) out.push(M.esfera(`s${i}`, [X0 + nB * 1.7 + 0.8, -1.6 + i * 0.95, 0.4], 0.4, 'f', { lazo: 1 }));
+        out.push(...M.cosas.cajaCarton('paq', -4, -2.5, 0, 4, 2.5, 1.5, { frente: 0.3 }), l('eti', [0, 2.5, 1.9], [{ t: cf, c: 'o' }, { t: '(n)', c: 'i', sub: true }], { tam: 28, dy: -10 }), l('hay', [0, -2.5, 0], mira && st === 4 ? [{ t: 'la cifra 3 cabe: ' }, { t: 'n ≥ 4', c: 'i' }] : st === 1 ? [{ t: '3 · ' }, { t: 'n', c: 'i', i: 1 }, { t: ' + 1 = ' }, { t: '25', c: 'f' }] : [{ t: 'adentro: ' }, { t: hay, c: 'f' }], { dy: 18, tam: 19 }));
         return { cuerpos: out, caja: [4.3, 2.7, 2], ancho: 4.2, alto: 3, vuelca: 0.5, aire: 30, dura: mira ? DURA : 0 };
       }
       if (bet && !q.real) d = Object.assign({ rotulos: true, etiqueta: q.apuesta === 'decimal' || q.apuesta === 'c' ? { cifras: '13' } : null }, bet);
@@ -101,7 +106,7 @@
     for (let i = 1; i <= 100; i++) {
       const c = i < 10 ? 1 : i < 100 ? 2 : 3, x = (i - 1) % 10 - 5, y = y0 + Math.floor((i - 1) / 10); let h = c, hay = mira ? c <= st : q.real || q.momento === 'regla';
       if (bet) { hay = true; if (bet === 'bloque') h = 2; if (bet === 'conteo' && i === 99) hay = false; if (bet === 'ultimo' && i === 100) hay = false; }
-      const pl = !hay; out.push(b(`b${i}`, x + 0.05, y + 0.05, 0, x + 0.95, y + 0.95, pl ? 0.14 : h * H, pl ? 't' : col[h], { g: 0.9, hueco: bet && pl, toca: `bl${c}`, cuando: mira || q.real ? [0.05 + 0.004 * i, 0.4 + 0.005 * i] : [0, 1] }));
+      const pl = !hay; out.push(b(`b${i}`, x + 0.05, y + 0.05, 0, x + 0.95, y + 0.95, pl ? 0.14 : h * H, pl ? undefined : col[h], { m: pl ? 'papel' : undefined, txt: String(i), cara: 'tapa', tam: 11, peso: 600, g: 0.9, hueco: bet && pl, toca: `bl${c}`, cuando: mira || q.real ? [0.05 + 0.004 * i, 0.4 + 0.005 * i] : [0, 1] }));
     }
     const S = mira ? st : q.real || q.momento === 'regla' ? 3 : 0; if (S >= 1) out.push(l('t1', [5, y0 + 0.4, 0.5], [{ t: '9 × 1 = 9', c: 'i' }], { ancla: 'izq', dx: 6, tam: 15 })); if (S >= 2) out.push(l('t2', [5, y0 + 5, 1.4], [{ t: '90 × 2', c: 'f' }], { ancla: 'izq', dx: 6, dy: -4, tam: 15 }), l('t2b', [5, y0 + 5, 1.4], [{ t: '= 180', c: 'f' }], { ancla: 'izq', dx: 6, dy: 14, tam: 15 })); if (S >= 3) out.push(l('t3', [5, y0 + 9.5, 2.4], [{ t: '1 × 3 = 3', c: 'o' }], { ancla: 'izq', dx: 6, dy: -8, tam: 15 }));
     const fin = (mira && q.paso >= 3) || q.real || q.momento === 'regla'; if (fin) out.push(l('tt', [0, y0, 0], '9 + 180 + 3 = 192 cifras', { dy: 18, tam: 19 })); else if (bet) out.push(l('tt', [0, y0, 0], [{ t: `serían ${{ c: 192, bloque: 200, conteo: 190, ultimo: 189 }[bet]} cifras` }], { dy: 18, tam: 19 })); else out.push(l('tt', [0, y0, 0], 'boletos del 1 al 100', { dy: 18, tam: 17 }));
