@@ -17,7 +17,7 @@ const lee = (v, V) => (typeof v === 'function' ? v(V) : v), PASO = .04;
 
 // ---------- Las piezas ----------
 // texto { t, x, y, alto, tinta, tintas, letras: [desde, hasta] para una parte del renglón } · trazo { de: [[[x, y]…]…] o V => …, tinta, g, velo: de resaltador }
-// imagen { svg, w, h, en: V => [x, y, giro] } · granos { n, en: (i, V) => [x, y, tinta] }
+// imagen { svg, w, h, en: V => [x, y, giro] } · granos { n, en: (i, V) => [x, y, tinta] } o, con formas: { tinta: svg }, [x, y, forma, giro de 1 a 0]
 
 /** '[o:0,6] × [h:200 N]' → { t: '0,6 × 200 N', tintas: [por letra, sin contar espacios] }: en una misma cuenta, cada cantidad con su color. */
 function conTinta(s) { let t = ''; const tintas = [], suma = (x, c) => { t += x; for (const q of x) if (q !== ' ') tintas.push(c); }; let i = 0; for (const m of s.matchAll(/\[(\w):([^\]]*)\]/g)) { suma(s.slice(i, m.index), undefined); suma(m[2], m[1]); i = m.index + m[0].length; } suma(s.slice(i), undefined); return { t, tintas }; }
@@ -28,7 +28,7 @@ function trazosDe(p, V) {
 }
 function cajaDe(def, id, V) {
   const p = def.piezas[id]; let l; if (p.tipo === 'imagen') { const [x, y] = p.en(V); return [x - p.w / 2, y, x + p.w / 2, y + p.h]; }
-  if (p.tipo === 'granos') l = [Array.from({ length: p.n }, (_, i) => p.en(i, V))]; else l = trazosDe(p, V); const a = [1e9, 1e9, -1e9, -1e9]; for (const t of l) for (const q of t) { a[0] = min(a[0], q[0]); a[1] = min(a[1], q[1]); a[2] = max(a[2], q[0]); a[3] = max(a[3], q[1]); } return a;
+  if (p.tipo === 'granos') l = [Array.from({ length: p.n }, (_, i) => p.en(i, V)).filter(Boolean)]; else l = trazosDe(p, V); const a = [1e9, 1e9, -1e9, -1e9]; for (const t of l) for (const q of t) { a[0] = min(a[0], q[0]); a[1] = min(a[1], q[1]); a[2] = max(a[2], q[0]); a[3] = max(a[3], q[1]); } return a;
 }
 const junta = l => l.reduce((a, b) => [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3])]);
 
@@ -78,13 +78,14 @@ function arma(def, S, a) {
   const r = { a, haz: h, util: UTIL[h], tinta: a.tinta || (p && lee(p.tinta, V)) || 't', S0: S, S1: copia(S) };
   if (!r.util) throw new Error(`La pizarra no sabe «${h}»`);
   if (h === 'escribe' || h === 'dibuja' || h === 'resalta') { const T = trazosDe(p, V); r.T = T; r.R = ruta(T, h === 'escribe' ? .5 : .32); const v = h === 'escribe' ? 52 * (p.alto || 7) / 7 : h === 'resalta' ? 58 : 92; r.gusto = r.R.w / v; r.poco = r.gusto * .6; r.S1.u[que] = 1; r.pinta = (s, u) => { s.u[que] = u; }; }
-  else if (h === 'siembra') { const n = p.n, d = Math.round((S.u[que] || 0) * n), al = a.al === undefined ? n : a.al, l = []; for (let i = d; i < al; i++) l.push(p.en(i, V).slice(0, 2)); r.R = ruta([l.length > 1 ? l : [l[0], [l[0][0] + .1, l[0][1]]]]); r.gusto = .1 * l.length + .2; r.poco = r.gusto * .6; r.S1.u[que] = al / n; r.pinta = (s, u) => { s.u[que] = (d + (al - d) * u) / n; }; }
+  else if (h === 'siembra') { const n = p.n, d = Math.round((S.u[que] || 0) * n), al = a.al === undefined ? n : a.al, l = []; for (let i = d; i < al; i++) { const q = p.en(i, V); if (q) l.push(q.slice(0, 2)); } r.R = ruta([l.length > 1 ? l : [l[0], [l[0][0] + .1, l[0][1]]]]); r.gusto = .1 * l.length + .2; r.poco = r.gusto * .6; r.S1.u[que] = al / n; r.pinta = (s, u) => { s.u[que] = (d + (al - d) * u) / n; }; }
   else if (h === 'borra') { const l = [].concat(que).filter(i => S.u[i] > 0); r.que = l; const c = a.caja || (l.length ? junta(l.map(i => cajaDe(def, i, V))) : [0, 0, 1, 1]), z = [c[0] - 1, c[1] - 1, c[2] + 1, c[3] + 1]; r.ancho = a.ancho || lim((z[3] - z[1]) * .9, 6, MOTA); r.trazos = vaiven(z, r.ancho, (z[0] + z[2]) / 2 < def.sitio ? 1 : -1); r.R = ruta(r.trazos); r.gusto = max(.35, r.R.w / 150); r.poco = r.gusto * .6; for (const i of l) r.S1.u[i] = 0; for (const [k, v] of Object.entries(a.luego || {})) r.S1.V[k] = v; r.pinta = () => {}; }
   else if (h === 'toca') { const q = lee(a.p, V) || (c => [(c[0] + c[2]) / 2, c[1] - 1])(cajaDe(def, que, V)); r.punta = () => ({ x: q[0], y: q[1], aire: 0 }); r.xs = [q]; r.gusto = a.dura || .5; r.poco = .3; r.pinta = () => {}; }
   else if (h === 'recorre') { const t = [Letra.curva(lee(a.camino, V).map(q => [q[0], q[1]]), 2)]; r.R = ruta(t); r.gusto = r.R.w / 45; r.poco = r.R.w / 90; r.aire = .22; r.pinta = () => {}; }
   else if (h === 'mueve') { const de = {}, a1 = a.V; for (const k in a1) de[k] = V[k]; const en = u => Object.assign({}, V, Object.fromEntries(Object.keys(a1).map(k => [k, mez(de[k], a1[k], u)]))); r.punta = u => { const q = lee(a.agarra, en(suave(u))); return { x: q[0], y: q[1], aire: 0 }; }; r.xs = Array.from({ length: 13 }, (_, i) => a.agarra(en(i / 12))); let l = 0; for (let i = 1; i < 13; i++) l += hypot(r.xs[i][0] - r.xs[i - 1][0], r.xs[i][1] - r.xs[i - 1][1]); r.gusto = a.dura || max(.5, l / 42); r.poco = a.dura ? a.dura * .75 : r.gusto * .6; Object.assign(r.S1.V, a1); Object.assign(r.S1.u, a.luego); r.pinta = (s, u) => { Object.assign(s.V, en(suave(u))); }; }
   else if (h === 'corre') { r.gusto = r.poco = a.dura; r.fijo = true; const q = a.agarra ? lee(a.agarra, V) : null; r.punta = u => (q ? { x: q[0], y: q[1], aire: lim(u * a.dura / .16, 0, 1) } : null); r.xs = q ? [q] : []; Object.assign(r.S1.V, a.V(a.dura)); Object.assign(r.S1.u, a.luego); r.pinta = (s, u) => { Object.assign(s.V, a.V(u * a.dura)); }; }
   if (a.rapidez) { r.gusto /= a.rapidez; r.poco /= a.rapidez; }
+  if (h === 'borra') { const x = r.trazos.flat().map(q => q[0]), z = (max(...x) - min(...x) - 40) / 80; r.poco = max(r.poco, z); r.gusto = max(r.gusto, z); }   // lo muy ancho se borra caminando, y nadie camina más rápido que esto
   if (r.R) { const R = r.R, ai = r.aire || 0; r.punta = u => { const q = enRuta(R, u), o = { x: q.x, y: q.y, aire: max(ai, q.aire) }, c = r.T && r.T[q.i] && r.T[q.i].tinta; if (c) o.tinta = c; return o; }; r.xs = Array.from({ length: 17 }, (_, i) => { const q = enRuta(R, i / 16); return [q.x, q.y]; }); }
   return r;
 }
@@ -100,10 +101,10 @@ const casa = (def, x) => (def.sitios.find(q => x < q[0]) || def.sitios[def.sitio
 /** Cuánto de lo escrito le queda detrás si se para en x, en centímetros cuadrados. La cabeza tapa arriba y el cuerpo, abajo. */
 const OJO = 130, LEJOS = 1.08, BULTO = [[21, 57, 99], [14, 14, 57]];
 function tapado(cajas, x) { const c = OJO + (x - OJO) * LEJOS; let s = 0; for (const [a, b, d, e] of cajas) for (const [w, y0, y1] of BULTO) s += max(0, min(d, c + w) - max(a, c - w)) * max(0, min(e, y1) - max(b, y0)); return s; }
-const escrito = (def, S) => Object.keys(def.piezas).filter(k => S.u[k] > 0 && def.piezas[k].tipo === 'texto').map(k => cajaDe(def, k, S.V));
+const escrito = (def, S) => Object.keys(def.piezas).filter(k => S.u[k] > 0 && /^(texto|granos)$/.test(def.piezas[k].tipo)).map(k => cajaDe(def, k, S.V)).filter(c => c[2] >= c[0]);
 const TAPA = 40;           // más que esto, en centímetros cuadrados de letra, y se corre a un lado apenas deja de escribir
-/** Dónde espera sin tapar: uno de sus sitios o, si la cámara está cerca, el borde de la izquierda. */
-const aparte = (def, S, x) => { const l = escrito(def, S), c = [...def.sitios.map(q => q[1]), 0].map(z => [z, tapado(l, z) + .3 * abs(z - x) + (z ? 0 : S.c && S.c !== 'todo' ? 15 : 400)]); return c.sort((p, q) => p[1] - q[1])[0][0]; };
+/** Dónde espera sin tapar: uno de sus sitios o, si la cámara está cerca, el hueco más a mano. */
+const aparte = (def, S, x) => { const l = escrito(def, S), sit = def.sitios.map(q => q[1]), cerca = S.c && S.c !== 'todo', c = [...sit, ...Array.from({ length: 26 }, (_, i) => i * 10)].map(z => [z, tapado(l, z) + .3 * abs(z - x) + (sit.includes(z) ? 0 : cerca ? 15 : 400)]); return c.sort((p, q) => p[1] - q[1])[0][0]; };
 /** Los sitios donde se para para hacer algo, de un costado: s = 1 a la derecha de la punta, -1 a la izquierda (las mismas cuentas, en espejo). */
 function costado(r, X, def, cajas, s) { // → { st: [[u, x]…], tapa }
   const C = CUERPO, elige = (x, lo, hi) => { if (!cajas.length || hi - lo < 2) return x; let m = x, v = tapado(cajas, s * x); for (let i = 0; i <= 6; i++) { const q = lo + (hi - lo) * i / 6, w = tapado(cajas, s * q) + abs(q - x) * .6; if (w < v - 2) { v = w; m = q; } } return m; };
@@ -126,8 +127,9 @@ function camara(P, t, quieto) { let c = null; for (const q of P.cam) if (t >= q.
 // ---------- El plan de una frase ----------
 const VUELVE = 1.5;           // si no tiene nada que hacer por más de esto, vuelve a su sitio y le habla al alumno
 const vuela = (a, b) => (a ? lim(.14 + hypot(a.x - b.x, a.y - b.y) / 150, .16, .75) : .34);
-/** acciones: [{ haz, que, en, hasta, … }] en el orden en que se hacen. op.x: dónde se paró; op.real: dónde está de verdad, si todavía va caminando. */
+/** acciones: [{ haz, que, en, hasta, … }] en el orden en que se hacen, o S => […] si dependen de cómo quedó la pizarra (lo que respondió el alumno). op.x: dónde se paró; op.real: dónde está de verdad, si todavía va caminando. */
 function planear(def, S0, f, acciones = [], op = {}) {
+  if (typeof acciones === 'function') acciones = acciones(S0);
   let S = S0, fin = 0, X = op.x === undefined ? def.sitios[0][1] : op.x, hace = op.x !== undefined && !!op.hace, real = op.real === undefined ? X : op.real, lado = op.lado || 'I', antes = null; const l = [], pasos = [], cam = [];
   for (const a of acciones) {
     if (a.haz === 'camara') { const u = cam[cam.length - 1], de = u ? u.a : S0.c || 'todo', dura = a.dura || ACERCA; if (!mismo(de, a.a)) cam.push({ t: max(u ? u.t + u.dura : 0, l.length ? fin - .15 : 0, a.en === undefined ? fin : cuando(f, a.en) - .5), dura, de, a: a.a }); continue; }

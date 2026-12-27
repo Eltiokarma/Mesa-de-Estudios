@@ -14,6 +14,7 @@ function abrir(svg, def) {
   const N = {}; for (const [k, p] of Object.entries(def.piezas)) {
     const g = nuevo('g', { display: 'none' }, svg), n = N[k] = { g, p, llave: '', ver: false, tapada: false };
     if (p.tipo === 'imagen') g.innerHTML = p.svg;
+    else if (p.tipo === 'granos' && p.formas) n.l = Array.from({ length: p.n }, () => ({ g: nuevo('g', {}, g), t: '' })); // cada grano es un recorte, y cambia de forma según su tinta
     else if (p.tipo === 'granos') { n.l = Array.from({ length: p.n }, () => nuevo('rect', { rx: .5, stroke: 'var(--papel)', 'stroke-width': .3 }, g)); }
     else { const a = { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, w = p.g || (p.alto || 7) * .135; if (p.halo) n.h = nuevo('path', Object.assign({ stroke: 'var(--papel)', 'stroke-width': r2(w + 1.8) }, a), g); n.d = {}; for (const c of new Set([p.tinta, ...(p.tintas || []).filter(Boolean)])) n.d[c] = nuevo('path', Object.assign({ stroke: `var(--${c})`, 'stroke-width': r2(w) }, a, p.velo ? { 'stroke-opacity': p.velo, 'stroke-linecap': 'butt' } : {}), g); }
   }
@@ -24,7 +25,8 @@ function abrir(svg, def) {
       const n = N[k], p = n.p, u = S.u[k] || 0, ver = u > 0; if (ver !== n.ver) { n.ver = ver; if (ver) n.g.removeAttribute('display'); else n.g.setAttribute('display', 'none'); } const tapada = !!(borra && borra.que.includes(k)); if (tapada !== n.tapada) { n.tapada = tapada; if (tapada) n.g.setAttribute('mask', `url(#${id})`); else n.g.removeAttribute('mask'); } if (!ver) continue;
       const mueve = p.tipo === 'imagen' || p.tipo === 'granos' || typeof p.de === 'function' || typeof p.x === 'function', q = u + (mueve ? V : ''); if (q === n.llave) continue; n.llave = q;
       if (p.tipo === 'imagen') { const [x, y, g] = p.en(S.V); n.g.setAttribute('transform', `translate(${r2(x)} ${r2(H - y)}) rotate(${r2(-(g || 0))})`); }
-      else if (p.tipo === 'granos') n.l.forEach((c, i) => { const f = Math.max(0, Math.min(1, u * p.n - i)), [x, y, t] = p.en(i, S.V), l = p.q * (f < 1 ? f * 1.15 : 1); pon(c, { x: r2(x - l / 2), y: r2(H - y - l / 2), width: r2(l), height: r2(l), fill: `var(--${t || p.tinta})` }); });
+      else if (p.tipo === 'granos' && p.formas) n.l.forEach((c, i) => { const f = Math.max(0, Math.min(1, u * p.n - i)), q = p.en(i, S.V), k = q ? f * (f < 1 ? 1.15 : 1) : 0, t = q && q[2] || p.tinta; if (t !== c.t) { c.t = t; c.g.innerHTML = p.formas[t]; } pon(c.g, { transform: q ? `translate(${r2(q[0])} ${r2(H - q[1])}) scale(${r2(k * (q[3] === undefined ? 1 : q[3]))} ${r2(k)})` : 'scale(0)' }); });
+      else if (p.tipo === 'granos') n.l.forEach((c, i) => { const f = Math.max(0, Math.min(1, u * p.n - i)), [x, y, t] = p.en(i, S.V) || [0, 0], l = p.en(i, S.V) ? p.q * (f < 1 ? f * 1.15 : 1) : 0; pon(c, { x: r2(x - l / 2), y: r2(H - y - l / 2), width: r2(l), height: r2(l), fill: `var(--${t || p.tinta})` }); });
       else { const T = P.trazosDe(p, S.V), l = u < 1 ? P.hasta(T, a && a.a.que === k ? a.R : P.ruta(T), u) : T; for (const c in n.d) n.d[c].setAttribute('d', camino(p.tintas ? l.filter(q => (q.tinta || p.tinta) === c) : l)); if (n.h) n.h.setAttribute('d', camino(l)); }
     }
     if (borra) { mota.setAttribute('d', camino(P.hasta(borra.trazos, borra.R, e.u))); mota.setAttribute('stroke-width', borra.ancho * 1.3); }
