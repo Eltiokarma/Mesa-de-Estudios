@@ -114,16 +114,20 @@ La pizarra es la misma; la forma de dirigirla sale del carácter (docs/personaje
 | Bruna | La empuja con la palma, derecho y frenando en seco; el cuerpo casi no se mueve | `cuenta`: un golpecito por átomo y sube el número · `enfrenta`: una palma por lado, como una balanza; si son iguales se juntan | La izquierda en la cintura, y se planta |
 | Neri | La lleva con la mano abierta y un rizo en medio, como en el agua | `gira`: la mano da la vuelta con la figura alrededor de su centro · `dos`: traslada con las dos manos parejas | Las manos juntas, con la cola en movimiento |
 | Iris | La pasa por arriba, como una página, sin apuro | `enlaza`: tiende con el ala una flecha de una idea a la otra | Un ala doblada; el libro va bajo la otra (`guarda`) |
+| Mara | Con el brazo estirado, como un compás; las orejas llegan después | `gira` con `desde`: su brazo es el radio y marca el mismo ángulo · `proyecta`: una mano va de costado y la otra derecho hacia abajo, y las orejas hacen lo mismo | Las manos juntas, una oreja doblada |
+| Luma | La corre con el peso, de un pie al otro, despacio | `cuenta` sin levantar el índice: recorre el grupo y sube el número · `enfrenta` para comprobar: junta las manos | Las manos juntas, y se balancea |
 
 - **`cuenta`** `{ que, va, p, g }`: `p` son los puntos, `va` la variable que sube, `que` la pieza que la escribe y `g` el grupo, para que el dibujo marque lo ya contado (`V.g`, `V.k`). Apenas empieza otra cosa, la marca se va.
 - **`enfrenta`** `{ a, b, dif }`: dónde está cada lado y cuál pesa más. Las dos manos quedan ocupadas, así que no escribe a la vez.
-- **`gira`** y **`dos`** van dentro de `mueve`: `gira: [x, y]` es el centro y `vuelta` cuántos grados; `dos: 1` usa las dos manos. **`enlaza`** `{ que }` traza una pieza con la izquierda.
+- **`gira`** y **`dos`** van dentro de `mueve`: `gira: [x, y]` es el centro y `vuelta` cuántos grados; `dos: 1` usa las dos manos. **`enlaza`** `{ que }` traza una pieza con la izquierda. **`proyecta`** `{ que: [de costado, hacia abajo], p, x, y }` lleva un punto a los dos ejes a la vez. **`cuenta`** acepta `desde`: cuántos ya estaban contados.
 - **Una lección sin grabación** lleva `sinVoz: true` y su `guion` pasa por `sin-voz.js`: del subtítulo salen el tiempo de cada palabra y la boca. Las anclas son palabras del subtítulo. Cuando haya voz, se cambia el guion y nada más.
 - **Hojas nuevas:** `def.h` puede ser más alta que la pizarra. La segunda ecuación del agua está 150 cm más arriba, y Bruna la baja con la palma.
 - **«Los tres ángulos, en una recta»** (Neri): no mide, demuestra. Media vuelta sobre la mitad de un lado lleva el ángulo junto a C y deja el borde paralelo a la base. La punta se puede mover y todo la sigue.
 - **«Hacia dónde va la idea»** (Iris): la relación es una flecha que llega, se quiebra o regresa, y el conector la nombra. Lo que el lector espera va en líneas cortadas; lo que pasó, en líneas llenas.
+- **«La altura que dibuja una onda»** (Mara): el ángulo, las dos proyecciones, los números y la onda salen de una sola variable, así que nunca se contradicen.
+- **«El cuadrado más grande que entra justo»** (Luma): el máximo común divisor, quitando cuadrados de una cartulina. Lo que sobra es la resta, y por eso el último que entra justo es la respuesta.
 - **«El agua, átomo por átomo»:** el dibujo, la ecuación y el inventario comparten columnas. Un átomo que se va deja su silueta, para que «antes» se siga viendo; el que falta se dibuja como hueco.
 
 ## Lo que falta
 
-Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Tilo tiene voz grabada; Bruna, Neri e Iris van con subtítulos. A los otros cuatro les falta su estilo en `ESTILOS`, su gesto propio para explicar y una lección de su curso.
+Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Tilo tiene voz grabada; Bruna, Neri, Iris, Mara y Luma van con subtítulos. A Nox y a Faro les falta su estilo en `ESTILOS`, su gesto propio para explicar y una lección de su curso.
