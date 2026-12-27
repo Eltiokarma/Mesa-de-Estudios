@@ -86,7 +86,7 @@
   if (d.escena === 'termo') {
     const W = 4.8, lado = (o, s, metal) => {
       const k = s < 0 ? 'iz' : 'de', x = s * 3.35, z = 1.5, hielo = /hielo/.test(o.arriba || ''), nv = o.nivel === undefined ? 0.7 : Math.max(0.15, Math.min(1, o.nivel)), cosa = metal ? O.lingote(k, [x, 0, z], 1.5, { mat: 'hierro', g: s * 14 }) : vaso(k, x, 0, z, 1.45, hielo ? { contenido: 'hielo' } : { nivel: nv }), sup = metal ? z + 0.62 : z + 1.45;
-      return [metal ? 'el fierro' : hielo ? 'el hielo' : s < 0 ? 'el vaso de la izquierda' : 'el vaso de la derecha', [O.caja(`${k}s`, x - 1.05, -0.75, 0, x + 1.05, 0.75, z, 'madera'), ...cosa, ...dos(o.arriba, 15).map((t, i, a) => l(`${k}a${i}`, [x, -0.2, sup], t, { dy: -14 - (a.length - 1 - i) * 17 })), ...dos(o.abajo, 14).map((t, i, a) => l(`${k}b${i}`, [x, -0.78, z / 2], t, { c: 'h', peso: 700, dy: (i - (a.length - 1) / 2) * 17 }))]];
+      return [metal ? 'el fierro' : hielo ? 'el hielo' : s < 0 ? 'el vaso de la izquierda' : 'el vaso de la derecha', [O.caja(`${k}s`, x - 1.05, -0.75, 0, x + 1.05, 0.75, z, 'madera'), ...cosa, ...dos(o.arriba, 15).map((t, i, a) => l(`${k}a${i}`, [x, -0.2, sup], t, { dy: -14 - (a.length - 1 - i) * 17 })), ...dos(o.abajo, 14).map((t, i, a) => l(`${k}b${i}`, [x, -0.78, z * 0.74], t, { c: 'h', peso: 700, dy: (i - (a.length - 1) / 2) * 17 }))]];
     };
     return E(W, 4.4, [lado(d.izq, -1, d.metal === 'izq'), lado(d.der, 1, d.metal === 'der'), ['el termo', [...termo('te', 0, 2.75, 0.62), ...(d.lee ? [l('le', [0, 0, 4.15], d.lee, { c: 'h', peso: 700, tam: 18 })] : []), ...pie('tp', 0, ['termo', ...dos(d.nota, 40)])]], ['las flechas', [-1, 1].map(s => M.flecha(`f${s}`, [s * 2.35, -0.5, 3], [s * 0.72, -0.5, 3.05], 't', { g: 0.085, atras: -1 }))]]);
   }
