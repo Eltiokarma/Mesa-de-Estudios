@@ -260,9 +260,9 @@
     base = 0; e.sube = 0; medir(); if (t.scrollTop) t.scrollTop = 0; mirarCual(); return { t, z, mostrar, luego };
   }
   const defDe = () => { const u = x.unidadDeRuta && x.unidadDeRuta(); return { u, def: u && root.Teoria && root.Teoria.unidades && root.Teoria.unidades[u.id] }; };
-  // Un dibujo de la unidad: con escena propia si la hay; si no, su figura en la luz.
-  function enLuz(dib, pieza) {
-    const P = dib && root.Kit && root.Kit.piezas[dib.pieza || pieza]; if (!P || P.montar) return null; const E = H.Escenas[P.id];
+  // Un dibujo de la unidad: con la escena que la unidad hizo (`q` dice de qué idea es) o la de su pieza; si no hay, su figura en la luz.
+  function enLuz(dib, pieza, q) {
+    const P = dib && root.Kit && root.Kit.piezas[dib.pieza || pieza]; if (!P || P.montar) return null; const E = H.Escenas[P.id], propia = q && escenaPropia(P, dib.datos, dib.estado, q); if (propia) return { escena: propia };
     try { if (E && E.sirve(dib.datos)) return { escena: E.cuerpos(dib.datos, dib.estado || {}, P) }; return { svg: P.dibujar(dib.datos, dib.estado || {}) }; } catch { return null; }
   }
   const svgDe = (b, s) => { const g = b.querySelector(s); return g ? { svg: g.outerHTML } : null; };
@@ -270,8 +270,8 @@
   function listas(app) {
     if (app.querySelector(':scope>.h-lista')) return;
     if (app.querySelector(':scope>.te-fichas')) {
-      const { def } = defDe(), fs = [...app.querySelectorAll('.te-fic')];
-      const r = recorrer(app, 'h-ideario', () => fs, b => { const i = def && def.ideas[fs.indexOf(b)], c = i && i.lee && i.lee.tarjetas.find(q => q.dibujo); return (c && enLuz(c.dibujo, c.pieza || i.pieza)) || svgDe(b, '.te-fig svg'); });
+      const { u, def } = defDe(), fs = [...app.querySelectorAll('.te-fic')];
+      const r = recorrer(app, 'h-ideario', () => fs, b => { const i = def && def.ideas[fs.indexOf(b)], c = i && i.lee && i.lee.tarjetas.find(q => q.dibujo); return (c && enLuz(c.dibujo, c.pieza || i.pieza, { unidad: u.id, idea: i.id, momento: 'lee', valores: {} })) || svgDe(b, '.te-fig svg'); });
       const s = app.querySelector('.te-fic.sigue'); if (s && s !== fs[0]) r.t.scrollTop = s.offsetTop - 8;
     } else if (app.querySelector(':scope>.te-ejs')) {
       const { def } = defDe(), por = {}; if (def) for (const i of def.ideas) for (const q of i.ejemplos || []) por[q.titulo] = q;
