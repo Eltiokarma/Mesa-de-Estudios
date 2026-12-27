@@ -721,6 +721,7 @@
     },
     // «Mira» arma la figura del juego con el θ = 250° de la predicción.
     mira: {
+      haz: ['Ubica el cuadrante', 'Mide hasta el eje x', 'Compara con el eje y'],
       datos: Object.assign(veleta(250, { rotTheta: '250°', alt: 'Veleta: la flecha gira 250 grados; su ángulo de referencia, hasta el oeste, mide 70 grados' }), {
         arcos: [{ de: 0, a: 242, r: 2.2, espiral: 0, color: 'h', rotulo: '250°', desde: 0 }, { de: 180, a: 250, r: 3.2, espiral: 0, flecha: false, color: 'f', rotulo: 'α = 70°', desde: 2 }],
       }),
@@ -1079,6 +1080,7 @@
       noCoincide: 'Revisemos: el tamaño sale de cos 60°, y el signo, del lado izquierdo del centro, donde x es negativa.',
     },
     mira: {
+      haz: ['Mide lo que pasa de 180°', 'Compara con su gemela', 'Pon el signo del cuadrante'],
       datos: Object.assign(rueda(240, { rotTheta: '240°', alt: 'Rueda de la fortuna con la cabina a 240 grados, su gemela a 60 grados y sus distancias al eje y' }), {
         segmentos: [
           { de: [0, 0], a: [RR * Math.cos(rad(240)), RR * Math.sin(rad(240))], grosor: 'variable', desde: 0 },
@@ -1402,6 +1404,7 @@
       noCoincide: 'Revisemos: el reflejo en el eje x sube o baja la punta, pero no la mueve a los lados, así que la x no cambia.',
     },
     mira: {
+      haz: ['Compara las alturas', 'Compara los avances'],
       datos: Object.assign(figOp(60, { rotTheta: '60°', rotMenos: '−60°' }), {
         segmentos: [
           { de: [0, 0], a: [LM * Math.cos(rad(60)), LM * Math.sin(rad(60))], discontinua: true, desde: 0 },
@@ -1711,6 +1714,7 @@
       noCoincide: 'Revisemos: al quitar la vuelta queda 120°, que está en el II.',
     },
     mira: {
+      haz: ['Busca su referencia', 'Pon el signo del coseno', 'Prueba un ángulo negativo'],
       datos: Object.assign(bici(480, { rotTheta: '480°' }), {
         segmentos: [
           { de: [0, 0], a: [LB * Math.cos(rad(120)), LB * Math.sin(rad(120))], grosor: 'variable', desde: 0 },
@@ -2036,6 +2040,7 @@
       noCoincide: 'Revisemos: lo que B se aparta hacia la izquierda es lo mismo que sube A.',
     },
     mira: {
+      haz: ['Mide la altura de A', 'Gira un cuarto de vuelta', 'Cambia coseno por seno'],
       datos: Object.assign(figVent(20, { rotB: '110°' }), {
         segmentos: [
           { de: [0, 0], a: [RF * Math.cos(rad(20)), RF * Math.sin(rad(20))], grosor: 'variable', desde: 0 },
@@ -2243,7 +2248,7 @@
     version: '0.2.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/reduccion3d.js', '/nucleo/kit/piezas/trig-reduccion-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/reduccion3d.js', '/nucleo/kit/piezas/trig-reduccion-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-noria.js', '/contenido/escenas/trigonometria/reduccion-al-primer-cuadrante.js'],
     letras: { 'θ': 'el ángulo que se reduce', 'α': 'el ángulo de referencia de θ', 'β': 'otro ángulo del mismo problema',
       'φ': 'un ángulo agudo junto a 90°, 180°, 270° o 360°', P: 'la punta del objeto, en el lado final', 'P′': 'el reflejo o la gemela de P',
       x: 'la abscisa de P', y: 'la ordenada de P', r: 'el largo de la flecha, del aspa o el radio', n: 'un número entero de vueltas' },

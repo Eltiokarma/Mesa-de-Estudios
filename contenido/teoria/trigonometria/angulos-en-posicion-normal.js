@@ -702,6 +702,7 @@
     },
     // «Mira» arma la figura del juego con el P(−12, 5) de la predicción.
     mira: {
+      haz: ['Mira los signos de x e y', 'Mide el radio vector', 'Divide x entre r', 'Divide y entre r y entre x'],
       datos: Object.assign(casa(-12, 5, { ventana: VP1, ladoP: 'n', rot: { p: 'P(−12, 5)' } }), {
         segmentos: [
           { de: [0, 0], a: [-12, 0], color: 'i', rotulo: 'x = −12', lado: 'adentro', desde: 1 },
@@ -1112,6 +1113,7 @@
     },
     // «Mira» deja la cabina en un cuadrante a la vez, en la misma rueda, para leer la tabla de signos completa.
     mira: {
+      haz: ['Pasa al segundo cuadrante', 'Pasa al tercer cuadrante', 'Pasa al cuarto cuadrante'],
       datos: (() => {
         const d = { ventana: { x: [-14, 14], y: [-14, 14] }, objeto: { tipo: 'rueda', r: RR }, segmentos: [], puntos: [], rotulos: [],
           alt: 'Rueda de la fortuna con la cabina en los cuatro cuadrantes y las razones positivas de cada uno: I todas, II seno, III tangente, IV coseno' };
@@ -1458,6 +1460,7 @@
       noCoincide: 'Revisemos dónde está el 0 en el cociente y/x.',
     },
     mira: {
+      haz: ['Divide y entre x', 'Divide x entre y', 'Prueba las otras dos'],
       datos: veleta(90, { extra: { rotulos: [{ x: 14, y: 22, texto: 'x = 0', color: 'i', desde: 1 }, { x: -34, y: 30, texto: 'tan: 40/0', desde: 2 }, { x: -34, y: 20, texto: 'cot: 0/40 = 0', desde: 3 }, { x: -34, y: -22, texto: 'sec: 40/0', desde: 4 }, { x: -34, y: -32, texto: 'csc: 40/40 = 1', desde: 4 }] } }),
       voz: 'Mira dónde queda el 0 en cada cociente.',
       pasos: [
@@ -1758,6 +1761,7 @@
       noCoincide: 'Revisemos: el giro horario recorre el IV, el III, el II y, al final, el I.',
     },
     mira: {
+      haz: ['Sigue hasta el 9', 'Sigue hasta el 12', 'Para en −300°', 'Suma una vuelta'],
       datos: (() => {
         const d = reloj(-300, { sinArco: true });
         d.arcos = [{ de: 0, a: -90, r: 0.45, color: 'h', rotulo: '−90°', desde: 1, hasta: 1 }, { de: 0, a: -180, r: 0.45, color: 'h', rotulo: '−180°', desde: 2, hasta: 2 },
@@ -2103,6 +2107,7 @@
       noCoincide: 'Revisemos: las dos vueltas hacia atrás dejan la válvula en el mismo lugar que con 60°.',
     },
     mira: {
+      haz: ['Gira −660°', 'Quita las dos vueltas', 'Compara las razones'],
       datos: (() => {
         const d = bici(-660, { sinArco: true });
         d.arcos = [{ de: 0, a: 60, r: 0.9, color: 'h', rotulo: '60°', desde: 1 }, { de: 0, a: -660, r: 1.4, espiral: 6, color: 'h', desde: 2 }];
@@ -2349,7 +2354,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/posicion3d.js', '/nucleo/kit/piezas/trig-posicion-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/posicion3d.js', '/nucleo/kit/piezas/trig-posicion-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-noria.js', '/contenido/escenas/trigonometria/angulos-en-posicion-normal.js'],
     letras: { 'θ': 'el ángulo en posición normal', 'α': 'otro ángulo del mismo problema', 'β': 'otro ángulo del mismo problema',
       P: 'un punto del lado final', Q: 'otro punto del lado final', x: 'la abscisa de P', y: 'la ordenada de P', r: 'el radio vector de P',
       n: 'un número entero de vueltas', a: 'una coordenada desconocida', m: 'una coordenada desconocida', O: 'el origen' },

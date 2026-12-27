@@ -7669,7 +7669,10 @@
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
        "/nucleo/posicion3d.js",
-       "/nucleo/kit/piezas/trig-posicion-3d.js"
+       "/nucleo/kit/piezas/trig-posicion-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-noria.js",
+       "/contenido/escenas/trigonometria/angulos-en-posicion-normal.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -7689,7 +7692,7 @@
         "coterminales-negativos": "g n"
        }
       },
-      "terminos": 64
+      "terminos": 65
      },
      "apertura": "/contenido/aperturas/trigonometria/angulos-en-posicion-normal.js",
      "camino": "/contenido/camino/trigonometria/angulos-en-posicion-normal.js"
@@ -7731,7 +7734,10 @@
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
        "/nucleo/reduccion3d.js",
-       "/nucleo/kit/piezas/trig-reduccion-3d.js"
+       "/nucleo/kit/piezas/trig-reduccion-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-noria.js",
+       "/contenido/escenas/trigonometria/reduccion-al-primer-cuadrante.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -7930,7 +7936,10 @@
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
        "/nucleo/kit/piezas/trig-ct.js",
-       "/nucleo/kit/piezas/trig-vista.js"
+       "/nucleo/kit/piezas/trig-vista.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-noria.js",
+       "/contenido/escenas/trigonometria/arcos-compuestos.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -7991,7 +8000,10 @@
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/trig-pos.js",
-       "/nucleo/kit/piezas/trig-ct.js"
+       "/nucleo/kit/piezas/trig-ct.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-noria.js",
+       "/contenido/escenas/trigonometria/arcos-multiples.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -8050,7 +8062,10 @@
       "archivo": "/contenido/teoria/trigonometria/transformaciones-trigonometricas.js",
       "requiere": [
        "/nucleo/kit/piezas/trig-plano.js",
-       "/nucleo/kit/piezas/trig-pos.js"
+       "/nucleo/kit/piezas/trig-pos.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-noria.js",
+       "/contenido/escenas/trigonometria/transformaciones-trigonometricas.js"
       ],
       "ideas": 6,
       "titulos": {

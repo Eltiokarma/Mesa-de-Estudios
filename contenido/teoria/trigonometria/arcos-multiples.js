@@ -497,6 +497,7 @@
       noCoincide: 'Revisemos: 120° y 60° están igual de lejos de la vertical; las alturas son iguales.',
     },
     mira: {
+      haz: ['Halla el área con la base OA', 'Halla el área con el lado AD', 'Iguala las dos áreas', 'Saca el coseno del doble'],
       pieza: 'trig-pos',
       datos: MIRA1,
       voz: 'El triángulo O, A, D se mide de dos maneras.',
@@ -791,6 +792,7 @@
       noCoincide: 'Revisemos: pasada la vertical, la recta del haz corta la pared debajo de A.',
     },
     mira: {
+      haz: ['Gira el segundo haz', 'Divide entre cos²x', 'Reemplaza tan 60°', 'Prueba con 45°', 'Escribe todo con tangente'],
       pieza: 'trig-ct',
       datos: MIRA2,
       voz: 'Mira hacia dónde apunta cada haz.',
@@ -1094,6 +1096,7 @@
       noCoincide: 'Revisemos: en 270° la altura es −1, y su cuadrado es 1.',
     },
     mira: {
+      haz: ['Despeja el cuadrado', 'Prueba con 30°', 'Haz lo mismo con el coseno'],
       pieza: 'trig-pos',
       datos: MIRA3,
       voz: 'Del avance de D sale el cuadrado de la altura de P.',
@@ -1398,6 +1401,7 @@
       noCoincide: 'Revisemos: la mitad de 400° es 200°; M quedó al otro lado.',
     },
     mira: {
+      haz: ['Lee la resta con x/2', 'Prueba con 120°', 'Elige el signo', 'Saca la tangente sin raíz'],
       pieza: 'trig-pos',
       datos: MIRA4,
       voz: 'El cuadrado sale del ángulo entero; el signo, de la mitad.',
@@ -1689,6 +1693,7 @@
       noCoincide: 'Revisemos: el triple de 60° es 180°, y ahí la altura es 0.',
     },
     mira: {
+      haz: ['Parte 3x en 2x + x', 'Deja todo con sen x', 'Prueba con 60°', 'Haz lo mismo con el coseno'],
       pieza: 'trig-pos',
       datos: MIRA5,
       voz: 'El giro triple es el doble más otro giro x.',
@@ -1812,7 +1817,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/app/sala/holo-plano.js', '/app/sala/holo-noria.js', '/contenido/escenas/trigonometria/arcos-multiples.js'],
     glosario: GLOSARIO,
     laboratorio: LAB,
     historia: {

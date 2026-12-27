@@ -467,6 +467,7 @@
       noCoincide: 'Revisemos: con 120° la canastilla ya pasó por arriba y baja. Queda a 0,87, como en 60°.',
     },
     mira: {
+      haz: ['Baja la perpendicular de P', 'Sube el primer tramo', 'Sube el segundo tramo', 'Junta los dos tramos', 'Prueba con 60° y 60°'],
       pieza: 'trig-pos',
       datos: MIRA1,
       voz: 'La altura real se arma con dos tramos. Mira de dónde sale cada uno.',
@@ -695,6 +696,7 @@
       noCoincide: 'Revisemos: los productos cos 60° cos 30° y sen 60° sen 30° valen √3/4 cada uno; restados dan 0.',
     },
     mira: {
+      haz: ['Baja la perpendicular de P', 'Mide el primer tramo', 'Regresa el segundo tramo', 'Gira β al revés'],
       pieza: 'trig-pos',
       datos: MIRA2,
       voz: 'El avance también tiene dos tramos, pero uno va de regreso.',
@@ -982,6 +984,7 @@
       noCoincide: 'Revisemos: 60° + 30° = 90°. El haz apunta hacia arriba, paralelo a la pared, y no la toca.',
     },
     mira: {
+      haz: ['Divide entre cos α cos β', 'Mira el denominador', 'Prueba con 60° y 30°', 'Gira β al revés'],
       pieza: 'trig-ct',
       datos: MIRA3,
       voz: 'La tangente se arma dividiendo el seno entre el coseno.',
@@ -1257,6 +1260,7 @@
       noCoincide: 'Revisemos: la suma y el producto coinciden solo con 1. Ahí, 2 + 3 + 1 = 6 y 2 · 3 · 1 = 6.',
     },
     mira: {
+      haz: ['Escribe la tangente de A + B', 'Junta las tangentes', 'Halla la tercera', 'Prueba con suma de 90°'],
       pieza: 'trig-pos',
       datos: MIRA4,
       voz: 'La igualdad sale de la tangente de una suma.',
@@ -1528,6 +1532,7 @@
       noCoincide: 'Revisemos: a medio giro la diagonal queda vertical. Mide 2,5 m, más que el techo.',
     },
     mira: {
+      haz: ['Mide la diagonal OP', 'Mide cuánto está girada', 'Compara con el seno de la suma', 'Busca la altura mayor'],
       pieza: 'trig-pos',
       datos: MIRA5,
       voz: 'Los dos aportes son, juntos, la altura de una sola diagonal.',
@@ -1690,7 +1695,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/mudanza3d.js', '/nucleo/kit/piezas/trig-mudanza-3d.js', '/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/nucleo/kit/piezas/trig-vista.js'],
+    requiere: ['/nucleo/mudanza3d.js', '/nucleo/kit/piezas/trig-mudanza-3d.js', '/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/nucleo/kit/piezas/trig-ct.js', '/nucleo/kit/piezas/trig-vista.js', '/app/sala/holo-plano.js', '/app/sala/holo-noria.js', '/contenido/escenas/trigonometria/arcos-compuestos.js'],
     glosario: GLOSARIO,
     laboratorio: LAB,
     historia: {

@@ -451,6 +451,7 @@
       noCoincide: 'Revisemos: separadas, M queda dentro de la rueda, más abajo que el aro en 60°. Juntas suman más.',
     },
     mira: {
+      haz: ['Busca el ángulo del medio', 'Mide de O a M', 'Saca la altura de M', 'Duplica la altura de M', 'Haz lo mismo con los avances'],
       datos: (() => {
         const [mx, my] = medio(100, 20);
         return RUEDA('rueda', {
@@ -780,6 +781,7 @@
       noCoincide: 'Revisemos: P ya pasó lo más alto de la rueda y viene bajando. Queda un poco más abajo que Q.',
     },
     mira: {
+      haz: ['Mide media cuerda', 'Mira hacia dónde va la cuerda', 'Pon el signo', 'Mira la parte horizontal'],
       datos: MIRA2,
       voz: 'La cuerda cruza a la línea del medio.',
       pasos: [
@@ -1072,6 +1074,7 @@
       noCoincide: 'Revisemos: M cae en el centro. Las alturas suman 0 y los avances también: es cero entre cero, y no existe.',
     },
     mira: {
+      haz: ['Pasa las sumas a producto', 'Cancela el factor repetido', 'Revisa si ese factor es cero', 'Prueba con una resta'],
       datos: conHaz(20, 200, { p: 'P: 20°', q: 'Q: 200°', alt: 'Con P en 20° y Q en 200°, el punto medio M cae justo en el centro de la rueda' }),
       voz: 'Antes de cancelar, mira cuánto vale el factor.',
       pasos: [
@@ -1404,6 +1407,7 @@
       noCoincide: 'Revisemos: el doble del avance de M es la suma de los avances de P y Q, que son cos 75° y cos 15°.',
     },
     mira: {
+      haz: ['Mira los avances', 'Suma las dos fórmulas', 'Resta las dos fórmulas', 'Divide entre 2'],
       datos: conValvula(45, 30, { arcos: false, p: 'P: 75°', q: 'Q: 15°', alt: 'La rueda con la válvula en 45° y los reflectores P en 75° y Q en 15°; M está sobre la línea de la válvula, a cos 30° del eje' }),
       voz: 'El mismo dibujo de la suma, leído al revés.',
       pasos: [
@@ -1725,6 +1729,7 @@
       noCoincide: 'Revisemos: cada canastilla tiene otra al frente, con la altura opuesta. De a dos se anulan, y la suma es 0.',
     },
     mira: {
+      haz: ['Abre cada producto', 'Suma las tres líneas', 'Pasa la resta a producto', 'Divide entre 2 sen 10°'],
       datos: lista(40, 20, 3, { arcos: false, rotulos: ['40°', '60°', '80°'], alt: 'La rueda de la fortuna con tres canastillas ocupadas, en 40°, 60° y 80°, cada una con su altura' }),
       voz: 'Un factor de más hace que casi todo se cancele.',
       pasos: [
@@ -2036,6 +2041,7 @@
       noCoincide: 'Revisemos: el último doble es 160°, a la misma altura que 20°. Los senos se cancelan y queda 1 entre 8.',
     },
     mira: {
+      haz: ['Junta sen 20° y cos 20°', 'Repite con 40° y 80°', 'Compara 160° con 20°', 'Escribe la regla'],
       datos: focos(20, 3, { grados: true, puntos: [enAro(160, '160°', { abierto: true, desde: 3 })], segmentos: [...altura(C(20), S(20), { grosor: 'contorno', desde: 1 }), ...altura(C(160), S(160), { grosor: 'contorno', desde: 3 })],
         alt: 'Los focos de 20°, 40° y 80°, y un punto hueco en 160°, el último doble: está a la misma altura que el foco de 20°' }),
       voz: 'Un seno de ayuda, y el ángulo doble una y otra vez.',
@@ -2228,7 +2234,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/trig-pos.js', '/app/sala/holo-plano.js', '/app/sala/holo-noria.js', '/contenido/escenas/trigonometria/transformaciones-trigonometricas.js'],
     glosario: GLOSARIO,
     laboratorio: LAB,
     historia: {
