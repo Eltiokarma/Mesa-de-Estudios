@@ -1624,7 +1624,7 @@ function construirGr4(Kit) {
       verificacion: { tipo: 'predice', v1: predV, kr: predK, respuesta: { valor: predNueva, unidad: 'km/s' }, errores: Object.entries(predErrores).map(([id, valor]) => ({ id, valor })) },
     },
     mira: {
-      haz: ['Cancela la masa del satélite', 'Compara las dos órbitas', 'Saca la raíz', 'Calcula una vuelta', 'Suma las energías'],
+      haz: ['Cancela la masa m', 'Compara las dos órbitas', 'Saca la raíz', 'Calcula una vuelta', 'Suma las energías'],
       pieza: 'fis-gravitacion', datos: { ...figuraPred().datos, cortes: [figuraPred().datos, figuraPred(true).datos] }, pasos: [
       { estado: { corte: 0 }, texto: 'La gravedad es la fuerza que lleva al satélite hacia el centro; no hay otra fuerza centrípeta aparte.', ecuacion: ['G·', M, '·', m, '/', r, '² = ', m, '·', v, '²/', r] },
       { estado: { corte: 0 }, texto: 'La masa del satélite está a los dos lados y se cancela; también se cancela un factor r.', ecuacion: leyV },
