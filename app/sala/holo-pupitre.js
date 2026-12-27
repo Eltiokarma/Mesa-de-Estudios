@@ -112,7 +112,8 @@
   // ---------- la balanza ----------
   // Los trazos son los de la figura; aquí cada uno se vuelve la cosa que dibuja: la columna, el brazo, las cadenas, el plato, la caja o la pesa.
   const balanza = {
-    pie: true, vuelca: 0.14, fondo: 0.9, suelto: (p, T) => {
+    // Las asas cuelgan debajo del platillo: encima taparían la x de las cajas.
+    pie: true, vuelca: 0.14, fondo: 0.9, asa: () => [0, 40], suelto: (p, T) => {
       const k = T.clave(p, 'ba');
       if (recta2(p)) { const [a, b] = p.L[0].pts, h = Math.abs(a[1] - b[1]) < 0.6; if (p.guion) return null; if (p.w <= 1.2) return [T.hilo(k, [a, b], 't', { m: 'acero', g: 1.8, h: -0.5, atras: 12 })]; if (p.w >= 2.9) return [T.M.vara(k, T.F(...a, 0), T.F(...b, 0), 0.11, undefined, { m: 'bronce', atras: 2 })]; if (h && largo(a, b) > 70) { const x = (a[0] + b[0]) / 2, r = largo(a, b) / 2 * T.U; return [T.M.poli(k, [0, 0.12].flatMap(z => Array.from({ length: 28 }, (_, i) => { const w = 2 * PI * i / 28, c = T.F(x, a[1], 0); return [c[0] + r * Math.cos(w), c[1] + 0.62 * Math.sin(w), c[2] - 0.12 + z]; })), undefined, { m: 'bronce', atras: 9, caras: [Array.from({ length: 28 }, (_, i) => i + 28), Array.from({ length: 28 }, (_, i) => 27 - i), ...Array.from({ length: 28 }, (_, i) => [i, (i + 1) % 28, (i + 1) % 28 + 28, i + 28])] })]; } if (h) return [T.placa(k, cuadro(Math.min(a[0], b[0]) - 6, a[1] - 3, Math.max(a[0], b[0]) + 6, a[1]), -0.6, 0.5, 'tabla', { atras: 9 }), ...mostrador(T, a[1], -1.1)]; return [T.M.vara(k, T.F(...a, -0.12), T.F(...b, -0.12), 0.1, undefined, { m: 'tabla', atras: 8 })]; }
       if (p.t === 'circulo') return [T.M.esfera(k, T.F(p.x, p.y, 0.1), 0.16, undefined, { m: 'bronce', atras: 1 })];

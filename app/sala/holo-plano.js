@@ -10,6 +10,7 @@
  *   o.ajusta: el piso no cuenta para el tamaño; la figura llena la escena y el piso sigue hasta el borde
  *   o.derecha: px de más a la derecha, para una cosa que va al costado de la figura (T.B[2] ya los cuenta)
  *   o.hoja: el material de la hoja cuadriculada (papel, corcho…): la cuadrícula se imprime en ella, y los ejes encima
+ *   o.asa: (arrastre, punto) → [dx, dy], para sacar un asa de encima de lo que nombra: se jala igual, solo se ve corrida
  *   o.mueve: (texto, dice, trazos) → [dx, dy], para correr un rótulo que en 3D quedaría debajo de un asa o de un objeto
  *   o.letra: (texto, dice) → lo que cambia de ese rótulo (tam, clavada: que no lo muevan a buscar otro sitio)
  *   T: { L, grupo, F, U, placa, cinta, punto, … }: los trazos de ese objeto y las herramientas para reemplazarlos
@@ -127,7 +128,8 @@
       if (!J || !q.arrastres || !q.valores) return []; const v = q.valores;
       return q.arrastres.map(a => { const p = a.donde(v), mueve = []; for (const c of q.controles || []) { if (c.opciones || !(c.max > c.min)) continue; const paso = (c.max - c.min) / 40, s = v[c.id] + paso <= c.max ? 1 : -1; let z; try { z = a.donde(Object.assign({}, v, { [c.id]: v[c.id] + s * paso })); } catch { continue; } const dx = (z.x - p.x) * s, dy = (z.y - p.y) * s, l = Math.hypot(dx, dy); if (l > 0.05) mueve.push({ control: c.id, dir: [F(p.x + dx / l * 30, p.y + dy / l * 30, 0), F(p.x, p.y, 0)].reduce((x, y) => x.map((n, i) => n - y[i])) }); }
         const e = [[1, 0], [0, 1]].map(([x, y]) => { const w = F(p.x + x * 10, p.y + y * 10, 0), z = F(p.x, p.y, 0); return w.map((n, i) => (n - z[i]) / 10); });
-        return Object.assign(M.asa(`asa-${a.id}`, F(p.x, p.y, ZL > 0.3 ? HL + 0.1 : 0.25), mueve, (/c-([a-z])$/.exec(a.color || '') || [])[1]), { toma: a.id, en: [p.x, p.y], base: e }); });
+        const s0 = (o.asa && o.asa(a, p)) || [0, 0];
+        return Object.assign(M.asa(`asa-${a.id}`, F(p.x + s0[0], p.y + s0[1], ZL > 0.3 ? HL + 0.1 : 0.25), mueve, (/c-([a-z])$/.exec(a.color || '') || [])[1]), { toma: a.id, en: [p.x, p.y], base: e }); });
     }
 
     function escena() {
