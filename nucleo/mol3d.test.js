@@ -12,9 +12,30 @@ test('un mol de cada sustancia: masa y volumen', () => {
     cerca(de(r, s).masa, m, 1e-9, s); cerca(de(r, s).volumen, v, 0.01, s);
   }
 });
-test('la columna dibujada tiene el volumen verdadero, para todo n y toda masa', () => {
-  for (const v of [{ caso: 'mostrador', n: 0.5 }, { caso: 'mostrador', n: 2 }, { caso: 'masas', m: 100 }, { caso: 'gas', n: 1.5, sus: 'Cu' }])
-    for (const i of D.escena(v).items) cerca(i.lado * i.lado * i.alto, i.volumen, 1e-9, i.sus);
+test('cada objeto guarda el volumen verdadero, para todo n y toda masa', () => {
+  // Cilindro π·r²·h; bolsa de base cuadrada; alambre π·r²·largo de la hélice (sin su inclinación); perno: hexágono + cilindro.
+  const V = o => ({
+    vaso: () => Math.PI * o.r ** 2 * o.nivel, salero: () => Math.PI * o.r ** 2 * o.nivel, bolsa: () => o.ancho ** 2 * o.nivel,
+    rollo: () => Math.PI * o.hilo ** 2 * 2 * Math.PI * o.r * o.vueltas,
+    pernos: () => o.pernos.reduce((a, p) => a + p.escala ** 3 * (Math.sqrt(3) / 2 * o.caras ** 2 * o.cabeza + Math.PI * o.r ** 2 * o.largo), 0),
+  })[o.tipo]();
+  const casos = [{ caso: 'elementos', sus: 'Fe' }, { caso: 'gas', n: 1.5, sus: 'Cu' }, ...[0.5, 1, 1.5, 2].map(n => ({ caso: 'mostrador', n })), ...[10, 60, 90, 120].map(m => ({ caso: 'masas', m }))];
+  for (const v of casos) for (const i of D.escena(v).items) {
+    cerca(V(i.objeto), i.volumen, 1e-9, `${i.sus} ${i.n}`);
+    assert.equal(i.objeto.marcas.length, Math.floor(i.n + 1e-9), `${i.sus}: una marca por mol completo`);
+  }
+});
+test('nada se derrama ni se encima: el nivel cabe en su envase y los objetos no se tocan', () => {
+  for (const v of [...[0.5, 1, 1.5, 2].map(n => ({ caso: 'mostrador', n })), ...[10, 60, 120].map(m => ({ caso: 'masas', m }))]) {
+    const it = D.escena(v).items;
+    for (const i of it) { const o = i.objeto; if (o.nivel) assert.ok(o.nivel < o.alto - (o.tapa || 0) - 0.3, `${i.sus} ${i.n}`); }
+    for (const a of it) for (const b of it) if (a !== b) assert.ok(Math.abs(a.en[0] - b.en[0]) >= (a.lado + b.lado) / 2 || Math.abs(a.en[1] - b.en[1]) >= (a.lado + b.lado) / 2, `${a.sus} y ${b.sus}`);
+  }
+});
+test('un perno de hierro entero es 1 mol: 12 mm de grueso y 56 g', () => {
+  const o = D.objeto('Fe', 2); assert.equal(o.pernos.length, 2); cerca(2 * o.r, 1.2, 1e-9);
+  // Cabeza: 0,866·1,9²·0,75 = 2,345 cm³; vástago: 7,116 − 2,345 = 4,771 cm³ entre π·0,36 = 1,131 cm² → 4,22 cm.
+  cerca(o.largo, 4.22, 0.01); assert.equal(D.objeto('Fe', 1.5).pernos.length, 2); cerca(D.objeto('Fe', 1.5).pernos[1].escala ** 3, 0.5, 1e-9);
 });
 test('100 g de cada sustancia: moles', () => {
   const r = D.escena({ caso: 'masas', m: 100 });
