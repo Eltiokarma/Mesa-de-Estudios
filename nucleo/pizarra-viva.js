@@ -69,7 +69,7 @@ function compas(f, t0, t1) {
 }
 
 // ---------- Las acciones ----------
-const UTIL = { escribe: 'plumon', dibuja: 'plumon', siembra: 'plumon', resalta: 'plumon', toca: 'plumon', recorre: 'plumon', borra: 'mota', mueve: 'mano', corre: 'mano', cuenta: 'mano', enfrenta: 'palmas', enlaza: 'mano', proyecta: 'mano' };
+const UTIL = { escribe: 'plumon', dibuja: 'plumon', siembra: 'plumon', resalta: 'plumon', toca: 'plumon', recorre: 'plumon', borra: 'mota', mueve: 'mano', corre: 'mano', cuenta: 'mano', enfrenta: 'palmas', enlaza: 'mano', proyecta: 'mano', encuadra: 'mano', elige: 'mano' };
 const MOTA = 9;
 const copia = S => { const r = { V: Object.assign({}, S.V), u: Object.assign({}, S.u) }; if (S.c) r.c = S.c; return r; };
 /** Prepara una acción sobre el dibujo como está: por dónde va la punta, cuánto tarda a gusto y cómo queda todo. */
@@ -91,6 +91,10 @@ function arma(def, S, a, prisa = 1) {
   else if (h === 'enfrenta') { const m = [(a.a[0] + a.b[0]) / 2, (a.a[1] + a.b[1]) / 2]; r.xs = [m]; r.gusto = a.dura || 1.3; r.poco = r.gusto * .75; r.punta = u => ({ x: m[0], y: m[1], aire: 0, a: a.a, b: a.b, dif: Math.sign(a.dif || 0), v: u }); r.pinta = () => {}; }
   // Proyecta un punto sobre los dos ejes, a la vez. que: [la línea que va de costado, la que baja o sube] · x, y: a dónde llega cada una.
   else if (h === 'proyecta') { const q = lee(a.p, V), z = [lee(a.x, V), lee(a.y, V)]; r.xs = [q]; r.gusto = a.dura || 1.7; r.poco = r.gusto * .75; r.punta = u => ({ x: q[0], y: q[1], aire: 0, proy: z, v: u }); for (const k of que) r.S1.u[k] = 1; r.pinta = (s, u) => { for (const k of que) s.u[k] = suave(lim((u - .25) / .55, 0, 1)); }; }
+  // Encuadra con las dos manos: se abren desde el centro hasta las esquinas. que: las mitades del marco · p: el centro.
+  else if (h === 'encuadra') { const q = lee(a.p, V); r.xs = [q]; r.gusto = a.dura || 1.5; r.poco = r.gusto * .75; r.punta = u => ({ x: q[0], y: q[1], aire: 0, marco: 1, v: u }); for (const k of que) r.S1.u[k] = 1; r.pinta = (s, u) => { for (const k of que) s.u[k] = suave(lim((u - .3) / .5, 0, 1)); }; }
+  // Elige entre dos caminos, uno en cada palma. a y b: dónde está cada uno · fuera: 'a' o 'b', el que se descarta (sin él, solo los muestra) · que: lo que lo tacha.
+  else if (h === 'elige') { const m = a.fuera ? a[a.fuera] : [(a.a[0] + a.b[0]) / 2, (a.a[1] + a.b[1]) / 2]; r.xs = [m]; r.gusto = a.dura || (a.fuera ? 1.9 : 1.6); r.poco = r.gusto * .75; r.punta = u => ({ x: m[0], y: m[1], aire: 0, elige: a, v: u }); for (const k of que || []) r.S1.u[k] = 1; r.pinta = (s, u) => { for (const k of que || []) s.u[k] = suave(lim((u - .6) / .35, 0, 1)); }; }
   if (a.rapidez) { r.gusto /= a.rapidez; r.poco /= a.rapidez; }
   if (h === 'borra' && !def.magia) { const x = r.trazos.flat().map(q => q[0]), z = (max(...x) - min(...x) - 40) / 80; r.poco = max(r.poco, z); r.gusto = max(r.gusto, z); }   // lo muy ancho se borra caminando, y nadie camina más rápido que esto
   if (prisa > 1 && !r.fijo) { const k = h === 'mueve' || h === 'toca' ? Math.sqrt(prisa) : prisa; r.gusto /= k; r.poco /= k; }
@@ -176,7 +180,7 @@ function planear(def, S0, f, acciones = [], op = {}) {
     if (magia && r.util !== 'plumon') { const c = cam[cam.length - 1]; if (c) t0 = max(t0, c.t + c.dura + .3); }
     if (p0) t0 = max(t0, fin + max(vuela(antes, p0) / Math.sqrt(prisa), d * (d > .6 ? .94 : .8))); else t0 = max(t0, fin); { const c = cam[cam.length - 1]; if (c && c.t <= t0 + .4) t0 = max(t0, c.t + c.dura * (magia ? .84 : .6)); }
     const tarde = a.en === undefined ? 0 : max(0, t0 - cuando(f, a.en) - .3); let t1 = a.hasta === undefined ? t0 + max(r.poco, r.gusto - tarde) : max(t0 + r.poco, min(cuando(f, a.hasta, true), t0 + r.gusto * (a.lento || 2.2))); if (r.fijo) t1 = t0 + r.gusto;
-    r.t0 = t0; r.t1 = t1; r.p = st.length ? st[st.length - 1][1] : null; r.x = r.p && r.p[0]; r.u = r.fijo || /^(mueve|cuenta|enfrenta|proyecta)$/.test(r.haz) ? t => lim((t - t0) / (t1 - t0), 0, 1) : compas(f, t0, t1);
+    r.t0 = t0; r.t1 = t1; r.p = st.length ? st[st.length - 1][1] : null; r.x = r.p && r.p[0]; r.u = r.fijo || /^(mueve|cuenta|enfrenta|proyecta|encuadra|elige)$/.test(r.haz) ? t => lim((t - t0) / (t1 - t0), 0, 1) : compas(f, t0, t1);
     // Si hubo un buen rato libre, en medio se aparta para que se lea.
     if (!magia && l.length && (t0 - fin > VUELVE + .5 || t0 - fin > 1.2 && tapado(porVer(def, S), X) > TAPA)) { const q = aparte(def, S, X, ve(fin, x)); if (viaje(q, X) > 6) va(fin + .15, q, { hace: false }); hace = false; }
     lado = r.lado; const en1 = u => { let t = t0; while (t < t1 && r.u(t) < u) t += .04; return t; };
