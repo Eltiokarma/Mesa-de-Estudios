@@ -1965,7 +1965,9 @@
        "/plantillas/enlace/motor.js",
        "/nucleo/enlace3d.js",
        "/nucleo/kit/piezas/quim-red-3d.js",
-       "/nucleo/kit/piezas/quim-solido-3d.js"
+       "/nucleo/kit/piezas/quim-solido-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/enlace-quimico.js"
       ],
       "ideas": 5,
       "titulos": {

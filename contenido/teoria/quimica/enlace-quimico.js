@@ -469,6 +469,7 @@
       noCoincide: 'Dentro hay iones Na⁺ y Cl⁻ alternados, fijos en una red.',
     },
     mira: {
+      haz: ['Disuelve la sal en agua', 'Mira el cobre por dentro', 'Prueba con azúcar', 'Mira cuando comparten'],
       pieza: 'quim-particulas',
       datos: lupa([desde(CAJA_SAL, 1), desde(CAJA_AGUA_SAL, 2), desde(CAJA_COBRE, 3)], { separacion: 18,
         alt: 'Tres lupas (modelo, no a escala): la sal seca con sus iones en filas, el agua con sal con los iones sueltos y el cobre con sus iones en un mar de electrones.' }).datos,
@@ -837,6 +838,7 @@
       noCoincide: 'Es Mg₃N₂: 3 · (+2) + 2 · (−3) = 0.',
     },
     mira: {
+      haz: ['Cuenta hasta el octeto', 'Prueba con magnesio', 'Suma las cargas', 'Mira la red completa', 'Golpea el cristal'],
       pieza: 'quim-enlace',
       datos: { vista: 'simbolos', filas: [{ fichas: [atomoL('Na'), '+', atomoL('Cl'), '→', ionL('Na'), ionL('Cl')], desde: 1 },
         { fichas: [atomoL('Mg'), '+', '2', atomoL('Cl'), '→', 'MgCl₂'], desde: 3 }], transfiere: [[0, 0, 2], [1, 0, 3]],
@@ -1238,6 +1240,7 @@
       noCoincide: 'Es N≡N, con un par libre en cada N: 6 + 4 = 10 electrones.',
     },
     mira: {
+      haz: ['Une los átomos', 'Reparte los que quedan', 'Forma enlaces dobles', 'Prueba un enlace triple'],
       pieza: 'quim-molecula',
       datos: { atomos: LEWIS.CO2.atomos,
         enlaces: [{ a: 'o1', b: 'c', orden: 1, desde: 2, hasta: 3 }, { a: 'c', b: 'o2', orden: 1, desde: 2, hasta: 3 }, { a: 'o1', b: 'c', orden: 2, desde: 4 }, { a: 'c', b: 'o2', orden: 2, desde: 4 }],
@@ -1608,6 +1611,7 @@
       noCoincide: 'Los cuatro N–H son iguales: el dativo solo dice de dónde salió el par.',
     },
     mira: {
+      haz: ['Acerca el H⁺', 'Compara los cuatro enlaces', 'Prueba con el agua', 'Busca las excepciones', 'Cuenta un número impar'],
       pieza: 'quim-molecula',
       datos: { atomos: [At('n', 'N', 0, 0), At('h1', 'H', 0, -1.1), At('h2', 'H', -1.1, 0), At('h3', 'H', 0, 1.1), At('h4', 'H', 1.25, 0)],
         enlaces: [Bo('n', 'h1'), Bo('n', 'h2'), Bo('n', 'h3'), { a: 'n', b: 'h4', orden: 1, color: 'f', desde: 2 }], pares: [{ en: 'n', ang: 0, color: 'f', hasta: 1 }],
@@ -1992,6 +1996,7 @@
       noCoincide: 'El ion real es el promedio: tres enlaces iguales, de orden 4/3.',
     },
     mira: {
+      haz: ['Pasa el doble a la izquierda', 'Pásalo a la derecha', 'Promedia los tres', 'Compara los largos'],
       pieza: 'quim-molecula',
       datos: (() => {
         const ls = [0, 1, 2].map(k => triangular('C', k).datos), h = triangular('C', null).datos, d = Object.assign({}, ls[0]);
@@ -2137,7 +2142,8 @@
     colores: COLORES,
     estado: 'completa',
     requiere: ['/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-enlace.js', '/plantillas/enlace/motor.js',
-      '/nucleo/enlace3d.js', '/nucleo/kit/piezas/quim-red-3d.js', '/nucleo/kit/piezas/quim-solido-3d.js'],
+      '/nucleo/enlace3d.js', '/nucleo/kit/piezas/quim-red-3d.js', '/nucleo/kit/piezas/quim-solido-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/enlace-quimico.js'],
     // Tabla de letras (propuesta §7; regla letras-datos).
     letras: { Z: 'número atómico', X: 'un elemento sin nombre', Q: 'un elemento sin nombre', R: 'un elemento sin nombre', e: 'electrón', 'δ': 'carga parcial' },
     glosarioSin: ['red cristalina'],
