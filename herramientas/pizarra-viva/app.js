@@ -84,7 +84,7 @@
   }
   function fin() { panel(`<p class="preg">${U.cierre}</p>${btn('b-ok', 'Verlo otra vez', 1)}`); $('b-ok').onclick = inicio; tilo.cara('alegria', 'celebra'); }
 
-  window.Muestra = { get estado() { return { modo, k, cola, frase: act && act.id, S, plan, t: reloj.t, vel, mudo, sub, sinAudio }; }, desde(id) { cortar(); luego = null; const l = ruta(), q = U.pasos.find(p => p.op && p.ops.some(o => p.op + o[0] === id)); S = antesDe(q ? q.op + q.ok : id); pintar(); $('mandos').hidden = false; tocar(l.includes(id) ? l.slice(l.indexOf(id)) : [id]); }, ruta, antesDe, saltar, audio, aula, get tilo() { return tilo; }, frase, inicio };
+  window.Muestra = { get def() { return L.def; }, get estado() { return { modo, k, cola, frase: act && act.id, S, plan, t: reloj.t, vel, mudo, sub, sinAudio }; }, desde(id) { cortar(); luego = null; const l = ruta(), q = U.pasos.find(p => p.op && p.ops.some(o => p.op + o[0] === id)); S = antesDe(q ? q.op + q.ok : id); pintar(); $('mandos').hidden = false; tocar(l.includes(id) ? l.slice(l.indexOf(id)) : [id]); }, ruta, antesDe, saltar, audio, aula, get tilo() { return tilo; }, frase, inicio };
   const aviso = () => { $('aviso').hidden = !quieto; }; $('mover').onclick = () => { quieto = false; aviso(); aula.despierta(); }; aviso();
   inicio(); requestAnimationFrame(cuadro);
   aula.cargar().then(d => { tilo = d; if (modo === 'quieto') { if (!$('mandos').hidden) tilo.espera(); else tilo.cara('calma', 'saluda'); } else if (act) { plan = tilo.frase(act, L.frases[act.id] || [], S0); } }).catch(e => { console.warn(e); $('tilo').hidden = true; });

@@ -59,11 +59,12 @@ Una frase que empieza con «~» no se dice: es un momento en que trabaja callado
 ## Reglas
 
 - **El reloj es la voz.** La mano avanza mientras habla y casi se detiene en sus pausas. Si la voz terminó y le falta, acaba en silencio y recién después sigue la otra frase.
-- **Se para a la derecha de lo que escribe**, así el renglón no queda detrás de él. Los trazos largos los hace caminando.
+- **Se para a un costado de la punta**, así el renglón no queda detrás de él. Los trazos largos los hace caminando.
 - **La cara siempre se ve.** Mira la punta mientras escribe y al alumno cuando le habla.
 - **La pregunta queda escrita** y la respuesta del alumno también: si marcó 50 N, Tilo escribe 50, lo tacha y pone 40 N al lado.
 - **La misma escala para todas las flechas.** Si una mide el doble, es el doble.
-- **Se para lo más lejos que le da el brazo** si cerca taparía algo escrito (`tapado`).
+- **No tapa lo que hay que leer.** Se para lo más lejos que le da el brazo, pasa al otro costado y usa la otra mano si ahí tapa menos, y se aparta apenas termina el trazo. De cerca, muchas veces entra solo el brazo. Cada lección lo mide (`cubierto`): menos del 10 % de lo ya escrito mientras trabaja, y menos del 5 % al terminar.
+- **La cuenta va en renglones cortos**, y lo secundario («≈ sen 37°»), chico y debajo de su número. Así, al empezar un renglón no tapa el final del anterior.
 - **Se acerca para leer un detalle y se aleja para ver la relación.** Siempre de corrido, nunca de golpe, y una sola vez por idea. Si dos cosas se comparan, tienen que entrar juntas.
 - **La letra chica solo se escribe con la cámara cerca.** En celular no baja de 14,5 px; lo comprueba la prueba de cada lección, igual que la mano siempre esté a la vista.
 - **Un color por idea**, el mismo en la flecha, la palabra y la cuenta. Nunca solo el color: cada número va con su palabra o su unidad.

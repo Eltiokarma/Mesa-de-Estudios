@@ -32,7 +32,7 @@ const alPiso = (k, j) => { const c = en({ ang: A0 }, S0 + (k - .5) * M, -7); ret
 const reparte = (k, base) => (i, V) => { const q = V['q' + k], z = V['z' + k]; if (i >= 8) { const a = pila(V, base + i), b = alPiso(k, i - 8), u = Math.min(1, q); return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - Math.sin(Math.PI * u) * 2, u > .08 ? 'i' : 'o']; } return [...pila(V, base + i), z * 8 > i ? 'e' : 'o']; };
 
 // ---------- La cuenta, a la derecha: letra chica, porque la cámara se acerca a leerla ----------
-const CX = 150, CA = 4.6, REN = [79, 67, 57.5, 45, 35.5, 22], TAB = [0, 67, 57.5, 44, 30, 15.5], ren = (t, y, tinta, mas) => texto(t, CX, y, tinta, CA, mas), ancho = (t, k = CA) => Letra.escribe(t, { alto: k }).ancho + 3.2 * k / 10 + .6;
+const CX = 150, CA = 4.6, REN = [79, 67, 53, 40, 26, 13], TAB = [0, 67, 56, 42, 27, 12], ren = (t, y, tinta, mas) => texto(t, CX, y, tinta, CA, mas), ancho = (t, k = CA) => Letra.escribe(t, { alto: k }).ancho + 3.2 * k / 10 + .6;
 const FR = 'frena: 0,25 × 160 N =', xf = CX + ancho(FR), VQ = 'v =', xv = CX + ancho(VQ, 6.4);
 // Los tres casos del final: plano, de bajada y de subida.
 const caso = (y, g) => { const z = Math.sin(g * Math.PI / 180), c = Math.cos(g * Math.PI / 180), a = [CX, y], b = [CX + 24 * c, y + 24 * z], m = [a[0] + 12 * c - 3 * z, a[1] + 12 * z + 3 * c], e = (u, v) => [m[0] + u * c - v * z, m[1] + u * z + v * c]; return [[a, b], [e(-3, -3), e(3, -3), e(3, 3), e(-3, 3), e(-3, -3)]]; };
@@ -68,8 +68,8 @@ let PIEZAS; const def = {
     // la cuenta de las fuerzas
     v: texto(VQ, CX, REN[0], 'v', 6.4), vq: texto('?', xv, REN[0], 'v', 6.4), v4: texto('4 m/s', xv, REN[0], 'v', 6.4),
     s7: texto('[o:3] + [n:4] = 7', CX, REN[1], 't', 5.6), no7: trazo([[[CX + 21.5, REN[1] - 1], [CX + 28.5, REN[1] + 6.5]]], 'h', 1), s25: texto('[o:9] + [n:16] = [h:25]', CX, REN[2], 't', 5.6), s55: texto('[h:5 × 5] = [h:25]', CX, REN[2] - 10, 't', 5.6),
-    r1: ren('[o:3] ÷ [h:5] = [o:0,6] ≈ sen 37°', REN[1], 't', { letras: [0, 7] }), r1b: ren('[o:3] ÷ [h:5] = [o:0,6] ≈ sen 37°', REN[1], 't', { letras: [7, 14] }), r2: ren('[o:jala: 0,6] × [h:200 N] = [o:120 N]', REN[2], 't'),
-    r3: ren('[n:4] ÷ [h:5] = [n:0,8] ≈ cos 37°', REN[3], 't', { letras: [0, 7] }), r3b: ren('[n:4] ÷ [h:5] = [n:0,8] ≈ cos 37°', REN[3], 't', { letras: [7, 14] }), r4: ren('[n:aprieta: 0,8] × [h:200 N] = [n:160 N]', REN[4], 't'),
+    r1: ren('[o:3] ÷ [h:5] = [o:0,6]', REN[1], 't'), r1b: texto('≈ sen 37°', CX + 11.5, REN[1] - 6, 't', 3.6), r2: ren('[o:jala: 0,6] × [h:200 N] = [o:120 N]', REN[2], 't'),
+    r3: ren('[n:4] ÷ [h:5] = [n:0,8]', REN[3], 't'), r3b: texto('≈ cos 37°', CX + 11.5, REN[3] - 6, 't', 3.6), r4: ren('[n:aprieta: 0,8] × [h:200 N] = [n:160 N]', REN[4], 't'),
     r5: ren('[i:frena: 0,25] × [n:160 N] =', REN[5], 't'), rq: texto('?', xf, REN[5], 'i', CA), r40: texto('40 N', xf, REN[5], 'i', CA), r50: texto('50', xf, REN[5], 't', CA), r30: texto('30', xf, REN[5], 't', CA), tacha: trazo([[[xf - 1, REN[5] + .6], [xf + 7, REN[5] + 4]]], 'h', .9), r40b: texto('40 N', xf + 8.6, REN[5], 'i', CA),
     // la energía, metro a metro
     cua: { tipo: 'granos', n: 1, q: Q, tinta: 'e', en: () => [5, 80, 'e'] }, cual: texto('= 10 J de energía', 9.5, 78, 't', 4.4),
@@ -90,7 +90,7 @@ PIEZAS = def.piezas; def.piezas = Object.assign({ f1: franja('r1b'), f2: franja(
 
 // ---------- A dónde se acerca la cámara. En celular la ventana es casi cuadrada, así que la parte es más angosta ----------
 const TODO = 'todo', RAMPA = { pc: [0, 4, 138, 80], cel: [0, 2, 116, 88] }, CAJON = { pc: [14, 8, 136, 76], cel: [14, 4, 104, 84] }, FUERZA = { pc: [26, 14, 124, 70], cel: [28, 12, 98, 70] }, ENERGIA = { pc: [0, 10, 138, 88], cel: [0, 6, 100, 88] };
-const CTA1 = { pc: [146, 30, 260, 88], cel: [147, 10, 233, 90] }, CTA2 = { pc: [146, 4, 260, 65.5], cel: [147, 2, 233, 80] }, TODO1 = { pc: 'todo', cel: CTA1.cel }, CASOS = { pc: [146, 4, 262, 88], cel: [147, 2, 233, 82] }, SUBIDA = { pc: [146, 0, 236, 48], cel: [147, 0, 225, 60] };
+const CTA1 = { pc: [146, 24, 260, 88], cel: [147, 6, 233, 90] }, CTA2 = { pc: [146, 2, 260, 60], cel: [147, 2, 233, 80] }, TODO1 = { pc: 'todo', cel: CTA1.cel }, CASOS = { pc: [146, 4, 262, 88], cel: [147, 2, 233, 82] }, SUBIDA = { pc: [146, 0, 236, 48], cel: [147, 0, 225, 60] };
 
 // ---------- Lo que hace en cada frase. `en` y `hasta` son palabras que dice; si no van, sigue apenas termina lo anterior ----------
 const empuja = V => [V.cam + 67, PISO + 34], tomaCajon = V => { const q = def.piezas.cajon.en(V); return V.sub < 1 && V.sub > 0 ? [q[0] + 4, q[1] + 10] : [q[0] + 3.5, q[1] + 9]; }, punta = V => en(V, .5, 1), tomaBeto = V => { const q = def.piezas.beto.en(V); return [q[0] + 2, q[1] + 17]; };
@@ -122,7 +122,7 @@ const frases = {
   l40: [BORRA(['rq'], 0), ESCRIBE('r40', 'cuarenta'), RESALTA('f40'), RESALTA('f160', 'ciento sesenta'), ...friccion],
   l50: corrige('r50', 'cincuenta'), l30: corrige('r30', 'treinta'),
   lns: [TOCA(N160, 'aprieta', .7), BORRA(['rq'], 'ciento'), ESCRIBE('r40', 'cuarenta', 'niutons'), RESALTA('f40'), ...friccion],
-  '~energia': [BORRA(FUERZAS, 0, { ancho: 17, rapidez: 2.2, caja: [24, 16, 100, 74] }), CAMARA(TODO), BORRA(CUENTA1, undefined, { ancho: 18, rapidez: 2, caja: [CX - 1, 17, CX + 73, 74] }), CAMARA(ENERGIA), { haz: 'siembra', que: 'cua' }, ESCRIBE('cual', undefined, undefined, { rapidez: 1.7 })],
+  '~energia': [BORRA(FUERZAS, 0, { ancho: 17, rapidez: 2.2, caja: [24, 16, 100, 74] }), CAMARA(TODO), BORRA(CUENTA1, undefined, { ancho: 18, rapidez: 2, caja: [CX - 1, 11, CX + 73, 74] }), CAMARA(ENERGIA), { haz: 'siembra', que: 'cua' }, ESCRIBE('cual', undefined, undefined, { rapidez: 1.7 })],
   m1: [{ haz: 'mueve', V: { x: 1 }, agarra: tomaCajon, en: 0, dura: 1.150 }, { haz: 'siembra', que: 'g1', en: 'ciento', hasta: 'yuls' }, { haz: 'mueve', V: { q1: 1 }, agarra: V => def.piezas.g1.en(9, V), en: 'rozamiento', dura: 1 }, ESCRIBE('j40', undefined, undefined, { rapidez: 1.8 }), { haz: 'mueve', V: { z1: 1 }, agarra: V => { const q = pila(V, 0); return [q[0] + 5.5 + 4 * Math.sin(V.z1 * 9), q[1] + V.z1 * 4]; }, en: 'quedan', dura: .5 }, ESCRIBE('j80', 'ochenta')],
   m2: [{ haz: 'mueve', V: { x: 2 }, agarra: tomaCajon, en: 0, dura: 1.050 }, BORRA(['j80']), { haz: 'siembra', que: 'g2', rapidez: 1.7 }, { haz: 'mueve', V: { q2: 1 }, agarra: V => def.piezas.g2.en(9, V), dura: .7 }, ESCRIBE('j40b', undefined, undefined, { rapidez: 1.8 }), { haz: 'mueve', V: { z2: 1 }, agarra: V => { const q = pila(V, 8); return [q[0] + 5.5 + 4 * Math.sin(V.z2 * 9), q[1] + V.z2 * 4]; }, dura: .45 }, ESCRIBE('j160', 'ciento')],
   m3: [CAMARA(CTA1, 0), ESCRIBE('e1', 0, 'peso', { rapidez: 1.8 }), ESCRIBE('e1n', 'doscientos', undefined, { rapidez: 1.4 }), ESCRIBE('e2', 'el rozamiento', undefined, { rapidez: 2 }), ESCRIBE('e2n', 'ochenta', undefined, { rapidez: 1.4 }), DIBUJA('raya', undefined, undefined, { rapidez: 1.5 }), ESCRIBE('e3', 'el trabajo', undefined, { rapidez: 1.8 }), ESCRIBE('e3n', 'ciento', undefined, { rapidez: 1.4 }), RESALTA('fe')],

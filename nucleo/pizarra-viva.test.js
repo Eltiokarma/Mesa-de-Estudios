@@ -20,13 +20,13 @@ test('escribe al ritmo de la voz: no se adelanta y casi se detiene en las pausas
 test('las anclas son palabras que se dicen, marcas o segundos; una que no se dice avisa', () => {
   assert.equal(V.cuando(F, 'cuatro da'), 1.1); assert.equal(V.cuando(F, 'cuatro da', true), 1.8); assert.equal(V.cuando(F, 'a'), 4); assert.equal(V.cuando(F, ['fin', .5]), 6.5); assert.throws(() => V.cuando(F, 'ocho'), /no se dice/);
 });
-test('se para a la derecha de lo que hace: el renglón nunca queda detrás de él', () => {
-  const p = V.planear(def, S0(), F, todo, { x: 246 }); let x = 246, k = 0; for (let t = 0; t < p.dur; t += .02) { while (k < p.pasos.length && p.pasos[k].t <= t) x = p.pasos[k++].x; } for (const r of p.l) if (r.x !== null) for (const q of r.xs.slice(-2)) assert.ok(r.x - q[0] > 14, `${r.haz} ${r.x} ${q[0]}`);
+test('se para a un costado de lo que hace: el renglón nunca queda detrás de él', () => {
+  const p = V.planear(def, S0(), F, todo, { x: 246 }); let x = 246, k = 0; for (let t = 0; t < p.dur; t += .02) { while (k < p.pasos.length && p.pasos[k].t <= t) x = p.pasos[k++].x; } for (const r of p.l) if (r.x !== null) for (const q of r.xs.slice(-2)) assert.ok((r.x - q[0]) * (r.lado === 'D' ? -1 : 1) > 14, `${r.haz} ${r.x} ${q[0]}`);
 });
 test('pausar, volver atrás o saltar da siempre la misma pizarra', () => { const p = V.planear(def, S0(), F, todo, { x: 246 }), a = JSON.stringify(V.en(p, 3.3).S); V.en(p, 6); V.en(p, .1); assert.equal(JSON.stringify(V.en(p, 3.3).S), a); });
 test('con movimiento reducido cada cosa aparece entera, y la mano ya está en su final', () => { const p = V.planear(def, S0(), F, todo, { x: 246 }), e = V.en(p, p.l[0].t0 + .01, true); assert.equal(e.S.u.cuenta, 1); const f = p.l[0].punta(1); assert.deepEqual([e.punta.x, e.punta.y], [f.x, f.y]); });
 test('una acción o una pieza que no existe avisa con su nombre', () => { assert.throws(() => V.planear(def, S0(), F, [{ haz: 'escribe', que: 'nada' }]), /nada/); assert.throws(() => V.planear(def, S0(), F, [{ haz: 'vuela', que: 'linea' }]), /vuela/); });
 test('el brazo de Tilo llega: la muñeca queda donde la pide la punta', () => {
   const a = P.actor(ficha, { semilla: 8 }); a.asentar(1); const d = V.director(a, def, { mundo: (x, y, z) => [-1.18 + x / 100, .22 + y / 100, z], alumno: () => [.1, 1.1, 3.4] }); d.ponte(246, false, true); const p = d.frase(F, todo, S0()); let mal = 0, n = 0;
-  for (let t = 0; t < p.dur; t += .02) { d.en(t); a.paso(.02); const u = d.util; if (!u || u.aire > .2) continue; const m = a.info.mano.I, l = a.lugar, C = Math.cos(l.g), S = Math.sin(l.g), e = Math.hypot(l.x + m[0] * C + m[2] * S - u.W[0], m[1] - u.W[1], l.z - m[0] * S + m[2] * C - u.W[2]); n++; if (e > .05) mal++; } assert.ok(n > 100 && mal / n < .1, `${mal} de ${n}`); d.termina(); assert.equal(d.util, null);
+  for (let t = 0; t < p.dur; t += .02) { d.en(t); a.paso(.02); const u = d.util; if (!u || u.aire > .2) continue; const m = a.info.mano[u.lado], l = a.lugar, C = Math.cos(l.g), S = Math.sin(l.g), e = Math.hypot(l.x + m[0] * C + m[2] * S - u.W[0], m[1] - u.W[1], l.z - m[0] * S + m[2] * C - u.W[2]); n++; if (e > .05) mal++; } assert.ok(n > 100 && mal / n < .1, `${mal} de ${n}`); d.termina(); assert.equal(d.util, null);
 });

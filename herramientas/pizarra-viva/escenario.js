@@ -59,7 +59,7 @@
     const v = (a, b, c) => new T.Vector3(a, b, c), ARR = () => v(0, 1, 0);
     function enMano(p, q) { const M = actor.huesos, o = P.N['man' + q] * 12, l = actor.lugar, C = Math.cos(l.g), S = Math.sin(l.g), x = M[o] * p[0] + M[o + 1] * p[1] + M[o + 2] * p[2] + M[o + 3], y = M[o + 4] * p[0] + M[o + 5] * p[1] + M[o + 6] * p[2] + M[o + 7], z = M[o + 8] * p[0] + M[o + 9] * p[1] + M[o + 10] * p[2] + M[o + 11]; return v(l.x + x * C + z * S, y, l.z - x * S + z * C); }
     function utiles(dt) {
-      const u = dir && dir.util, q = 'I', J = ficha.j, palma = q => { const m = J['man' + q], d = J['ded' + q]; return [m[0] + (d[0] - m[0]) * .62, m[1] + (d[1] - m[1]) * .62, m[2] + (d[2] - m[2]) * .62]; }, pa = palma(q), C = enMano(pa, q), escribe = u && u.que === 'plumon', borra = u && u.que === 'mota';
+      const u = dir && dir.util, q = u ? u.lado : dir ? dir.lado : 'I', J = ficha.j, palma = q => { const m = J['man' + q], d = J['ded' + q]; return [m[0] + (d[0] - m[0]) * .62, m[1] + (d[1] - m[1]) * .62, m[2] + (d[2] - m[2]) * .62]; }, pa = palma(q), C = enMano(pa, q), escribe = u && u.que === 'plumon', borra = u && u.que === 'mota';
       agarre = lim(agarre + (escribe ? dt : -dt) / (quieto() ? .001 : .16), 0, 1); borrando = lim(borrando + (borra ? dt : -dt) / (quieto() ? .001 : .12), 0, 1); const k = agarre * agarre * (3 - 2 * agarre);
       // En reposo sale del puño, hacia adelante y un poco arriba; al escribir, la punta manda.
       const suelto = enMano([pa[0], pa[1] + .3, pa[2] + 1], q).sub(C).normalize(), eje = suelto.clone().negate(); let punta = C.clone().addScaledVector(suelto, .14);
