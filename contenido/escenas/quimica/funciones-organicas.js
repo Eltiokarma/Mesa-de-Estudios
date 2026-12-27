@@ -8,7 +8,9 @@
 (function (root, f) { const nodo = typeof module === 'object' && module.exports, lab = () => (nodo ? require('../../../app/sala/holo-lab.js') : root.Holo.lab); if (nodo) module.exports = f(lab); else (root.EscenasDe = root.EscenasDe || {})['quimica.funciones-organicas'] = f(lab); })(typeof self !== 'undefined' ? self : this, lab => function (q, M) {
   'use strict';
   if (!['lee', 'juega', 'predice', 'mira'].includes(q.momento) || !q.datos || !q.datos.atomos) return null;
-  const d = q.datos, corte = (q.estado && q.estado.corte) || 0, juega = q.momento === 'juega', v = q.valores || {}, O = M.cosas, W = 4.85, L = lab()(M, d, W, corte), u = L.u;
+  // En la esterificación el éster se junta un poco para que la molécula de agua que sale quede suelta a su derecha.
+  const junta = p => (/^c[fa]\d/.test(p.id) ? { ...p, x: p.x * 0.88 } : p.t === '+' && p.y > 3 ? { ...p, x: 6.35 } : p);
+  const d = q.idea === 'acido-ester' && q.datos.atomos.some(a => a.id === 'df0') ? { ...q.datos, atomos: q.datos.atomos.map(junta), textos: (q.datos.textos || []).map(junta) } : q.datos, corte = (q.estado && q.estado.corte) || 0, juega = q.momento === 'juega', v = q.valores || {}, O = M.cosas, W = 4.85, L = lab()(M, d, W, corte), u = L.u;
   // Dónde se la encuentra: el frasco lleva el nombre de la sustancia.
   const COSA = {
     etanol: p => O.botella('co', p, 76 * u, { r: 17 * u, rotulo: 'alcohol', tam: 12 }), metoximetano: p => aerosol(p), fenol: p => O.frasco('co', p, 66 * u, { mat: 'teja', rotulo: 'fenol', tam: 12.5 }),
