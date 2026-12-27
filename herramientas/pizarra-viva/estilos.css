@@ -1,0 +1,86 @@
+:root{
+  color-scheme:light;
+  --bg:#fbf3ec; --card:#fffaf6; --ink:#2d2340; --muted:#716579; --line:#e3d3ca; --brand:#7f5ae0; --brand-soft:#efe6ff; --base:#cdb9ae; --sobre-brand:#ffffff;
+  --c-o:#a95300; --c-e:#1c719c; --c-h:#c02a5c; --c-i:#0c7a72; --c-n:#6b46b8; --ok:#17784f; --ok-soft:#dff3e8; --halo:#fffaf6; --trazo:#3b2a52;
+  --metal:#c3c9d6; --metal2:#6e6880; --rueda:#4a4258; --costal:#d9bd92; --costal2:#cbad80; --papa:#a97c50;
+  --papel:#efe6da; --t:#2d2340; --o:#a95300; --e:#1c719c; --h:#c02a5c; --i:#0c7a72; --n:#6b46b8; --v:#8c1d18; --m:#a97c50; --puesto:#e6d1bf; --toldo2:#a9b59a; --brillo:#f4faff; --luz:#ffd98a;
+  --pant:#4a5a86; --pant2:#38456b; --zapato:#3b2f3f; --piel:#c48a63; --pelo:#33262e; --rosa:#8a5a86; --rosa2:#6f466c; --mandil:#f1e6d2; --paja:#b98d55; --beto:#6b8a5b; --beto2:#547047; --gorra:#3f5a7a;
+  --manga:#93abc6; --puno:#7b96b5; --pata:#fdf8ef; --lapiz:#f0b93a; --tinta-mano:#3b2a52;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+h1{font-size:16px;line-height:1.2;margin:0;white-space:nowrap}
+p{margin:0}
+#partes{list-style:none;margin:4px 0 0;padding:0;display:flex;gap:4px}
+#partes li{flex:1 1 0}
+#partes button{display:block;width:100%;height:24px;padding:0;border:0;background:none}
+#partes i{display:block;height:6px;border-radius:3px;background:var(--line)}
+#partes .hecho i{background:var(--brand)}
+#partes .aqui i{background:var(--brand);height:10px;border-radius:5px}
+#cabeza{display:flex;gap:10px;justify-content:space-between;align-items:baseline}
+#cual{font-size:13px;color:var(--muted);text-align:right}
+#sub{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--card);min-height:62px;display:flex;align-items:center}
+.lado{margin-top:10px}
+.o{color:var(--c-o)}.h{color:var(--c-h)}.e{color:var(--c-e)}.i{color:var(--c-i)}.n{color:var(--c-n)}
+#mandos{display:flex;gap:4px;margin:4px 0 8px}
+#mandos button:disabled{opacity:.45;cursor:default}
+#mandos button{flex:1 1 0;min-height:48px;background:none;border:0;border-radius:12px;padding:4px 0;text-align:center;font-size:12px;line-height:1.2}
+#mandos span{display:block}
+#mandos svg{display:block;margin:0 auto 1px;width:22px;height:22px}
+#mandos b{display:block;font-size:16px;line-height:23px}
+#mandos [aria-pressed="true"]{background:var(--brand-soft)}
+#panel>*{margin:0 0 10px}
+.btn{display:block;width:100%;min-height:48px;border:2px solid var(--ink);border-radius:999px;background:var(--brand);color:var(--sobre-brand);font-weight:700;padding:8px 18px;box-shadow:0 4px 0 var(--base)}
+.btn.claro{background:var(--card);color:var(--ink)}
+.btn:active,.op:active{transform:translateY(2px);box-shadow:0 2px 0 var(--base)}
+.btn:disabled{opacity:.6}
+.preg{font-weight:600}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{flex:1 1 46%;min-height:48px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:6px;font-weight:600;box-shadow:0 3px 0 var(--base)}
+.op:disabled{color:var(--muted);box-shadow:none;cursor:default}
+.op.elegida{border:2px dashed var(--ink);color:var(--ink)}
+.op.correcta{border:2px solid var(--ok);background:var(--ok-soft);color:var(--ink)}
+.nose{font-weight:500}
+.enun{padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+#nota{min-height:20px;font-size:14px}
+#b-saltar{display:block;margin-left:auto;border:0;background:none;min-height:44px;padding:0 6px;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+.chico{font-size:14px;color:var(--muted)}
+#aparte{max-width:760px;margin:0 auto;padding:0 12px 48px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+header{padding:8px 12px 0}
+main{padding:6px 0 24px}
+#escena{position:relative;overflow:hidden;background:#e9dcc8;aspect-ratio:150/156}
+#escena.magia{aspect-ratio:1120/1419}
+#plano{position:absolute;left:0;top:0;transform-origin:0 0}
+#fondo{position:absolute;inset:0;width:100%;height:100%;display:block}
+#dib{position:absolute;display:block;overflow:visible}
+#tilo{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#velo{position:absolute;inset:0;background:var(--papel);opacity:0;pointer-events:none}
+#escena.mirar{touch-action:pan-y;cursor:grab}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#sub{margin:8px 12px 0}
+.lado{padding:0 12px;margin-top:6px}
+#aviso{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--brand-soft);font-size:15px}
+#mover{min-height:44px;border:0;background:none;padding:0 2px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#4b2fa8}
+@media (min-width:900px){
+  header{padding:14px 24px 0;max-width:none}
+  main{display:flex;gap:22px;align-items:flex-start;justify-content:center;padding:8px 24px 28px}
+  h1{font-size:20px}
+  .izq{flex:0 1 auto;width:min(76vw,calc((100vh - 130px)*1.8333));min-width:620px}
+  #escena{border-radius:18px;aspect-ratio:2464/1344;box-shadow:0 1px 0 #fff inset,0 6px 22px rgba(74,48,26,.18)}
+  .lado{flex:1 1 260px;max-width:380px;margin:0;padding:0}
+  #cual{font-size:15px}
+  #sub{font-size:18px;margin:10px 0 0}
+}
+#lecciones{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto}
+#lecciones button{flex:0 0 auto;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:15px}
+#lecciones [aria-current]{border-color:var(--brand);background:var(--brand-soft);color:#4b2fa8}
+.fila{display:flex;gap:10px;align-items:center;justify-content:center}
+.fila button{width:56px;height:56px;border:2px solid var(--ink);border-radius:16px;background:var(--card);font-size:26px;font-weight:700;box-shadow:0 3px 0 var(--base)}
+.fila button:disabled{opacity:.4;box-shadow:none}
+.fila output{min-width:110px;text-align:center;font-size:24px;font-weight:700;color:#8c1d18}
+@media (min-width:900px){#lecciones{padding:12px 24px 0}}

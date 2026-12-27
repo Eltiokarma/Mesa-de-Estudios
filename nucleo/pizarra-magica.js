@@ -1,0 +1,105 @@
+/*
+ * La pizarra mágica (docs/pizarra-viva.md): el compañero se para al costado y no tapa nada. Con la izquierda desplaza y acerca la pizarra;
+ * con el plumón, siempre en la derecha, escribe de lejos. La cámara no se mueve: lo que se mueve es lo que está escrito.
+ *
+ *   PizarraMagica.ventana(c, 'pc' | 'cel')      qué parte de lo escrito deja ver la pizarra, [x0, y0, x1, y1], si se pide la zona c
+ *   PizarraMagica.cuadro(plan, t, vista)        lo mismo en el segundo t de una frase, a mitad del movimiento si hace falta
+ *   PizarraMagica.director(actor, def, { mundo, alumno, quieto, vista })     lo actúa. Mismo trato que el director de pizarra-viva.js
+ *
+ * El plan de la frase es el de siempre (planear): con `def.magia` no viaja, y ninguna mano hace dos cosas a la vez.
+ * Ojo con los nombres del cuerpo: 'I' es el lado que se ve a la izquierda, o sea SU mano derecha.
+ */
+(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./pizarra-viva.js') : root.PizarraViva, n ? require('./personaje-guion.js') : root.PersonajeGuion); if (n) module.exports = api; else root.PizarraMagica = api; })(typeof self !== 'undefined' ? self : this, function (Viva, Guion) {
+'use strict';
+const { min, max, abs, hypot, sin, cos, tanh, PI } = Math, lim = (x, a, b) => max(a, min(b, x)), mez = (a, b, u) => a + (b - a) * u, suave = u => { u = lim(u, 0, 1); return u * u * (3 - 2 * u); };
+const W = 236, H = 90;
+/* El encuadre, en centímetros de la pizarra del salón. ver: lo que deja ver la cámara · R: donde se escribe, que es todo menos el sitio de él ·
+   tam: su tamaño · cerca y lejos: dónde se para para trabajar y para mirar el conjunto. */
+const PLANO = {
+  pc: { ver: [72, -27, 298, 96], R: [79, 3, 224, 87], tam: .8, cerca: 253, lejos: 262, z: .1 },
+  cel: { ver: [136, -34.6, 248, 107.3], R: [142.5, 3, 226, 87], tam: .4, cerca: 221, lejos: 222, z: .3 },
+};
+const zona = (c, vista) => { const z = (c && !Array.isArray(c) && typeof c === 'object' ? c[vista] || c.pc : c) || 'todo'; return z === 'todo' ? [0, 0, W, H] : z; };
+/** Qué parte de lo escrito ocupa la pizarra entera cuando la zona c llena la parte libre. */
+function ventana(c, vista) { const [a, b, x, y] = zona(c, vista), R = PLANO[vista].R, k = min((R[2] - R[0]) / (x - a), (R[3] - R[1]) / (y - b)), x0 = (a + x) / 2 - (R[0] + R[2]) / 2 / k, y0 = (b + y) / 2 - (R[1] + R[3]) / 2 / k; return [x0, y0, x0 + W / k, y0 + H / k]; }
+/** De una ventana a otra. El tamaño cambia en proporción, para que se acerque parejo y no de golpe al final. */
+function entre(p, q, u) { if (u <= 0) return p; if (u >= 1) return q; const a = p[2] - p[0], b = q[2] - q[0], s = abs(b - a) < 1 ? u : (a * Math.pow(b / a, u) - a) / (b - a); return p.map((x, i) => mez(x, q[i], s)); }
+function cuadro(P, t, vista, quieto) { const c = Viva.camara(P, t, quieto); return entre(ventana(c.de, vista), ventana(c.a, vista), c.u); }
+/** Un punto de lo escrito, en centímetros de la pizarra del salón. */
+const enTabla = ([a, b, c, d], x, y) => [(x - a) / (c - a) * W, (y - b) / (d - b) * H];
+
+// ---------- El cuerpo ----------
+const PUBLICO = -.16, TABLA = -.62;            // hacia dónde gira: al alumno, o a la pizarra sin darle la espalda
+const ALZA = .34, PREPARA = .5, SUELTA = .34;            // la mano se alza y toma antes de mover, y se abre después
+const LARGO = .285;                            // hasta dónde llega el brazo, sin estirarse del todo
+function director(actor, def, op = {}) {
+  const quieto = () => !!op.quieto && !!op.quieto(), mundo = op.mundo, vista = () => (op.vista ? op.vista() : 'pc'), pl = () => PLANO[vista()];
+  let P = null, S = op.S || { V: Object.assign({}, def.inicio), u: {} }, antes = 0, cola = [], kg = 0, fijo = false, viendo = '', util = { I: null, D: null }, turnos = [], reloj = 0, lejos = true, lento = null, pasa = null;
+  // Cada mano llega con un poco de peso: persigue su punto, se pasa apenas y se asienta. El codo y la muñeca salen de ahí.
+  const manos = { I: null, D: null };
+  function lleva(l, q, dt, w = 17, z = .72) { let m = manos[l]; if (m && actor.reloj - m.t > .42) m = null; if (!m || quieto()) { const o = actor.lugar, b = actor.info.mano[l], C = cos(o.g), s = sin(o.g); m = manos[l] = quieto() || !b ? { p: q.slice(), v: [0, 0, 0] } : { p: [o.x + b[0] * C + b[2] * s, b[1], o.z - b[0] * s + b[2] * C], v: [0, 0, 0] }; } const n = Math.ceil(dt / .01), h = dt / (n || 1); for (let j = 0; j < n; j++) for (let i = 0; i < 3; i++) { m.v[i] += (w * w * (q[i] - m.p[i]) - 2 * z * w * m.v[i]) * h; m.p[i] += m.v[i] * h; } m.t = actor.reloj; return m; }      // si la vuelve a alzar antes de bajarla del todo, sigue desde donde iba
+  const hombro = l => { const o = actor.lugar, h = actor.info.hombro[l], C = cos(o.g), s = sin(o.g); return [o.x + h[0] * C + h[2] * s, h[1], o.z - h[0] * s + h[2] * C]; };
+  const alcanza = (h, q) => { const d = q.map((x, i) => x - h[i]), n = hypot(...d); return n > LARGO ? h.map((x, i) => x + d[i] / n * LARGO) : q; };
+  /** El brazo gira desde el hombro, así la mano viaja en arco: az, en grados, hacia dónde (0 es al alumno, + a la derecha); al, cuánto se alza (menos si cruza por delante, para no taparse la cara); r, cuánto se estira. */
+  const arco = (h, az, al, r) => { const A = az * PI / 180, L = (al + .45 * min(0, az)) * PI / 180; return [h[0] + r * sin(A) * cos(L), h[1] + r * sin(L), h[2] + r * cos(A) * cos(L)]; };
+  const mira = (a, p) => { if (a === 'alumno') { if (viendo !== a) actor.mirar(op.alumno()); } else actor.mirar(p); viendo = a; };
+  const suelta = () => { if (fijo) { fijo = false; actor.soltar(); } };
+  const sitio = () => mundo(lejos ? pl().lejos : pl().cerca, 0, pl().z);
+  /** Se acomoda con pasos de verdad: nunca gira ni se corre patinando. */
+  function pisa(g, ya) { const s = sitio(), l = actor.lugar, dx = abs(l.x - s[0]), dg = abs(l.g - g); if (ya || quieto()) { if (dx > .01 || dg > .01) actor.poner(s[0], s[2], g); return; } if (actor.andando || dx < .06 && dg < .22) return; actor.andar(dx < .06 ? [[l.x, l.z]] : [[s[0], s[2]]], { frente: true, giro: g, prisa: .92 }); }
+
+  /** La derecha escribe en el aire lo mismo que aparece allá: el plumón apunta y el trazo sale de su punta. */
+  function escribe(p, w, dt) {
+    const s = enTabla(w, p.x, p.y), T = mundo(s[0], s[1], .012 + p.aire * .05), R = pl().R, h = hombro('I'), k = 1 - Math.exp(-dt / .3); if (!lento || hypot(lento[0] - s[0], lento[1] - s[1]) > 60) lento = s.slice(); lento = lento.map((x, i) => mez(x, s[i], quieto() ? 1 : k));
+    const a = (lento[0] - (R[0] + R[2]) / 2) / (R[2] - R[0]) * 2, b = (lento[1] - (R[1] + R[3]) / 2) / (R[3] - R[1]) * 2, f = x => .085 * tanh(x / 100 / pl().tam * 1.1 / .085), q = [h[0] - .195 + .035 * a + f(s[0] - lento[0]) + .014 * p.aire, h[1] - .015 + .05 * b + f(s[1] - lento[1]) + .016 * p.aire, h[2] + .13];
+    const m = lleva('I', alcanza(h, q), dt, 22, .8); actor.toca('I', m.p, .92, ALZA); util.I = { T, s, aire: p.aire, tinta: p.tinta, k: 1 }; return { a, b, v: m.v };
+  }
+  /** La izquierda toma algo de lejos (arrastrar, sembrar, soltar) o lo limpia con la palma abierta. */
+  function mueve(p, w, dt) {
+    const s = enTabla(w, p.x, p.y), T = mundo(s[0], s[1], .02), R = pl().R, h = hombro('D'), a = (s[0] - (R[0] + R[2]) / 2) / (R[2] - R[0]) * 2, b = (s[1] - (R[1] + R[3]) / 2) / (R[3] - R[1]) * 2, limpia = p.util === 'mota', k = 1 - Math.exp(-dt / .35); if (!pasa || hypot(pasa[0] - s[0], pasa[1] - s[1]) > 70) pasa = s.slice(); pasa = pasa.map((x, i) => mez(x, s[i], quieto() ? 1 : k)); const vx = 30 * tanh((s[0] - pasa[0]) / 16), vy = 14 * tanh((s[1] - pasa[1]) / 12);
+    const m = lleva('D', arco(h, 10 + 44 * lim(a, -1.1, 1.1) + vx, 6 + 20 * lim(b, -1, 1) + vy, limpia ? .27 : .24), dt, 14, .7); actor.toca('D', m.p, limpia ? 0 : .8 * (1 - p.aire), ALZA); util.D = { T, s, aire: p.aire, k: 1 - .8 * p.aire, limpia }; return { a, b, v: m.v };
+  }
+  /** El gesto que mueve la pizarra: alza la mano, la cierra, y lo escrito va con ella. Hacia él, se acerca; empujando, se aleja; de lado, se corre. */
+  function jala(c, t, dt) {
+    const v = vista(), R = pl().R, w0 = ventana(c.de, v), w1 = ventana(c.a, v), z = zona(c.a, v), g = [(z[0] + z[2]) / 2, (z[1] + z[3]) / 2], s0 = enTabla(w0, ...g), s1 = enTabla(w1, ...g), cerca = Math.log((w0[2] - w0[0]) / (w1[2] - w1[0]));
+    // Cuánto barre: hacia su lado si acerca o corre a la derecha, hacia la pizarra si aleja o corre a la izquierda. Nunca menos de un gesto que se note.
+    const zo = lim(cerca / .55, -1, 1), px = lim((s1[0] - s0[0]) / 90, -1, 1), py = lim((s1[1] - s0[1]) / 45, -1, 1); let A = 40 * zo + 48 * px; A = (A < 0 ? -1 : 1) * lim(abs(A), 32, 64); const m = [A / 64, py];
+    const u = quieto() ? 1 : lim((t - c.t) / c.dura, 0, 1), e = u * u * u * (u * (u * 6 - 15) + 10), pre = suave((t - c.t + PREPARA) / PREPARA), post = suave((t - c.t - c.dura) / SUELTA), h = hombro('D'), atras = -.13 * sin(PI * lim((t - c.t + .3) / .42, 0, 1)), av = e - .5 + atras;
+    const q = arco(h, 8 + A * av * 2, 8 + 16 * py * av * 2 + 14 * sin(PI * e) - 10 * post, mez(.25, zo > 0 ? .285 - .09 * e : .195 + .09 * e, abs(zo)) - .05 * (1 - pre)), o = lleva('D', q, dt, 13, .64), puño = suave((t - c.t + .2) / .2) * (1 - suave((t - c.t - c.dura + .05) / .2)); actor.toca('D', o.p, .92 * puño, ALZA);
+    const s = enTabla(entre(w0, w1, quieto() ? 1 : e), ...g), en = [lim(s[0], R[0] + 5, R[2] - 5), lim(s[1], R[1] + 5, R[3] - 5)]; util.D = { T: mundo(en[0], en[1], .02), s: en, aire: 0, k: pre * (1 - post), puño, zoom: cerca }; return { m, e, pre, post, av };
+  }
+  /** En qué ratos trabaja mirando la pizarra. Si la pausa es corta no se da vuelta. */
+  const ratos = p => { const l = [...p.l.map(r => [r.t0 - .5, r.t1 + .45]), ...p.cam.map(c => [c.t - PREPARA, c.t + c.dura + .3])].sort((a, b) => a[0] - b[0]), r = []; for (const q of l) { const u = r[r.length - 1]; if (u && q[0] - u[1] < 1.7) u[1] = max(u[1], q[1]); else r.push(q.slice()); } return r; };
+  function empieza(plan) {
+    P = plan; kg = 0; antes = 0; const f = P.f, c = Guion.CARAS[f.cara] || Guion.CARAS.calma; actor.expresion(c[0]); turnos = ratos(P);
+    const libre = (t, h) => !turnos.some(r => t < r[1] + .2 && t + h > r[0] - .3); fijo = false; actor.soltar(); cola = f.boca ? Guion.plan(f, []).filter(a => a.haz === 'gesto' && libre(a.t, 1.2)) : []; if (!f.mudo) mira('alumno');
+  }
+  const baja = l => { actor.toca(l, null, 0, .4); util[l] = null; if (manos[l]) manos[l].v = [0, 0, 0]; if (l === 'I') lento = null; else pasa = null; };
+  return {
+    magia: true, get S() { return S; }, set S(v) { S = v; }, get x() { return lejos ? pl().lejos : pl().cerca; }, get plan() { return P; }, get util() { return util; }, get lado() { return 'I'; },
+    frase(f, acciones, S0) { if (S0) S = S0; empieza(Viva.planear(def, S, f, acciones, { vista: vista() })); return P; },
+    en(t) {
+      if (!P) return { S, activa: null, punta: null }; const q = quieto(), dt = lim(actor.reloj - reloj, 0, .06); reloj = actor.reloj; if (t < antes - .25) { kg = 0; suelta(); } antes = t;
+      const e = Viva.en(P, t, q), v = vista(), w = cuadro(P, t, v, q); S = e.S; let p = e.punta; if (q && t > P.fin + .3) p = null; const ac = e.activa; if (ac && ac.haz === 'corre' && ac.a.agarra) { const z = ac.a.agarra(e.S.V); p = e.u < .7 ? { x: z[0], y: z[1], aire: lim((e.u - .45) / .25, 0, 1), util: 'mano' } : null; }      // lo empuja y lo suelta
+       const c = P.cam.find(c => t >= c.t - PREPARA && t < c.t + c.dura + SUELTA), trabaja = turnos.some(r => t >= r[0] && t < r[1]);
+      { const u = P.cam.filter(c => t >= c.t - .1).pop(), z = zona(u ? u.a : P.S0.c, v); lejos = z[2] - z[0] > 200; } pisa(trabaja ? TABLA : PUBLICO, q);
+      let I = null, D = null, J = null; if (p && p.util === 'plumon') { suelta(); I = escribe(p, w, dt); } else if (util.I) baja('I');
+      if (p && p.util !== 'plumon') { suelta(); D = mueve(p, w, dt); } else if (c) { suelta(); J = jala(c, t, dt); } else if (util.D) baja('D');
+      // El cuerpo acompaña a la mano: se inclina hacia lo que escribe, y para jalar carga el peso y lo pasa de una pierna a la otra.
+      const o = {}, mas = (k, x) => { o[k] = (o[k] || 0) + x; }; if (I) { mas('cx', -.014); mas('pg', -7 + 4 * I.a); mas('pi', 1.5 - 2.5 * I.b); mas('pl', 2 * I.b); mas('hl', -3); mas('fI', lim(-(I.v[0] + I.v[1]) * 26, -22, 22)); mas('eI', 14); }
+      if (D) { mas('cx', .012 * D.a); mas('pg', 7 * D.a); mas('pi', 1 - 3 * D.b); mas('pl', -3 * D.a); mas('fD', lim((D.v[0] - D.v[1]) * 24, -26, 26)); mas('eD', 12); }
+      if (J) { const k = J.pre * (1 - J.post), s = J.m[0] >= 0 ? 1 : -1; mas('cx', s * .034 * J.av * k); mas('cg', s * 7 * J.av * k); mas('pg', s * 19 * J.av * k); mas('pl', -s * 4 * J.av * k); mas('cy', -.012 * k * sin(PI * J.e)); mas('pi', (2 - 5 * J.m[1] * J.av) * k); mas('est', .016 * k * sin(PI * J.e)); mas('eD', 18 * k); mas('qg', -s * 16 * J.av * k); }
+      actor.postura(I || D || J ? o : null);
+      const libre = !p && !c, quien = (e.activa || e.hecha || { a: {} }).a.mira; if (libre || quien === 'alumno') { const s = P.l[e.k + 1]; if (trabaja && s && s.t0 - t < .7) { const b = s.punta(0); if (b) { const u = enTabla(w, b.x, b.y); mira('punta', mundo(u[0], u[1], .1)); } } else mira('alumno'); } else mira('punta', (J && !p ? util.D : util.I || util.D).T);
+      while (kg < cola.length && cola[kg].t <= t) { const a = cola[kg++]; if (t - a.t > .6 || p || c || q && !a.sostiene) continue; fijo = !!a.sostiene; actor.gesto(a.gesto === 'enmarca' ? 'abre' : a.gesto, { sostiene: a.sostiene, lado: 'D' }); }
+      actor.hablar(P.f.boca && t < P.f.dur ? +(P.f.boca[Math.floor((t + .04) / .04)] || 0) : P.f.boca ? 0 : null); return e;
+    },
+    calla() { actor.hablar(null); }, prepara() {},
+    termina() { if (P) S = P.S1; baja('I'); baja('D'); actor.postura(null); actor.hablar(null); },
+    espera(cara) { this.termina(); actor.expresion((Guion.CARAS[cara || 'escucha'] || ['E1'])[0]); P = null; mira('alumno'); pisa(PUBLICO, quieto()); if (!fijo) { fijo = true; actor.gesto('espera', { sostiene: true, lado: 'D' }); } },
+    cara(c, gesto) { this.termina(); P = null; suelta(); actor.expresion((Guion.CARAS[c] || Guion.CARAS.calma)[0]); mira('alumno'); pisa(PUBLICO, quieto()); if (gesto) actor.gesto(gesto, { lado: 'D' }); },
+    ponte(x, h, ya) { pisa(PUBLICO, ya); }, mira,
+  };
+}
+return { PLANO, ventana, entre, cuadro, enTabla, zona, director };
+});

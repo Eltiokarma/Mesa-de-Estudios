@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<title>Tilo escribe en la pizarra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<nav id="lecciones" aria-label="Ejercicios"></nav>
+<header><div id="cabeza"><h1 id="titulo">El cajón en la rampa</h1><p id="cual"></p></div><ol id="partes" aria-label="Partes de la lección"></ol></header>
+<main>
+  <div class="izq">
+    <div id="escena">
+      <div id="plano"><img id="fondo" alt="" decoding="async"><svg id="dib" role="img" aria-label="La pizarra donde Tilo dibuja y escribe"></svg></div>
+      <canvas id="tilo" aria-hidden="true"></canvas>
+      <i id="velo" aria-hidden="true"></i>
+    </div>
+    <p id="escrito" class="oculto"></p>
+    <p id="sub" hidden></p>
+  </div>
+  <div class="lado">
+    <p id="aviso" hidden>Tu equipo pide menos movimiento, así que Tilo pone cada cosa entera, sin animarla. <button type="button" id="mover">Ver con movimiento</button></p>
+    <div id="mandos" role="group" aria-label="Controles"><button type="button" id="b-pausa"></button><button type="button" id="b-frase"></button><button type="button" id="b-vel"></button><button type="button" id="b-mudo"></button><button type="button" id="b-sub"></button></div>
+    <section id="panel" aria-label="Tu turno"></section>
+    <p id="nota" role="status"></p>
+    <button type="button" id="b-saltar" hidden>Saltar hasta la pregunta</button>
+  </div>
+</main>
+<p id="aparte" class="chico">Propuesta para revisar. Todavía no está en la app de los alumnos.</p>
+<script src="three-mesa.min.js"></script>
+<script src="nucleo/personaje.js"></script>
+<script src="nucleo/personaje-guion.js"></script>
+<script src="nucleo/letra-de-mano.js"></script>
+<script src="nucleo/pizarra-viva.js"></script>
+<script src="nucleo/pizarra-magica.js"></script>
+<script src="nucleo/pizarra-vista.js"></script>
+<script src="app/sala/aula-personajes.js"></script>
+<script src="guion.js"></script>
+<script src="palabras.js"></script>
+<script src="kit.js"></script>
+<script src="mundo-carrito.js"></script>
+<script src="leccion-rosa.js"></script>
+<script src="leccion-doble.js"></script>
+<script src="leccion-rampa.js"></script>
+<script src="leccion-nico.js"></script>
+<script src="escenario.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

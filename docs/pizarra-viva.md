@@ -1,0 +1,107 @@
+# La pizarra viva
+
+27 dic 2026 · rama `sala/navegacion`. Todavía no está en la app de los alumnos.
+
+Gerson: «es la mascota el director del contenido, ya no simplemente una figura 3D que se mueve y señala». La regla que sale de ahí: **nada aparece, cambia ni se borra en la pizarra si el compañero no lo hace**. El ejemplo sigue en dos dimensiones; quien lo escribe está en tres, en la misma escena.
+
+Hay cuatro lecciones, las que Tilo ya tenía grabadas: «El carrito de Rosa», «Rosa, con el doble», «El cajón en la rampa» y «Las monedas de Nico». La rampa fue la primera, porque pide lo que hace un profesor de pie frente a la clase: dibujar, cortar en partes, escribir la cuenta, tachar, borrar y mover algo con la mano.
+
+## Archivos
+
+| Archivo | Qué hace |
+| --- | --- |
+| `nucleo/letra-de-mano.js` | Su letra: cada carácter son trazos, en el orden en que los hace una mano. Diseño propio |
+| `nucleo/pizarra-viva.js` | `planear()`: una frase con sus segundos, su trazo y dónde se para. `en(p, t)`: lo que hay en ese instante. `director()`: lo actúa |
+| `nucleo/pizarra-vista.js` | Pinta ese instante en SVG y da lo escrito como texto, para quien no ve |
+| `nucleo/personaje.js` | `toca('I', punto, cierra)` lleva la muñeca a un sitio exacto; `postura({…})` inclina o empina el cuerpo; `andar(…, { prisa })` |
+| `herramientas/personajes3d/palabras.js` | En qué segundo se dice cada palabra, a partir de la boca y las marcas de la grabación |
+| `herramientas/personajes3d/fondo.py viva` | La foto del salón con la pizarra a la altura del compañero |
+| `herramientas/pizarra-viva/` | La página que muestra las lecciones. `armar.js` junta todo |
+| `…/kit.js` | Lo que comparten las lecciones: flechas, medidas, textos con colores, gente de papel y las acciones |
+| `…/mundo-carrito.js` | El mercado de Rosa: el piso, el carrito, las fuerzas y la energía en cuadraditos de 10 J. Lo usan sus dos lecciones |
+| `…/leccion-*.js` | Una lección entera: sus piezas, lo que hace en cada frase y sus preguntas |
+| `…/lecciones.test.js` | Lo que cumple cualquier lección. Revisa sola cada `leccion-*.js` nueva |
+
+## Hacer otra lección
+
+**1. Qué hay en la pizarra.** Centímetros, x a la derecha, y hacia arriba. `sitios` dice dónde espera, según de qué parte se hable.
+
+```js
+const def = { w: 236, h: 90, sitios: [[146, 118], [999, 246]], inicio: { ang: 36.87 }, hay: ['camion'], piezas: {
+  r2: { tipo: 'texto', t: '0,6 × 200 N = 120 N', x: 152, y: 49, alto: 6.4, tinta: 'o' },
+  jala: { tipo: 'trazo', de: V => flecha(caja(V), …), tinta: 'o', g: 1.3 },      // si depende de V, se mueve con lo que él arrastra
+  camion: { tipo: 'imagen', w: 66, h: 65, svg: '…', en: V => [V.cam, 15, 0] },
+  bloques: { tipo: 'granos', n: 12, q: 3.8, en: (i, V) => [x, y, 'e'] } } };
+```
+
+**2. Qué hace en cada frase**, en orden. `en` y `hasta` son palabras que dice en esa frase; si no van, sigue apenas termina lo anterior.
+
+```js
+l4: [{ haz: 'escribe', que: 'r1', en: 0, hasta: 'seis' }, { haz: 'escribe', que: 'r2', en: 'cero#2', hasta: 'niutons' }],
+l6: [{ haz: 'mueve', V: { ang: 0 }, agarra: punta, en: 0, dura: 2.2 }],
+```
+
+| Acción | Qué hace |
+| --- | --- |
+| `escribe`, `dibuja` | La punta recorre los trazos, y se ve hasta donde va la punta |
+| `siembra` | Los granos nacen por donde pasa la mano |
+| `mueve` | Cambia una variable del dibujo llevándola de un punto (`agarra`) |
+| `corre` | Suelta algo y el motor lo mueve; la mano se aparta |
+| `borra` | Pasa la mota; `caja` si borra una zona entera |
+| `toca`, `recorre` | Señala con el plumón, sin dejar tinta |
+| `resalta` | Pasa una franja clara por detrás de lo escrito (una pieza `trazo` con `velo`) |
+| `camara` | Acerca la vista a una parte y se queda ahí hasta que otra la mueva. No ocupa la mano |
+
+Una frase que empieza con «~» no se dice: es un momento en que trabaja callado.
+
+**La cámara** la pide el guion, con motivo: `{ haz: 'camara', a: [x0, y0, x1, y1], en: 'aprieta' }`, en centímetros de la pizarra, o `'todo'`. Si PC y celular necesitan partes distintas, `{ pc: […], cel: […] }`. Sale medio segundo antes de la palabra, y lo que se escribe ahí espera a que llegue.
+
+**Los colores** van por cantidad: `texto('[o:3] ÷ [h:5] = [o:0,6]', …)`. El 0,6 lleva el color de la flecha a la que pertenece, y el plumón cambia de color con él.
+
+La lista también puede ser una función del estado, `S => […]`, cuando lo que hace depende de lo que contestó el alumno. Un renglón que se escribe en varios golpes de voz va con `partes('r', '3 ÷ 5 = 0,6', [3, 4], …)`, que da `r_0`, `r_1` y `r_2`; los cortes cuentan letras sin espacios.
+
+Un grano puede ser un recorte en vez de un cuadradito: con `formas: { o: '<svg…>', e: '…' }`, `en` dice qué forma toca y cuánto va girado (de 1 a 0). Así un adulto de la combi se vuelve escolar cuando Tilo pasa por su asiento.
+
+**3. El recorrido**, en `pasos`: `{ d }` frases seguidas, `{ op }` una pregunta con opciones, `{ busca }` un valor que el alumno prueba, `{ btn }` una pausa y `aparte` un desvío que vuelve.
+
+**4. Los números**, desde el motor de la unidad, con una prueba que los compare. Ver `leccion-rampa.test.js` y `leccion-rosa.test.js`.
+
+**5. Que cumpla las reglas.** `node --test herramientas/pizarra-viva/lecciones.test.js` recorre la lección con cada respuesta, en PC y en celular. Avisa si algo aparece solo, si la mano sale de la vista, si un texto cae sobre otro, si la letra queda chica, si algo va apretado o si él tapa lo escrito.
+
+## Reglas
+
+- **El reloj es la voz.** La mano avanza mientras habla y casi se detiene en sus pausas. Si la voz terminó y le falta, acaba en silencio y recién después sigue la otra frase.
+- **Vuela, no está pegado al piso.** Antes de cada trazo el motor prueba lugares alrededor de la punta, a distinta altura y con el cuerpo echado hacia un lado o hacia el otro, y se queda con el que menos tapa y menos lo hace viajar. Una postura es `[x, y, giro]`: el hombro, en centímetros de la pizarra, y cuánto va echado, en radianes.
+- **El vuelo tiene peso.** Se agacha antes de despegar, se inclina hacia donde va, frena pasándose un poquito, y las piernas y la cola llegan después. Quieto en el aire, flota. Es `actor.vuela({ x, y, z, g, r }, { dura })` en `nucleo/personaje.js`; con `null`, baja y se para.
+- **Mide un 20 % menos que parado en el aula** (`TAM`), para que quepa entre las cosas.
+- **La punta queda delante de él**, nunca encima de su cabeza ni a su espalda. Los trazos largos los sigue volando.
+- **La cara siempre se ve.** Mira la punta mientras escribe y al alumno cuando le habla.
+- **La pregunta queda escrita** y la respuesta del alumno también: si marcó 50 N, Tilo escribe 50, lo tacha y pone 40 N al lado.
+- **La misma escala para todas las flechas.** Si una mide el doble, es el doble.
+- **No tapa lo que hay que leer.** Usa la mano que estorba menos y se aparta apenas termina. De cerca, muchas veces entra solo el brazo. Cada lección lo mide (`cubierto`): menos del 8 % de lo ya escrito mientras trabaja, y menos del 1 % al terminar.
+- **Nada va apretado.** Un texto queda al menos a 1,1 cm (o a la cuarta parte de su letra, si es más) de cualquier línea, flecha o dibujo. Cada flecha lleva su nombre o su valor suelto al lado. Si una pieza va encima de otra a propósito, como el camino que se pinta sobre la rampa, se marca con `encima: 1`. Lo que ya no se usa, se va: el camión se aleja apenas descarga.
+- **Lo que ya se vio despacio, después va de un solo empujón.** El primer metro de Rosa se hace paso por paso; los últimos, de corrido.
+- **La cuenta va en renglones cortos**, y lo secundario («≈ sen 37°»), chico y debajo de su número. Así, al empezar un renglón no tapa el final del anterior.
+- **Se acerca para leer un detalle y se aleja para ver la relación.** Siempre de corrido, nunca de golpe, y una sola vez por idea. Si dos cosas se comparan, tienen que entrar juntas.
+- **La letra chica solo se escribe con la cámara cerca.** En celular no baja de 14,5 px; lo comprueba la prueba de cada lección, igual que la mano siempre esté a la vista.
+- **Un color por idea**, el mismo en la flecha, la palabra y la cuenta. Nunca solo el color: cada número va con su palabra o su unidad.
+- **En el celular**, con la vista en «todo», la cámara se corre a la mitad donde está trabajando. Mientras él espera, el alumno la corre con el dedo.
+- **Con movimiento reducido** no vuela, no traza ni se acerca: cada cosa aparece entera, y él y la vista cambian de lugar con un fundido corto.
+- **Sin 3D**, la pizarra se hace igual, sin Tilo. **Sin voz**, corre el mismo reloj con subtítulos.
+
+## De lejos, con la mano mágica
+
+Es la forma que pidió Karma el 27 de diciembre: lo importante es que no tape. Una lección la usa con `magia: true` en su `def`; por ahora, solo la rampa. Las otras tres siguen con el vuelo hasta que él vea la rampa.
+
+- **Se para al costado, de cuerpo entero**, y no pasa por delante de lo escrito. La cámara no se mueve: se mueve lo que está escrito (`nucleo/pizarra-magica.js`, `ventana` y `cuadro`). `PLANO` dice qué se ve en PC y en celular, en qué parte de la pizarra se escribe y de qué tamaño es él.
+- **Es diestro.** El plumón va siempre en su derecha, que queda del lado de la pizarra. La izquierda es la mágica. En el código, su derecha es `'I'`: el lado que se ve a la izquierda.
+- **La mano mágica** hace cada `camara`: se alza medio segundo antes, se cierra, barre en arco y suelta. Lo escrito va con ella, y un aro igual en la palma y en lo que tomó dice que es él. También arrastra, siembra y borra.
+- **El plumón mágico** escribe en el aire lo mismo que aparece allá. Un hilo de luz, del color de la tinta, va de la punta al trazo solo mientras escribe.
+- **Los brazos giran desde el hombro**, así las manos viajan en arco, llegan con peso y se asientan. El pecho y la cadera acompañan. Para girar o correrse da pasos: cerca para trabajar, un paso atrás para ver el conjunto.
+- **Ninguna mano hace dos cosas a la vez.** `planear` espera a que la izquierda suelte la pizarra antes de darle otra cosa.
+- **Las zonas** (`camara`) se eligen para que al borde no quede un renglón cortado. En celular su esquina, abajo a la derecha, queda libre.
+- La prueba «de lejos» de `lecciones.test.js` cuida todo eso y que la letra no baje de 14,3 px. Medido píxel a píxel, en PC su cuerpo no tapa nada.
+
+## Lo que falta
+
+Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Los otros siete pueden hacerlo (es la misma ficha), pero solo Tilo tiene voz grabada, y el largo del brazo está medido en él (`CUERPO`).
