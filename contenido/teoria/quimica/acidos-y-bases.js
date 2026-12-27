@@ -213,7 +213,7 @@
       coincide: 'Coincide: el agua pierde un H⁺ y queda como OH⁻; el NH₃ lo gana y queda como NH₄⁺.',
       noCoincide: 'El ácido es el agua: pierde un H⁺ y queda como OH⁻. El NH₃ lo recibe y queda como NH₄⁺: es la base.',
     },
-    mira: Object.assign({ voz: 'Sigamos al H⁺ del agua hasta el NH₃.', pasos: [
+    mira: Object.assign({ haz: ['Pasa el H⁺ al NH₃', 'Busca el primer par', 'Busca el otro par', 'Compara con el HF', 'Mira otras definiciones'], voz: 'Sigamos al H⁺ del agua hasta el NH₃.', pasos: [
       { estado: { corte: 1 }, texto: 'El agua suelta un H⁺ y el NH₃ lo recibe. El que da el protón es el ácido de Brønsted-Lowry; el que lo recibe, la base.', ecuacion: ['H₂O + NH₃ ⇌ OH⁻ + NH₄⁺'] },
       { estado: { corte: 2 }, texto: 'El agua perdió un H⁺ y, con él, una carga positiva: queda OH⁻. El NH₃ ganó ese H⁺ con su carga: queda NH₄⁺.' },
       { estado: { corte: 3 }, texto: 'H₂O y OH⁻ solo se diferencian en un H⁺: son un par conjugado. El OH⁻ es la base conjugada del agua.', ecuacion: ['H₂O → OH⁻ + H⁺'] },
@@ -339,7 +339,7 @@
       coincide: 'Coincide: el acético se ioniza poco, pero hay quinientas veces más ácido disuelto.',
       noCoincide: `El acético tiene más: ${P2.de1000} de cada 1000 moléculas de una solución de ${f(P2.ac, 1)} mol/L dejan ${f(P2.hAc, 4)} mol/L de H⁺, más que el HCl diluido.`,
     },
-    mira: Object.assign({ voz: 'Contemos iones, lupa por lupa.', pasos: [
+    mira: Object.assign({ haz: ['Mira el HF', 'Saca la parte ionizada', 'Vuelve a la predicción', 'Separa fuerte de concentrado'], voz: 'Contemos iones, lupa por lupa.', pasos: [
       { estado: { corte: 1 }, texto: `HCl a 0,1 mol/L: las ${gota('hcl', 0.1).tot} moléculas se ionizaron. Un ácido que se ioniza por completo es un ácido fuerte, y su ecuación lleva una sola flecha.`, ecuacion: ['HCl → H⁺ + Cl⁻'] },
       { estado: { corte: 2 }, texto: `HF a la misma concentración: solo ${gota('hf', 0.1).ion} de ${gota('hf', 0.1).tot}. Es un ácido débil, y su ecuación lleva doble flecha: unas moléculas se rompen mientras otras se vuelven a formar.`, ecuacion: ['HF ⇌ H⁺ + F⁻'] },
       { estado: { corte: 2 }, texto: 'La parte ionizada se llama grado de ionización, α: compara los H⁺ que hay con el ácido que se disolvió. Para el HF de la lupa, la medida exacta da esto.', ecuacion: ['α = ', { frac: [H_, C_] }, ` · 100 % ≈ ${f(100 * HF1.ionizacion, 1)} %`] },
@@ -449,7 +449,7 @@
       coincide: 'Coincide: cien veces menos H⁺ por litro son dos potencias de 10, y el pH sube 2.',
       noCoincide: `El pH sube a ${P3.ph}: la concentración de H⁺ pasa de 10⁻² a 10⁻⁴ mol/L, dos potencias de 10 menos.`,
     },
-    mira: Object.assign({ voz: 'Del exponente al pH, y del pH al pOH.', pasos: [
+    mira: Object.assign({ haz: ['Dilúyelo 100 veces', 'Cuenta los OH⁻ del agua', 'Busca el punto neutro', 'Lee la escala', 'Acércate a 7'], voz: 'Del exponente al pH, y del pH al pOH.', pasos: [
       { estado: { corte: 1 }, texto: 'Con 10⁻² mol/L de H⁺ el medidor marcó 2, y con 10⁻³, marcó 3. El pH es el exponente de esa concentración con el signo cambiado: menos su logaritmo.', ecuacion: [pH_, ' = −log ', H_] },
       { estado: { corte: 2 }, texto: 'Al diluir 100 veces, la concentración de H⁺ se divide entre 100 y baja dos potencias de 10. Cada unidad de pH es un factor 10 en los H⁺.', ecuacion: [H_, ' = 10⁻² / 10² = ', '10⁻⁴ mol/L'] },
       { estado: { corte: 2 }, texto: ['El agua misma se ioniza un poco. A 25 °C, el producto de las concentraciones de H⁺ y de OH⁻ vale siempre lo mismo: la constante del agua, ', Kw, '.'], ecuacion: [H_, ' · ', OH_, ' = ', Kw, ' = 10⁻¹⁴'] },
@@ -568,7 +568,7 @@
       coincide: 'Coincide: con más agua, el cociente cae por debajo de la constante y se ionizan más moléculas hasta recuperarlo.',
       noCoincide: `Se ioniza una parte mayor, cerca del ${f(100 * DIL4.ionizacion, 0)} %: al diluir, el cociente cae a la mitad de la constante y la reacción avanza hasta recuperarlo.`,
     },
-    mira: Object.assign({ voz: 'El cociente antes y después del agua.', pasos: [
+    mira: Object.assign({ haz: ['Echa el doble de agua', 'Espera el equilibrio', 'Prueba un ácido más débil', 'Prueba una base débil', 'Junta las dos constantes'], voz: 'El cociente antes y después del agua.', pasos: [
       { estado: { corte: 1 }, texto: ['En el equilibrio del juego hay 0,04 mol/L de cada ion y 0,16 mol/L de ácido entero. El cociente de esas concentraciones es la constante de acidez, ', Ka, '.'], ecuacion: [Ka, ` = 0,04 · 0,04 / 0,16 = ${f(coc(4), 2)}`] },
       { estado: { corte: 1 }, texto: 'Con el doble de volumen, las tres concentraciones bajan a la mitad. El cociente cae a la mitad de la constante: ya no hay equilibrio.', ecuacion: [`0,02 · 0,02 / 0,08 = ${f(0.02 * 0.02 / 0.08, 3)}`] },
       { estado: { corte: 2 }, texto: `Para volver al valor de la constante se ionizan más moléculas: en el nuevo equilibrio, cerca del ${f(100 * DIL4.ionizacion, 0)} % (en la lupa, ${X4D} de ${N4}). La constante no cambió; el grado de ionización, sí.`, ecuacion: [`${f(DIL4.H, 3)} · ${f(DIL4.H, 3)} / ${f(C4 / 2 - DIL4.H, 3)} ≈ 0,01`] },
@@ -698,7 +698,7 @@
       coincide: `Coincide: ${cn(p5.nA)} mol de H⁺ contra ${cn(p5.nB)} mol de OH⁻. Sobra H⁺ y la mezcla queda ácida.`,
       noCoincide: `Queda ácida: había ${cn(p5.nA)} mol de H⁺ y solo ${cn(p5.nB)} mol de OH⁻. Los volúmenes iguales no bastan: se cuentan moles.`,
     },
-    mira: Object.assign({ voz: 'Moles, resta, volumen total y pH.', pasos: [
+    mira: Object.assign({ haz: ['Agrega la base', 'Junta H⁺ con OH⁻', 'Repártelo en la mezcla', 'Saca el pH', 'Prueba con 2 OH⁻'], voz: 'Moles, resta, volumen total y pH.', pasos: [
       { estado: { corte: 1 }, texto: 'Primero los moles de cada uno, con el volumen en litros. El ácido trae estos moles de H⁺.', ecuacion: [n_, ' = 0,2 · 0,2 = ', Nf(`${cn(p5.nA)} mol`)] },
       { estado: { corte: 2 }, texto: 'La base trae la mitad de moles de OH⁻. Reaccionan uno con uno, hasta que el OH⁻ se acaba.', ecuacion: [n_, ' = 0,1 · 0,2 = ', Nf(`${cn(p5.nB)} mol`)] },
       { estado: { corte: 3 }, texto: 'Lo que sobra es H⁺, y queda repartido en todo el líquido: los dos volúmenes se suman.', ecuacion: [`${cn(p5.nA)} − ${cn(p5.nB)} = `, Nf(`${cn(p5.ex)} mol de H⁺`)] },
@@ -816,7 +816,7 @@
       coincide: `Coincide: queda CH₃COO⁻, que toma H⁺ del agua y deja OH⁻. La equivalencia cae en pH ${f(PE6, 2)}.`,
       noCoincide: `Queda por encima de 7, en pH ${f(PE6, 2)}: en la equivalencia hay CH₃COO⁻, que toma H⁺ del agua y deja OH⁻.`,
     },
-    mira: Object.assign({ voz: 'La misma titulación, con un ácido débil.', pasos: [
+    mira: Object.assign({ haz: ['Prueba con ácido acético', 'Busca la equivalencia', 'Compara los saltos', 'Titula una base débil', 'Elige el indicador'], voz: 'La misma titulación, con un ácido débil.', pasos: [
       { estado: { corte: 1 }, texto: `Con el HCl, entre 24,9 y 25,1 mL de NaOH el pH saltó de ${f(phTit(24.9), 1)} a ${f(phTit(25.1), 1)}. Justo en la equivalencia quedan Na⁺ y Cl⁻, que no reaccionan con el agua: pH 7.` },
       { estado: { corte: 2 }, texto: 'Con el ácido acético, la equivalencia llega también con 25 mL: los moles se cuentan igual, sea fuerte o débil el ácido.', ecuacion: conv('θ_a · C_a · V_a = θ_b · C_b · V_b') },
       { estado: { corte: 3 }, texto: 'Pero ahí queda CH₃COO⁻, la base conjugada de un ácido débil: le quita H⁺ al agua y deja OH⁻. A la reacción de un ion con el agua se le llama hidrólisis.', ecuacion: ['CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻'] },
@@ -1004,7 +1004,8 @@
     estado: 'completa',
     requiere: ['/nucleo/elementos.js', '/plantillas/acidos-bases/motor.js', '/plantillas/acidos-bases-practica/motor.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/quim-particulas.js',
       '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-acidos.js', '/nucleo/kit/piezas/quim-soluciones.js',
-      '/nucleo/acidos3d.js', '/nucleo/kit/piezas/quim-ph-3d.js'],
+      '/nucleo/acidos3d.js', '/nucleo/kit/piezas/quim-ph-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/acidos-y-bases.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,

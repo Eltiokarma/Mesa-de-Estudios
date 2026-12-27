@@ -2750,7 +2750,9 @@
        "/nucleo/kit/piezas/quim-acidos.js",
        "/nucleo/kit/piezas/quim-soluciones.js",
        "/nucleo/acidos3d.js",
-       "/nucleo/kit/piezas/quim-ph-3d.js"
+       "/nucleo/kit/piezas/quim-ph-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/acidos-y-bases.js"
       ],
       "ideas": 6,
       "titulos": {
