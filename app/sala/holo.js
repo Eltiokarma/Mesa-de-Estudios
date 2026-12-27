@@ -294,8 +294,8 @@
       if (l.a > 0.3) puestas.push([x, y - l.tam * 0.56, x + w, y + l.tam * 0.56]);
       ctx.globalAlpha = l.a;
       // Primero el halo de todas las partes y después las letras: así el halo de una no muerde la última letra de la anterior.
-      const x0 = x; ctx.strokeStyle = papel(0.92); ctx.lineWidth = 5;
-      [0, 1].forEach(tinta => { x = x0; l.partes.forEach((p, i) => { const b = y + (p.sub ? l.tam * 0.3 : 0); ctx.font = f(p); if (tinta) { ctx.fillStyle = rgba(COLOR[p.c || 't'] || TINTA, 1); ctx.fillText(p.t, x, b); } else ctx.strokeText(p.t, x, b); x += an[i]; }); });
+      const x0 = x;
+      [0, 1].forEach(tinta => { x = x0; ctx.strokeStyle = papel(0.92); ctx.lineWidth = 5; l.partes.forEach((p, i) => { const b = y + (p.sub ? l.tam * 0.3 : 0); ctx.font = f(p); if (tinta) { ctx.fillStyle = rgba(COLOR[p.c || 't'] || TINTA, 1); ctx.fillText(p.t, x, b); if (p.vec) { const v = b - l.tam * 0.56, z = x + an[i] - 0.5; ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x + 1, v); ctx.lineTo(z, v); ctx.moveTo(z - 3, v - 2.4); ctx.lineTo(z, v); ctx.lineTo(z - 3, v + 2.4); ctx.stroke(); } } else ctx.strokeText(p.t, x, b); x += an[i]; }); });
       ctx.globalAlpha = 1;
     }
   }
