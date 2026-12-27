@@ -71,5 +71,7 @@
       const f = fase >= 3 ? a - r + 0.45 * u + sale : 0; out.push(b('ce2', x0 + r + e + f, y0 + r + e, fase >= 3 ? 0 : h + 2 * e + H, x0 + a - e + f, y0 + a - e, (fase >= 3 ? 0 : h + 2 * e + H) + H, 'i', { toca: 'esquina', viene: cae, arco: 1.6 * u })); }
     return { cuerpos: out, x0, y0, r, h, H, sale };
   }
-  return { num, R, l, b, linea, lamina, punto, esfera, vara, globo, flecha, giro, asa, cota, caras, poli, prisma, perfil, mover, corre, veces, apuesta, cuaderno, enBase, cede, res, cruz, pto, largo, uno, partes };
+  // Las cosas de la vida real (holo-objetos.js) se arman recién cuando una escena las pide.
+  let cosas = null; const objetos = () => (typeof module === 'object' && module.exports ? require('./holo-objetos.js') : self.Holo.objetos);
+  return { get cosas() { return (cosas = cosas || objetos()(this)); }, num, R, l, b, linea, lamina, punto, esfera, vara, globo, flecha, giro, asa, cota, caras, poli, prisma, perfil, mover, corre, veces, apuesta, cuaderno, enBase, cede, res, cruz, pto, largo, uno, partes };
 });

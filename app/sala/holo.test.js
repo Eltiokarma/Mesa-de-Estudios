@@ -61,3 +61,26 @@ test('todo estilo del holograma se apaga con el modo plano: cuelga de data-holo 
   const reglas = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@media[^{]+\{/g, '').match(/[^{}]+(?=\{)/g).flatMap(s => s.split(/,(?![^(]*\))/)).map(s => s.trim()).filter(s => s && !/^(from|to|\d+%|@)/.test(s));
   for (const s of reglas) assert.match(s, /data-holo|#holo|\.h-|h-ideas/, s);
 });
+
+// ---------- objetos de verdad (27 dic 2026) ----------
+const M = require('./holo-taller.js');
+const MUESTRA = (() => {
+  const O = M.cosas, p = [0, 0, 0];
+  return { vaso: O.vaso('v', p, 2), monton: O.monton('v', p, 1.2, 0.9, 'azucar'), plato: O.plato('v', p, 1), botella: O.botella('v', p, 2.6, { rotulo: 'x' }), salero: O.salero('v', p, 2), bolsa: O.bolsa('v', p, 1.6, 1.8, 'azucar'), tizas: O.tizas('v', p, 2), pesa: O.pesa('v', p, 0.7, '90 g'), olla: O.olla('v', p, 1, { hierve: true }), termometro: O.termometro('v', p, 3, 0.6), cano: O.cano('v', p, 0.3), peine: O.peine('v', p, 2), huevo: O.huevo('v', p, 0.8), arbol: O.arbol('v', p, 2), casa: O.casa('v', p, 2, { g: 30 }), mercado: O.mercado('v', p, 2), colegio: O.colegio('v', p, 2), paradero: O.paradero('v', p, 2), plaza: O.plaza('v', p, 1), dron: O.dron('v', p, 1.5), combi: O.combi('v', p, 2), manzana: O.manzana('v', p, 2, 1), bici: O.bici('v', p, 2), caramelo: O.caramelo('v', p, 0.8), cajaCarton: O.cajaCarton('v', -1, -1, 0, 1, 1, 1), cajon: O.cajon('v', p, 1), queso: O.queso('v', p, 1, { etiqueta: '12 may' }), cuy: O.cuy('v', p, 2), tornillo: O.tornillo('v', p, 0.3, 1, 20, { marca: 'h' }), libro: O.libro('v', p, 2), barro: O.camino('v', p, 2, 1, { barro: true }), empedrado: O.camino('v', p, 2, 1), balsa: O.balsa('v', p, 2), balanza: O.balanza('v', p, 1, 5).cuerpos };
+})();
+test('cada objeto se arma con claves propias, medidas finitas y un material que existe', () => {
+  assert.deepEqual(Object.keys(M.cosas).filter(k => !['pon', 'caja', 'torno', 'cara', 'hueco', 'palo', 'raya', 'camino'].includes(k) && !MUESTRA[k]), [], 'objetos sin muestra en esta prueba');
+  for (const k in MUESTRA) { const ks = MUESTRA[k].map(c => c.k); finitos(MUESTRA[k], k); assert.equal(new Set(ks).size, ks.length, k); for (const b of MUESTRA[k]) { if (b.m) assert.ok(Holo.MATERIAL[b.m], `${k}.${b.k}: no hay material «${b.m}»`); assert.ok(k === 'balanza' || k === 'cajaCarton' || b.junto === 'v', `${k}.${b.k}: suelto`); } }
+});
+test('los objetos van en tonos apagados: ninguno se confunde con el color de una variable', () => {
+  // Croma en Oklab: los colores de variable pasan de 0,12; los materiales se quedan bajo 0,1.
+  const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const croma = c => { const [r, g, b] = c.map(lin), l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b); return Math.hypot(1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s); };
+  for (const k in Holo.MATERIAL) assert.ok(croma(Holo.MATERIAL[k][0]) < 0.1, `${k}: croma ${croma(Holo.MATERIAL[k][0]).toFixed(3)}`);
+});
+test('las piezas de un objeto se pintan seguidas: nada se mete entre ellas', () => {
+  const cam2 = Holo.camara('celular', 360, 780, 0.45), casa = M.cosas.casa('casa', [0, 0, 0], 2), otra = M.cosas.casa('otra', [0.4, 2.2, 0], 2), es = { cuerpos: [...casa, ...otra], caja: [2, 3, 2] }, r = Holo.encuadrar(cam2, es, { w: 336, techo: 88, pie: 4 }), visto = [];
+  const ctx = new Proxy({ getTransform: () => ({ a: 1 }) }, { get: (o, k) => (k in o ? o[k] : k === 'createLinearGradient' || k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : k === 'measureText' ? () => ({ width: 10 }) : () => {}), set: (o, k, x) => { o[k] = x; return true; } });
+  const { orden } = Holo.pintar(ctx, cam2, es.cuerpos, { giro: 0.2, vuelca: 0.2, esc: r.esc, alza: r.alza, orden: true }); for (const k of orden) { const d = k.split('.')[0]; if (visto[visto.length - 1] !== d) visto.push(d); }
+  assert.deepEqual(visto, ['otra', 'casa']);
+});

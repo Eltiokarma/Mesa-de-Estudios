@@ -20,8 +20,10 @@
  *   capsula p = [x, y, z, r, x, y, z, r]             enlaces, varillas y globos
  *   flecha  p = [x, y, z, x, y, z]                   g grueso, en metros de la escena
  *   helice  p = [x, y, z, r, desde, hasta, sube]     grados · plano 'v' (de pie, frente al alumno) o 'h' (echada) · punta
+ *   torno   p = [x, y, z, r, alto, r, alto, …]       cuerpo redondo de pie (vaso, botella, olla) · abierto: se le ve el borde
  *   asa     p = [x, y, z]                            mueve [{ control, dir }]: lo que se arrastra (docs/holograma.md)
- * Cualquiera acepta: op · hueco (a trazos) · vidrio (se ve a través) · toca · cuando [de, a] y arco (cómo viaja).
+ * Cualquiera acepta: m material (madera, vidrio, cobre…: MATERIAL) en vez de c · junto (piezas de un mismo objeto, en orden).
+ * También: op · hueco (a trazos) · vidrio (se ve a través) · toca · cuando [de, a] y arco (cómo viaja).
  */
 (function (root, fabrica) {
   const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.Holo = Object.assign(root.Holo || {}, api);
@@ -36,6 +38,15 @@
   // iluminado: más claro, para que un rótulo encima se lea.
   const COLOR = { t: [42, 33, 26], o: [169, 83, 0], i: [7, 116, 110], h: [192, 42, 92], d: [61, 107, 12], f: [107, 61, 189], luz: [255, 252, 244] };
   const PIEL = { t: [236, 230, 216], o: [246, 170, 92], i: [78, 194, 184], h: [240, 128, 146], d: [158, 204, 88], f: [174, 148, 236] };
+  // De qué está hecho un objeto de la vida real: [cara, filo, brillo]. Son tonos apagados a propósito: el color vivo queda para
+  // las variables (regla 4) y nadie confunde un costal con una magnitud. holo.test.js mide la distancia.
+  const MATERIAL = {
+    madera: [[212, 182, 144], [92, 66, 42], 0], tabla: [[172, 138, 102], [74, 52, 34], 0], carton: [[204, 180, 146], [98, 74, 50], 0], papel: [[250, 246, 236], [96, 88, 78], 0], yute: [[208, 190, 158], [104, 84, 60], 0],
+    vidrio: [[216, 230, 232], [82, 106, 114], 1], agua: [[168, 206, 222], [56, 100, 122], 0.8], sal: [[244, 243, 242], [128, 122, 118], 0], azucar: [[252, 247, 234], [142, 128, 106], 0], tiza: [[246, 244, 238], [128, 122, 114], 0],
+    hierro: [[142, 149, 158], [44, 50, 58], 0.8], acero: [[202, 208, 214], [70, 78, 88], 1], bronce: [[190, 168, 116], [88, 70, 36], 0.9], cobre: [[190, 132, 104], [92, 50, 32], 0.9], carbon: [[78, 74, 72], [26, 24, 24], 0.2], plastico: [[226, 226, 220], [92, 92, 90], 0.5],
+    barro: [[186, 134, 106], [92, 54, 38], 0.1], adobe: [[198, 170, 138], [102, 76, 54], 0], teja: [[170, 112, 90], [84, 46, 34], 0], pared: [[242, 236, 222], [112, 102, 88], 0], piedra: [[184, 180, 172], [84, 80, 74], 0], pista: [[128, 126, 122], [58, 56, 54], 0], losa: [[214, 209, 198], [118, 110, 98], 0],
+    pasto: [[172, 186, 142], [84, 100, 62], 0], hoja: [[126, 148, 106], [58, 76, 44], 0], naranja: [[226, 172, 112], [132, 82, 34], 0.2], queso: [[240, 222, 168], [136, 108, 54], 0.1], jabon: [[222, 230, 220], [98, 116, 104], 0.4], tela: [[190, 184, 196], [84, 78, 92], 0], noche: [[70, 84, 100], [30, 38, 48], 0.5],
+  };
   const TINTA = COLOR.t, BLANCO = [255, 255, 255], papel = a => rgba([255, 253, 248], a);
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a < 0 ? 0 : a > 1 ? 1 : +a.toFixed(3)})`;
   const mezcla = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
@@ -120,6 +131,7 @@
   const cajaDe = c => { const p = c.p, b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity], m = (x, y, z, r = 0) => { [x, y, z].forEach((v, i) => { b[i] = Math.min(b[i], v - r); b[i + 3] = Math.max(b[i + 3], v + r); }); };
     if (c.t === 'caja') for (const q of esquinas(p)) m(q[0], q[1], q[2]);
     else if (c.t === 'cil') { const r = Math.max(p[3], p[4]); m(p[0] - r, p[1] - r, p[2]); m(p[0] + r, p[1] + r, p[2] + p[5]); }
+    else if (c.t === 'torno') for (let i = 3; i < p.length; i += 2) { m(p[0] - p[i], p[1] - p[i], p[2] + p[i + 1]); m(p[0] + p[i], p[1] + p[i], p[2] + p[i + 1]); }
     else if (c.t === 'esfera') m(p[0], p[1], p[2], p[3]);
     else if (c.t === 'capsula') { m(p[0], p[1], p[2], p[3]); m(p[4], p[5], p[6], p[7]); }
     else if (c.t === 'helice') { const h = c.plano === 'h'; m(p[0] - p[3], h ? p[1] - p[3] : p[1], h ? p[2] : p[2] - p[3]); m(p[0] + p[3], h ? p[1] + p[3] : p[1] - (p[6] || 0), h ? p[2] + (p[6] || 0) : p[2] + p[3]); }
@@ -137,14 +149,20 @@
   // op: { dpr, giro, vuelca, esc, alza, enc (0..1, cuánto prendió), orden }
   function pintar(ctx, cam, cuerpos, o) {
     const pr = mundo(cam, o.giro || 0, o.esc || 1, o.alza === undefined ? LENTE.z : o.alza, o.vuelca || 0), quieto = mundo(cam, 0, o.esc || 1, o.alza === undefined ? LENTE.z : o.alza, o.vuelca || 0), W = cam.an, H = cam.al, toques = [];   // letra con `fija`: la leyenda del borde, que no gira con el cuerpo
-    const de = T => c => { const x = T[c.c || 't'] || T.t; return c.de ? mezcla(T[c.de] || T.t, x, c.u) : x; }, color = de(PIEL), tinta = de(COLOR);
+    const de = T => c => { if (c.m) return MATERIAL[c.m][T === PIEL ? 0 : 1]; const x = T[c.c || 't'] || T.t; return c.de ? mezcla(T[c.de] || T.t, x, c.u) : x; }, color = de(PIEL), tinta = de(COLOR);
     const camino = (q, cierra) => { ctx.beginPath(); q.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); if (cierra) ctx.closePath(); };
     const vert = (q, c, a0, a1) => { let y0 = Infinity, y1 = -Infinity; for (const p of q) { y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); } const g = ctx.createLinearGradient(0, y0, 0, y1 + 0.01); g.addColorStop(0, rgba(c, a0)); g.addColorStop(1, rgba(c, a1)); return g; };
     let ti = TINTA; const filo = (a, g) => { ctx.strokeStyle = rgba(ti, a); ctx.lineWidth = g; ctx.lineJoin = ctx.lineCap = 'round'; };
     // Una cara con la luz de la ventana: arriba a la izquierda.
     const cara = (q, l, col, a, c) => { camino(q, 1); const v = c.vidrio;
-      const k = l < 0.5 ? mezcla(mezcla(col, ti, 0.42), col, l * 2) : mezcla(col, BLANCO, (l - 0.5) * 0.52); ctx.fillStyle = rgba(k, (v === undefined ? 0.95 : v) * a); ctx.fill();
-      if (!c.sinFilo) { filo(0.72 * a, c.g || 1.2); ctx.stroke(); } };
+      const k = l < 0.5 ? mezcla(mezcla(col, ti, 0.42), col, l * 2) : mezcla(col, BLANCO, (l - 0.5) * 0.52), al = (v === undefined ? 0.96 : v) * a, br = c.m ? MATERIAL[c.m][2] : 0;
+      // El pie de cada cara queda un poco más oscuro (ahí llega menos luz); el metal y el vidrio llevan además una franja de reflejo.
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const p of q) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+      const g = br ? ctx.createLinearGradient(x0, y0, x0 + (y1 - y0) * 0.5 + (x1 - x0) * 0.6, y1) : ctx.createLinearGradient(0, y0, 0, y1 + 0.01);
+      if (br) { g.addColorStop(0, rgba(k, al)); g.addColorStop(0.28, rgba(mezcla(k, BLANCO, 0.6 * br), al)); g.addColorStop(0.42, rgba(k, al)); g.addColorStop(1, rgba(mezcla(k, ti, 0.2), al)); }
+      else { g.addColorStop(0, rgba(mezcla(k, BLANCO, 0.12), al)); g.addColorStop(1, rgba(mezcla(k, ti, l > 0.85 ? 0.03 : 0.15), al)); }
+      ctx.fillStyle = g; ctx.fill();
+      if (!c.sinFilo) { filo((c.m ? 0.6 : 0.72) * a, c.g || (c.m ? 1 : 1.2)); ctx.stroke(); } };
     const luzDe = (a, b, c) => { const n = uno(cruz(resta(b, a), resta(c, a))); return 0.5 + 0.5 * (n[0] * SOL[0] + n[1] * SOL[1] + n[2] * SOL[2]); };
     const solido = (pts, caras, col, a, c) => {
       const q = pts.map(pr), rot = pts.map(pr.rota), fs = caras.map(f => { const r = f.map(i => q[i]); return { q: r, v: area(r) < 0, l: 0 , i: f }; });
@@ -153,14 +171,34 @@
       for (const f of fs) if (f.v) cara(f.q, luzDe(rot[f.i[0]], rot[f.i[1]], rot[f.i[2]]), col, a, c);
       return fs;
     };
-    const lejos = c => { let z = 0, n = 0; const p = c.p; if (c.t === 'barra') return pr([(p[0] + p[2]) / 2, p[4], (p[1] + p[3]) / 2])[2]; if (c.t === 'caja' || c.t === 'cil') return pr([p[0], p[1], p[2] + p[5] / 2])[2]; if (c.t === 'punto' || c.t === 'letra' || c.t === 'asa') return pr(p)[2]; if (c.t === 'esfera' || c.t === 'helice') return pr(p)[2]; if (c.t === 'capsula') return (pr(p)[2] + pr([p[4], p[5], p[6]])[2]) / 2; for (let i = 0; i < p.length; i += 3) { z += pr([p[i], p[i + 1], p[i + 2]])[2]; n++; } return z / n; };
-    let orden = cuerpos.filter(c => c.t !== 'letra' && c.t !== 'asa' && op(c) > 0.01).map(c => ({ c, z: lejos(c) + (c.atras || 0), libre: !!c.atras, bb: o.orden && !c.atras ? cajaDe(c) : null })).sort((a, b) => b.z - a.z);
-    if (o.orden && pr.ojo && orden.length < 260) orden = [...orden.filter(x => x.c.atras > 0), ...apilar(orden.filter(x => !x.libre), pr.ojo), ...orden.filter(x => x.c.atras < 0)];   // `atras` manda: detrás de todo, o delante de todo
+    const lejos = c => { let z = 0, n = 0; const p = c.p; if (c.t === 'barra') return pr([(p[0] + p[2]) / 2, p[4], (p[1] + p[3]) / 2])[2]; if (c.t === 'caja' || c.t === 'cil') return pr([p[0], p[1], p[2] + p[5] / 2])[2]; if (c.t === 'torno') return pr([p[0], p[1], p[2] + p[p.length - 1] / 2])[2]; if (c.t === 'punto' || c.t === 'letra' || c.t === 'asa') return pr(p)[2]; if (c.t === 'esfera' || c.t === 'helice') return pr(p)[2]; if (c.t === 'capsula') return (pr(p)[2] + pr([p[4], p[5], p[6]])[2]) / 2; for (let i = 0; i < p.length; i += 3) { z += pr([p[i], p[i + 1], p[i + 2]])[2]; n++; } return z / n; };
+    // Las piezas de un objeto (`junto`) se ordenan entre ellas y el objeto entero, con los demás.
+    const juntas = l => { const g = new Map(), out = []; for (const x of l) { if (!x.c.junto || !x.bb) { out.push(x); continue; } let u = g.get(x.c.junto); if (!u) { u = { z: 0, bb: x.bb.slice(), de: [] }; g.set(x.c.junto, u); out.push(u); } u.de.push(x); for (let i = 0; i < 3; i++) { u.bb[i] = Math.min(u.bb[i], x.bb[i]); u.bb[i + 3] = Math.max(u.bb[i + 3], x.bb[i + 3]); } }
+      for (const u of g.values()) { u.z = u.de.reduce((s, x) => s + x.z, 0) / u.de.length; u.de = apilar(u.de.sort((a, b) => a.i - b.i).map((x, i) => Object.assign({}, x, { z: -i })), pr.ojo); } return out; };
+    let orden = cuerpos.filter(c => c.t !== 'letra' && c.t !== 'asa' && op(c) > 0.01).map((c, i) => ({ c, i, z: lejos(c) + (c.atras || 0), libre: !!c.atras, bb: o.orden && !c.atras ? cajaDe(c) : null })).sort((a, b) => b.z - a.z);
+    if (o.orden && pr.ojo) { const hoja = x => !x.libre && x.c.t === 'caja' && x.bb[5] <= (o.suelo || 0) + 1e-6, fondo = orden.filter(x => x.c.atras > 0 || hoja(x)), u = juntas(orden.filter(x => !x.libre && !hoja(x)));   // la hoja donde están las cosas va siempre debajo
+      orden = [...fondo, ...(u.length < 260 ? apilar(u, pr.ojo) : u).flatMap(x => x.de || x), ...orden.filter(x => x.c.atras < 0)]; }   // `atras` manda: detrás de todo, o delante de todo
     const letras = [], grande = f => { let m = null, x = 0; for (const g of f) if (g.v) { const k = Math.abs(area(g.q)); if (k > x) { x = k; m = g; } } return m; }, centro = q => [q.reduce((s, r) => s + r[0], 0) / q.length, q.reduce((s, r) => s + r[1], 0) / q.length];
     const tocar = (c, h) => { if (c.toca && h.length) { const m = centro(h); toques.push({ id: c.toca, q: h, x: m[0], y: m[1] }); } };
     // Un cuerpo que se puede tocar o que se busca lleva un filo marcado alrededor.
     const cerco = (h, a) => { camino(h, 1); ctx.strokeStyle = rgba(TINTA, 0.9 * a); ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.stroke(); };
+    // La sombra que da cada cuerpo sobre la mesa, con el mismo sol que aclara sus caras: dice qué está apoyado y qué flota.
+    const DA = { caja: 1, poli: 1, cil: 1, torno: 1, esfera: 1, capsula: 1, flecha: 1, barra: 1 }, suelo = o.suelo || 0;
+    const puntosDe = c => { const p = c.p, aro = (x, y, z, r) => Array.from({ length: 12 }, (_, i) => [x + r * Math.cos(i * Math.PI / 6), y + r * Math.sin(i * Math.PI / 6), z]), bola = (x, y, z, r) => [...aro(x, y, z, r), [x, y, z + r], [x, y, z - r]];
+      if (c.t === 'caja') return esquinas(p); if (c.t === 'barra') return barraPts(p); if (c.t === 'cil') return [...aro(p[0], p[1], p[2], p[3]), ...aro(p[0], p[1], p[2] + p[5], p[4])]; if (c.t === 'esfera') return bola(p[0], p[1], p[2], p[3]);
+      if (c.t === 'capsula') return [...bola(p[0], p[1], p[2], p[3]), ...bola(p[4], p[5], p[6], p[7])]; const out = []; if (c.t === 'torno') { for (let i = 3; i < p.length; i += 2) out.push(...aro(p[0], p[1], p[2] + p[i + 1], p[i])); return out; }
+      if (c.t === 'flecha') { const g = (c.g || 0.006) * 0.8, h = [p[3] - p[0], p[4] - p[1]], n = Math.hypot(...h) || 1; for (const e of [-g, g]) out.push([p[0] - h[1] / n * e, p[1] + h[0] / n * e, p[2]], [p[3] - h[1] / n * e * 0.4, p[4] + h[0] / n * e * 0.4, p[5]]); return out; }
+      for (let i = 0; i < p.length; i += 3) out.push([p[i], p[i + 1], p[i + 2]]); return out; };
+    const sombras = () => {
+      const w = o.giro || 0, k = 0.8, sx = -SOL[0] / SOL[2] * k, sy = -SOL[1] / SOL[2] * k, dx = sx * Math.cos(w) + sy * Math.sin(w), dy = -sx * Math.sin(w) + sy * Math.cos(w), LEJOS = 6000, m = ctx.getTransform ? ctx.getTransform().a : o.dpr || 1; let hay = false; ctx.save(); ctx.beginPath();
+      for (const { c } of orden) { if (!DA[c.t] || c.hueco || c.sinSombra || op(c) < 0.45 || (c.vidrio !== undefined && c.vidrio < 0.35 && c.m !== 'vidrio')) continue; const ps = puntosDe(c); if (Math.max(...ps.map(q => q[2])) < suelo + 0.004 / pr.esc) continue;
+        const h = casco(ps.map(q => { const z = Math.max(0, q[2] - suelo), r = pr([q[0] + dx * z, q[1] + dy * z, suelo]); return [r[0], r[1]]; })); h.forEach((q, i) => (i ? ctx.lineTo(q[0] - LEJOS, q[1]) : ctx.moveTo(q[0] - LEJOS, q[1]))); ctx.closePath(); hay = true; }
+      if (hay) { ctx.shadowColor = 'rgba(58,40,24,.34)'; ctx.shadowBlur = 7 * m; ctx.shadowOffsetX = LEJOS * m; ctx.shadowOffsetY = 0; ctx.fillStyle = '#000'; ctx.fill(); } ctx.restore();
+    };
+    // Va encima de la hoja o del tablero donde están las cosas y debajo de todo lo que se levanta de él.
+    let faltaSombra = !!o.orden && !o.sinSombra;
     for (const { c } of orden) {
+      if (faltaSombra && !(c.atras > 0) && DA[c.t] && cajaDe(c)[5] > suelo + 0.004 / pr.esc) { faltaSombra = false; sombras(); }
       const a = op(c), col = color(c), p = c.p; ti = tinta(c);
       if (c.t === 'caja' || c.t === 'barra' || c.t === 'poli') {
         const pts = c.t === 'caja' ? esquinas(p) : c.t === 'barra' ? barraPts(p) : Array.from({ length: p.length / 3 }, (_, i) => [p[i * 3], p[i * 3 + 1], p[i * 3 + 2]]), v = solido(pts, c.t === 'poli' ? c.caras : SEIS, col, a, c);
@@ -187,12 +225,24 @@
         const dib = q => { camino(q, 1); if (c.hueco) { ctx.setLineDash([4, 4]); ctx.fillStyle = rgba(col, 0.12 * a); ctx.fill(); filo(0.85 * a, 1.2); ctx.stroke(); ctx.setLineDash([]); return; } ctx.fillStyle = rgba(col, a); ctx.fill(); filo(0.85 * a, 1); ctx.stroke(); };
         const lejosB = pr(B)[2] > pr(A)[2]; if (lejosB) { dib(punta); dib(palo); } else { dib(palo); dib(punta); camino(base, 1); }
         tocar(c, casco(palo.concat(punta)));
+      } else if (c.t === 'torno') {
+        // Un cuerpo de torno: los tramos del perfil comparten filo, así se lee como una sola pieza.
+        const [x, y, z] = p, N = 30, an = (r, zz) => Array.from({ length: N }, (_, i) => pr([x + r * Math.cos(i * 2 * Math.PI / N), y + r * Math.sin(i * 2 * Math.PI / N), z + zz])), aros = []; for (let i = 3; i < p.length; i += 2) aros.push(an(Math.max(1e-6, p[i]), p[i + 1]));
+        const tr = aros.slice(1).map((b, i) => casco(aros[i].concat(b))), v = (c.vidrio === undefined ? 0.98 : c.vidrio) * a, br = c.m ? MATERIAL[c.m][2] : 0, tapa = aros[aros.length - 1], vid = c.vidrio !== undefined, unir = () => { ctx.beginPath(); for (const h of tr) { h.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); } };
+        const tinte = h => { let x0 = Infinity, x1 = -Infinity; for (const q of h) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); } const g = ctx.createLinearGradient(x0, 0, x1, 0); for (const [k, m2] of br ? [[0, -0.22], [0.12, 0.1], [0.24, 0.75 * br], [0.36, 0.1], [0.66, -0.08], [0.9, -0.42], [1, -0.2]] : [[0, 0.02], [0.28, 0.3], [0.6, 0], [1, -0.36]]) g.addColorStop(k, rgba(m2 >= 0 ? mezcla(col, BLANCO, m2) : mezcla(col, ti, -m2), vid && k > 0.2 && k < 0.3 ? Math.min(1, v * 1.7) : v)); return g; };
+        if (c.hueco) { ctx.setLineDash([4, 4]); unir(); ctx.fillStyle = rgba(col, 0.1 * a); ctx.fill(); filo(0.75 * a, 1.2); for (const h of [aros[0], tapa]) { camino(h, 1); ctx.stroke(); } ctx.setLineDash([]); }
+        else {
+          if (!c.sinFilo) { filo(0.7 * a, (c.g || 1.1) * 2); unir(); if (vid) ctx.globalAlpha = 0.45; ctx.stroke(); ctx.globalAlpha = 1; }
+          if (vid) { unir(); ctx.fillStyle = tinte(tr.flat()); ctx.fill(); } else tr.forEach(h => { camino(h, 1); ctx.fillStyle = tinte(h); ctx.fill(); });
+          if (p[p.length - 2] > 1e-5) { camino(tapa, 1); ctx.fillStyle = c.abierto ? rgba(vid ? BLANCO : mezcla(col, ti, 0.45), vid ? 0.18 * a : a) : rgba(mezcla(col, BLANCO, 0.35), v); ctx.fill(); if (!c.sinFilo) { filo(0.6 * a, 1); ctx.stroke(); } }
+        }
+        const cs = casco(tr.flat()); if (c.txt) { const m = pr([x, y - p[3], z + p[p.length - 1] * 0.48]); letras.push({ x: m[0], y: m[1], tam: c.tam || 14, partes: [{ t: c.txt, c: c.ctxt || 't' }], a }); } if (c.cerco) cerco(cs, a); tocar(c, cs);
       } else if (c.t === 'cil') {
         const [x, y, z, r0, r1, h] = p, an = (r, zz) => Array.from({ length: 40 }, (_, i) => pr([x + r * Math.cos(i * Math.PI / 20), y + r * Math.sin(i * Math.PI / 20), zz])), b = an(r0, z), t = an(r1, z + h), cs = casco(b.concat(t));
         let x0 = Infinity, x1 = -Infinity; for (const q of cs) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); }
         if (c.hueco) { ctx.setLineDash([4, 4]); camino(cs, 1); ctx.fillStyle = rgba(col, 0.05 * a); ctx.fill(); filo(0.75 * a, 1.3); ctx.stroke(); camino(t, 1); ctx.stroke(); ctx.setLineDash([]); }
         else {
-          const g = ctx.createLinearGradient(x0, 0, x1, 0), v = (c.vidrio === undefined ? 0.96 : Math.max(0.4, c.vidrio)) * a; [[0, 0.1], [0.28, 0.35], [0.6, 0], [1, -0.4]].forEach(([k, m]) => g.addColorStop(k, rgba(m >= 0 ? mezcla(col, BLANCO, m) : mezcla(col, ti, -m), v)));
+          const g = ctx.createLinearGradient(x0, 0, x1, 0), v = (c.vidrio === undefined ? 0.96 : Math.max(0.4, c.vidrio)) * a; (c.m && MATERIAL[c.m][2] ? [[0, -0.2], [0.24, 0.7], [0.4, 0.05], [0.7, -0.1], [0.92, -0.45], [1, -0.2]] : [[0, 0.1], [0.28, 0.35], [0.6, 0], [1, -0.4]]).forEach(([k, m]) => g.addColorStop(k, rgba(m >= 0 ? mezcla(col, BLANCO, m) : mezcla(col, ti, -m), v)));
           camino(cs, 1); ctx.fillStyle = g; ctx.fill(); filo(0.72 * a, c.g || 1.2); ctx.stroke(); camino(t, 1); ctx.fillStyle = rgba(mezcla(col, BLANCO, 0.42), v); ctx.fill(); ctx.stroke();
         }
         if (c.txt) { const m = pr([x, y - (r0 + r1) / 2, z + h * 0.48]); letras.push({ x: m[0], y: m[1], tam: c.tam || 14, partes: [{ t: c.txt, c: c.ctxt || c.c }], a }); }
@@ -222,7 +272,7 @@
       ctx.beginPath(); ctx.arc(q[0], q[1], 11, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill(); ctx.strokeStyle = rgba(ti, 1); ctx.lineWidth = 2.6; ctx.stroke(); ctx.beginPath(); ctx.arc(q[0], q[1], 3.4, 0, 7); ctx.fillStyle = ctx.strokeStyle; ctx.fill();
       for (const m of ejes) for (const s of [1, -1]) { const w = Math.atan2(m.dy * s, m.dx * s), x = q[0] + Math.cos(w) * 21, y = q[1] + Math.sin(w) * 21; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 7 * Math.cos(w - 0.6), y - 7 * Math.sin(w - 0.6)); ctx.moveTo(x, y); ctx.lineTo(x - 7 * Math.cos(w + 0.6), y - 7 * Math.sin(w + 0.6)); ctx.lineCap = 'round'; ctx.lineWidth = 2.6; ctx.stroke(); }
     }
-    return { toques, letras, asas, W, H };
+    return { toques, letras, asas, W, H, orden: orden.map(x => x.c.k) };
   }
   // Las letras van después del resplandor, para que nada las lave. En una escena con orden, dos letras no se pisan: la que
   // llega después se corre hacia arriba o hacia abajo lo justo.
@@ -267,5 +317,5 @@
     for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (cabe(m)) lo = m; else hi = m; }
     return { esc: lo, alza: LENTE.z + 0.004 + f * sn * lo, y0, cs };
   }
-  return { CAMARAS, LENTE, COLOR, PIEL, camara, entre, pintar, escribir, haz, sombra, encuadrar, apilar, tocado, suave, casco, clon };
+  return { CAMARAS, LENTE, COLOR, PIEL, MATERIAL, camara, entre, pintar, escribir, haz, sombra, encuadrar, apilar, tocado, suave, casco, clon };
 });

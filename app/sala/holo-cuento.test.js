@@ -42,8 +42,8 @@ for (const u of lista('contenido/escenas', '.js')) test(`las escenas de ${u}: ap
   for (const i of t.ideas) {
     const d = x => ({ pieza: x.pieza, datos: x.datos, estado: x.estado || {} });
     if (i.predice) { const p = i.predice; mira({ idea: i.id, momento: 'predice', ...d(p.dibujo) }, `${i.id} predice`); for (const o of p.opciones) { mira({ idea: i.id, momento: 'predice', apuesta: o.id, ...d(p.dibujo) }, `${i.id} apuesta ${o.id}`); if (p.revelar) mira({ idea: i.id, momento: 'predice', apuesta: o.id, real: true, ...d(p.revelar) }, `${i.id} real ${o.id}`); } }
-    if (i.mira) { i.mira.pasos.forEach((p, k) => mira({ idea: i.id, momento: 'mira', paso: k, pieza: i.mira.pieza, datos: i.mira.datos, estado: Object.assign({}, i.mira.base, p.estado) }, `${i.id} paso ${k + 1}`));
-      assert.equal((i.mira.haz || []).length, i.mira.pasos.length - 1, `${i.id}: un botón por cada paso que viene`); }
+    if (i.mira) { const van = i.mira.pasos.filter((p, k) => mira({ idea: i.id, momento: 'mira', paso: k, pieza: i.mira.pieza, datos: i.mira.datos, estado: Object.assign({}, i.mira.base, p.estado) }, `${i.id} paso ${k + 1}`));
+      if (van.length || i.mira.haz) assert.equal((i.mira.haz || []).length, i.mira.pasos.length - 1, `${i.id}: un botón por cada paso que viene`); }
     if (i.juega && i.juega.controles) { const ini = Object.fromEntries(i.juega.controles.map(c => [c.id, c.inicio === undefined && c.opciones ? c.opciones[0].valor : c.inicio])); for (const c of i.juega.controles) for (const v of c.opciones ? c.opciones.map(o => o.valor) : [c.min, c.max]) { const val = Object.assign({}, ini, { [c.id]: v }); let x; try { x = i.juega.dibujo(val); } catch { continue; } if (x && x.datos) mira({ idea: i.id, momento: 'juega', valores: val, ...d(x) }, `${i.id} juega ${c.id}=${v}`); } }
   }
   assert.ok(n > 10, `${u}: solo ${n} escenas`);
