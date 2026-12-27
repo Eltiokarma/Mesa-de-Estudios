@@ -2,22 +2,22 @@
    o cambiar la velocidad los mueve juntos. Sin sonido corre el mismo reloj, con los subtítulos prendidos. */
 (function () {
   'use strict';
-  const $ = id => document.getElementById(id), L = window.LeccionRampa, V = window.PizarraViva, G = window.GUION, PAL = window.PALABRAS || {}, U = window.PASOS;
+  const $ = id => document.getElementById(id), LS = window.LECCIONES, V = window.PizarraViva, G = window.GUION, PAL = window.PALABRAS || {}; let L = LS[(location.hash || '').slice(1)] || Object.values(LS)[0], U = L.pasos;
   const FR = {}; for (const f of G.frases) FR[f.id] = Object.assign({ palabras: PAL[f.id] }, f); const frase = id => FR[id] || (FR[id] = { id, dur: 0, sub: '', mudo: true });
   let quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); const ancha = () => !!(window.matchMedia && matchMedia('(min-width:900px)').matches);
   const guardar = (k, v) => { try { localStorage.setItem('pizarra-' + k, v); } catch (e) { /* sin almacenamiento */ } }, leer = (k, d) => { try { return localStorage.getItem('pizarra-' + k) || d; } catch (e) { return d; } }, ahora = () => performance.now() / 1000;
   const inicial = () => ({ V: Object.assign({}, L.def.inicio), u: Object.fromEntries(L.def.hay.map(i => [i, 1])) });
-  const vista = window.PizarraVista.abrir($('dib'), L.def), aula = window.Escenario.abrir(L.def, { quieto: () => quieto, ancha });
+  let vista = window.PizarraVista.abrir($('dib'), L.def); const aula = window.Escenario.abrir({ quieto: () => quieto, ancha });
   // Si el equipo no puede con el 3D, la pizarra se hace igual, sin Tilo.
-  let tilo = (() => { let P = null, S = null; return { frase: (f, a, S0) => (P = V.planear(L.def, S = S0, f, a)), en: t => { const e = P ? V.en(P, t, quieto) : { S, activa: null, punta: null }; S = e.S; return e; }, prepara() {}, calla() {}, termina() {}, espera() {}, cara() {} }; })();
+  const solo = () => { let P = null, S = null; return { frase: (f, a, S0) => (P = V.planear(L.def, S = S0, f, a)), en: t => { const e = P ? V.en(P, t, quieto) : { S, activa: null, punta: null }; S = e.S; return e; }, prepara() {}, calla() {}, termina() {}, espera() {}, cara() {} }; }; let tilo = solo();
 
   const audio = new Audio(); audio.preload = 'auto'; const VEL = [0.75, 1, 1.25], VOZ = window.VOZ3 = window.VOZ3 || {}, urls = new Map();
   let vel = +leer('vel', '1') || 1, sub = leer('sub', 'no') === 'si', mudo = false, sinAudio = false, S = inicial(), S0 = S, plan = null, cola = [], k = 0, act = null, modo = 'quieto', luego = null, ultima = null, reloj = { t: 0, antes: 0, audio: false }, hueco = 0;
   function fuente(id) { if (!VOZ[id]) return null; if (!urls.has(id)) { const b = atob(VOZ[id]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); urls.set(id, URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' }))); } return urls.get(id); }
-  function cargarVoz(listo) { if (VOZ.k1) return listo(true); const s = document.createElement('script'); s.src = 'voz.js'; s.onload = () => listo(!!VOZ.k1); s.onerror = () => listo(false); document.body.appendChild(s); }
+  function cargarVoz(listo) { const id = U.ini[0]; if (VOZ[id]) return listo(true); const s = document.createElement('script'); s.src = L.voz; s.onload = () => listo(!!VOZ[id]); s.onerror = () => listo(false); document.body.appendChild(s); }
 
   function pintar(e) { vista.pinta(e || { S, activa: null }); if (!e) aula.camara({ de: S.c, a: S.c, u: 1 }); const t = vista.texto((e || { S }).S); if (t !== null) $('escrito').textContent = t; }
-  function verParte(p) { $('partes').innerHTML = U.partes.map((t, i) => `<li class="${i < p ? 'hecho' : i === p ? 'aqui' : ''}"><button type="button" data-p="${i}" aria-label="${i + 1}. ${t}"${i === p ? ' aria-current="step"' : ''}><i></i></button></li>`).join(''); $('cual').textContent = p < 0 ? 'Trabajo y energía' : `${p + 1} de ${U.partes.length} · ${U.partes[p]}`; for (const b of $('partes').querySelectorAll('button')) b.onclick = () => ir(+b.dataset.p); }
+  function verParte(p) { $('partes').innerHTML = U.partes.map((t, i) => `<li class="${i < p ? 'hecho' : i === p ? 'aqui' : ''}"><button type="button" data-p="${i}" aria-label="${i + 1}. ${t}"${i === p ? ' aria-current="step"' : ''}><i></i></button></li>`).join(''); $('cual').textContent = p < 0 ? L.tema : `${p + 1} de ${U.partes.length} · ${U.partes[p]}`; for (const b of $('partes').querySelectorAll('button')) b.onclick = () => ir(+b.dataset.p); }
   let parteVista = -2; const parte = p => { if (p !== undefined && p !== parteVista) { parteVista = p; verParte(p); } };
 
   // ---------- Reproductor: una cola de frases ----------
@@ -68,24 +68,33 @@
   let pendiente = null; const espera = () => { pendiente = () => tilo.espera('escucha'); tilo.espera('escucha'); const q = $('panel'); try { if (q.getBoundingClientRect().bottom > window.innerHeight) q.scrollIntoView({ block: 'end', behavior: quieto ? 'auto' : 'smooth' }); } catch (e) { /* nada */ } };
 
   // ---------- La lección ----------
-  const ruta = () => { const l = []; for (const q of U.pasos) { if (q.d) l.push(...q.d); if (q.op) l.push(q.op + q.ok, ...q.luego); } return l; };
+  const ruta = () => { const l = []; for (const q of U.pasos) { if (q.d) l.push(...q.d); if (q.op) l.push(q.op + (q.ok || 'ns'), ...(q.antes || []), ...q.luego); if (q.busca) l.push(...q.luego); } return l; };
   function antesDe(id) { let s = inicial(); for (const q of ruta()) { if (q === id) break; s = alFinal(s, q); } return s; }
   const donde = id => U.pasos.findIndex(q => (q.d && q.d.includes(id)) || (q.luego && q.luego.includes(id)));
   function ir(p) { cortar(); luego = null; const id = U.ini[p], i = donde(id), q = U.pasos[i], l = q.d || q.luego; S = antesDe(id); pintar(); panel(''); $('mandos').hidden = false; tocar(l.slice(l.indexOf(id)), () => paso(i + 1)); }
+  function elegir(id) { cortar(); luego = null; L = LS[id]; U = L.pasos; parteVista = -2; vista = window.PizarraVista.abrir($('dib'), L.def); tilo = aula.leccion(L.def) || solo(); inicio(); try { history.replaceState(null, '', '#' + id); } catch (e) { /* nada */ } }
   function inicio() {
+    $('titulo').textContent = L.nombre; $('lecciones').innerHTML = Object.values(LS).map((x, i) => `<button type="button" data-l="${x.id}"${x === L ? ' aria-current="true"' : ''}>${i + 1}. ${x.corto}</button>`).join(''); for (const x of $('lecciones').querySelectorAll('button')) x.onclick = () => { if (x.dataset.l !== L.id) elegir(x.dataset.l); };
     cortar(); luego = null; S = inicial(); pintar(); parte(-1); aula.camara({ u: 1 }, 'cuenta'); $('mandos').hidden = true; $('sub').textContent = ''; tilo.cara('calma', 'saluda'); ultima = null; estado(); panel(`<p class="enun">${U.enunciado}</p>${btn('b-voz', 'Cargando la voz…')}${btn('b-sinvoz', 'Ver sin sonido', 1)}`);
     const va = m => { mudo = m; audio.muted = m; $('mandos').hidden = false; paso(0); }, x = $('b-voz'); x.disabled = true; cargarVoz(bien => { if (!x.isConnected) return; x.disabled = !bien; x.textContent = bien ? 'Que Tilo lo haga en la pizarra' : 'La voz no cargó'; }); x.onclick = () => va(false); $('b-sinvoz').onclick = () => va(true);
   }
   function paso(i) {
     const q = U.pasos[i], sig = () => paso(i + 1); pendiente = null; if (!q) return fin(); if (q.d) { panel(''); return tocar(q.d, sig); }
-    if (q.btn) { panel(btn('b-ok', q.btn)); $('b-ok').onclick = sig; return espera(); }
+    if (q.btn) { panel(btn('b-ok', q.btn) + (q.aparte ? btn('b-aparte', q.aparte[0], 1) : '')); $('b-ok').onclick = sig; if (q.aparte) $('b-aparte').onclick = () => tocar(q.aparte[1], () => { panel(btn('b-ok', q.btn)); $('b-ok').onclick = sig; espera(); }); return espera(); }
+    if (q.busca) return busca(q, sig);
     panel(`<p class="preg">${q.preg}</p><div class="ops">${q.ops.map(o => `<button type="button" class="op${o[0] === 'ns' ? ' nose' : ''}" data-op="${o[0]}">${o[1]}</button>`).join('')}</div>`); const bs = [...$('panel').querySelectorAll('.op')];
-    for (const x of bs) x.onclick = () => { for (const y of bs) y.disabled = true; x.classList.add('elegida'); pendiente = null; tocar([q.op + x.dataset.op], () => { const c = $('panel').querySelector(`[data-op="${q.ok}"]`); if (c) { c.classList.remove('elegida'); c.classList.add('correcta'); c.insertAdjacentHTML('beforeend', ' ✓'); } tocar(q.luego, sig); }); }; return espera();
+    for (const x of bs) x.onclick = () => { for (const y of bs) y.disabled = true; x.classList.add('elegida'); pendiente = null; tocar([q.op + x.dataset.op, ...(q.antes || [])], () => { const c = q.ok && $('panel').querySelector(`[data-op="${q.ok}"]`); if (c) { c.classList.remove('elegida'); c.classList.add('correcta'); c.insertAdjacentHTML('beforeend', ' ✓'); } tocar(q.luego, sig); }); }; return espera();
   }
-  function fin() { panel(`<p class="preg">${U.cierre}</p>${btn('b-ok', 'Verlo otra vez', 1)}`); $('b-ok').onclick = inicio; tilo.cara('alegria', 'celebra'); }
+  /** El alumno busca el valor y Tilo lo prueba en la pizarra. */
+  function busca(q, sig) {
+    let v = 1, hecho = false; panel(`<p class="preg">${q.preg}</p><div class="fila"><button type="button" id="menos" aria-label="Menos rapidez">−</button><output id="vv" aria-live="polite"></output><button type="button" id="mas" aria-label="Más rapidez">+</button></div>`);
+    const ver = () => { $('vv').textContent = `${v} m/s`; $('menos').disabled = hecho || v <= 1; $('mas').disabled = hecho || v >= q.max; }, pon = x => { if (hecho || x < 1 || x > q.max) return; v = x; hecho = v === q.busca; ver(); pendiente = null; if (hecho) tocar(q.luego, sig); else tocar([q.t + v], espera); };
+    $('menos').onclick = () => pon(v - 1); $('mas').onclick = () => pon(v + 1); ver(); return espera();
+  }
+  function fin() { const l = Object.values(LS), s = l[l.indexOf(L) + 1]; panel(`<p class="preg">${U.cierre}</p>${s ? btn('b-sig', `Siguiente: ${s.nombre}`) : ''}${btn('b-ok', 'Verlo otra vez', 1)}`); if (s) $('b-sig').onclick = () => elegir(s.id); $('b-ok').onclick = inicio; tilo.cara('alegria', 'celebra'); }
 
-  window.Muestra = { get def() { return L.def; }, get estado() { return { modo, k, cola, frase: act && act.id, S, plan, t: reloj.t, vel, mudo, sub, sinAudio }; }, desde(id) { cortar(); luego = null; const l = ruta(), q = U.pasos.find(p => p.op && p.ops.some(o => p.op + o[0] === id)); S = antesDe(q ? q.op + q.ok : id); pintar(); $('mandos').hidden = false; tocar(l.includes(id) ? l.slice(l.indexOf(id)) : [id]); }, ruta, antesDe, saltar, audio, aula, get tilo() { return tilo; }, frase, inicio };
+  window.Muestra = { get def() { return L.def; }, get estado() { return { modo, k, cola, frase: act && act.id, S, plan, t: reloj.t, vel, mudo, sub, sinAudio }; }, elegir, get pasos() { return U; }, desde(id) { cortar(); luego = null; const l = ruta(), q = U.pasos.find(p => p.op && p.ops.some(o => p.op + o[0] === id)); S = antesDe(q ? q.op + q.ok : id); pintar(); $('mandos').hidden = false; tocar(l.includes(id) ? l.slice(l.indexOf(id)) : [id]); }, ruta, antesDe, saltar, audio, aula, get tilo() { return tilo; }, frase, inicio };
   const aviso = () => { $('aviso').hidden = !quieto; }; $('mover').onclick = () => { quieto = false; aviso(); aula.despierta(); }; aviso();
   inicio(); requestAnimationFrame(cuadro);
-  aula.cargar().then(d => { tilo = d; if (modo === 'quieto') { if (!$('mandos').hidden) tilo.espera(); else tilo.cara('calma', 'saluda'); } else if (act) { plan = tilo.frase(act, L.frases[act.id] || [], S0); } }).catch(e => { console.warn(e); $('tilo').hidden = true; });
+  aula.cargar().then(() => { tilo = aula.leccion(L.def); if (modo === 'quieto') { if (!$('mandos').hidden) tilo.espera(); else tilo.cara('calma', 'saluda'); } else if (act) { plan = tilo.frase(act, L.frases[act.id] || [], S0); } }).catch(e => { console.warn(e); $('tilo').hidden = true; });
 })();

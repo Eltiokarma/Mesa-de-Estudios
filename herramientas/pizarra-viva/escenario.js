@@ -8,7 +8,7 @@
   const SOL = [-.62, .62, .48], LUZ = { sol: [.8, .69, .52], cielo: [.6, .635, .7], piso: [.42, .3, .19], borde: [.44, .46, .52] }, TINTA = { t: '#2d2340', o: '#a95300', e: '#1c719c', h: '#c02a5c', i: '#0c7a72', n: '#6b46b8', v: '#8c1d18', m: '#a97c50' };
   const NH = P.NB * 3;
 
-  function abrir(def, op) {
+  function abrir(op) {
     const lienzo = $('tilo'), caja = $('escena'), plano = $('plano'), quieto = op.quieto; let F = null, r = null, esc, cam, som, nodo, pared, plumon, mota, uH, uB, actor = null, dir = null, ficha = null, antes = 0, ve = true, sucio = true, lento = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), hora = 0, agarre = 0, tinta = '', borrando = 0;
     // ---------- La cámara: el ojo no se mueve; se corre y se acerca el encuadre ----------
     // Lo que se quiere ver sale del guion: { de, a, u } entre dos partes de la pizarra. «todo» es la foto entera en PC y, en celular, la mitad donde está trabajando.
@@ -93,10 +93,12 @@
       r = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' }); r.outputColorSpace = T.SRGBColorSpace; r.setClearColor(0, 0); esc = new T.Scene(); cam = new T.PerspectiveCamera(); som = A.sombras(T, 1); esc.add(som.nodo);
       const v3 = q => v(...q); uH = { value: new Float32Array(P.NB * 12) }; uB = { value: new Float32Array(P.NBOCA * 3) }; const geo = A.geometria(T, P.abrir(Object.assign({}, ficha.niveles[0], { colores: ficha.colores }), await malla('app/personajes/tilo-0.json')));
       nodo = new T.Mesh(geo, A.material(T, { uH, uB, uSol: { value: v3(SOL).normalize() }, uColorSol: { value: v3(LUZ.sol) }, uCielo: { value: v3(LUZ.cielo) }, uPiso: { value: v3(LUZ.piso) }, uBorde: { value: v3(LUZ.borde) }, uDaSol: { value: 1 } })); nodo.frustumCulled = false; nodo.renderOrder = 2; pared = sombraPared(geo); esc.add(pared, nodo); hacerUtiles();
-      actor = P.actor(ficha, { quieto, semilla: 8 }); dir = window.PizarraViva.director(actor, def, { mundo, alumno, quieto }); dir.ponte(def.sitios[1][1], false, true); actor.mirar(alumno()); if (quieto()) actor.paso(.02); else actor.asentar(1); colocar(); sucio = true; return dir;
+      actor = P.actor(ficha, { quieto, semilla: 8 }); colocar();
     }
+    /** Tilo se prepara para una lección. Sin 3D no hay actor, y la pizarra se hace sola. */
+    function leccion(def) { if (!actor) return null; dir = window.PizarraViva.director(actor, def, { mundo, alumno, quieto }); dir.ponte(def.sitios[1][1], false, true); actor.mirar(alumno()); if (quieto()) actor.paso(.02); else actor.asentar(1); sucio = true; return dir; }
     new ResizeObserver(colocar).observe(caja); if (window.IntersectionObserver) new IntersectionObserver(e => { ve = e[e.length - 1].isIntersecting; }).observe(caja);
-    return { cargar, paso, camara, arrastra, colocar, get dir() { return dir; }, get actor() { return actor; }, get zona() { return zona; }, get ver() { return ver; }, get F() { return F; }, despierta() { if (actor) actor.asentar(.3); sucio = true; } };
+    return { cargar, leccion, paso, camara, arrastra, colocar, get dir() { return dir; }, get actor() { return actor; }, get zona() { return zona; }, get ver() { return ver; }, get F() { return F; }, despierta() { if (actor) actor.asentar(.3); sucio = true; } };
   }
   window.Escenario = { abrir };
 })();

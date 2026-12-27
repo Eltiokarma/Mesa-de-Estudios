@@ -75,3 +75,11 @@ main{padding:6px 0 24px}
   #cual{font-size:15px}
   #sub{font-size:18px;margin:10px 0 0}
 }
+#lecciones{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto}
+#lecciones button{flex:0 0 auto;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--card);font-weight:600;font-size:15px}
+#lecciones [aria-current]{border-color:var(--brand);background:var(--brand-soft);color:#4b2fa8}
+.fila{display:flex;gap:10px;align-items:center;justify-content:center}
+.fila button{width:56px;height:56px;border:2px solid var(--ink);border-radius:16px;background:var(--card);font-size:26px;font-weight:700;box-shadow:0 3px 0 var(--base)}
+.fila button:disabled{opacity:.4;box-shadow:none}
+.fila output{min-width:110px;text-align:center;font-size:24px;font-weight:700;color:#8c1d18}
+@media (min-width:900px){#lecciones{padding:12px 24px 0}}

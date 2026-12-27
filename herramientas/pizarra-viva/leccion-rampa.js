@@ -1,24 +1,19 @@
 /* «El cajón en la rampa», para que Tilo lo haga en la pizarra. Aquí solo hay datos: qué hay en el dibujo y qué hace en cada frase.
    Las frases, la voz y los números son los del ejercicio ya grabado; los números se comprueban contra el motor (leccion-rampa.test.js). */
-(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('../../nucleo/letra-de-mano.js') : root.LetraDeMano, n ? require('../../nucleo/pizarra-viva.js') : root.PizarraViva); if (n) module.exports = api; else root.LeccionRampa = api; })(typeof self !== 'undefined' ? self : this, function (Letra, Pizarra) {
+(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).rampa = api; })(typeof self !== 'undefined' ? self : this, function (K) {
 'use strict';
+const { suma, flecha, rayitas, cortes, arco, texto, trazo, franja, T, p, ESCRIBE, DIBUJA, BORRA, RESALTA, TOCA, CAMARA, NS } = K;
 const W = 236, H = 90, PISO = 15;
 // ---------- La rampa: 5 partes de 14,2 cm; un metro son 26 cm; un newton, 0,155 cm ----------
 const LR = 71, S0 = 13, M = 26, N = .155, A0 = 36.87, CEN = [46.4, PISO + LR / 2 * .6], PESO = 200;
 const eje = V => { const a = V.ang * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; };
 /** El punto que está a s centímetros de la punta de arriba, y a `alto` por encima de la tabla. Se vence por el medio, como un sube y baja. */
 const en = (V, s, alto = 0) => { const [c, z] = eje(V); return [CEN[0] + (LR / 2 - s) * c - alto * z, CEN[1] + (LR / 2 - s) * z + alto * c]; };
-const caja = V => en(V, S0 + V.x * M, 5.6), suma = (p, dx, dy) => [p[0] + dx, p[1] + dy];
-const flecha = (p, dx, dy, pu = 4.2) => { const l = Math.hypot(dx, dy); if (l < 1.5) return [[p, suma(p, dx || .01, dy)]]; const u = [dx / l, dy / l], q = suma(p, dx, dy), k = Math.min(pu, l * .6), a = (s) => [q[0] - u[0] * k - s * u[1] * k * .62, q[1] - u[1] * k + s * u[0] * k * .62]; return [[p, q], [a(1), q, a(-1)]]; };
-const rayitas = (a, b, k = 7) => { const r = []; for (let i = 0; i < k; i++) r.push([[a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k], [a[0] + (b[0] - a[0]) * (i + .5) / k, a[1] + (b[1] - a[1]) * (i + .5) / k]]); return r; };
-const cortes = (a, b, k, w = 2.6) => { const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), r = []; for (let i = 1; i < k; i++) { const q = [a[0] + d[0] * i / k, a[1] + d[1] * i / k]; r.push([[q[0] - d[1] / l * w, q[1] + d[0] / l * w], [q[0] + d[1] / l * w, q[1] - d[0] / l * w]]); } return r; };
-const arco = (c, r, a, b, k = 12) => [Array.from({ length: k + 1 }, (_, i) => { const g = (a + (b - a) * i / k) * Math.PI / 180; return [c[0] + r * Math.cos(g), c[1] + r * Math.sin(g)]; })];
+const caja = V => en(V, S0 + V.x * M, 5.6);
 const peso = () => [0, -PESO * N], jala = V => { const [c, z] = eje(V), f = PESO * z * N; return [-c * f, -z * f]; }, aprieta = V => { const [c, z] = eje(V), f = PESO * c * N; return [z * f, -c * f]; };
-// Cada idea lleva su color en la flecha, en la palabra y en la cuenta: h el peso · o lo que jala · n lo que aprieta · i el rozamiento · e la energía de movimiento · v la rapidez.
-const texto = (t, x, y, tinta, alto = 6, mas) => { const c = typeof t === 'string' ? Pizarra.conTinta(t) : { t, tintas: [] }; return Object.assign({ tipo: 'texto', t: c.t, x, y, tinta, alto }, c.tintas.some(Boolean) ? { tintas: c.tintas } : {}, mas); }, trazo = (de, tinta, g, mas) => Object.assign({ tipo: 'trazo', de, tinta, g }, mas);
+// Los colores: h el peso · o lo que jala · n lo que aprieta · i el rozamiento · e la energía de movimiento · v la rapidez.
 
 // ---------- Los recortes de papel: el camión, Beto y el cajón. En centímetros, con y hacia abajo desde su base ----------
-const T = 'var(--trazo)', p = (d, f, w = .55, m = '') => `<path d="${d}" fill="${f}" stroke="${T}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${m}/>`;
 const CUB = 42.6;                               // la tolva queda a la altura de la punta de la rampa
 const rueda = x => `<circle cx="${x}" cy="-9" r="9" fill="var(--rueda)" stroke="${T}" stroke-width=".6"/><circle cx="${x}" cy="-9" r="3.8" fill="var(--metal)" stroke="${T}" stroke-width=".4"/>`;
 const camion = `<g transform="translate(-33 0)">${p('M0 -42.6H46V-12H0Z', 'var(--puesto)')}${p('M0 -42.6H46V-38.8H0Z', 'var(--metal2)')}${[22, 30, 38, 45].map(x => p(`M${x} -42.6V-64`, 'none', 1.5)).join('')}${p('M20.5 -64.500H46V-60H20.500ZM20.5 -55.500H46V-51H20.500Z', 'var(--papa)', .5)}${p('M46 -12V-58Q46 -62 50 -62H56Q59 -62 60.4 -58L64 -40Q66 -38 66 -34V-12Z', 'var(--toldo2)')}${p('M50 -57H55.600Q56.6 -57 57 -56L60 -41H50Z', 'var(--brillo)', .45)}${p('M50 -36V-16M53 -32H56', 'none', .5)}${p('M62 -24H66V-19H62Z', 'var(--luz)', .4)}${p('M-1 -12H67V-8.500H-1Z', 'var(--metal2)', .5)}${rueda(17)}${rueda(55)}</g>`;
@@ -32,16 +27,14 @@ const alPiso = (k, j) => { const c = en({ ang: A0 }, S0 + (k - .5) * M, -7); ret
 const reparte = (k, base) => (i, V) => { const q = V['q' + k], z = V['z' + k]; if (i >= 8) { const a = pila(V, base + i), b = alPiso(k, i - 8), u = Math.min(1, q); return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - Math.sin(Math.PI * u) * 2, u > .08 ? 'i' : 'o']; } return [...pila(V, base + i), z * 8 > i ? 'e' : 'o']; };
 
 // ---------- La cuenta, a la derecha: letra chica, porque la cámara se acerca a leerla ----------
-const CX = 150, CA = 4.6, REN = [79, 67, 53, 40, 26, 13], TAB = [0, 67, 56, 42, 27, 12], ren = (t, y, tinta, mas) => texto(t, CX, y, tinta, CA, mas), ancho = (t, k = CA) => Letra.escribe(t, { alto: k }).ancho + 3.2 * k / 10 + .6;
+const CX = 150, CA = 4.6, REN = [79, 67, 53, 40, 26, 13], TAB = [0, 67, 56, 42, 27, 12], ren = (t, y, tinta, mas) => texto(t, CX, y, tinta, CA, mas), ancho = (t, k = CA) => K.ancho(t, k);
 const FR = 'frena: 0,25 × 160 N =', xf = CX + ancho(FR), VQ = 'v =', xv = CX + ancho(VQ, 6.4);
 // Los tres casos del final: plano, de bajada y de subida.
 const caso = (y, g) => { const z = Math.sin(g * Math.PI / 180), c = Math.cos(g * Math.PI / 180), a = [CX, y], b = [CX + 24 * c, y + 24 * z], m = [a[0] + 12 * c - 3 * z, a[1] + 12 * z + 3 * c], e = (u, v) => [m[0] + u * c - v * z, m[1] + u * z + v * c]; return [[a, b], [e(-3, -3), e(3, -3), e(3, 3), e(-3, 3), e(-3, -3)]]; };
 const pesito = (y, g) => { const z = Math.sin(g * Math.PI / 180), c = Math.cos(g * Math.PI / 180); return flecha([CX + 12 * c - 3 * z, y + 12 * z + 3 * c], 0, -10, 3); };
 const Y3 = [60, 38, 17];
 
-// El resaltador: una franja clara detrás de lo escrito. Va primero en la lista para quedar debajo.
-const franja = (k, a, b) => { const p = Object.assign({}, PIEZAS[k]); if (a !== undefined) { p.letras = [a, b]; p._l = undefined; } const c = Pizarra.cajaDe({ piezas: { q: p } }, 'q', {}); return trazo([[[c[0] - 1, (c[1] + c[3]) / 2], [c[2] + 1, (c[1] + c[3]) / 2]]], p.tinta === 't' ? 'o' : p.tinta, c[3] - c[1] + 2.6, { velo: .24 }); };
-let PIEZAS; const def = {
+const def = {
   w: W, h: H, sitios: [[146, 118], [999, 246]],
   // cam: por dónde va el camión · sub: el cajón, de la tolva a la rampa · ang: la rampa · x: metros resbalados · b: Beto, de la tolva al suelo
   inicio: { cam: 147, sub: 0, ang: A0, x: 0, b: 0, q1: 0, z1: 0, q2: 0, z2: 0 },
@@ -86,16 +79,14 @@ let PIEZAS; const def = {
   },
 };
 
-PIEZAS = def.piezas; def.piezas = Object.assign({ f1: franja('r1b'), f2: franja('r3b'), f120: Object.assign(franja('r2', 14, 18), { tinta: 'o' }), f160: Object.assign(franja('r4', 17, 21), { tinta: 'n' }), f40: franja('r40'), f40b: franja('r40b'), fe: franja('e3n'), fv: franja('v4') }, PIEZAS);
+const PIEZAS = def.piezas; def.piezas = Object.assign({ f1: franja(PIEZAS, 'r1b'), f2: franja(PIEZAS, 'r3b'), f120: Object.assign(franja(PIEZAS, 'r2', 14, 18), { tinta: 'o' }), f160: Object.assign(franja(PIEZAS, 'r4', 17, 21), { tinta: 'n' }), f40: franja(PIEZAS, 'r40'), f40b: franja(PIEZAS, 'r40b'), fe: franja(PIEZAS, 'e3n'), fv: franja(PIEZAS, 'v4') }, PIEZAS);
 
 // ---------- A dónde se acerca la cámara. En celular la ventana es casi cuadrada, así que la parte es más angosta ----------
-const TODO = 'todo', RAMPA = { pc: [0, 4, 138, 80], cel: [0, 2, 116, 88] }, CAJON = { pc: [14, 8, 136, 76], cel: [14, 4, 104, 84] }, FUERZA = { pc: [26, 14, 124, 70], cel: [28, 12, 98, 70] }, ENERGIA = { pc: [0, 10, 138, 88], cel: [0, 6, 100, 88] };
+const TODO = 'todo', RAMPA = { pc: [0, 4, 138, 80], cel: [0, 2, 116, 88] }, CAJON = { pc: [14, 4, 140, 76], cel: [14, 4, 104, 84] }, FUERZA = { pc: [26, 14, 124, 70], cel: [28, 12, 98, 70] }, SUBE = { pc: [0, 4, 138, 88], cel: [0, 2, 112, 90] }, ENERGIA = { pc: [0, 10, 138, 88], cel: [0, 6, 100, 88] };
 const CTA1 = { pc: [146, 24, 260, 88], cel: [147, 6, 233, 90] }, CTA2 = { pc: [146, 2, 260, 60], cel: [147, 2, 233, 80] }, TODO1 = { pc: 'todo', cel: CTA1.cel }, CASOS = { pc: [146, 4, 262, 88], cel: [147, 2, 233, 82] }, SUBIDA = { pc: [146, 0, 236, 48], cel: [147, 0, 225, 60] };
 
 // ---------- Lo que hace en cada frase. `en` y `hasta` son palabras que dice; si no van, sigue apenas termina lo anterior ----------
 const empuja = V => [V.cam + 67, PISO + 34], tomaCajon = V => { const q = def.piezas.cajon.en(V); return V.sub < 1 && V.sub > 0 ? [q[0] + 4, q[1] + 10] : [q[0] + 3.5, q[1] + 9]; }, punta = V => en(V, .5, 1), tomaBeto = V => { const q = def.piezas.beto.en(V); return [q[0] + 2, q[1] + 17]; };
-const ESCRIBE = (que, en, hasta, mas) => Object.assign({ haz: 'escribe', que }, en === undefined ? {} : { en }, hasta ? { hasta } : {}, mas), DIBUJA = (que, en, hasta, mas) => Object.assign(ESCRIBE(que, en, hasta, mas), { haz: 'dibuja' }), BORRA = (que, en, mas) => Object.assign({ haz: 'borra', que }, en === undefined ? {} : { en }, mas), TOCA = (p, en, dura, mas) => Object.assign({ haz: 'toca', p, en, dura }, mas);
-const CAMARA = (a, en, dura) => Object.assign({ haz: 'camara', a }, en === undefined ? {} : { en }, dura ? { dura } : {}), RESALTA = (que, en, mas) => Object.assign({ haz: 'resalta', que }, en === undefined ? {} : { en }, mas);
 const CUENTA1 = ['f1', 'f2', 'f120', 'f160', 'f40', 'f40b', 'r1', 'r1b', 'r2', 'r3', 'r3b', 'r4', 'r5', 'r40', 'r50', 'r30', 'tacha', 'r40b'], CUENTA2 = ['fe', 'e1', 'e1n', 'e2', 'e2n', 'raya', 'e3', 'e3n', 'n10', 'e4', 'e4b', 'e4c', 'e4d', 'e5', 'e6'], FUERZAS = ['arco', 't37', 'peso', 'ngm', 'n200', 'jala', 'aprieta', 'n160', 'n120', 'roz', 'n40'], TRIANGULO = ['c5', 'x5', 'l3', 'x3', 'l4', 'x4', 'recto', 'a37', 'g37', 'tri', 'f5', 'y5', 'f3', 'y3', 'f4', 'y4', 'tjala', 'taprieta'];
 const N160 = [CX + 62, REN[4] - 1.4], friccion = [CAMARA(CAJON), DIBUJA('roz'), ESCRIBE('n40')], corrige = (mal, w) => [BORRA(['rq'], 0), ESCRIBE(mal, w), DIBUJA('tacha', w === 'cincuenta' ? 'pero' : 'el rozamiento'), RESALTA('f160', 'ciento sesenta'), ESCRIBE('r40b', 'cuarenta'), RESALTA('f40b'), ...friccion];
 const final = [CAMARA(CTA1), BORRA(['vq']), ESCRIBE('v4', undefined, undefined, { rapidez: 1.1 }), RESALTA('fv')];
@@ -131,12 +122,21 @@ const frases = {
   n4: [ESCRIBE('e5', 'dieciséis'), ESCRIBE('e6', 'cuatro', 'cuatro#2'), ...final], n16: [ESCRIBE('e5', 0, 'misma'), ESCRIBE('e6', 'cuatro'), ...final], n49: [CAMARA(CTA1, 0), TOCA([CX + 33, TAB[1] - 1], 'doscientos', .7), TOCA([CX + 33, TAB[3] - 1], 'ciento', .6), CAMARA(CTA2, 'llega'), ESCRIBE('e5', 'llega'), ESCRIBE('e6'), ...final], nns: [ESCRIBE('e5', 'dieciséis'), ESCRIBE('e6', 'cuatro', 'cuatro#2'), ...final],
   '~sube': [CAMARA(TODO, 0), BORRA(['cua', 'cual', 'g1', 'g2', 'j40', 'j40b', 'j160', 'nor', 'nre', 'n0'], 0, { ancho: 17, rapidez: 2.2, caja: [2, 16, 74, 84] }), { haz: 'mueve', V: { x: 0 }, agarra: tomaCajon, dura: 1.3 }, { haz: 'corre', V: t => ({ x: Math.min(2, .5 * 4 * t * t) }), dura: 1, agarra: tomaCajon, luego: {} }],
   p1: [TOCA([xv + 11, REN[0] - 1.5], 'cuatro', .9), { haz: 'mueve', V: { b: 1 }, agarra: tomaBeto, en: 'beto', dura: 1.7 }],
-  p2: [CAMARA(RAMPA, 'subirlo'), { haz: 'mueve', V: { x: 1 }, agarra: V => { const q = en(V, S0 + V.x * M + 6, 6); return q; }, en: 'subirlo', dura: 1.8 }, DIBUJA('sube'), ESCRIBE('pcm', 'en cada', undefined, { rapidez: 1.7 }), ESCRIBE('m120', 'el peso', undefined, { rapidez: 1.4 }), ESCRIBE('m40', 'el rozamiento', undefined, { rapidez: 1.4 })],
+  p2: [CAMARA(SUBE, 'subirlo'), { haz: 'mueve', V: { x: 1 }, agarra: V => { const q = en(V, S0 + V.x * M + 6, 6); return q; }, en: 'subirlo', dura: 1.8 }, DIBUJA('sube'), ESCRIBE('pcm', 'en cada', undefined, { rapidez: 1.7 }), ESCRIBE('m120', 'el peso', undefined, { rapidez: 1.4 }), ESCRIBE('m40', 'el rozamiento', undefined, { rapidez: 1.4 })],
   '~casos': [CAMARA(TODO, 0), BORRA(CUENTA2, 0, { ancho: 18, rapidez: 1.5, caja: [CX - 1, 10, CX + 44, 73] }), CAMARA(CASOS), ...['c1', 'c2', 'c3'].map(k => DIBUJA(k, undefined, undefined, { rapidez: 1.5 }))],
   p3: [...['w1', 'w2', 'w3'].map((k, i) => DIBUJA(k, i ? undefined : 'el mismo', undefined, { rapidez: 2 })), ...[['s1', 'plano'], ['k1', 'trabajo'], ['s2', 'de bajada'], ['k2'], ['s3', 'de subida'], ['k3']].map(([k, w]) => ESCRIBE(k, w, undefined, { rapidez: 1.7 }))],
   p3b: [CAMARA(SUBIDA, 0), DIBUJA('alto', 'guardada', 'altura'), ESCRIBE('pot', 'energía', 'potencial')],
   p4: [CAMARA(CASOS, 0), DIBUJA('roz3', 'al resbalar', 'rozamiento'), CAMARA(TODO, ['fin', .6], 1.6)],
 };
 
-return { def, frases, en, caja, PESO, A0 };
+const pasos = {
+  partes: ['La situación', 'Las fuerzas', 'Metro a metro', 'La rapidez', '¿Y de subida?'], ini: ['k1', 'l1', '~energia', 'n1', 'p1'], cierre: 'En la rampa el peso sí hace trabajo, y aprieta menos que en lo plano.',
+  enunciado: 'Un cajón de <b>20 kg</b> parte del reposo y resbala <b>2 m</b> por una rampa inclinada <b>37°</b>. El coeficiente de rozamiento entre el cajón y la rampa es <b class="i">0,25</b>. ¿Con qué rapidez llega abajo? (g = 10 m/s²; sen 37° ≈ 0,6; cos 37° ≈ 0,8)',
+  pasos: [
+    { d: ['k1', 'k2', 'k3', 'l1', 'l2', 'l3', 'l3b', 'l3c', 'l3d', 'l5c', 'l4', 'l5', 'l5b', '~limpia', 'l5d'] },
+    { op: 's', preg: 'Si aplanamos la rampa, ¿qué pasa con la parte que aprieta?', ops: [['menos', 'Se achica'], ['mas', 'Crece'], ['igual', 'Sigue igual'], NS], ok: 'mas', luego: ['l6', 'l7', 'l8'] },
+    { op: 'l', preg: '¿Con cuánto frena el rozamiento?', ops: [['50', '50 N'], ['30', '30 N'], ['40', '40 N'], NS], ok: '40', luego: ['~energia', 'm1', 'm2', 'm3', 'm4'] },
+    { btn: 'Ahora, la rapidez' }, { d: ['n1'] },
+    { op: 'n', preg: '¿Con qué rapidez llega abajo?', ops: [['4', '4 m/s'], ['16', '16 m/s'], ['49', '4,9 m/s'], NS], ok: '4', luego: ['~sube', 'p1', 'p2', '~casos', 'p3', 'p3b', 'p4'] }] };
+return { id: 'rampa', nombre: 'El cajón en la rampa', corto: 'La rampa', tema: 'Trabajo y energía', voz: 'voz3.js', def, frases, pasos, en, caja, PESO, A0 };
 });
