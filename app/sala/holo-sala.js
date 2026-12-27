@@ -178,10 +178,10 @@
     fig.addEventListener('pointerdown', ev => { if (!e || e.modo !== 'escena') return; const asa = (e.asas || []).find(a => Math.hypot(a.x - ev.clientX, a.y - ev.clientY) < 26);
       g = { x: ev.clientX, y: ev.clientY, giro: e.giro, alz: e.alzado || 0, m: 0, asa, v: Object.assign({}, (fig._q && fig._q.valores) || {}) }; if (asa) { ev.preventDefault(); g.m = 1; try { fig.setPointerCapture(ev.pointerId); } catch { /* sin captura */ } } });
     fig.addEventListener('pointermove', ev => { if (!g) return; const dx = ev.clientX - g.x, dy = ev.clientY - g.y;
-      if (g.asa) { const c = {}; for (const m of g.asa.ejes) { const l = m.dx * m.dx + m.dy * m.dy; if (l > 1) c[m.control] = g.v[m.control] + (dx * m.dx + dy * m.dy) / l; } g.c = c; return manda({ id: 'asa', cambio: c }); }
+      if (g.asa) { const c = {}; for (const m of g.asa.ejes) { const l = m.dx * m.dx + m.dy * m.dy; if (l > 1e-4) c[m.control] = g.v[m.control] + (dx * m.dx + dy * m.dy) / l; } g.c = c; return manda({ id: 'asa', cambio: c }); }
       if (Math.abs(dx) > 6 && !g.m) { g.m = 1; try { fig.setPointerCapture(ev.pointerId); } catch { /* sin captura */ } } if (!g.m) { fig.style.cursor = ''; return; }
       const libre = e.a && e.a.libre; e.giro = libre ? g.giro + dx / 130 : Math.max(-0.56, Math.min(0.56, g.giro + dx / 260)); if (e.a && e.a.caja) e.alzado = Math.max(-(e.a.vuelca || 0), Math.min(libre ? 1.1 : 0.5, g.alz + dy / 260)); pedir(); });
-    const soltar = ev => { if (!g) return; const { m, asa, c } = g; g = null; if (asa) return c && manda({ id: 'asa', cambio: c, fin: true }); if (m) return e.a && e.a.libre ? undefined : volver(); if (ev.type !== 'pointerup') return;
+    const soltar = ev => { if (!g) return; const { m, asa, c } = g; g = null; if (asa && !(e.a && e.a.libre) && (e.giro || e.alzado)) volver(); if (asa) return c && manda({ id: 'asa', cambio: c, fin: true }); if (m) return e.a && e.a.libre ? undefined : volver(); if (ev.type !== 'pointerup') return;
       const id = H.tocado(e.toques, ev.clientX, ev.clientY); if (!id) return; if (fig._propia) fig.dispatchEvent(new CustomEvent('holo:toca', { detail: { id } })); if (!fig._toque) return;
       const z = fig.closest('.te-idea,.te-labo').querySelector('.te-zona'), v = Object.assign({}, (fig._q && fig._q.valores) || {}); z.querySelectorAll('.te-control[data-c] input').forEach(i => { v[i.closest('[data-c]').dataset.c] = +i.value; });
       const cambio = fig._toque(id, v); if (cambio) manda({ id, cambio, fin: true }); };
