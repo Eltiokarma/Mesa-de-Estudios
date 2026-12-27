@@ -73,19 +73,20 @@ const UTIL = { escribe: 'plumon', dibuja: 'plumon', siembra: 'plumon', resalta: 
 const MOTA = 9;
 const copia = S => { const r = { V: Object.assign({}, S.V), u: Object.assign({}, S.u) }; if (S.c) r.c = S.c; return r; };
 /** Prepara una acción sobre el dibujo como está: por dónde va la punta, cuánto tarda a gusto y cómo queda todo. */
-function arma(def, S, a) {
+function arma(def, S, a, prisa = 1) {
   const V = S.V, P = def.piezas, h = a.haz, que = a.que, p = typeof que === 'string' ? P[que] : null; if (typeof que === 'string' && !p) throw new Error(`No hay una pieza «${que}»`);
   const r = { a, haz: h, util: UTIL[h], tinta: a.tinta || (p && lee(p.tinta, V)) || 't', S0: S, S1: copia(S) };
   if (!r.util) throw new Error(`La pizarra no sabe «${h}»`);
   if (h === 'escribe' || h === 'dibuja' || h === 'resalta') { const T = trazosDe(p, V); r.T = T; r.R = ruta(T, h === 'escribe' ? .5 : .32); const v = h === 'escribe' ? 52 * (p.alto || 7) / 7 : h === 'resalta' ? 58 : 92; r.gusto = r.R.w / v; r.poco = r.gusto * .6; r.S1.u[que] = 1; r.pinta = (s, u) => { s.u[que] = u; }; }
   else if (h === 'siembra') { const n = p.n, d = Math.round((S.u[que] || 0) * n), al = a.al === undefined ? n : a.al, l = []; for (let i = d; i < al; i++) { const q = p.en(i, V); if (q) l.push(q.slice(0, 2)); } r.R = ruta([l.length > 1 ? l : [l[0], [l[0][0] + .1, l[0][1]]]]); r.gusto = .1 * l.length + .2; r.poco = r.gusto * .6; r.S1.u[que] = al / n; r.pinta = (s, u) => { s.u[que] = (d + (al - d) * u) / n; }; }
-  else if (h === 'borra') { const l = [].concat(que).filter(i => S.u[i] > 0); r.que = l; const c = a.caja || (l.length ? junta(l.map(i => cajaDe(def, i, V))) : [0, 0, 1, 1]), z = [c[0] - 1, c[1] - 1, c[2] + 1, c[3] + 1]; r.ancho = a.ancho || lim((z[3] - z[1]) * .9, 6, MOTA); r.trazos = vaiven(z, r.ancho, (z[0] + z[2]) / 2 < def.sitio ? 1 : -1); r.R = ruta(r.trazos); r.gusto = max(.35, r.R.w / 150); r.poco = r.gusto * .6; for (const i of l) r.S1.u[i] = 0; for (const [k, v] of Object.entries(a.luego || {})) r.S1.V[k] = v; r.pinta = () => {}; }
+  else if (h === 'borra') { const l = [].concat(que).filter(i => S.u[i] > 0); r.que = l; const c = a.caja || (l.length ? junta(l.map(i => cajaDe(def, i, V))) : [0, 0, 1, 1]), z = [c[0] - 1, c[1] - 1, c[2] + 1, c[3] + 1]; r.ancho = def.magia ? max(a.ancho || 0, lim((z[3] - z[1]) * .9, 6, 15)) : a.ancho || lim((z[3] - z[1]) * .9, 6, MOTA); r.trazos = vaiven(z, r.ancho, (z[0] + z[2]) / 2 < def.sitio ? 1 : -1); r.R = ruta(r.trazos); r.gusto = max(.35, r.R.w / 150); r.poco = r.gusto * .6; for (const i of l) r.S1.u[i] = 0; for (const [k, v] of Object.entries(a.luego || {})) r.S1.V[k] = v; r.pinta = () => {}; }
   else if (h === 'toca') { const q = lee(a.p, V) || (c => [(c[0] + c[2]) / 2, c[1] - 1])(cajaDe(def, que, V)); r.punta = () => ({ x: q[0], y: q[1], aire: 0 }); r.xs = [q]; r.gusto = a.dura || .5; r.poco = .3; r.pinta = () => {}; }
   else if (h === 'recorre') { const t = [Letra.curva(lee(a.camino, V).map(q => [q[0], q[1]]), 2)]; r.R = ruta(t); r.gusto = r.R.w / 45; r.poco = r.R.w / 90; r.aire = .22; r.pinta = () => {}; }
   else if (h === 'mueve') { const de = {}, a1 = a.V; for (const k in a1) de[k] = V[k]; const en = u => Object.assign({}, V, Object.fromEntries(Object.keys(a1).map(k => [k, mez(de[k], a1[k], u)]))); r.punta = u => { const q = lee(a.agarra, en(suave(u))); return { x: q[0], y: q[1], aire: 0 }; }; r.xs = Array.from({ length: 13 }, (_, i) => a.agarra(en(i / 12))); let l = 0; for (let i = 1; i < 13; i++) l += hypot(r.xs[i][0] - r.xs[i - 1][0], r.xs[i][1] - r.xs[i - 1][1]); r.gusto = a.dura || max(.5, l / 42); r.poco = a.dura ? a.dura * .75 : r.gusto * .6; Object.assign(r.S1.V, a1); Object.assign(r.S1.u, a.luego); r.pinta = (s, u) => { Object.assign(s.V, en(suave(u))); }; }
   else if (h === 'corre') { r.gusto = r.poco = a.dura; r.fijo = true; const q = a.agarra ? lee(a.agarra, V) : null; r.punta = u => (q ? { x: q[0], y: q[1], aire: lim(u * a.dura / .16, 0, 1) } : null); r.xs = q ? [q] : []; Object.assign(r.S1.V, a.V(a.dura)); Object.assign(r.S1.u, a.luego); r.pinta = (s, u) => { Object.assign(s.V, a.V(u * a.dura)); }; }
   if (a.rapidez) { r.gusto /= a.rapidez; r.poco /= a.rapidez; }
-  if (h === 'borra') { const x = r.trazos.flat().map(q => q[0]), z = (max(...x) - min(...x) - 40) / 80; r.poco = max(r.poco, z); r.gusto = max(r.gusto, z); }   // lo muy ancho se borra caminando, y nadie camina más rápido que esto
+  if (h === 'borra' && !def.magia) { const x = r.trazos.flat().map(q => q[0]), z = (max(...x) - min(...x) - 40) / 80; r.poco = max(r.poco, z); r.gusto = max(r.gusto, z); }   // lo muy ancho se borra caminando, y nadie camina más rápido que esto
+  if (prisa > 1 && !r.fijo) { const k = h === 'mueve' || h === 'toca' ? Math.sqrt(prisa) : prisa; r.gusto /= k; r.poco /= k; }
   if (r.R) { const R = r.R, ai = r.aire || 0; r.punta = u => { const q = enRuta(R, u), o = { x: q.x, y: q.y, aire: max(ai, q.aire) }, c = r.T && r.T[q.i] && r.T[q.i].tinta; if (c) o.tinta = c; return o; }; r.xs = Array.from({ length: 17 }, (_, i) => { const q = enRuta(R, i / 16); return [q.x, q.y]; }); }
   return r;
 }
@@ -145,24 +146,28 @@ function camara(P, t, quieto) { let c = null; for (const q of P.cam) if (t >= q.
 function ventana(c, vista, x = 0) { const cel = vista === 'cel', a = cel ? 150 / 156 : 2464 / 1344, z = (c && !Array.isArray(c) && typeof c === 'object' ? c[cel ? 'cel' : 'pc'] || c.pc : c) || 'todo'; if (z === 'todo') return cel ? (x < 146 ? [-4, -29, 146, 131] : [148, -29, 298, 131]) : [-18, -35, 298, 137]; const w = max(z[2] - z[0], (z[3] - z[1]) * a), h = w / a, m = lim((z[0] + z[2] - w) / 2, -18, 298 - w), n = lim((z[1] + z[3] - h) / 2, -35, 137 - h); return [m, n, m + w, n + h]; }
 
 // ---------- El plan de una frase ----------
+const PRISAS = [1, 1.2, 1.45, 1.75, 2.1, 2.5], JUNTAS = .5, MUDA = 3.6;           // cuánto puede apurar, y cuánto puede durar la mano sola: después de la voz, o en una frase sin voz
 const VUELVE = 1.8;           // si no tiene nada que hacer por más de esto, vuelve a su sitio y le habla al alumno
 const vuela = (a, b) => (a ? lim(.14 + hypot(a.x - b.x, a.y - b.y) / 150, .16, .75) : .34);
 /** acciones: [{ haz, que, en, hasta, … }] en el orden en que se hacen, o S => […] si dependen de cómo quedó la pizarra (lo que respondió el alumno). op.p: su pose; op.vista: 'pc' o 'cel', para saber qué deja ver la cámara. */
 function planear(def, S0, f, acciones = [], op = {}) {
   if (typeof acciones === 'function') acciones = acciones(S0);
+  // De lejos no hay que viajar: si a la mano le va a faltar después de la voz, apura el trazo en toda la frase, lo justo para terminar juntas.
+  if (def.magia && op.prisa === undefined) { let m = null; for (const prisa of PRISAS) { const p = planear(def, S0, f, acciones, Object.assign({}, op, { prisa })); p.prisa = prisa; if (!m || p.dur < m.dur - .05) m = p; if (p.dur - (f.dur || 0) <= (f.dur ? JUNTAS : MUDA)) break; } return m; }
+  const prisa = op.prisa || 1;
   // Con `def.magia` él no viaja: trabaja de lejos (nucleo/pizarra-magica.js). La izquierda mueve la pizarra y las cosas; la derecha escribe.
   const magia = !!def.magia; let izq = 0, zona = S0.c;
   let S = S0, fin = 0, X = op.p || DEPIE(op.x === undefined ? def.sitios[1][1] : op.x), hace = !!op.hace, lado = op.lado || 'I', antes = null, mitad = 0; const l = [], pasos = [], cam = [], ve = (t, x) => { let c = S0.c; for (const q of cam) if (q.t < t + .6) c = q.a; return ventana(c, op.vista, x); };
   const va = (t, q, mas) => { pasos.push(Object.assign({ t, p: q, x: q[0], hace: true, lado, dur: tarda(viaje(q, X)) }, mas)); X = q; };
   // Primero se arma todo, porque para elegir dónde ponerse mira también lo que viene.
-  const arm = []; { let Q = S0; for (const a of acciones) if (a.haz !== 'camara') { const q = arma(def, Q, a); arm.push(q); Q = q.S1; } } let ia = 0;
+  const arm = []; { let Q = S0; for (const a of acciones) if (a.haz !== 'camara') { const q = arma(def, Q, a, prisa); arm.push(q); Q = q.S1; } } let ia = 0;
   for (const a of acciones) {
-    if (a.haz === 'camara' && magia) { const u = cam[cam.length - 1], de = zona, cel = op.vista === 'cel', cual = c => JSON.stringify((c && !Array.isArray(c) && typeof c === 'object' ? c[cel ? 'cel' : 'pc'] || c.pc : c) || 'todo'); zona = a.a; if (cual(de) === cual(a.a)) continue; const dura = a.dura || ACERCA; cam.push({ t: max(.5, u ? u.t + u.dura + .45 : 0, l.length ? fin - .1 : 0, izq ? izq + .3 : 0, a.en === undefined ? fin + .1 : cuando(f, a.en) - .5), dura, de, a: a.a }); continue; }
+    if (a.haz === 'camara' && magia) { const u = cam[cam.length - 1], de = zona, cel = op.vista === 'cel', cual = c => JSON.stringify((c && !Array.isArray(c) && typeof c === 'object' ? c[cel ? 'cel' : 'pc'] || c.pc : c) || 'todo'); zona = a.a; if (cual(de) === cual(a.a)) continue; const dura = (a.dura || ACERCA) * (prisa > 1.3 ? .84 : 1); cam.push({ t: max(.5, u ? u.t + u.dura + .45 : 0, l.length ? fin - .1 : 0, izq ? izq + .3 : 0, a.en === undefined ? fin + .1 : cuando(f, a.en) - .5), dura, de, a: a.a }); continue; }
     if (a.haz === 'camara') { const u = cam[cam.length - 1], de = u ? u.a : S0.c || 'todo', dura = a.dura || ACERCA; if (!mismo(de, a.a)) cam.push({ t: max(u ? u.t + u.dura : 0, l.length ? fin - .15 : 0, a.en === undefined ? fin : cuando(f, a.en) - .5), dura, de, a: a.a }); continue; }
     const r = arm[ia++], sig = arm[ia], p0 = r.punta(0), x = r.xs.length ? r.xs.reduce((s, q) => s + q[0], 0) / r.xs.length : mitad; let t0 = a.en === undefined ? (l.length ? fin + .02 : 0) : cuando(f, a.en); mitad = x;
     const pa = r.xs.length && !magia ? paradas(r, X, def, lado, ve(max(fin, t0), x), sig && sig.xs.length ? sig : null) : { st: [], lado }, st = pa.st; if (st.length === 1 && hace && viaje(st[0][1], X) < 7) st[0][1] = X; const d = st.length ? tarda(viaje(st[0][1], X)) + (enPiso(X) ? .2 : 0) : 0; r.lado = pa.lado;
     if (magia && r.util !== 'plumon') { const c = cam[cam.length - 1]; if (c) t0 = max(t0, c.t + c.dura + .3); }
-    if (p0) t0 = max(t0, fin + max(vuela(antes, p0), d * (d > .6 ? .94 : .8))); else t0 = max(t0, fin); { const c = cam[cam.length - 1]; if (c && c.t <= t0 + .4) t0 = max(t0, c.t + c.dura * (magia ? .92 : .6)); }
+    if (p0) t0 = max(t0, fin + max(vuela(antes, p0) / Math.sqrt(prisa), d * (d > .6 ? .94 : .8))); else t0 = max(t0, fin); { const c = cam[cam.length - 1]; if (c && c.t <= t0 + .4) t0 = max(t0, c.t + c.dura * (magia ? .84 : .6)); }
     const tarde = a.en === undefined ? 0 : max(0, t0 - cuando(f, a.en) - .3); let t1 = a.hasta === undefined ? t0 + max(r.poco, r.gusto - tarde) : max(t0 + r.poco, min(cuando(f, a.hasta, true), t0 + r.gusto * (a.lento || 2.2))); if (r.fijo) t1 = t0 + r.gusto;
     r.t0 = t0; r.t1 = t1; r.p = st.length ? st[st.length - 1][1] : null; r.x = r.p && r.p[0]; r.u = r.fijo || r.haz === 'mueve' ? t => lim((t - t0) / (t1 - t0), 0, 1) : compas(f, t0, t1);
     // Si hubo un buen rato libre, en medio se aparta para que se lea.

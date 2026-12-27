@@ -91,7 +91,7 @@ Un grano puede ser un recorte en vez de un cuadradito: con `formas: { o: '<svg�
 
 ## De lejos, con la mano mágica
 
-Es la forma que pidió Karma el 27 de diciembre: lo importante es que no tape. Una lección la usa con `magia: true` en su `def`; por ahora, solo la rampa. Las otras tres siguen con el vuelo hasta que él vea la rampa.
+Es la forma que pidió Karma el 27 de diciembre: lo importante es que no tape. Una lección la usa con `magia: true` en su `def`. Karma vio la rampa y la aprobó: ahora la usan las cuatro.
 
 - **Se para al costado, de cuerpo entero**, y no pasa por delante de lo escrito. La cámara no se mueve: se mueve lo que está escrito (`nucleo/pizarra-magica.js`, `ventana` y `cuadro`). `PLANO` dice qué se ve en PC y en celular, en qué parte de la pizarra se escribe y de qué tamaño es él.
 - **Es diestro.** El plumón va siempre en su derecha, que queda del lado de la pizarra. La izquierda es la mágica. En el código, su derecha es `'I'`: el lado que se ve a la izquierda.
@@ -99,8 +99,10 @@ Es la forma que pidió Karma el 27 de diciembre: lo importante es que no tape. U
 - **El plumón mágico** escribe en el aire lo mismo que aparece allá. Un hilo de luz, del color de la tinta, va de la punta al trazo solo mientras escribe.
 - **Los brazos giran desde el hombro**, así las manos viajan en arco, llegan con peso y se asientan. El pecho y la cadera acompañan. Para girar o correrse da pasos: cerca para trabajar, un paso atrás para ver el conjunto.
 - **Ninguna mano hace dos cosas a la vez.** `planear` espera a que la izquierda suelte la pizarra antes de darle otra cosa.
-- **Las zonas** (`camara`) se eligen para que al borde no quede un renglón cortado. En celular su esquina, abajo a la derecha, queda libre.
-- La prueba «de lejos» de `lecciones.test.js` cuida todo eso y que la letra no baje de 14,3 px. Medido píxel a píxel, en PC su cuerpo no tapa nada.
+- **Las zonas** (`camara`) abrazan lo que se está haciendo, para que el dibujo llene la pizarra y quede centrado. En PC suele bastar una vista por idea; en celular entra menos, y él la corre de una parte a la otra. Su esquina, abajo a la derecha, queda libre. `def.mira` es la zona con que se abre la lección.
+- **Lo que no toca se apaga.** `luz` y `dentro` dicen cuánta luz lleva cada pieza: lo que cae fuera de la zona, o quedaría cortado en el borde, baja al 10 % junto con el movimiento. Lo que él está haciendo siempre se ve.
+- **La mano termina con la voz.** `planear` prueba la frase a su ritmo y, si a la mano le va a faltar más de medio segundo, apura el trazo de esa frase (`PRISAS`, hasta 2,5 veces). Una frase sin voz trata de no pasar de 3,6 s. Si ni así alcanza, hay que pasar algo a la frase vecina.
+- La prueba «de lejos» de `lecciones.test.js` cuida todo eso y que la letra no baje de 14,3 px. Medido píxel a píxel, en las cuatro su cuerpo tapa menos del 0,3 % de lo que se explica.
 
 ## Lo que falta
 

@@ -25,6 +25,13 @@ function ventana(c, vista) { const [a, b, x, y] = zona(c, vista), R = PLANO[vist
 /** De una ventana a otra. El tamaño cambia en proporción, para que se acerque parejo y no de golpe al final. */
 function entre(p, q, u) { if (u <= 0) return p; if (u >= 1) return q; const a = p[2] - p[0], b = q[2] - q[0], s = abs(b - a) < 1 ? u : (a * Math.pow(b / a, u) - a) / (b - a); return p.map((x, i) => mez(x, q[i], s)); }
 function cuadro(P, t, vista, quieto) { const c = Viva.camara(P, t, quieto); return entre(ventana(c.de, vista), ventana(c.a, vista), c.u); }
+/** Cuánta luz le toca a cada pieza si se está mirando la zona c: 1 si cae adentro, 0 si queda afuera o cortada en el borde. Lo grande, como un camión, se deja ver aunque no entre todo. */
+function dentro(def, S, c, vista) {
+  const z = zona(c, vista), r = {}; if (z[2] - z[0] >= W) return r; const [a, b, x, y] = [z[0] - 3, z[1] - 4, z[2] + 3, z[3] + 4];
+  for (const k in def.piezas) { if (!(S.u[k] > 0)) continue; const q = Viva.cajaDe(def, k, S.V); if (q[2] < q[0]) continue; const m = max(q[0], a), n = max(q[1], b), an = q[2] - q[0] + 2, al = q[3] - q[1] + 2, i = max(0, min(q[2], x) - m + 2) * max(0, min(q[3], y) - n + 2); r[k] = suave((i / min(an * al, max(an, x - a) * al, an * max(al, y - b), (x - a) * al, an * (y - b)) - (/^(imagen|granos)$/.test(def.piezas[k].tipo) && an > .4 * (x - a) ? .3 : .68)) / .28); } return r;
+}
+/** La luz en el segundo t: pasa de una zona a la otra junto con el movimiento. Lo que está haciendo siempre se ve. */
+function luz(P, S, t, vista, quieto, activa) { const c = Viva.camara(P, t, quieto), p = c.u < 1 ? dentro(P.def, S, c.de, vista) : null, q = c.u > 0 ? dentro(P.def, S, c.a, vista) : null, r = {}; for (const k in S.u) if (S.u[k] > 0) { const x = p ? (p[k] === undefined ? 1 : p[k]) : 1, y = q ? (q[k] === undefined ? 1 : q[k]) : 1; r[k] = !p ? y : !q ? x : mez(x, y, c.u); } if (activa) for (const k of [].concat(activa.a.que || [])) r[k] = 1; return r; }
 /** Un punto de lo escrito, en centímetros de la pizarra del salón. */
 const enTabla = ([a, b, c, d], x, y) => [(x - a) / (c - a) * W, (y - b) / (d - b) * H];
 
@@ -101,5 +108,5 @@ function director(actor, def, op = {}) {
     ponte(x, h, ya) { pisa(PUBLICO, ya); }, mira,
   };
 }
-return { PLANO, ventana, entre, cuadro, enTabla, zona, director };
+return { PLANO, ventana, entre, cuadro, dentro, luz, enTabla, zona, director };
 });

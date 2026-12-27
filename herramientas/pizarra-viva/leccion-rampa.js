@@ -83,8 +83,8 @@ const def = {
 const PIEZAS = def.piezas; def.piezas = Object.assign({ f1: franja(PIEZAS, 'r1b'), f2: franja(PIEZAS, 'r3b'), f120: Object.assign(franja(PIEZAS, 'r2', 14, 18), { tinta: 'o' }), f160: Object.assign(franja(PIEZAS, 'r4', 17, 21), { tinta: 'n' }), f40: franja(PIEZAS, 'r40'), f40b: franja(PIEZAS, 'r40b'), fe: franja(PIEZAS, 'e3n'), fv: franja(PIEZAS, 'v4') }, PIEZAS);
 
 // ---------- A dónde se acerca la cámara. En celular la ventana es casi cuadrada, así que la parte es más angosta ----------
-const TODO = 'todo', RAMPA = { pc: [0, -1, 152, 96], cel: [0, -21, 114, 94] }, PLANA = { pc: [-4, 0, 136, 76], cel: [2, 0, 104, 80] }, CAJON = { pc: [4, 0, 134, 72], cel: [6, 0, 112, 84] }, FUERZA = { pc: [4, 4, 114, 68], cel: [18, 6, 78, 60] }, SUBE = { pc: [-14, 0, 134, 88], cel: [0, 0, 112, 90] }, ENERGIA = { pc: [-8, 4, 134, 88], cel: [0, 4, 104, 88] };
-const CTA1 = { pc: [146, 24, 260, 88], cel: [147, 6, 233, 90] }, CTA2 = { pc: [146, 2, 260, 60], cel: [147, -22, 233, 62] }, CTA3 = { pc: CTA1.pc, cel: [147, -10, 233, 72] }, TODO1 = { pc: 'todo', cel: CTA1.cel }, AMBOS = { pc: [10, 4, 196, 84], cel: CTA1.cel }, CASOS = { pc: [146, 4, 262, 88], cel: [147, 2, 233, 82] }, SUBIDA = { pc: [146, -4, 250, 58], cel: [147, 0, 228, 64] };
+const TODO = 'todo', RAMPA = { pc: [0, -1, 152, 96], cel: [0, -21, 114, 94] }, PLANA = { pc: [0, -2, 116, 72], cel: [2, 0, 104, 80] }, CAJON = { pc: [4, -2, 116, 70], cel: [6, 0, 112, 84] }, FUERZA = { pc: [4, 4, 114, 68], cel: [18, 6, 78, 60] }, SUBE = { pc: [-6, 4, 118, 90], cel: [0, 0, 112, 90] }, ENERGIA = { pc: [-4, 6, 116, 88], cel: [0, 4, 104, 88] };
+const CTA1 = { pc: [148, 22, 226, 88], cel: [147, 6, 233, 90] }, CTA2 = { pc: [148, 0, 228, 60], cel: [147, -22, 233, 62] }, CTA3 = { pc: CTA1.pc, cel: [147, -10, 233, 72] }, TODO1 = { pc: 'todo', cel: CTA1.cel }, AMBOS = { pc: [10, 4, 196, 84], cel: CTA1.cel }, CASOS = { pc: [146, 0, 216, 90], cel: [147, 2, 233, 82] }, SUBIDA = { pc: [146, -4, 214, 60], cel: [147, 0, 228, 64] };
 
 // ---------- Lo que hace en cada frase. `en` y `hasta` son palabras que dice; si no van, sigue apenas termina lo anterior ----------
 const empuja = V => [V.cam + 67, PISO + 36], tomaCajon = V => { const q = def.piezas.cajon.en(V); return V.sub < 1 && V.sub > 0 ? [q[0] + 4, q[1] + 10] : [q[0] + 3.5, q[1] + 9]; }, punta = V => en(V, .5, 1), tomaBeto = V => { const q = def.piezas.beto.en(V); return [Math.max(3, q[0] + 2), q[1] + 17]; };
@@ -127,7 +127,7 @@ const frases = {
   '~casos': [CAMARA(TODO, 0), BORRA(CUENTA2, 0, { ancho: 18, rapidez: 1.5, caja: [CX - 1, 10, CX + 44, 73] }), CAMARA(CASOS), ...['c1', 'c2', 'c3'].map(k => DIBUJA(k, undefined, undefined, { rapidez: 1.5 }))],
   p3: [...['w1', 'w2', 'w3'].map((k, i) => DIBUJA(k, i ? undefined : 'el mismo', undefined, { rapidez: 2 })), ...[['s1', 'plano'], ['k1', 'trabajo'], ['s2', 'de bajada'], ['k2'], ['s3', 'de subida'], ['k3']].map(([k, w]) => ESCRIBE(k, w, undefined, { rapidez: 1.7 }))],
   p3b: [CAMARA(SUBIDA, 0), DIBUJA('alto', 'guardada', 'altura'), ESCRIBE('pot', 'energía', 'potencial')],
-  p4: [CAMARA(CASOS, 0), DIBUJA('roz3', 'al resbalar', 'rozamiento'), CAMARA(TODO, ['fin', .6], 1.6)],
+  p4: [CAMARA(CASOS, 0), DIBUJA('roz3', 'al resbalar', 'rozamiento'), CAMARA(TODO, ['fin', -.4], 1.4)],
 };
 
 const pasos = {

@@ -6,7 +6,7 @@
   const FR = {}; for (const f of G.frases) FR[f.id] = Object.assign({ palabras: PAL[f.id] }, f); const frase = id => FR[id] || (FR[id] = { id, dur: 0, sub: '', mudo: true });
   let quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); const ancha = () => !!(window.matchMedia && matchMedia('(min-width:900px)').matches), cual = () => (ancha() ? 'pc' : 'cel');
   const guardar = (k, v) => { try { localStorage.setItem('pizarra-' + k, v); } catch (e) { /* sin almacenamiento */ } }, leer = (k, d) => { try { return localStorage.getItem('pizarra-' + k) || d; } catch (e) { return d; } }, ahora = () => performance.now() / 1000;
-  const inicial = () => ({ V: Object.assign({}, L.def.inicio), u: Object.fromEntries(L.def.hay.map(i => [i, 1])) });
+  const inicial = () => ({ V: Object.assign({}, L.def.inicio), u: Object.fromEntries(L.def.hay.map(i => [i, 1])), c: L.def.mira });
   let vista = window.PizarraVista.abrir($('dib'), L.def); const aula = window.Escenario.abrir({ quieto: () => quieto, ancha });
   aula.modo(L.def);
   // Si el equipo no puede con el 3D, la pizarra se hace igual, sin Tilo.
@@ -17,7 +17,7 @@
   function fuente(id) { if (!VOZ[id]) return null; if (!urls.has(id)) { const b = atob(VOZ[id]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); urls.set(id, URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' }))); } return urls.get(id); }
   function cargarVoz(listo) { const id = U.ini[0]; if (VOZ[id]) return listo(true); const s = document.createElement('script'); s.src = L.voz; s.onload = () => listo(!!VOZ[id]); s.onerror = () => listo(false); document.body.appendChild(s); }
 
-  function pintar(e) { vista.pinta(e || { S, activa: null }); if (!e && L.def.magia) vista.encuadra(M.ventana(S.c, cual())); else if (!e) aula.camara({ de: S.c, a: S.c, u: 1 }); const t = vista.texto((e || { S }).S); if (t !== null) $('escrito').textContent = t; }
+  function pintar(e) { vista.pinta(e || { S, activa: null }); if (!e && L.def.magia) vista.encuadra(M.ventana(S.c, cual()), M.dentro(L.def, S, S.c, cual())); else if (!e) aula.camara({ de: S.c, a: S.c, u: 1 }); const t = vista.texto((e || { S }).S); if (t !== null) $('escrito').textContent = t; }
   function verParte(p) { $('partes').innerHTML = U.partes.map((t, i) => `<li class="${i < p ? 'hecho' : i === p ? 'aqui' : ''}"><button type="button" data-p="${i}" aria-label="${i + 1}. ${t}"${i === p ? ' aria-current="step"' : ''}><i></i></button></li>`).join(''); $('cual').textContent = p < 0 ? L.tema : `${p + 1} de ${U.partes.length} · ${U.partes[p]}`; for (const b of $('partes').querySelectorAll('button')) b.onclick = () => ir(+b.dataset.p); }
   let parteVista = -2; const parte = p => { if (p !== undefined && p !== parteVista) { parteVista = p; verParte(p); } };
 
@@ -33,7 +33,7 @@
   // Si la voz terminó y a la mano le falta, el reloj sigue solo hasta que acabe.
   function segundo() { if (reloj.audio && audio.ended) reloj = { t: Math.max(act.dur, reloj.t), antes: ahora(), audio: false }; if (reloj.audio) return reloj.t = audio.currentTime || 0; const a = ahora(); reloj.t += (a - reloj.antes) * vel; reloj.antes = a; return reloj.t; }
   /** La cámara va a donde dice el guion; en celular, además, a la mitad donde está por escribir. */
-  function mirarA(e, t) { if (L.def.magia) return vista.encuadra(plan ? M.cuadro(plan, t, cual(), quieto) : M.ventana(S.c, cual())); const r = e.activa || (e.punta && e.hecha && t < e.hecha.t1 + .5 ? e.hecha : null), s = plan && plan.l[(e.k === undefined ? -1 : e.k) + 1], q = s && s.t0 - t < 1.15 && !e.activa ? s : r, x = q && q.xs.length ? q.xs.reduce((a, p) => a + p[0], 0) / q.xs.length : null; aula.camara(V.camara(plan, t, quieto), x === null ? '' : x < L.def.sitios[0][0] ? 'dibujo' : 'cuenta'); }
+  function mirarA(e, t) { if (L.def.magia) return plan ? vista.encuadra(M.cuadro(plan, t, cual(), quieto), M.luz(plan, (e && e.S) || S, t, cual(), quieto, e && e.activa)) : vista.encuadra(M.ventana(S.c, cual()), M.dentro(L.def, S, S.c, cual())); const r = e.activa || (e.punta && e.hecha && t < e.hecha.t1 + .5 ? e.hecha : null), s = plan && plan.l[(e.k === undefined ? -1 : e.k) + 1], q = s && s.t0 - t < 1.15 && !e.activa ? s : r, x = q && q.xs.length ? q.xs.reduce((a, p) => a + p[0], 0) / q.xs.length : null; aula.camara(V.camara(plan, t, quieto), x === null ? '' : x < L.def.sitios[0][0] ? 'dibujo' : 'cuenta'); }
   let previo = 0, listo = false;      // `listo`: ya va caminando a donde sigue
   function cuadro(ms) {
     requestAnimationFrame(cuadro); if (ms - previo < 15) return; previo = ms;
