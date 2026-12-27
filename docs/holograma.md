@@ -47,10 +47,21 @@ Una explicación tiene cuatro golpes, y cada uno es algo que pasa:
 Reglas:
 
 - `k` es la clave del cuerpo y no se repite. Si está en dos estados, viaja de uno a otro. El mismo objeto conserva su `k` en toda la idea: así se ve que la pieza que sobra es la misma que se quitó.
-- `t`: `caja`, `cil`, `barra`, `linea`, `lamina`, `punto`, `letra`, `poli`, `esfera`, `capsula`, `flecha`, `helice` o `asa`.
+- `t`: `caja`, `cil`, `barra`, `linea`, `lamina`, `punto`, `letra`, `poli`, `esfera`, `capsula`, `flecha`, `helice`, `torno` o `asa`.
 - `c` es el color de la variable (`o i h d f`) o `t` para lo neutro. El color del curso nunca entra a una escena.
 - Las letras van de frente. Con `fija: true` una letra no gira con la escena (rótulos al pie). Con `cabe` crece y se achica con la hoja en que está escrita.
 - `viene`, `arco`, `cuando` y `sale` dicen por dónde y en qué tramo se mueve un cuerpo. Con movimiento reducido no se traslada nada: lo que cambia se apaga y aparece en su sitio. El estado final se entiende solo.
+
+### Objetos de verdad
+
+Si la explicación nombra una cosa que existe (agua, sal, un caramelo, el mercado), se dibuja esa cosa. Una caja pintada no dice de qué se habla y obliga a leer el rótulo. La caja se queda cuando la forma es el tema: un cubo de arista a, una franja de área, un poliedro.
+
+- **Color.** Los colores vivos son de las variables. La cosa lleva su material, `m`, en lugar de `c`: `madera`, `carton`, `papel`, `vidrio`, `agua`, `hierro`, `acero`, `cobre`, `adobe`, `teja`, `pasto`… (lista en `MATERIAL`, `app/sala/holo.js`). Son tonos apagados para que no se confundan con una variable, y `holo.test.js` lo mide. Si un cuerpo lleva `c` y `m`, manda `c`.
+- **Objetos ya hechos.** `M.cosas` (`app/sala/holo-objetos.js`): vaso, plato, botella, salero, bolsa, tizas, pesa, olla, termómetro, caño, peine, huevo, árbol, casa, mercado, colegio, paradero, plaza, dron, combi, manzana, bici, caramelo, caja de cartón, cajón, queso, cuy, tornillo, libro, camino, balsa y balanza. Antes de dibujar uno nuevo se busca ahí.
+- **Tamaño.** Si el tamaño dice algo, se calcula: en «Mol y masa molar» el volumen sale de la masa entre la densidad. Si no dice nada, el objeto no lleva cifra.
+- **Formas nuevas.** `torno` gira un perfil (vasos, ollas, pesas). `esfera` con `lazo: 1` es un caramelo envuelto. `junto: 'nombre'` pinta varios cuerpos como un solo objeto, para que el fondo de una caja no tape lo que guarda.
+- **Sombra.** Cada cuerpo deja su sombra en el piso sin pedirla. Es lo que despega un objeto de la hoja; un cuerpo que flota se nota por la distancia a la suya.
+- El objeto acompaña y no compite: va detrás o al costado del texto que se lee, y no lleva letras.
 
 Qué dice la profundidad en cada unidad hecha:
 
