@@ -100,3 +100,22 @@ test('los objetos de una escena se guardan y se sacan por su nombre, sin mover l
   assert.equal(Holo.con(a, new Set()), a); const b = Holo.con(a, new Set(['la olla', 'el clavo'])); assert.deepEqual(b.cuerpos.map(c => c.k), ['pie']); assert.equal(b.caja, a.caja);
   const c = Holo.con(a, new Set(['el clavo'])); assert.ok(c.cuerpos.length > 1 && c.cuerpos.length < n && c.cuerpos.every(x => !x.k.startsWith('c.'))); assert.equal(a.cuerpos.length, n + 1);
 });
+
+// Un lienzo de mentira para medir letras: 7 px por letra alcanza para saber si dos cajas se pisan.
+const lienzo = { font: '', measureText: t => ({ width: String(t).length * 7 }) };
+const acomoda = cuerpos => { const cam = Holo.camara('celular', 360, 780, 0.45); return Holo.acomodar(lienzo, cam, cuerpos, { giro: 0, vuelca: 0, esc: 0.05, alza: Holo.LENTE.z, orden: true }, 360, 'Archivo', 0); };
+
+test('un rótulo pisado por otro o por una línea se corre; el que va clavado o está libre se queda', () => {
+  const letra = (k, p, o) => M.l(k, p, 'rótulo largo', { sola: true, ...o });
+  assert.deepEqual(acomoda([letra('a', [0, 0, 1])]), {}, 'solo y libre: no se mueve');
+  const dos = acomoda([letra('a', [0, 0, 1]), letra('b', [0.1, 0, 1])]);
+  assert.equal(Object.keys(dos).length, 1, 'de dos encimados se mueve uno');
+  const linea = M.linea('n', [[-3, 0, 1], [3, 0, 1]], 't', { g: 3 });
+  assert.ok(acomoda([linea, letra('a', [0, 0, 1])]).a, 'la línea que lo cruza lo empuja');
+  assert.deepEqual(acomoda([linea, letra('a', [0, 0, 1], { clavada: true })]), {}, 'clavado, no se mueve');
+});
+
+test('en el transformador, el doble de vueltas se ve como el doble de aros', () => {
+  const E = require('../../contenido/escenas/fisica/induccion-electromagnetica.js'), aros = (np, ns) => { const s = E({ unidad: 'induccion-electromagnetica', idea: 'transformador', momento: 'juega', pieza: 'fis-induccion', valores: { np, ns }, datos: { modo: 'transformador', bobinas: { np, ns, ac: true, vp: '220 V alterna', vs: 'V' } }, estado: {} }, M); return ['p', 's'].map(k => s.cuerpos.filter(c => new RegExp(`^${k}\\d+$`).test(c.k)).length); };
+  for (const [np, ns] of [[200, 400], [100, 800], [400, 100], [300, 300]]) { const [p, s] = aros(np, ns); assert.ok(p > 0 && s > 0); assert.equal(p * ns, s * np, `${np} y ${ns}`); }
+});
