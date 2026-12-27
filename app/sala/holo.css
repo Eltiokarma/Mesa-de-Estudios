@@ -24,6 +24,9 @@ html[data-interfaz][data-holo] body[data-sala] .sala-cab .ruta{font-size:13px;co
 .h-ideas{flex:none;min-height:44px;margin:-11px 0;padding:0 6px 0 4px;pointer-events:auto;border:0;background:none;font-size:15px!important;font-weight:700!important;color:var(--luz)!important;white-space:nowrap}
 .h-ideas span,.h-ideas small{font-size:14px;font-weight:400;color:var(--s-tinta-2)}
 .h-ideas::after{content:"";display:inline-block;width:7px;height:7px;margin:0 4px 3px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* En celular el título ya llena su renglón: «Idea 1 de 4» va debajo y la barra de momentos baja para dejarle sitio. */
+html[data-interfaz][data-holo-vista="celular"] body[data-sala] .sala-cab .tit:has(>.h-ideas) h1{flex:0 0 100%}
+html[data-interfaz][data-holo-vista="celular"] .h-ideas{margin:-13px 0 -9px;padding-left:0}
 /* La barra de estaciones, más baja y sin panel. */
 html[data-interfaz][data-holo] .consola{padding:0 8px calc(4px + env(safe-area-inset-bottom));gap:0}
 html[data-interfaz][data-holo] .consola .barra-s{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
@@ -48,6 +51,8 @@ html[data-interfaz][data-holo] #app .te-idea::before{display:none}
 html[data-interfaz][data-holo] #app .te-idea>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Los momentos: una línea de luz con el nombre del actual. */
 html[data-interfaz][data-holo] #app .te-momentos{position:fixed;z-index:2;left:16px;right:16px;top:calc(62px + env(safe-area-inset-top));display:flex;gap:4px;height:22px;align-items:start;font-size:13px}
+html[data-interfaz][data-holo-vista="celular"] #app .te-momentos{top:calc(78px + env(safe-area-inset-top))}
+html[data-interfaz][data-holo-vista="celular"] #app .te-ideas{inset:calc(76px + env(safe-area-inset-top)) 0 0}
 html[data-interfaz][data-holo] #app .te-momentos li{flex:1 1 0;padding:0;border:0;height:3px;border-radius:2px;background:rgba(var(--s-linea),.28);font-size:0;overflow:visible;position:relative}
 html[data-interfaz][data-holo] #app .te-momentos li.pasado{background:color-mix(in srgb,var(--luz) 60%,transparent);cursor:pointer}
 html[data-interfaz][data-holo] #app .te-momentos li.pasado::after{content:"";position:absolute;inset:-12px 0}
@@ -403,3 +408,40 @@ html[data-interfaz][data-holo] #app .te-accion a.te-sig{display:inline-flex;alig
 /* Mientras abre una estación: una línea sobre la luz, no una lámina. */
 html[data-interfaz][data-holo] #app>:is(.te-cargando,.vacio){position:fixed;left:0;right:0;top:calc(var(--h-texto-y) + 8px);margin:0;padding:0 20px;background:none!important;border:0!important;box-shadow:none!important;color:var(--ink);font-size:17px;text-align:center}
 html[data-interfaz][data-holo-vista="pc"] #app>:is(.te-cargando,.vacio){left:var(--h-texto-x);text-align:left}
+
+/* ---------- La explicación que pasa (docs/holograma.md, «El molde») ---------- */
+/* Mientras los cuerpos viajan, el texto del paso espera en su sitio: primero se mira y después se lee. */
+html[data-interfaz][data-holo] #app .te-idea :is(.te-paso,.te-busca,.te-fb){transition:opacity 220ms linear}
+html[data-interfaz][data-holo] #app .te-idea.h-mueve :is(.te-paso,.te-busca,.te-fb){opacity:0;transition:none}
+html[data-interfaz][data-holo] #app .te-busca-b{background:none;border:1.5px solid rgba(var(--s-linea),.6);color:var(--ink)}
+html[data-interfaz][data-holo] #app .te-busca-p{font-size:17px}
+/* El cuento (app/sala/holo-cuento.js): la mesa actúa arriba; abajo, el compañero y una sola frase a la vez. */
+html[data-interfaz][data-holo] #app .hc-puerta{display:flex;align-items:center;gap:14px;min-height:76px;padding:10px 16px 10px 10px;border-radius:18px;background:rgba(var(--s-velo),.86);border:2px solid var(--luz);color:var(--s-tinta);text-decoration:none}
+html[data-interfaz][data-holo] #app .hc-puerta>.mascota{flex:none;width:60px;height:60px;margin:0;pointer-events:none}
+html[data-interfaz][data-holo] #app .hc-puerta>span:last-child{display:grid;gap:2px;font-size:15.5px;line-height:1.3}
+html[data-interfaz][data-holo] #app .hc-puerta b{font-size:18.5px}
+html[data-interfaz][data-holo] #app .hc-puerta:focus-visible{outline:3px solid var(--s-tinta);outline-offset:3px}
+html[data-interfaz][data-holo] #app .hc-fig{position:fixed;inset:auto;z-index:1;top:calc(var(--h-tope));left:calc(var(--h-x) - var(--h-fig-w)/2);width:var(--h-fig-w);height:var(--h-fig-h)}
+html[data-interfaz][data-holo] #app .hc-parte{font-size:14.5px;line-height:1.3;opacity:.86}
+html[data-interfaz][data-holo] #app .hc-parte b{margin-right:6px}
+html[data-interfaz][data-holo] #app .hc-dice{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start}
+html[data-interfaz][data-holo] #app .hc-dice>.mascota{width:88px;height:88px;margin:0}
+html[data-interfaz][data-holo] #app .hc-frase{margin:0;font-size:18px;line-height:1.42;outline:0;text-align:left}
+html[data-interfaz][data-holo] #app .hc-frase>span{transition:opacity 320ms linear}
+html[data-interfaz][data-holo] #app .hc-frase>.hc-luego{opacity:0}
+html[data-interfaz][data-holo] #app .hc-ops{display:grid;gap:8px}
+html[data-interfaz][data-holo] #app .hc-ops:empty{display:none}
+html[data-interfaz][data-holo] #app .hc-op{min-height:48px;padding:10px 16px;border-radius:14px;border:2px solid rgba(var(--s-linea),.55);background:rgba(var(--s-velo),.9);color:var(--s-tinta);font:inherit;font-size:16.5px;font-weight:600;text-align:left;box-shadow:none}
+html[data-interfaz][data-holo] #app .hc-ops.dos{grid-template-columns:1fr 1fr}
+html[data-interfaz][data-holo] #app .hc-op:active{border-color:var(--luz)}
+html[data-interfaz][data-holo] #app .hc-accion .te-sig[hidden]{display:none}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-texto{gap:10px}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-accion{left:auto;right:6px;top:calc(var(--h-texto-y) - 6px);bottom:auto;padding:0}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-texto{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:28px}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-parte{padding-right:56px}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-dice{grid-template-columns:64px minmax(0,1fr)}
+html[data-interfaz][data-holo] #app .hc-pregunta .hc-dice>.mascota{width:64px;height:64px}
+html[data-interfaz][data-holo] #app .hc-op:focus-visible{outline:3px solid var(--s-tinta);outline-offset:2px}
+@media (max-height:700px) and (max-width:700px){html[data-interfaz][data-holo] #app .hc-dice{grid-template-columns:60px minmax(0,1fr);gap:10px}html[data-interfaz][data-holo] #app .hc-dice>.mascota{width:60px;height:60px}html[data-interfaz][data-holo] #app .hc-frase{font-size:16px;line-height:1.36}html[data-interfaz][data-holo] #app .hc-texto{gap:6px;padding-top:4px;padding-bottom:24px}}
+@media (prefers-reduced-motion:reduce){html[data-interfaz][data-holo] #app .hc-frase>span{transition:none}}
+html[data-interfaz][data-holo] #app .hc-accion .te-atras{min-width:48px}
