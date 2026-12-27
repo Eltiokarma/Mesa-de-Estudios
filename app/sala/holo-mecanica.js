@@ -121,7 +121,9 @@
   const cuentaK = {}, llave = e => { const b = e.texto && /^[A-Z]$/.test(e.texto) ? `${e.tipo}${e.texto}` : e.tipo; cuentaK[b] = (cuentaK[b] || 0) + 1; return `${b.replace('-', '')}${cuentaK[b] > 1 ? cuentaK[b] : ''}_`; };
   const riel = li => Math.abs(li.de[1] - li.a[1]) < 1 && Math.abs(li.de[0] - li.a[0]) > 60 && obj.some(e => (e.tipo === 'carrito' || e.tipo === 'pelota') && li.de[1] >= e.y - 1 && (li.de[1] - (e.tipo === 'pelota' ? e.y + (e.r || 12) : e.y) < 9 || (e.tipo === 'pelota' && li.de[1] === pisoY)));
   const hayPelota = obj.some(e => e.tipo === 'pelota'), guias = (d.lineas || []).filter(ve).flatMap((li, i) => (riel(li) || (o.riel && o.riel(li)) ? [caja(`riel${i}`, li.de[0], -18, li.de[1] + 4, li.a[0], 18, li.de[1] - (hayPelota ? 1 : 3.5), hayPelota ? 'pista' : 'acero', { atras: 2 })] : [M.linea(`gu${i}`, [p3(...li.de, -28), p3(...li.a, -28)], 't', { g: 1.7, halo: 0, guion: li.discontinua === false ? undefined : [5, 4], a: 0.75 })]));
-  const objetos = obj.map((e, i) => { const k = llave(e); return [NOMBRE[e.tipo] || e.tipo, arma(e, i, k)]; });
+  // Cada objeto tiene un nombre propio, para que un personaje lo pueda llamar: «el carrito A», «la cuerda 2», «la vitrina».
+  const cuentaN = {}, nombre = e => { const b = e.fig ? 'la vitrina' : `${NOMBRE[e.tipo] || e.tipo}${/^[A-Z]$/.test(e.texto || '') ? ` ${e.texto}` : ''}`; cuentaN[b] = (cuentaN[b] || 0) + 1; return cuentaN[b] > 1 ? `${b} ${cuentaN[b]}` : b; };
+  const objetos = obj.map((e, i) => { const k = llave(e); return [nombre(e), arma(e, i, k)]; });
 
   // ---------- fuerzas, medidas y letreros ----------
   const F0 = o.frente === undefined ? -30 : o.frente, fuerzas = (d.flechas || []).filter(ve).flatMap((f, i) => { const a = f.ang * G, L = f.largo || 40, de = p3(f.de[0], f.de[1], F0), z = p3(f.de[0] + L * Math.cos(a), f.de[1] - L * Math.sin(a), F0); return [M.flecha(`fl${i}`, de, z, c(f.color === undefined ? 'o' : f.color), { g: Math.max(3, Math.min(5.4, L * (Math.abs(Math.sin(2 * a)) > 0.1 ? 0.1 : 0.17))) * u, atras: -4, hueco: f.discontinua || undefined, sinSombra: true })]; });
