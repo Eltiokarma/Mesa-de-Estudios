@@ -333,6 +333,7 @@
       coincide: 'Coincide: los mismos 20 N en la mitad del área. A cada cm² le toca el doble: 2000 Pa.',
     },
     mira: {
+      haz: ['Mide el área que apoya', 'Divide la fuerza entre el área', 'Para el ladrillo', 'Mide el ladrillo', 'Pasa a kilos por metro cúbico'],
       pieza: 'fis-fluidos',
       datos: { pasos: [
         { escena: 'ladrillos', montones: [montonLad(1, 'echado', { texto: 'echado: 200 cm²' }), montonLad(1, 'canto', { texto: 'de canto: 100 cm²' })] },
@@ -685,6 +686,7 @@
       coincide: 'Coincide: los tres fondos están 0,8 m bajo la superficie. El agua aprieta 8 kPa en los tres.',
     },
     mira: {
+      haz: ['Pesa el agua de encima', 'Reparte ese peso en el fondo', 'Cambia la forma del vaso', 'Suma la presión del aire', 'Echa aceite sobre el agua'],
       pieza: 'fis-fluidos',
       datos: { pasos: [
         { escena: 'vasos', alto: 1, recipientes: [{ forma: 'recto', nivel: 0.8 }], puntos: [{ k: 0, prof: 0.8, rotulo: 'fondo' }], cotas: [{ k: 0, de: 0, a: 0.8, texto: '0,8 m' }] },
@@ -1044,6 +1046,7 @@
       coincide: 'Coincide: con un solo líquido quieto, las dos superficies quedan a la misma altura, sea cual sea el ancho.',
     },
     mira: {
+      haz: ['Mide el aceite sobre A', 'Mide el agua sobre B', 'Compara con el nivel de antes', 'Cambia el aire por mercurio'],
       pieza: 'fis-fluidos',
       datos: { pasos: [
         { escena: 'manguera', alto: 0.5, izq: { agua: 0.21, aceite: 0.31 }, der: { agua: 0.29 }, nivel: 0.21, puntos: [{ rama: 'izq', y: 0.21, rotulo: 'A' }, { rama: 'der', y: 0.21, rotulo: 'B' }] },
@@ -1392,6 +1395,7 @@
       coincide: 'Coincide: el aceite que baja en el chico, A₁ · 20 cm, es el que sube en el grande, 20 · A₁ · 1 cm.',
     },
     mira: {
+      haz: ['Lleva la presión al otro lado', 'Empuja con el émbolo grande', 'Mide cuánto se mueve cada uno', 'Multiplica fuerza por recorrido'],
       pieza: 'fis-fluidos',
       datos: { pasos: [
         { escena: 'prensa', k: 20, auto: true, F1: { largo: largoF1(400), texto: 'F_{1} = 400 N' } },
@@ -1752,6 +1756,7 @@
       coincide: 'Coincide: los dos desalojan 1 L de agua, que pesa 10 N. Lo que cambia entre ellos es su peso, no su empuje.',
     },
     mira: {
+      haz: ['Pesa el agua que desaloja', 'Reparte el peso de la piedra', 'Compara aluminio y madera', 'Suelta la madera'],
       pieza: 'fis-fluidos',
       datos: { pasos: [
         { escena: 'balde', colgado: { sum: 1, lectura: 'T = ?' } },
@@ -2104,6 +2109,7 @@
       coincide: 'Coincide: en lo angosto el agua va al doble de rápido, y su presión es menor. El tubito de ese tramo queda más bajo.',
     },
     mira: {
+      haz: ['Pasa al tramo angosto', 'Pon un tubito en cada tramo', 'Calcula cuánta presión se pierde', 'Mide la diferencia de altura', 'Abre un agujero en un tanque'],
       pieza: 'fis-fluidos',
       datos: { pasos: [
         { escena: 'tubo', a1: 2, a2: 1, v1: { largo: 20, texto: '1 m/s' } },
@@ -2471,7 +2477,7 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-fluidos.js', '/plantillas/fluidos/motor.js', '/nucleo/flotacion3d.js', '/nucleo/kit/piezas/fis-flota-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-fluidos.js', '/plantillas/fluidos/motor.js', '/nucleo/flotacion3d.js', '/nucleo/kit/piezas/fis-flota-3d.js', '/contenido/escenas/fisica/fluidos.js'],
     glosario: GLOSARIO,
     laboratorio: MESAS,
     laboratorioIdeas: MESA_IDEAS,
