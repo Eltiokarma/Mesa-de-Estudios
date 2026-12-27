@@ -195,7 +195,7 @@
     aprendizaje: 'En el equilibrio las dos reacciones siguen con la misma velocidad: las concentraciones quedan constantes, no iguales.',
     actividad: 'Seguir las concentraciones de un tubo cerrado hasta que dejan de cambiar.',
     lee: { tarjetas: [
-      { titulo: 'Un gas pardo en un tubo', texto: 'En el laboratorio, un tubo de vidrio sellado guarda dos gases: N₂O₄, sin color, y NO₂, pardo (en el dibujo, el gris: más oscuro, más NO₂). El tubo está en agua a 100 °C. Nadie lo abre: el NO₂ es tóxico y aquí solo se mira.',
+      { titulo: 'Un gas pardo en un tubo', texto: 'En el laboratorio, un tubo de vidrio sellado guarda dos gases: N₂O₄, sin color, y NO₂, pardo: cuanto más oscuro se ve, más NO₂ hay. El tubo está en agua a 100 °C. Nadie lo abre: el NO₂ es tóxico y aquí solo se mira.',
         pieza: 'quim-equilibrio', dibujo: OBJ('tubo', 'Tubo sellado, en agua a 100 °C') },
       { titulo: 'Ida y vuelta', texto: 'Una molécula de N₂O₄ da dos de NO₂ al romperse, y dos de NO₂ dan una de N₂O₄ al unirse. Una reacción así es reversible y se escribe con dos flechas. La que va hacia la derecha es la reacción directa; la otra, la inversa.', ecuacion: ['N₂O₄(g) ⇌ 2 NO₂(g)'] },
       { titulo: 'Qué mirar', texto: ['Entre corchetes va la concentración en mol/L, como en Cinética: ', cc('NO₂'), '. En el juego eliges con qué empieza el tubo y avanzas el tiempo ', t_, '. Mira dónde terminan las dos curvas.'] },
@@ -229,6 +229,7 @@
       noCoincide: 'La molécula puede partirse; a la vez, en otro lugar, dos NO₂ se unen. Por eso las cantidades no cambian.',
     },
     mira: {
+      haz: ['Busca las que se unen', 'Compara las velocidades', 'Compara las cantidades'],
       pieza: 'quim-particulas',
       datos: lupa([tubo(5, 6, 'Minuto 60', '5 N₂O₄ y 6 NO₂'), tubo(5, 6, 'Minuto 61', '5 N₂O₄ y 6 NO₂')], { flechas: true, alt: 'El mismo tubo en dos minutos seguidos: 5 N₂O₄ y 6 NO₂ las dos veces.' }).datos,
       voz: 'Las dos reacciones siguen, con la misma velocidad.',
@@ -323,6 +324,7 @@
       noCoincide: 'El CO₂ sigue en 0,04 mol/L: un sólido puro tiene siempre la misma concentración y no entra en la cuenta.',
     },
     mira: {
+      haz: ['Mira los coeficientes', 'Cambia la cantidad', 'Vuelve al horno'],
       pieza: 'recta',
       datos: recta2('cuad'),
       voz: 'Productos arriba, reactivos abajo, con exponentes.',
@@ -410,6 +412,7 @@
       noCoincide: `Q pasa a ${f(P3.q, 2)}, el doble de Kc: sobra NO₂, y la mezcla retrocede hacia N₂O₄.`,
     },
     mira: {
+      haz: ['Espera el equilibrio', 'Prueba los otros cambios', 'Compara las constantes'],
       datos: rectaQK(P3.q, K0),
       voz: 'Q viaja hasta Kc; Kc no se mueve.',
       pasos: [
@@ -495,6 +498,7 @@
       noCoincide: `Hay ${f(P4.fin, 2)} mol/L: los ${f(P4.p0, 2)} que ya había más ${f(2 * P4.x, 2)}, dos NO₂ por cada N₂O₄ que reaccionó.`,
     },
     mira: {
+      haz: ['Parte una de N₂O₄', 'Suma columna por columna', 'Saca el grado de reacción'],
       pieza: 'quim-particulas',
       // 11 dic (lector en frío): el dibujo es el caso de los pasos, con cada molécula por 0,1 mol/L.
       datos: lupa([{ titulo: 'Inicio', forma: 'caja', particulas: [{ e: 'N2O4', n: 5 }, { e: 'NO2', n: 2 }], rotulo: '5 N₂O₄ y 2 NO₂' }, { titulo: 'Equilibrio', forma: 'caja', particulas: [{ e: 'N2O4', n: 4 }, { e: 'NO2', n: 4 }], rotulo: '4 N₂O₄ y 4 NO₂' }], { flechas: true, alt: 'Cada molécula dibujada vale 0,1 mol/L. Inicio: 5 N₂O₄ y 2 NO₂; se parte 1 N₂O₄; equilibrio: 4 N₂O₄ y 4 NO₂.' }).datos,
@@ -580,6 +584,7 @@
       noCoincide: 'No se desplaza: el argón sube la presión total, pero el NO₂ y el N₂O₄ siguen con 2 atm cada uno.',
     },
     mira: {
+      haz: ['Mete el argón', 'Cuenta la fracción de NO₂', 'Pasa de Kp a Kc'],
       pieza: 'quim-particulas',
       datos: lupa([tanque(2, [], 'total: 4 atm'), tanque(2, [{ e: 'Ar', n: 4 }], 'total: 6 atm')], { flechas: true, alt: 'Antes y después de añadir argón: las mismas 4 NO₂ y 4 N₂O₄; se suman 4 átomos de argón.' }).datos,
       voz: 'Cuenta la presión de cada gas, no la total.',
@@ -665,6 +670,7 @@
       noCoincide: `A 120 °C, Kc sube a cerca de ${f(K120, 2)}. Q quedó por debajo y la mezcla forma más NO₂: el tubo se oscurece.`,
     },
     mira: {
+      haz: ['Calienta el tubo', 'Mira el signo de ΔH', 'Prueba un catalizador'],
       // 11 dic (lector en frío): el dibujo sigue a los pasos; primero comprimir (Q salta a 0,72), después calentar (Kc sube).
       datos: { min: 0, max: 1.5, paso: 0.1, cada: 5, decimales: 1, variable: '', filas: 3,
         elementos: [{ tipo: 'punto', x: K0, color: 'f', rotulo: 'Kc = 0,36 a 100 °C', fila: 2 },
@@ -834,7 +840,8 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/plantillas/equilibrio-quimico/motor.js', '/plantillas/equilibrio-practica/motor.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/quim-equilibrio.js',
-      '/nucleo/elementos.js', '/nucleo/equilibrio3d.js', '/nucleo/kit/piezas/quim-equilibrio-3d.js'],
+      '/nucleo/elementos.js', '/nucleo/equilibrio3d.js', '/nucleo/kit/piezas/quim-equilibrio-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/equilibrio-quimico.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: GLOSARIO,

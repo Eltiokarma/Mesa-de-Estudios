@@ -2677,7 +2677,9 @@
        "/nucleo/kit/piezas/quim-equilibrio.js",
        "/nucleo/elementos.js",
        "/nucleo/equilibrio3d.js",
-       "/nucleo/kit/piezas/quim-equilibrio-3d.js"
+       "/nucleo/kit/piezas/quim-equilibrio-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/equilibrio-quimico.js"
       ],
       "ideas": 6,
       "titulos": {
