@@ -16,7 +16,7 @@
   function fuente(id) { if (!VOZ[id]) return null; if (!urls.has(id)) { const b = atob(VOZ[id]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); urls.set(id, URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' }))); } return urls.get(id); }
   function cargarVoz(listo) { if (VOZ.k1) return listo(true); const s = document.createElement('script'); s.src = 'voz.js'; s.onload = () => listo(!!VOZ.k1); s.onerror = () => listo(false); document.body.appendChild(s); }
 
-  function pintar(e) { vista.pinta(e || { S, activa: null }); const t = vista.texto((e || { S }).S); if (t !== null) $('escrito').textContent = t; }
+  function pintar(e) { vista.pinta(e || { S, activa: null }); if (!e) aula.camara({ de: S.c, a: S.c, u: 1 }); const t = vista.texto((e || { S }).S); if (t !== null) $('escrito').textContent = t; }
   function verParte(p) { $('partes').innerHTML = U.partes.map((t, i) => `<li class="${i < p ? 'hecho' : i === p ? 'aqui' : ''}"><button type="button" data-p="${i}" aria-label="${i + 1}. ${t}"${i === p ? ' aria-current="step"' : ''}><i></i></button></li>`).join(''); $('cual').textContent = p < 0 ? 'Trabajo y energía' : `${p + 1} de ${U.partes.length} · ${U.partes[p]}`; for (const b of $('partes').querySelectorAll('button')) b.onclick = () => ir(+b.dataset.p); }
   let parteVista = -2; const parte = p => { if (p !== undefined && p !== parteVista) { parteVista = p; verParte(p); } };
 
@@ -31,12 +31,12 @@
   audio.addEventListener('error', () => { if (modo === 'suena' && reloj.audio) fallo(); });
   // Si la voz terminó y a la mano le falta, el reloj sigue solo hasta que acabe.
   function segundo() { if (reloj.audio && audio.ended) reloj = { t: Math.max(act.dur, reloj.t), antes: ahora(), audio: false }; if (reloj.audio) return reloj.t = audio.currentTime || 0; const a = ahora(); reloj.t += (a - reloj.antes) * vel; reloj.antes = a; return reloj.t; }
-  /** La cámara va a donde está por escribir. */
-  function mirarA(e, t) { const r = e.activa || (e.punta && e.hecha && t < e.hecha.t1 + .5 ? e.hecha : null), s = plan && plan.l[(e.k === undefined ? -1 : e.k) + 1], q = s && s.t0 - t < 1.15 && !e.activa ? s : r; if (!q || !q.xs.length) return; const x = q.xs.reduce((a, p) => a + p[0], 0) / q.xs.length; aula.encuadra(x < L.def.sitios[0][0] ? 'dibujo' : 'cuenta'); }
+  /** La cámara va a donde dice el guion; en celular, además, a la mitad donde está por escribir. */
+  function mirarA(e, t) { const r = e.activa || (e.punta && e.hecha && t < e.hecha.t1 + .5 ? e.hecha : null), s = plan && plan.l[(e.k === undefined ? -1 : e.k) + 1], q = s && s.t0 - t < 1.15 && !e.activa ? s : r, x = q && q.xs.length ? q.xs.reduce((a, p) => a + p[0], 0) / q.xs.length : null; aula.camara(V.camara(plan, t, quieto), x === null ? '' : x < L.def.sitios[0][0] ? 'dibujo' : 'cuenta'); }
   let previo = 0, listo = false;      // `listo`: ya va caminando a donde sigue
   function cuadro(ms) {
     requestAnimationFrame(cuadro); if (ms - previo < 15) return; previo = ms;
-    if (modo === 'suena') { const t = segundo(), e = tilo.en(t); pintar(e); mirarA(e, t); if (t >= plan.dur && !(reloj.audio && !audio.ended)) { S = plan.S1; tilo.calla(); modo = 'hueco'; const de = plan.dur - (act.dur || 0); listo = false; hueco = (act.mudo ? .15 : Math.max(de > .4 ? .6 : .2, (act.aire === undefined ? .45 : act.aire) - de * .6)) / vel; reloj.antes = ahora(); } }
+    if (modo === 'suena') { const t = segundo(), e = tilo.en(t); pintar(e); mirarA(e, t); if (t >= plan.dur && !(reloj.audio && !audio.ended)) { S = plan.S1; tilo.calla(); modo = 'hueco'; mirarA({}, plan.dur + 1); const de = plan.dur - (act.dur || 0); listo = false; hueco = (act.mudo ? .15 : Math.max(de > .4 ? .6 : .2, (act.aire === undefined ? .45 : act.aire) - de * .6)) / vel; reloj.antes = ahora(); } }
     else if (modo === 'hueco') { const a = ahora(); hueco -= a - reloj.antes; reloj.antes = a; pintar(tilo.en(plan.dur + .3)); const s = cola[k + 1]; if (!listo && s && hueco < .4) { listo = true; tilo.prepara(frase(s), L.frases[s] || [], S); } if (hueco <= 0) { k++; sigue(); } }
     aula.paso(ms / 1000);
   }
@@ -53,6 +53,7 @@
   const ico = q => `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[q]}</svg>`;
   function boton(id, i, t, aria, pres) { const b = $(id); b.innerHTML = `${i}<span>${t}</span>`; b.setAttribute('aria-label', aria); if (pres !== undefined) b.setAttribute('aria-pressed', String(pres)); }
   function estado() {
+    $('escena').classList.toggle('mirar', !ancha() && (modo === 'quieto' || modo === 'pausa')); if (modo === 'suena') aula.arrastra(0);
     const corre = modo === 'suena' || modo === 'hueco', ver = sub || mudo || sinAudio; if (corre) boton('b-pausa', ico('pausa'), 'Pausar', 'Pausar'); else boton('b-pausa', ico('sigue'), 'Seguir', 'Seguir'); $('b-pausa').disabled = modo === 'quieto';
     boton('b-frase', ico('frase'), 'Repetir', 'Repetir la última frase'); boton('b-vel', `<b>${String(vel).replace('.', ',')}×</b>`, 'Velocidad', `Velocidad ${String(vel).replace('.', ',')}. Tocar para cambiarla`); boton('b-mudo', ico(mudo ? 'mudo' : 'son'), mudo ? 'Sin voz' : 'Con voz', 'Silenciar la voz', mudo); boton('b-sub', ico('sub'), 'Subtítulos', 'Mostrar los subtítulos', ver);
     $('sub').hidden = !ver || !$('sub').textContent; $('b-saltar').hidden = !(luego && modo !== 'quieto');
@@ -61,6 +62,8 @@
   $('b-vel').onclick = () => { if (modo === 'suena' && !reloj.audio) segundo(); vel = VEL[(VEL.indexOf(vel) + 1) % VEL.length]; audio.defaultPlaybackRate = audio.playbackRate = vel; guardar('vel', vel); estado(); };
   $('b-mudo').onclick = () => { mudo = !mudo; audio.muted = mudo; estado(); }; $('b-sub').onclick = () => { if (mudo || sinAudio) return nota('Sin voz, los subtítulos se quedan prendidos.'); sub = !sub; guardar('sub', sub ? 'si' : 'no'); estado(); };
   $('b-saltar').onclick = saltar; document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); });
+  // En celular no entra toda la pizarra: mientras Tilo espera, se corre con el dedo.
+  { const z = $('escena'); let x = null; const mira = () => !ancha() && (modo === 'quieto' || modo === 'pausa'); z.addEventListener('pointerdown', e => { if (mira()) { x = e.clientX; try { z.setPointerCapture(e.pointerId); } catch (q) { /* nada */ } } }); z.addEventListener('pointermove', e => { if (x === null) return; aula.arrastra(e.clientX - x); x = e.clientX; }); for (const q of ['pointerup', 'pointercancel']) z.addEventListener(q, () => { x = null; }); }
   const nota = t => { $('nota').textContent = t || ''; }, panel = h => { $('panel').innerHTML = h; nota(''); }, btn = (id, t, claro) => `<button type="button" class="btn${claro ? ' claro' : ''}" id="${id}">${t}</button>`;
   let pendiente = null; const espera = () => { pendiente = () => tilo.espera('escucha'); tilo.espera('escucha'); const q = $('panel'); try { if (q.getBoundingClientRect().bottom > window.innerHeight) q.scrollIntoView({ block: 'end', behavior: quieto ? 'auto' : 'smooth' }); } catch (e) { /* nada */ } };
 
@@ -70,7 +73,7 @@
   const donde = id => U.pasos.findIndex(q => (q.d && q.d.includes(id)) || (q.luego && q.luego.includes(id)));
   function ir(p) { cortar(); luego = null; const id = U.ini[p], i = donde(id), q = U.pasos[i], l = q.d || q.luego; S = antesDe(id); pintar(); panel(''); $('mandos').hidden = false; tocar(l.slice(l.indexOf(id)), () => paso(i + 1)); }
   function inicio() {
-    cortar(); luego = null; S = inicial(); pintar(); parte(-1); aula.encuadra('cuenta', true); $('mandos').hidden = true; $('sub').textContent = ''; tilo.cara('calma', 'saluda'); ultima = null; estado(); panel(`<p class="enun">${U.enunciado}</p>${btn('b-voz', 'Cargando la voz…')}${btn('b-sinvoz', 'Ver sin sonido', 1)}`);
+    cortar(); luego = null; S = inicial(); pintar(); parte(-1); aula.camara({ u: 1 }, 'cuenta'); $('mandos').hidden = true; $('sub').textContent = ''; tilo.cara('calma', 'saluda'); ultima = null; estado(); panel(`<p class="enun">${U.enunciado}</p>${btn('b-voz', 'Cargando la voz…')}${btn('b-sinvoz', 'Ver sin sonido', 1)}`);
     const va = m => { mudo = m; audio.muted = m; $('mandos').hidden = false; paso(0); }, x = $('b-voz'); x.disabled = true; cargarVoz(bien => { if (!x.isConnected) return; x.disabled = !bien; x.textContent = bien ? 'Que Tilo lo haga en la pizarra' : 'La voz no cargó'; }); x.onclick = () => va(false); $('b-sinvoz').onclick = () => va(true);
   }
   function paso(i) {

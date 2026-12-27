@@ -45,8 +45,14 @@ l6: [{ haz: 'mueve', V: { ang: 0 }, agarra: punta, en: 0, dura: 2.2 }],
 | `corre` | Suelta algo y el motor lo mueve; la mano se aparta |
 | `borra` | Pasa la mota; `caja` si borra una zona entera |
 | `toca`, `recorre` | Señala con el plumón, sin dejar tinta |
+| `resalta` | Pasa una franja clara por detrás de lo escrito (una pieza `trazo` con `velo`) |
+| `camara` | Acerca la vista a una parte y se queda ahí hasta que otra la mueva. No ocupa la mano |
 
 Una frase que empieza con «~» no se dice: es un momento en que trabaja callado.
+
+**La cámara** la pide el guion, con motivo: `{ haz: 'camara', a: [x0, y0, x1, y1], en: 'aprieta' }`, en centímetros de la pizarra, o `'todo'`. Si PC y celular necesitan partes distintas, `{ pc: […], cel: […] }`. Sale medio segundo antes de la palabra, y lo que se escribe ahí espera a que llegue.
+
+**Los colores** van por cantidad: `texto('[o:3] ÷ [h:5] = [o:0,6]', …)`. El 0,6 lleva el color de la flecha a la que pertenece, y el plumón cambia de color con él.
 
 **3. Los números**, desde el motor de la unidad, con una prueba que los compare. Ver `leccion-rampa.test.js`.
 
@@ -57,8 +63,12 @@ Una frase que empieza con «~» no se dice: es un momento en que trabaja callado
 - **La cara siempre se ve.** Mira la punta mientras escribe y al alumno cuando le habla.
 - **La pregunta queda escrita** y la respuesta del alumno también: si marcó 50 N, Tilo escribe 50, lo tacha y pone 40 N al lado.
 - **La misma escala para todas las flechas.** Si una mide el doble, es el doble.
-- **En el celular la cámara se corre** a la mitad donde está trabajando; las letras no bajan de 15 px de alto.
-- **Con movimiento reducido** no camina ni traza: cada cosa aparece entera, con él ya en su sitio.
+- **Se para lo más lejos que le da el brazo** si cerca taparía algo escrito (`tapado`).
+- **Se acerca para leer un detalle y se aleja para ver la relación.** Siempre de corrido, nunca de golpe, y una sola vez por idea. Si dos cosas se comparan, tienen que entrar juntas.
+- **La letra chica solo se escribe con la cámara cerca.** En celular no baja de 14,5 px; lo comprueba la prueba de cada lección, igual que la mano siempre esté a la vista.
+- **Un color por idea**, el mismo en la flecha, la palabra y la cuenta. Nunca solo el color: cada número va con su palabra o su unidad.
+- **En el celular**, con la vista en «todo», la cámara se corre a la mitad donde está trabajando. Mientras él espera, el alumno la corre con el dedo.
+- **Con movimiento reducido** no camina, no traza ni se acerca: cada cosa aparece entera, y la vista cambia con un fundido corto.
 - **Sin 3D**, la pizarra se hace igual, sin Tilo. **Sin voz**, corre el mismo reloj con subtítulos.
 
 ## Lo que falta

@@ -5,21 +5,44 @@
   const $ = id => document.getElementById(id), T = window.THREE, P = window.Personaje, A = window.AulaPersonajes, G = Math.PI / 180, lim = (x, a, b) => Math.max(a, Math.min(b, x));
   const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   const malla = async u => { const [d] = await json(u), b = Uint8Array.from(atob(d.gzip), c => c.charCodeAt(0)); return new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); };
-  const SOL = [-.62, .62, .48], LUZ = { sol: [.8, .69, .52], cielo: [.6, .635, .7], piso: [.42, .3, .19], borde: [.44, .46, .52] }, TINTA = { t: '#2d2340', o: '#a95300', e: '#1c719c', h: '#c02a5c', i: '#0c7a72', n: '#6b46b8', m: '#a97c50' };
+  const SOL = [-.62, .62, .48], LUZ = { sol: [.8, .69, .52], cielo: [.6, .635, .7], piso: [.42, .3, .19], borde: [.44, .46, .52] }, TINTA = { t: '#2d2340', o: '#a95300', e: '#1c719c', h: '#c02a5c', i: '#0c7a72', n: '#6b46b8', v: '#8c1d18', m: '#a97c50' };
   const NH = P.NB * 3;
 
   function abrir(def, op) {
     const lienzo = $('tilo'), caja = $('escena'), plano = $('plano'), quieto = op.quieto; let F = null, r = null, esc, cam, som, nodo, pared, plumon, mota, uH, uB, actor = null, dir = null, ficha = null, antes = 0, ve = true, sucio = true, lento = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), hora = 0, agarre = 0, tinta = '', borrando = 0;
     // ---------- La cámara: el ojo no se mueve; se corre y se acerca el encuadre ----------
-    let zona = 'todo', ver = null, va = null; const ojo = () => F.ojo, celular = () => !op.ancha();
-    const encuadre = z => { const bx = F.pizarra[0]; if (!celular()) return F.ver.slice(); const w = 1.5, a = caja.clientWidth / caja.clientHeight || .93, h = w / a, c = z === 'cuenta' ? F.ver[1] - w / 2 : bx - .04 + w / 2, y0 = Math.max(F.ver[2], -.08); return [c - w / 2, c + w / 2, y0, y0 + h]; };
-    function encuadra(z, ya) { if (z === zona && ver) return; zona = z; if (!F) return; const q = encuadre(z); if (!ver || ya || quieto()) { ver = q; va = null; aplica(); } else va = { de: ver, a: q, t: hora }; }
+    // Lo que se quiere ver sale del guion: { de, a, u } entre dos partes de la pizarra. «todo» es la foto entera en PC y, en celular, la mitad donde está trabajando.
+    let zona = 'cuenta', pide = { de: 'todo', a: 'todo', u: 1 }, clave = '', ver = null, va = null, corre = 0; const ojo = () => F.ojo, celular = () => !op.ancha();
+    const cual = q => (q && !Array.isArray(q) && typeof q === 'object' ? q[celular() ? 'cel' : 'pc'] || q.pc : q) || 'todo';
+    /** La ventana del salón, en metros, que deja ver esa parte entera sin salirse de la foto. */
+    function encuadre(q) {
+      const f = F.ver, a = caja.clientWidth / caja.clientHeight || .93, [bx, by] = F.pizarra; if (q === 'todo') { if (!celular()) return f.slice(); const w = 1.5, h = w / a, y0 = Math.max(f[2], -.08), x0 = zona === 'cuenta' ? f[1] - w : bx - .04; return [x0, x0 + w, y0, y0 + h]; }
+      const x0 = bx + q[0] / 100, x1 = bx + q[2] / 100, y0 = by + q[1] / 100, y1 = by + q[3] / 100, w = Math.min(Math.max(x1 - x0, (y1 - y0) * a), (f[3] - f[2]) * a, f[1] - f[0]), h = w / a, X = lim((x0 + x1 - w) / 2, f[0], f[1] - w), Y = lim((y0 + y1 - h) / 2, f[2], f[3] - h); return [X, X + w, Y, Y + h];
+    }
+    /** De una ventana a otra. El tamaño cambia en proporción, para que se acerque parejo y no de golpe al final. */
+    function entre(p, q, u) { if (u <= 0) return p; if (u >= 1) return q; const a = p[1] - p[0], b = q[1] - q[0], s = Math.abs(b - a) < .02 ? u : (a * Math.pow(b / a, u) - a) / (b - a); return p.map((x, i) => x + (q[i] - x) * s); }
+    function quiere() { const v = entre(encuadre(cual(pide.de)), encuadre(cual(pide.a)), pide.u); if (corre) { const d = lim(corre, F.ver[0] - v[0], F.ver[1] - v[1]); v[0] += d; v[1] += d; } return v; }
+    function camara(c, z) { if (z && celular()) zona = z; pide = c; }
+    let velo = 0; const tela = $('velo');
+    function enfoca() {
+      const k = JSON.stringify([cual(pide.a), cual(pide.a) === 'todo' && zona, corre]), antes = ver;
+      if (k !== clave) { const sigue = pide.u < .3 && clave === JSON.stringify([cual(pide.de), cual(pide.de) === 'todo' && zona, corre]); if (ver && quieto() && clave) { velo = hora; va = { de: ver.slice(), t: hora, corte: true }; } else if (ver && !sigue && !quieto()) va = { de: ver.slice(), t: hora }; clave = k; }
+      const v = quiere();
+      if (va && va.corte) { const u = (hora - va.t) / .16; ver = u < 1 ? va.de : v; tela.style.opacity = lim(u < 1 ? u : 2.4 - u, 0, 1).toFixed(2); if (u > 2.4) va = null; }      // con movimiento reducido no hay acercamiento: se funde de una vista a la otra
+      else if (va) { const u = lim((hora - va.t) / .95, 0, 1); ver = entre(va.de, v, u * u * u * (u * (u * 6 - 15) + 10)); if (u >= 1) va = null; } else ver = v;
+      if (!antes || antes.some((x, i) => Math.abs(x - ver[i]) > 1e-5)) { andando = hora; aplica(); } else if (andando && hora - andando > .12) { andando = 0; aplica(); }
+    }
+    let andando = 0;
     function aplica() {
-      const w = caja.clientWidth, [x0, x1, y0, y1] = ver, k = w / (x1 - x0), f = F.ver; if (!w) return; plano.style.transform = `translate3d(${((f[0] - x0) * k).toFixed(2)}px,${((y1 - f[3]) * k).toFixed(2)}px,0)`;
-      const an = Math.round((f[1] - f[0]) * k * 4) / 4; if (plano._w !== an) { plano._w = an; plano.style.width = an + 'px'; plano.style.height = (f[3] - f[2]) * k + 'px'; }
+      const w = caja.clientWidth, [x0, x1, y0, y1] = ver, k = w / (x1 - x0), f = F.ver; if (!w) return;
+      // Mientras se mueve solo se escala lo ya dibujado, desde el tamaño más grande de los dos; al parar, se dibuja a su tamaño exacto.
+      const meta = va ? w / (quiere()[1] - quiere()[0]) : k, K = andando ? Math.max(plano._k || 0, k, meta, ...(pide.u < 1 ? [w / (encuadre(cual(pide.a))[1] - encuadre(cual(pide.a))[0])] : [])) : k; if (plano._k !== K) { plano._k = K; plano.style.width = (f[1] - f[0]) * K + 'px'; plano.style.height = (f[3] - f[2]) * K + 'px'; }
+      plano.style.transform = `translate3d(${((f[0] - x0) * k).toFixed(2)}px,${((y1 - f[3]) * k).toFixed(2)}px,0) scale(${(k / K).toFixed(5)})`; plano.style.willChange = andando ? 'transform' : 'auto';
       if (cam) { const [X, Y, D] = ojo(), n = .3, q = n / D; cam.position.set(X, Y, D); cam.projectionMatrix.makePerspective((x0 - X) * q, (x1 - X) * q, (y1 - Y) * q, (y0 - Y) * q, n, 20); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); } sucio = true;
     }
-    function colocar() { if (!F) return; const w = caja.clientWidth, h = caja.clientHeight; if (r && w && h) { r.setPixelRatio(dpr); r.setSize(w, h, false); } ver = encuadre(zona); va = null; aplica(); }
+    function colocar() { if (!F) return; const w = caja.clientWidth, h = caja.clientHeight; if (r && w && h) { r.setPixelRatio(dpr); r.setSize(w, h, false); } ver = quiere(); va = null; andando = 0; aplica(); }
+    /** En celular, cuando él espera, el alumno corre la vista con el dedo para mirar el resto. En pantalla se mide en metros. */
+    function arrastra(dx) { if (!F || !dx) { if (corre) corre = 0; return; } const v = encuadre(cual(pide.a)); corre = lim(corre - dx * (v[1] - v[0]) / caja.clientWidth, F.ver[0] - v[0], F.ver[1] - v[1]); clave = JSON.stringify([cual(pide.a), cual(pide.a) === 'todo' && zona, corre]); }
 
     // ---------- Del dibujo al salón ----------
     const mundo = (x, y, z) => [F.pizarra[0] + x / 100, F.pizarra[1] + y / 100, z], alumno = () => { const c = ver ? (ver[0] + ver[1]) / 2 : 0; return [ojo()[0] * .5 + c * .5, ojo()[1] + .1, ojo()[2]]; };
@@ -60,9 +83,8 @@
     }
     let habia = '';
     function paso(t) {
-      const dt = antes ? t - antes : .016; antes = t; hora += Math.min(dt, .1); if (!actor || !ve) return;
+      const dt = antes ? t - antes : .016; antes = t; hora += Math.min(dt, .1); if (!ve || !F) return; enfoca(); if (!actor) return;
       if (dt < .2) { lento += (dt - lento) * .04; if (lento > .036 && dpr > 1 && hora > 3) { dpr = Math.max(1, dpr - .35); lento = .016; colocar(); } }
-      if (va) { const u = lim((hora - va.t) / .95, 0, 1), k = u * u * u * (u * (u * 6 - 15) + 10); ver = va.de.map((x, i) => x + (va.a[i] - x) * k); aplica(); if (u >= 1) va = null; }
       const x = Math.min(.1, Math.max(.001, dt)); let vivo = actor.paso(Math.min(.05, x)); if (x > .05) vivo = actor.paso(x - .05) || vivo; utiles(x);
       const q = quieto() ? actor.boca[4] + ',' + actor.huesos.slice(36, 48).join() + actor.huesos.slice(240, 300).join() + tinta : ''; if (!vivo && !sucio && q === habia) return; habia = q; sucio = false; pintar();
     }
@@ -74,7 +96,7 @@
       actor = P.actor(ficha, { quieto, semilla: 8 }); dir = window.PizarraViva.director(actor, def, { mundo, alumno, quieto }); dir.ponte(def.sitios[1][1], false, true); actor.mirar(alumno()); if (quieto()) actor.paso(.02); else actor.asentar(1); colocar(); sucio = true; return dir;
     }
     new ResizeObserver(colocar).observe(caja); if (window.IntersectionObserver) new IntersectionObserver(e => { ve = e[e.length - 1].isIntersecting; }).observe(caja);
-    return { cargar, paso, encuadra, colocar, get dir() { return dir; }, get actor() { return actor; }, get zona() { return zona; }, get ver() { return ver; }, get F() { return F; }, despierta() { if (actor) actor.asentar(.3); sucio = true; } };
+    return { cargar, paso, camara, arrastra, colocar, get dir() { return dir; }, get actor() { return actor; }, get zona() { return zona; }, get ver() { return ver; }, get F() { return F; }, despierta() { if (actor) actor.asentar(.3); sucio = true; } };
   }
   window.Escenario = { abrir };
 })();

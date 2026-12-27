@@ -3,7 +3,7 @@
   --bg:#fbf3ec; --card:#fffaf6; --ink:#2d2340; --muted:#716579; --line:#e3d3ca; --brand:#7f5ae0; --brand-soft:#efe6ff; --base:#cdb9ae; --sobre-brand:#ffffff;
   --c-o:#a95300; --c-e:#1c719c; --c-h:#c02a5c; --c-i:#0c7a72; --c-n:#6b46b8; --ok:#17784f; --ok-soft:#dff3e8; --halo:#fffaf6; --trazo:#3b2a52;
   --metal:#c3c9d6; --metal2:#6e6880; --rueda:#4a4258; --costal:#d9bd92; --costal2:#cbad80; --papa:#a97c50;
-  --papel:#efe6da; --t:#2d2340; --o:#a95300; --e:#1c719c; --h:#c02a5c; --i:#0c7a72; --n:#6b46b8; --m:#a97c50; --puesto:#e6d1bf; --toldo2:#a9b59a; --brillo:#f4faff; --luz:#ffd98a;
+  --papel:#efe6da; --t:#2d2340; --o:#a95300; --e:#1c719c; --h:#c02a5c; --i:#0c7a72; --n:#6b46b8; --v:#8c1d18; --m:#a97c50; --puesto:#e6d1bf; --toldo2:#a9b59a; --brillo:#f4faff; --luz:#ffd98a;
   --pant:#4a5a86; --pant2:#38456b; --zapato:#3b2f3f; --piel:#c48a63; --pelo:#33262e; --rosa:#8a5a86; --rosa2:#6f466c; --mandil:#f1e6d2; --paja:#b98d55; --beto:#6b8a5b; --beto2:#547047; --gorra:#3f5a7a;
   --manga:#93abc6; --puno:#7b96b5; --pata:#fdf8ef; --lapiz:#f0b93a; --tinta-mano:#3b2a52;
 }
@@ -54,10 +54,12 @@ p{margin:0}
 header{padding:8px 12px 0}
 main{padding:6px 0 24px}
 #escena{position:relative;overflow:hidden;background:#e9dcc8;aspect-ratio:150/156}
-#plano{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#plano{position:absolute;left:0;top:0;transform-origin:0 0}
 #fondo{position:absolute;inset:0;width:100%;height:100%;display:block}
 #dib{position:absolute;display:block;overflow:visible}
 #tilo{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#velo{position:absolute;inset:0;background:var(--papel);opacity:0;pointer-events:none}
+#escena.mirar{touch-action:pan-y;cursor:grab}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #sub{margin:8px 12px 0}
 .lado{padding:0 12px;margin-top:6px}
