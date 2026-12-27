@@ -83,6 +83,8 @@
 
   // ---------- electrones que se entregan y puestos que los reciben ----------
   const num = t => parseInt(texto(t).replace('−', '-'), 10);
+  // La ecuación con sus coeficientes de ahora, escrita arriba: es la que se está cuadrando.
+  const ecuacion = z => (d.ecuacion ? [['la ecuación', [l('ecu', [0, 0, z], (Array.isArray(d.ecuacion) ? d.ecuacion : [d.ecuacion]).map(p => (typeof p === 'string' ? { t: p } : { t: p.t, c: (p.v || '').replace('c-', '') || undefined })), { tam: 15.5, peso: 600 })]]] : []);
   if (q.idea === 'cambio-eo' && d.vista === 'inventario') {
     const W = 4.6, a = lab()(M, { especies: ES, atomos: AT }, W, corte), u = a.u, F = d.filas.filter(f => (f.desde || 0) <= corte), fila = et => F.find(f => f.et === et), juega = q.momento === 'juega';
     const da = juega ? { n: num(fila('átomos').izq), por: 2, m: 'cobre', t: 'Cu' } : { n: fila('unidades') ? num(fila('unidades').der) : 1, por: num(fila('por unidad').der), e: 'CO', t: 'CO' };
@@ -95,7 +97,7 @@
     const xDe = (i, n, p) => (i - (n - 1) / 2) * p, da1 = Array.from({ length: total[0] }, (_, i) => { const g = Math.floor(i / da.por); return [xDe(g, da.n, juega ? 1.9 : 2.6) + ((i % da.por) - (da.por - 1) / 2) * R * 2.3, y1 - 0.5, z1 + r * 2 + R * 1.15]; });
     const pt = juega ? 1.3 : 0, to = Array.from({ length: total[1] }, (_, i) => { const g = Math.floor(i / toma.por); return [xDe(g, toma.n, pt || 3) + ((i % toma.por) - (toma.por - 1) / 2) * R * 2.5, y0 - 0.5, z0 + r * 2 + R * 1.25 + (juega ? 0 : u * 6)]; });
     const listo = juega ? true : corte >= 2, iguales = total[0] === total[1];
-    return E(W, 5.4, [['la repisa de arriba', tabla('ra', z1, y1)], ['los que entregan', [...Array.from({ length: da.n }, (_, i) => cuerpo(`da${i}`, da, xDe(i, da.n, juega ? 1.9 : 2.6), y1, z1)).flat(), l('dt', [-W * 0.94, y1 - 0.6, z1], [{ t: `${da.n} ${da.t}: ` }, { t: `${total[0]} e⁻`, c: 'i' }], { tam: 15, peso: 600, ancla: 'izq', dy: 17 })]],
+    return E(W, d.ecuacion ? 6 : 5.4, [...ecuacion(5.65), ['la repisa de arriba', tabla('ra', z1, y1)], ['los que entregan', [...Array.from({ length: da.n }, (_, i) => cuerpo(`da${i}`, da, xDe(i, da.n, juega ? 1.9 : 2.6), y1, z1)).flat(), l('dt', [-W * 0.94, y1 - 0.6, z1], [{ t: `${da.n} ${da.t}: ` }, { t: `${total[0]} e⁻`, c: 'i' }], { tam: 15, peso: 600, ancla: 'izq', dy: 17 })]],
       ['la repisa de abajo', tabla('rb', z0, y0)], ['los que reciben', [...Array.from({ length: toma.n }, (_, i) => cuerpo(`to${i}`, toma, xDe(i, toma.n, pt || 3), y0, z0)).flat(), l('tt', [-W * 0.94, y0 - 0.6, z0], [{ t: `${toma.n} ${toma.t}: ` }, { t: `${total[1]} e⁻`, c: 'i' }], { tam: 15, peso: 600, ancla: 'izq', dy: 17 })]],
       ['los electrones', [...da1.flatMap((p, i) => (listo && i < pasa ? [] : electron(`el${i}`, p, { atras: -3 }))), ...to.flatMap((p, i) => (listo && i < pasa ? electron(`el${i}`, p, { atras: -3, viene: [0, 0, 1.6] }) : [hueco(`hu${i}`, p)]))]],
       ...(listo ? [['la cuenta', [l('ig', [W * 0.94, y0 - 0.6, z0], iguales ? 'nadie se queda sin puesto' : total[0] > total[1] ? `sobran ${total[0] - total[1]} e⁻` : `faltan ${total[1] - total[0]} e⁻`, { tam: 14, ancla: 'der', dy: 17 })]]] : [])], { vuelca: 0.12 });
@@ -108,7 +110,7 @@
     const der = juega ? van(['Mn', 1], ['H2O', w]) : mira ? van(['NO', 1], ['H2O', corte >= 1 ? 2 : 0], ['OH', corte >= 4 ? 4 : 0]) : van(['NO', 1], ['H2O', q.real ? 2 : 0]);
     const B = a.platillos(izq, der, 2.45, { s: 0.84 }), F = d.filas.filter(f => (f.desde || 0) <= corte), sg = f => (f.igual === undefined ? '' : f.igual ? ' ✓' : ' ≠');
     const pie = (k, x, lado) => a.pie(`n${k}`, x, F.map(f => ({ t: `${f.et === 'básico' ? '' : `${f.et}: `}${texto(f[lado])}${lado === 'der' ? sg(f) : ''}`, c: f.colorEt })), { y: -1.6, tam: 15 });
-    return E(W, B.alto + 0.4, [['la balanza', B.balanza], ['el lado izquierdo', [...B.izq, ...pie('i', B.xi, 'izq')]], ['el lado derecho', [...B.der, ...pie('d', B.xd, 'der')]]], { aire: 4 });
+    return E(W, B.alto + (d.ecuacion ? 1 : 0.4), [...ecuacion(B.alto + 0.65), ['la balanza', B.balanza], ['el lado izquierdo', [...B.izq, ...pie('i', B.xi, 'izq')]], ['el lado derecho', [...B.der, ...pie('d', B.xd, 'der')]]], { aire: 4 });
   }
   return null;
 });

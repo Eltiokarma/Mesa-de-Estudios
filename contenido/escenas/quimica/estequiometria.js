@@ -16,6 +16,8 @@
   const texto = t => (Array.isArray(t) ? t : [t]).map(p => (p && typeof p === 'object' ? p.t : p)).join(''), num = t => parseFloat(texto(t).replace(',', '.').replace('−', '-'));
   const AT = { H: { el: 'H', r: 4 }, O: { el: 'O', r: 6 }, N: { el: 'N', r: 6 } };
   const ES = { 'H₂': [['H', -4, 0], ['H', 4, 0]], 'O₂': [['O', -5, 0], ['O', 5, 0]], 'N₂': [['N', -5, 0], ['N', 5, 0]], 'NO': [['N', -5, 0], ['O', 6, 0]], 'H₂O': [['O', 0, -1], ['H', -6, 4], ['H', 6, 4]], 'NH₃': [['N', 0, -1], ['H', -7, 4], ['H', 7, 4], ['H', 0, 8]] };
+  // La ecuación, escrita arriba de la mesa: los objetos no la reemplazan.
+  const ecuacion = (e, z, o) => l('ecu', [0, 0, z], (Array.isArray(e) ? e : [e]).map(p => (typeof p === 'string' ? { t: p } : { t: p.t, c: (p.v || '').replace('c-', '') || undefined })), { tam: 16, peso: 600, ...o });
   const flecha = (k, x, z = 0.9) => M.flecha(k, [x - 0.36, -0.6, z], [x + 0.36, -0.6, z], 't', { g: 0.11, atras: -0.5 });
 
   // Un tubo boca abajo en la cubeta: el gas empuja el agua hacia abajo. `gas` es la fracción que ocupa.
@@ -53,7 +55,7 @@
       return [f.et, [...O.pon(`c${i}`, [x, 0, 0], [...dentro, O.torno('v', 0, 0, 0, [[r, 0], [r, H]], 'vidrio', { vidrio: 0.14, abierto: true }), ...(falta ? [] : [O.torno('t', 0, 0, z, [[r * 0.96, 0], [r * 0.96, 0.16]], 'acero'), O.palo('b', [0, 0, z + 0.16], [0, 0, Math.max(H, z) + 0.25], 0.07, 'acero')])]), ...(falta ? [l(`q${i}`, [x, -r, H * 0.42], '?', { tam: 40 })] : []),
         // El nombre va con su coeficiente, así que los cuatro juntos se leen como la ecuación.
         ...a.pie(`n${i}`, x, [{ t: [{ t: texto(f.izq), c: 'f' }, { t: ` ${f.et}` }], peso: 600 }, falta ? '? mol' : { t: `${n} mol`, c: 'f', peso: 600 }, mira && corte >= 4 && ['NH₃', 'H₂O'].includes(f.et) ? `${n} L` : null], { y: -r, tam: 15 })]]; };
-    return E(W, H + 0.35, [...F.map(gas), ['la flecha', mira && F.length < 4 ? [] : [flecha('fl', 0, 1.6)]]].filter(p => p[1].length), { aire: 4 });
+    return E(W, H + 1.1, [...(d.ecuacion ? [['la ecuación', [ecuacion(d.ecuacion, H + 0.85)]]] : []), ...F.map(gas), ['la flecha', mira && F.length < 4 ? [] : [flecha('fl', 0, 1.6)]]].filter(p => p[1].length), { aire: 4 });
   }
 
   // ---------- de gramos a gramos: dos balanzas ----------
@@ -64,14 +66,15 @@
     const sitio = [[-0.62, -0.42], [0.62, -0.42], [-0.62, 0.45], [0.62, 0.45]], cada = f => Array.from({ length: Math.ceil(n - 1e-9) }, (_, i) => f(i, Math.min(1, n - i), n <= 1 ? [0, 0] : sitio[i])).flat();
     const rollo = (i, t, [x, y]) => { const r = 0.5 * Math.sqrt(t); return O.pon(`r${i}`, [x, y, base], [O.torno('c', 0, 0, 0, [[r, 0], [r, 0.42]], 'acero'), O.raya('e', Array.from({ length: 49 }, (_, j) => { const f = j / 48, q0 = r * (0.95 - 0.75 * f); return [q0 * Math.cos(f * 7 * PI), q0 * Math.sin(f * 7 * PI), 0.43]; }), 'hierro', { g: 1.2, atras: -0.1 })]); };
     const polvo = (i, t, [x, y]) => O.monton(`m${i}`, [x, y, base], 0.56 * Math.cbrt(t), 0.5 * Math.cbrt(t), 'sal', { granos: 0 });
-    return E(W, 3.5, [['el magnesio', pesada('b0', -2.35, w, mMg.split(' de')[0], cada(rollo), [{ t: mMg, c: 'o', peso: 600 }, { t: nMg, c: 'f', peso: 600 }], a)], ['la flecha', [flecha('fl', 0, 0.5)]], ['el óxido de magnesio', pesada('b1', 2.35, w, mO.split(' de')[0], cada(polvo), [{ t: mO, c: 'o', peso: 600 }, { t: nO, c: 'f', peso: 600 }], a)]]);
+    const [f0, f1, f2] = c.flechas.map(f => f.texto);
+    return E(W, 4.3, [['la ecuación', [ecuacion(c.titulo, 4)]], ['el magnesio', pesada('b0', -2.35, w, mMg.split(' de')[0], cada(rollo), [{ t: mMg, c: 'o', peso: 600 }, { t: f0, peso: 500, tam: 14 }, { t: nMg, c: 'f', peso: 600 }], a)], ['la flecha', [flecha('fl', 0, 0.75), l('fx', [0, -0.6, 0.75], f1, { tam: 14, peso: 500, dy: -17 })]], ['el óxido de magnesio', pesada('b1', 2.35, w, mO.split(' de')[0], cada(polvo), [{ t: nO, c: 'f', peso: 600 }, { t: f2, peso: 500, tam: 14 }, { t: mO, c: 'o', peso: 600 }], a)]]);
   }
   // Los gases, en globos iguales: cada globo es un mol, pese lo que pese.
   if (q.idea === 'via-de-los-moles') {
     const fin = mira && q.paso === 4, W = fin ? 4.9 : 3.75, a = lab()(M, { especies: ES, atomos: AT }, W, corte), nod = d.columnas[0].nodos.filter(ve).map(n => n.texto), oculta = nod.find(t => t.startsWith('?')), busca = r => nod.find(t => r.test(t)), R = 0.84;
     const grupo = (k, e, n, x, filas) => { const S = n === 1 ? [[0, 0.95]] : n === 2 ? [[-0.88, 0.95], [0.88, 0.95]] : [[-0.88, 0.6], [0.88, 0.6], [0, 2.14]]; return [e, [...S.flatMap(([dx, z], i) => O.globo(`${k}${i}`, [x + dx, (i === 2 ? 0.3 : 0), z], R, { cuerda: Math.min(0.9, z), dentro: a.molecula(`${k}m${i}`, e, [0, -R * 0.2, 0], a.u * 1.7, {}) })), ...a.pie(`n${k}`, x, filas.filter(Boolean), { y: -0.8, tam: 15 })]]; };
-    const g = t => t && { t, c: 'o', peso: 600 }, m = t => t && { t, c: 'f', peso: 600 }, x0 = fin ? -3.95 : -2.2, x1 = fin ? -1.15 : 1.5, hay3 = busca(/mol de H₂/);
-    return E(W, 4.1, [grupo('gn', 'N₂', 1, x0, [g(busca(/g de N₂/)), m(busca(/mol de N₂/))]), ...(hay3 ? [grupo('gh', 'H₂', num(hay3), x1, [g(busca(/g de H₂/)), m(hay3)])] : oculta ? [['la incógnita', [l('qh', [x1, -0.4, 1.7], '?', { tam: 44 }), ...a.pie('nq', x1, [g(oculta)], { y: -0.8, tam: 15 })]]] : []), ...(fin ? [grupo('ga', 'NH₃', 2, 3.05, [g('34 g de NH₃'), m('2 mol de NH₃')]), ['la flecha', [flecha('fl', 0.95, 1)]]] : [])]);
+    const g = t => t && { t, c: 'o', peso: 600 }, m = t => t && { t, c: 'f', peso: 600 }, x0 = fin ? -3.95 : -2.2, x1 = fin ? -1.15 : 1.5, hay3 = busca(/mol de H₂/), col = d.columnas[0], fl = i => { const f = (col.flechas || [])[i]; return f && ve(f) ? { t: f.texto, peso: 500, tam: 14 } : null; };
+    return E(W, col.titulo ? 4.7 : 4.1, [...(col.titulo ? [['la ecuación', [ecuacion(col.titulo, 4.45)]]] : []), grupo('gn', 'N₂', 1, x0, [g(busca(/g de N₂/)), fl(0), m(busca(/mol de N₂/))]), ...(hay3 && !fin && fl(1) ? [['la razón molar', [flecha('fr', (x0 + x1) / 2 - 0.42, 0.5), l('fx', [(x0 + x1) / 2 - 0.42, -0.6, 0.5], fl(1).t, { tam: 14, peso: 500, dy: -17 })]]] : []), ...(hay3 ? [grupo('gh', 'H₂', num(hay3), x1, [m(hay3), fl(2), g(busca(/g de H₂/))])] : oculta ? [['la incógnita', [l('qh', [x1, -0.4, 1.7], '?', { tam: 44 }), ...a.pie('nq', x1, [g(oculta)], { y: -0.8, tam: 15 })]]] : []), ...(fin ? [grupo('ga', 'NH₃', 2, 3.05, [g('34 g de NH₃'), m('2 mol de NH₃')]), ['la flecha', [flecha('fl', 0.95, 1)]]] : [])]);
   }
 
   // ---------- el que se acaba primero ----------
