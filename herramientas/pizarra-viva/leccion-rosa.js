@@ -9,13 +9,13 @@ const queda = (i, V) => { const j = 8 - i, k = Math.floor(j / 2) + 1, u = i ? Ma
 const P = Object.assign({}, W.piezas, {
   cota3: trazo(cota(X(0), X(3), 13), 'o', .9), t3m: texto('3 m', X(1.5) - 4, 5.4, 'o', 5), v0: texto('v = 0', 40, 38, 'v', 4.8),
   v: texto('v =', CX, 80, 'v', 6.4), vq: texto('?', xv, 80, 'v', 6.4), v3: texto('3 m/s', xv, 80, 'v', 6.4), nota3: texto('3 m en cada segundo', CX, 73.5, 'v', 3.6),
-  dep: texto('¿de qué depende?', 66, 52, 't', 4.1), mat: texto('los materiales', 66, 44, 't', 4.1), mu: texto(': 0,1', 66 + K.ancho('los materiales', 4.1) - .8, 44, 't', 4.1), apr: texto('cuánto aprieta', 66, 37, 't', 4.1),
+  dep: texto('¿de qué depende?', 64.6, 52, 't', 4.1), mat: texto('los materiales', 64.6, 44, 't', 4.1), mu: texto(': 0,1', 64.6 + K.ancho('los materiales', 4.1) - .8, 44, 't', 4.1), apr: texto('cuánto aprieta', 64.6, 37, 't', 4.1),
   fro: texto('0,1 × [n:200 N] = [i:20 N]', 60, 28.5, 't', 4.6, { halo: 1 }),
   // el metro en cámara lenta: trabajo es fuerza por distancia
   ...partes('b1', '1 N × 1 m = 1 J', [2, 5], BX, 82, 't', 4.4), ...partes('b2', '[o:50 N] × 1 m = [o:50 J]', [3, 6], BX, 74, 't', 4.4), tra: texto('trabajo = fuerza × distancia', BX, 66, 't', 4.2), ...partes('b3', '[i:−20 N] × 1 m = [i:−20 J]', [4, 7], BX, 58, 't', 4.4),
-  jq: texto('?', X(3) + 2.5, PISO + 19, 'h', 7), p90: texto('¿90 J?', X(3) + 2.5, PISO + 26, 't', 4.8), p150: texto('¿150 J?', X(3) + 2.5, PISO + 26, 't', 4.8), p60: texto('¿60 J?', X(3) + 2.5, PISO + 26, 't', 4.8), tachaP: trazo([[[X(3) + 2, PISO + 25.5], [X(3) + 20, PISO + 31]]], 'h', 1),
+  jq: texto('?', X(3) + 2.5, PISO + 19, 'h', 7), p90: texto('¿90 J?', X(3) + 2.5, PISO + 27.6, 't', 4.8), p150: texto('¿150 J?', X(3) + 2.5, PISO + 27.6, 't', 4.8), p60: texto('¿60 J?', X(3) + 2.5, PISO + 27.6, 't', 4.8), tachaP: trazo([[[X(3) + 2, PISO + 27], [X(3) + 20, PISO + 32.5]]], 'h', 1, { encima: 1 }),
   // la cuenta completa
-  t1: ren('Rosa', 67, 'o'), n1: ren('150 J', 67, 'o', { x: CX + 38, fin: 1 }), t2: ren('frena', 56, 'i'), n2: ren('−60 J', 56, 'i', { x: CX + 38, fin: 1 }), calor: ren('→ calor', 56, 'i', { x: CX + 42 }), raya: trazo([[[CX, 51], [CX + 39, 51]]], 't', .7), t3: ren('queda', 43, 'e'), n3: ren('90 J', 43, 'e', { x: CX + 38, fin: 1 }), tneto: texto('trabajo neto', CX, 37, 'e', 3.6),
+  t1: ren('Rosa', 66, 'o'), n1: ren('150 J', 66, 'o', { x: CX + 38, fin: 1 }), t2: ren('frena', 56, 'i'), n2: ren('−60 J', 56, 'i', { x: CX + 38, fin: 1 }), calor: ren('→ calor', 56, 'i', { x: CX + 42 }), raya: trazo([[[CX, 51], [CX + 39, 51]]], 't', .7), t3: ren('queda', 43, 'e'), n3: ren('90 J', 43, 'e', { x: CX + 38, fin: 1 }), tneto: texto('trabajo neto', CX, 37, 'e', 3.6),
   cero: texto('trabajo: 0 J', X(3) + 3, 7, 't', 4.4), veloz: trazo([[[X(3) - 34, 40], [X(3) - 43, 40]], [[X(3) - 33, 34], [X(3) - 46, 34]], [[X(3) - 34, 28], [X(3) - 42, 28]]], 't', .9), ek: texto('energía cinética', X(3) + 2.5, PISO + 12, 'e', 4.4),
   // la rapidez
   mas1: texto('+ masa → + [e:energía]', CX, 28, 't', 3.8), mas2: texto('+ [v:rapidez] → ++ [e:energía]', CX, 21, 't', 3.8),
@@ -35,7 +35,7 @@ const piezas = Object.assign({ fv: franja(P, 'v', undefined, undefined, 'v'), f3
 const V0 = Object.assign({}, W.V0, { ent: 126, b: 58, f1: 0, f2: 0, f3: 0, f4: 0 }), def = { w: 236, h: 90, sitios: [[146, 128], [999, 246]], inicio: V0, hay: ['rosa', 'carro', 'beto', 'cuad'], piezas };
 
 // ---------- Las vistas ----------
-const TODO = 'todo', CERCA = { pc: [0, 1, 134, 62], cel: [2, 0, 110, 88] }, BLOQ = { pc: [0, 4, 138, 88], cel: [2, 0, 106, 92] }, TRES = { pc: [24, -12, 150, 50], cel: [28, 0, 120, 88] }, CTA1 = { pc: [148, 30, 262, 90], cel: [149, 6, 235, 92] }, CTA2 = { pc: [148, 0, 262, 62], cel: [149, 0, 235, 76] }, LISO = { pc: [-11, 0, 150, 88], cel: [27, 0, 150, 88] }, TRAMO = { pc: [-11, 0, 150, 88], cel: [62, 0, 153, 90] }, ORI1 = { pc: [2, 40, 146, 90], cel: [4, 40, 96, 92] }, ORI2 = { pc: [2, 40, 146, 90], cel: [60, 40, 148, 92] };
+const TODO = 'todo', CERCA = { pc: [0, 1, 134, 62], cel: [0, 0, 108, 88] }, BLOQ = { pc: [0, 4, 138, 88], cel: [2, 0, 106, 92] }, TRES = { pc: [24, -12, 150, 50], cel: [28, 0, 120, 88] }, CTA1 = { pc: [148, 30, 262, 90], cel: [149, 6, 235, 92] }, CTA2 = { pc: [148, 0, 262, 62], cel: [149, 0, 235, 76] }, LISO = { pc: [-11, 0, 150, 88], cel: [27, 0, 150, 88] }, TRAMO = { pc: [-11, 0, 150, 88], cel: [62, 0, 153, 90] }, ORI1 = { pc: [2, 40, 146, 90], cel: [4, 40, 96, 92] }, ORI2 = { pc: [2, 40, 146, 90], cel: [60, 40, 148, 92] };
 const intentos = S => [1, 2, 3, 4, 5].filter(v => S.u['i' + v] > 0).map(v => 'i' + v), prueba = v => S => [...(intentos(S).length ? [BORRA(intentos(S), 0, { rapidez: 1.8 })] : []), MUEVE({ l: v }, C.esquina, undefined, .7), ESCRIBE('i' + v, undefined, undefined, { rapidez: 1.4 })];
 const sueltos = (...l) => S => l.filter(k => S.u[k] > 0), respuesta = q => [BORRA(['jq'], 0), ESCRIBE(q)], quita = k => MUEVE({ ['f' + k]: 1 }, V => queda(9 - 2 * k, V), undefined, .55);
 const frases = {
