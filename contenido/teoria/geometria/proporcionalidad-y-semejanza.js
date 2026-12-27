@@ -1159,13 +1159,15 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
     const B = [0, 0], A = [0, H], C = [H * s / h, 0], xe = o.encaja ? C[0] - s : (o.xe === undefined ? XA : o.xe);
     const E = [xe, 0], D = [xe, h], F = [xe + s, 0];
     const L = Math.hypot(A[0] - C[0], A[1] - C[1]), u = [(A[0] - C[0]) / L, (A[1] - C[1]) / L];
-    const sol = [A[0] + u[0] * 2.4, A[1] + u[1] * 2.4];
+    // El sol, lejos y arriba a la izquierda de los dos: sus rayos llegan paralelos (se ve el tramo de cada rayo antes de tocar
+    // la punta) y las dos sombras caen al mismo lado.
+    const sol = o.encaja ? [A[0] + u[0] * 2.4, A[1] + u[1] * 2.4] : [D[0] - 2, 5.9], antes = p => [p[0] + u[0] * 1.3, p[1] + u[1] * 1.3];
     const col = (k, base) => (rot[k] === undefined || rot[k] === '?' ? undefined : base);
     const pts = { A, B, C, D, E, '~arriba': [0, 30], '~izq': [-30, H / 2] };
-    if (!o.encaja) pts.F = F;
+    if (!o.encaja) Object.assign(pts, { F, '~rA': antes(A), '~rD': antes(D) });
     const segs = [['B', 'A', { color: col('AB', 'o'), grosor: 'variable' }], ['B', 'C', { color: col('BC', 'i'), grosor: 'variable' }], ['A', 'C', { discontinua: true }],
       ['E', 'D', { color: col('DE', 'o'), grosor: 'variable' }], ['D', o.encaja ? 'C' : 'F', { discontinua: true }]];
-    if (!o.encaja) segs.push(['E', 'F', { color: col('EF', 'i'), grosor: 'variable' }]);
+    if (!o.encaja) segs.push(['E', 'F', { color: col('EF', 'i'), grosor: 'variable' }], ['~rA', 'A', { discontinua: true }], ['~rD', 'D', { discontinua: true }]);
     const ca = o.angulos || 0, cr = o.rectos === undefined ? 0 : o.rectos;
     const angs = [{ en: 'C', de: 'B', a: 'A', color: 'h', radio: 20, desde: ca }, { en: 'B', de: 'C', a: 'A', desde: cr }, { en: 'E', de: o.encaja ? 'C' : 'F', a: 'D', desde: cr }];
     if (!o.encaja) angs.push({ en: 'F', de: 'E', a: 'D', color: 'h', radio: 13, desde: ca });
@@ -1175,7 +1177,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
     lado('B', 'C', 'BC', 'i', '~arriba', o.encaja ? { dist: 12, en: 0.25 } : { dist: 12 }); lado('E', 'F', 'EF', 'i', '~arriba', { dist: 27 });
     if (o.encaja && rot.EC !== undefined) lados.push({ de: 'E', a: 'C', texto: rot.EC, color: col('EC', 'i'), ref: '~arriba', dist: 12 });
     if (rot.BE !== undefined) lados.push({ de: 'B', a: 'E', texto: rot.BE, ref: '~arriba', dist: 12 });
-    const ver = { A: { lado: 90 }, B: { lado: 135 }, C: { lado: 45 }, D: { lado: 90 }, E: { lado: 225 }, F: { lado: 300 } };
+    const ver = { A: { lado: o.encaja ? 90 : 40 }, B: { lado: 135 }, C: { lado: 45 }, D: { lado: o.encaja ? 90 : 40 }, E: { lado: 225 }, F: { lado: 300 } };
     if (o.fantasma !== undefined) {
       const E2 = [C[0] - s, 0], D2 = [C[0] - s, h];
       Object.assign(pts, { E2, D2 }); Object.assign(ver, { E2: { lado: 225, desde: o.fantasma }, D2: { lado: 60, desde: o.fantasma } });

@@ -13,6 +13,8 @@
   const torno = (T, k, x, y, perfil, m, o) => M.cosas.torno(k, ...T.F(x, y, 0), perfil.map(([r, h]) => [r * T.k, (h - y) * T.k]), m, o);
   // El perfil de una esfera entre dos alturas.
   const bola = (R, a, b, n = 14, mas = 1) => Array.from({ length: n + 1 }, (_, i) => { const h = a + (b - a) * i / n; return [Math.sqrt(Math.max(0, R * R - h * h)) * mas, h]; });
+  // Solo la cáscara entre dos cortes, sin sus tapas: el área que se calcula es la de esta franja y no la de los círculos.
+  const franja = (T, k, R, a, b, n = 32, m = 6) => { const v = []; for (let j = 0; j <= m; j++) { const h = a + (b - a) * j / m, r = Math.sqrt(Math.max(0, R * R - h * h)); for (let i = 0; i <= n; i++) { const w = PI * i / n; v.push(T.F(r * Math.cos(w), h, r * Math.sin(w))); } } const e = n + 1, caras = []; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) caras.push([j * e + i + 1, j * e + i, (j + 1) * e + i, (j + 1) * e + i + 1]); return M.poli(k, v, 'h', { vidrio: 0.75, sinFilo: true, caras, atras: 4 }); };
   const disco = (T, k, x, y, r, c, o) => T.hoja(k, T.rueda([0, 0, 0], r, 0, 360, 40).map(p => [x + p[0], y, p[1]]), c, o), anillo = (T, k, x, y, R, r, c, o) => T.hoja(k, [...T.rueda([0, 0, 0], R, 0, 360, 40), ...T.rueda([0, 0, 0], r, 360, 0, 40)].map(p => [x + p[0], y, p[1]]), c, o);
   const aro = (T, k, x, y, r, m, o) => M.linea(k, T.rueda([0, 0, 0], r, 0, 360, 40).map(p => T.F(x + p[0], y, p[1])), undefined, { m, g: 2, halo: 0, ...o });
   const mesa = (T, m, x0, x1, y, z = 1.7) => [T.losa('mesa', x0, -z, x1, z, y - 0.015, 0.14, m, { atras: 30, piso: T.F(0, y - 0.015, 0)[2] })];
@@ -51,9 +53,9 @@
     'zona-y-casquete': {
       vuelca: 0.17, quita: { regiones: () => true, curvas: (c, T) => T.tinta(c.color) === 'h', segmentos: s => s.discontinua, circulos: () => false },
       objetos: T => { const R = 1.7, P = T.lista('puntos'), id = n => P.find(p => p.id === n), out = [], tarro = !!id('T0') || T.lista('segmentos').some(s => s.de === 'T0');
-        out.push(['la naranja', [torno(T, 'na', 0, -R, bola(R, -R, R, 22), 'naranja', { vidrio: 0.62, liso: true })]]);
+        out.push(['la naranja', [torno(T, 'na', 0, -R, bola(R, -R, R, 22), 'naranja', { vidrio: 0.62, liso: true, atras: 8 })]]);
         const h = T.lista('regiones').filter(r => T.tinta(r.color) === 'h').map(r => { const y = r.puntos.map(p => T.P0(p)[1]); return [Math.min(...y), Math.max(...y)]; });
-        h.forEach(([a, b], i) => { out.push([i ? `la cáscara ${i + 1}` : 'la cáscara', [torno(T, `ca${i}`, 0, a, bola(R, a, b, 10, 1.012), undefined, { c: 'h', vidrio: 0.6, liso: true, sinFilo: true }), ...[a, b].filter(y => Math.abs(y) < R - 0.02).map((y, j) => aro(T, `cr${i}-${j}`, 0, y, Math.sqrt(R * R - y * y) * 1.012, 'noche', { g: 1.6, guion: [6, 5] }))]]); if (tarro) out.push([i ? `la banda del tarro ${i + 1}` : 'la banda del tarro', [a, b].map((y, j) => aro(T, `ba${i}-${j}`, 0, y, R * 1.02, 'noche', { g: 2.6 }))]); });
+        h.forEach(([a, b], i) => { out.push([i ? `la cáscara ${i + 1}` : 'la cáscara', [b > R - 0.02 || a < 0.02 - R ? torno(T, `ca${i}`, 0, a, bola(R, a, b, 10, 1.012), undefined, { c: 'h', vidrio: 0.6, liso: true, sinFilo: true }) : franja(T, `ca${i}`, R * 1.012, a, b), ...[a, b].filter(y => Math.abs(y) < R - 0.02).map((y, j) => aro(T, `cr${i}-${j}`, 0, y, Math.sqrt(R * R - y * y) * 1.012, 'noche', { g: 1.6, guion: [6, 5] }))]]); if (tarro) out.push([i ? `la banda del tarro ${i + 1}` : 'la banda del tarro', [a, b].map((y, j) => aro(T, `ba${i}-${j}`, 0, y, R * 1.02, 'noche', { g: 2.6 }))]); });
         if (tarro) out.push(['el tarro', [torno(T, 'ta', 0, -R, [[R * 1.02, -R], [R * 1.02, R]], 'vidrio', { vidrio: 0.2, abierto: true })]]); return out; },
     },
     esfera: {
