@@ -65,19 +65,22 @@
    * nucleo/ecuacion.js pega con espacios duros los signos de una cuenta (solo se parte después de un «=», y ni eso en una
    * igualdad corta) y una ficha de color no se parte. Cuando aun así el renglón es más ancho que su caja, la fórmula
    * quedaba cortada o había que deslizarla sin saberlo. Aquí, y solo en el renglón que no cabe, se afloja de a poco
-   * hasta que quepa: 1.º las fichas de color de varias palabras pueden partir (.var.largo); 2.º se puede partir después
+   * hasta que quepa: 0.º después de un punto y coma; 1.º las fichas de color de varias palabras pueden partir (.var.largo); 2.º se puede partir después
    * de un «=»; 3.º después de + y −; 4.º después de × ÷ ·. Siempre después del signo, nunca antes (un renglón que
    * empieza con «− 9» se lee como negativo). Lo que cabe no se toca; una fracción o una llave más ancha que la pantalla
    * no tiene arreglo aquí: se parte en el contenido. No usa nada de fuera: la prueba la corre dentro de una página.
    */
   function partirLargas(raiz) {
     const SEL = '.te-ec, .te-lectura, p, li, dd';
-    const noCabe = el => el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1;
+    // La lectura de la figura lleva margen a los lados: ahí un renglón se sale antes de que scrollWidth lo note, y se mide el texto.
+    const sale = el => { const c = getComputedStyle(el), r = document.createRange(), b = el.getBoundingClientRect(); r.selectNodeContents(el); return r.getBoundingClientRect().width * el.offsetWidth / b.width > el.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) + 1; };
+    const noCabe = el => el.clientWidth > 2 && (el.scrollWidth > el.clientWidth + 1 || (el.classList.contains('te-lectura') && sale(el)));
     const soltar = (el, signos) => {
       const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       for (let n = w.nextNode(); n; n = w.nextNode()) { const t = n.nodeValue.replace(signos, '$1 '); if (t !== n.nodeValue) n.nodeValue = t; }
     };
     const PASOS = [
+      el => soltar(el, /(;) /g),
       el => el.querySelectorAll('.var:not(.largo)').forEach(v => { if (/\S\s+\S/.test(v.textContent)) v.classList.add('largo'); }),
       el => soltar(el, /(=) /g),
       el => soltar(el, /([+\-−]) /g),
@@ -484,6 +487,18 @@
       });
       paso(); ob.observe(el, OPC);
     }
+    // La lectura de la figura cambia con cada valor y no está dentro de la zona: se mira cada vez que cambia ella o su ancho.
+    function cuidarLectura(l) {
+      if (!l || !window.MutationObserver) return;
+      const OPC = { childList: true, subtree: true, characterData: true };
+      let pend = false;
+      const pide = () => {
+        if (pend) return;
+        pend = true;
+        requestAnimationFrame(() => { pend = false; ob.disconnect(); if (l.isConnected) { partirLargas(l); ob.observe(l, OPC); } });
+      }, ob = new MutationObserver(pide);
+      ob.observe(l, OPC); if (window.ResizeObserver) new ResizeObserver(pide).observe(l); pide();
+    }
     glosaActual = (k, desde) => {
       if (!(ctx.est.prefs || {}).pistaGlo) quitarPistaGlo();
       const e = porClave.get(k); if (!e) return;
@@ -696,7 +711,7 @@
     };
     const evento = (momento, extra) => ctx.registrar(Object.assign({ tipo: 'teoria', unidad: u.id, idea: idea.id, momento, ms: Date.now() - t0 }, extra));
     conectarLupa(raiz);
-    vigilar(zona);
+    vigilar(zona); cuidarLectura(lectura);
     vigilar(raiz.querySelector('.te-consigna-arriba'));
     vigilar($app.querySelector('.te-historia'));
 
@@ -1298,7 +1313,7 @@
       mascL.dataset.expresion = 'E9';
       diceL.textContent = 'Aquí no hay preguntas. Prueba casos raros y guarda los que te gusten.';
       conectarLupa(raizL);
-      vigilar(zonaL);
+      vigilar(zonaL); cuidarLectura(raizL.querySelector('.te-lectura'));
       vigilar(raizL.querySelector('.te-consigna-arriba'));
       st.lab = st.lab || {};
       st.lab.logradas = st.lab.logradas || {};
