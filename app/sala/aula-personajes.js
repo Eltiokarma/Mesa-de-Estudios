@@ -29,9 +29,9 @@ vec4 f0 = vec4(0.), f1 = vec4(0.), f2 = vec4(0.);
 for (int k = 0; k < 4; k++) { int h = int(hue[k] + .5) * 3; f0 += pes[k] * uH[h]; f1 += pes[k] * uH[h + 1]; f2 += pes[k] * uH[h + 2]; }
 vec4 q0 = vec4(p0, 1.); vec3 transformed = vec3(dot(f0, q0), dot(f1, q0), dot(f2, q0));
 vec3 n0 = normalize(mat3(modelMatrix) * vec3(dot(f0.xyz, normal), dot(f1.xyz, normal), dot(f2.xyz, normal))), v0 = normalize(cameraPosition - (modelMatrix * vec4(transformed, 1.)).xyz);
-float so = tono.a, ar = .5 + .5 * n0.y, di = max(0., (dot(n0, uSol) + .28) / 1.28) * (.35 + .65 * so) * uDaSol, bo3 = 1. - max(0., dot(n0, v0)); bo3 = bo3 * bo3 * bo3 * (.3 + .7 * ar) * so;
-float es = extra.y > 0. ? extra.y / 100. * pow(max(0., dot(n0, normalize(normalize(vec3(.25, .8, .35)) + v0))), 60.) * .9 : 0.;
-vTinte = aLineal(tono.rgb) * max((mix(uPiso, uCielo, ar)) * so * (1. + .32 * (1. - uDaSol)) + uColorSol * di, vec3(.2)) + uBorde * bo3 * .32 + es;`;
+float pe = max(0., (extra.y - 100.) / 100.), wr = .28 + .2 * pe, so = tono.a, ar = .5 + .5 * n0.y, di = max(0., (dot(n0, uSol) + wr) / (1. + wr)) * (.35 + .65 * so) * uDaSol, bo3 = 1. - max(0., dot(n0, v0)); bo3 = bo3 * bo3 * bo3 * (.3 + .7 * ar) * so;
+float es = extra.y > 0. && pe == 0. ? extra.y / 100. * pow(max(0., dot(n0, normalize(normalize(vec3(.25, .8, .35)) + v0))), 60.) * .9 : 0.;
+vTinte = aLineal(tono.rgb) * max(mix(uPiso, uCielo, ar) * (vec3(so) + vec3(.34, .06, -.12) * so * (1. - so)) * (1. + .32 * (1. - uDaSol)) + uColorSol * di + pe * bo3 * .5, vec3(.2)) + uBorde * bo3 * .32 * (1. - pe * .7) + es;`;
 
 function material(T, u) {
   const m = new T.MeshBasicMaterial({});

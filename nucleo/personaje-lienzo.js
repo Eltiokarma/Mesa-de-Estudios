@@ -11,6 +11,8 @@
 // Luz de mañana: sol alto y casi blanco por la izquierda, cielo claro arriba y piso de madera que rebota. Colores lineales.
 // El sombreador del aula (app/sala/aula-personajes.js) hace esta misma cuenta.
 const LUZ = { sol: [-.52, .68, .52], colorSol: [.96, .88, .76], cielo: [.58, .63, .72], piso: [.33, .275, .22], borde: [.42, .46, .52] };
+// `bri` hasta 100 es pulido (nariz, pico, vidrio); de 101 a 200, pelusa: la lana y el pelo no brillan, se aclaran en el contorno.
+const TIBIA = [.34, .06, -.12];      // la sombra de los rincones es cálida, no gris
 const lineal = new Float32Array(256); for (let i = 0; i < 256; i++) { const c = i / 255; lineal[i] = c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }
 const srgb = new Uint8Array(4097); for (let i = 0; i <= 4096; i++) { const c = i / 4096; srgb[i] = Math.round(255 * (c <= .0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - .055)); }
 const uni = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
@@ -33,9 +35,9 @@ function pintar(m, a, cam, lado, op = {}) {
   const X = pide('X', Float32Array, n), Y = pide('Y', Float32Array, n), Z = pide('Z', Float32Array, n), C = pide('C', Float32Array, n * 3), zb = pide('zb', Float32Array, W * A), px = pide('px', Uint8Array, W * A * 4); zb.fill(0, 0, W * A); if (op.fondo) { for (let i = 0; i < W * A; i++) { px[4 * i] = op.fondo[0]; px[4 * i + 1] = op.fondo[1]; px[4 * i + 2] = op.fondo[2]; px[4 * i + 3] = 255; } } else px.fill(0, 0, W * A * 4);
   for (let i = 0; i < n; i++) {
     const x = P[3 * i] - cam.ojo[0], y = P[3 * i + 1] - cam.ojo[1], z = P[3 * i + 2] - cam.ojo[2], pz = x * f[0] + y * f[1] + z * f[2]; Z[i] = 1 / pz; X[i] = W / 2 + (x * d[0] + z * d[2]) * e / pz; Y[i] = A / 2 - (x * u[0] + y * u[1] + z * u[2]) * e / pz;
-    const l = Math.hypot(Q[3 * i], Q[3 * i + 1], Q[3 * i + 2]) || 1, nx = Q[3 * i] / l, ny = Q[3 * i + 1] / l, nz = Q[3 * i + 2] / l, q = Math.hypot(x, y, z), vx = -x / q, vy = -y / q, vz = -z / q, so = m.col[4 * i + 3] / 255, br = m.bri[i] / 100, ns = nx * S[0] + ny * S[1] + nz * S[2], di = Math.max(0, (ns + .28) / 1.28) * (.35 + .65 * so), ar = .5 + .5 * ny, nv = Math.max(0, nx * vx + ny * vy + nz * vz), bo = (1 - nv) ** 3 * (.3 + .7 * ar) * so;
+    const l = Math.hypot(Q[3 * i], Q[3 * i + 1], Q[3 * i + 2]) || 1, nx = Q[3 * i] / l, ny = Q[3 * i + 1] / l, nz = Q[3 * i + 2] / l, q = Math.hypot(x, y, z), vx = -x / q, vy = -y / q, vz = -z / q, so = m.col[4 * i + 3] / 255, bb = m.bri[i], br = bb > 100 ? 0 : bb / 100, pe = bb > 100 ? (bb - 100) / 100 : 0, wr = .28 + .2 * pe, ns = nx * S[0] + ny * S[1] + nz * S[2], di = Math.max(0, (ns + wr) / (1 + wr)) * (.35 + .65 * so), ar = .5 + .5 * ny, nv = Math.max(0, nx * vx + ny * vy + nz * vz), bo = (1 - nv) ** 3 * (.3 + .7 * ar) * so;
     let hx = S[0] + vx, hy = S[1] + vy, hz = S[2] + vz; const hl = Math.hypot(hx, hy, hz) || 1, es = br ? br * Math.max(0, (nx * hx + ny * hy + nz * hz) / hl) ** 60 * .9 : 0;
-    for (let k = 0; k < 3; k++) { const v = lineal[m.col[4 * i + k]] * ((luz.cielo[k] * ar + luz.piso[k] * (1 - ar)) * so + luz.colorSol[k] * di) + luz.borde[k] * bo * .32 + es; C[3 * i + k] = srgb[Math.min(4096, v * 4096) | 0]; }
+    for (let k = 0; k < 3; k++) { const v = lineal[m.col[4 * i + k]] * ((luz.cielo[k] * ar + luz.piso[k] * (1 - ar)) * (so + TIBIA[k] * so * (1 - so)) + luz.colorSol[k] * di + pe * bo * .55) + luz.borde[k] * bo * .32 * (1 - pe * .7) + es; C[3 * i + k] = srgb[Math.min(4096, v * 4096) | 0]; }
   }
   const T = m.ix, tri = op.triangulos || m.m; let pintados = 0;
   for (let t = 0; t < tri; t += 3) {

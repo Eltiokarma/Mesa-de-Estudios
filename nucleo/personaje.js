@@ -43,7 +43,7 @@ const PARTES = [
   [/^(ab|inf|pr|bo|an)$/, 34, 1, 0], [/^(ox|oy|pu)$/, 30, 1, 0], [/^(son|lad|[jg][ID])$/, 17, .95, .04], [/^c/, 9.5, .86, 0], [/^est$/, 15, .5, 0], [/^p[igl]$/, 10.5, .84, .05], [/^h/, 11, .78, .09], [/^a[ID]/, 11.5, .74, .1], [/^[rfde][ID]$/, 15, .8, .15], [/^o/, 13, .5, .13], [/^q/, 7.5, .5, .14],
 ];
 const PARTE = Object.fromEntries(LLAVES.map(k => { const p = PARTES.find(q => q[0].test(k)); return [k, { w: p[1], z: p[2], tarde: p[3] }]; }));
-const espejo = q => { const o = {}; for (const [k, v] of Object.entries(q)) { let n = k.replace(/^(a|r|f|d|e|o|j|g)([ID])/, (m, a, l) => a + (l === 'I' ? 'D' : 'I')); o[n] = /^(cx|cg|cl|pg|pl|hg|hl|hx|qg|ox|lad|a[ID]x)$/.test(k) || /^r[ID]$/.test(k) ? -v : v; } return o; };
+const espejo = q => { const o = {}; for (const [k, v] of Object.entries(q)) { let n = k.replace(/^(a|r|f|d|e|o|j|g)([ID])/, (m, a, l) => a + (l === 'I' ? 'D' : 'I')); o[n] = v === null ? null : /^(cx|cg|cl|pg|pl|hg|hl|hx|qg|ox|lad|a[ID]x)$/.test(k) || /^r[ID]$/.test(k) ? -v : v; } return o; };
 
 // ---------- Las diez expresiones de la guía (E0 a E9): la misma lectura en los ocho ----------
 const EXPRESIONES = {
@@ -59,7 +59,8 @@ const EXPRESIONES = {
   E9: { hi: 3, ab: .84, inf: .22, son: .3, oIr: 8, oDr: 8, oIa: -6, oDa: -6, qa: -8, cy: -.004 },                       // pausa
 };
 // ---------- Gestos: pasos [segundo, lo que cambia]. El último paso con `fin` suelta la mano ----------
-const LADO = { aDx: .34, aDy: -.93, aDz: .12, rD: 0, fD: 0, dD: 0, eD: 0 }, DOS = Object.assign({}, LADO, { aIx: -.34, aIy: -.93, aIz: .12, rI: 0, fI: 0, dI: 0, eI: 0 });
+// `null` suelta esa parte: vuelve a como la lleva cada uno cuando no hace nada (reposo de su ficha), que es lo que más lo distingue.
+const LADO = { aDx: null, aDy: null, aDz: null, rD: null, fD: null, dD: null, eD: null }, DOS = Object.assign({}, LADO, { aIx: null, aIy: null, aIz: null, rI: null, fI: null, dI: null, eI: null });
 const arriba = { aDx: .62, aDy: .62, aDz: .3, rD: 0, eD: 10 };
 const GESTOS = {
   reposo: [[0, {}]],
@@ -117,9 +118,9 @@ function esqueleto(f) {
     const mh = pon('cabeza', por(mp, sobre(giro(p.hi * G, p.hg * G, p.hl * G), J.cabeza, p.hx, 0, p.hz))); info.cabeza = mh;
     // Ojos, párpados, cejas y pico.
     ojos.forEach((o, k) => { const l = k ? 'D' : 'I', ox = p.ox * 25 * G - o.s * f.ojos.g[1] * .7 * G, oy = -p.oy * 21 * G, enOjo = m => por(mh, por(o.E, por(m, o.V)));
-      pon('ojo' + l, mh); const pu = p.pu, Pm = giro(oy, ox, 0); for (const i of [0, 1, 4, 5, 8, 9]) Pm[i] *= pu; pon('pup' + l, enOjo(Pm));
+      pon('ojo' + l, mh); const pu = p.pu, Pm = giro(oy, ox, 0); for (const i of [0, 1, 4, 5, 8, 9]) Pm[i] *= pu; if (pu < 1) for (const i of [2, 6, 10]) Pm[i] *= 1 + (1 - pu) * 1.4; pon('pup' + l, enOjo(Pm));
       const ab = p.ab * f.ojos.ab, su = -(62 * ab - 14) * G, ro = -o.s * p.pr * G; pon('sup' + l, enOjo(giro(su, 0, ro))); pon('inf' + l, enOjo(giro((56 - 66 * p.inf) * G, 0, -ro * .5)));
-      pon('cej' + l, por(mh, sobre(giro(0, 0, -o.s * (p['g' + l] * 2.6) * G), J['cej' + l], 0, p['j' + l] * f.ojos.r[1] * .75, 0)));
+      pon('cej' + l, por(mh, sobre(giro(0, 0, -o.s * (p['g' + l] * 2.6) * G), J['cej' + l], 0, p['j' + l] * f.ojos.r[1] * .56, p['j' + l] * f.ojos.r[1] * -.3)));
       const oa = p['o' + l + 'a'] * G, or = -o.s * p['o' + l + 'r'] * G, mo = pon('ore' + l, por(mh, sobre(giro(oa, 0, or), J['ore' + l]))); pon('or2' + l, por(mo, sobre(giro((p.op + p['o' + l + 'a'] * .35) * G, 0, or * .4), J['or2' + l]))); });
     pon('quijada', por(mh, sobre(giro((p.bo * 24 + max(0, p.son - .4) * 5) * G, 0, 0), J.quijada)));
     // Brazos: primero dónde va la mano; el codo se calcula y dobla hacia atrás y afuera.
@@ -169,7 +170,7 @@ function actor(f, op = {}) {
   function apuntar() { // junta reposo, expresión y gesto
     const e = Object.assign({}, EXPRESIONES[expr], (f.expresiones || {})[expr]), m = Object.assign({}, base);
     for (const [k, x] of Object.entries(e)) if (k in CERO) m[k] = /^(a[ID][xyz]|ab|pu|bo|an|son|inf|lad)$/.test(k) ? x : base[k] + x;
-    for (const [k, x] of Object.entries(gest)) if (k in CERO) m[k] = /^(a[ID][xyz]|[rfd][ID]|ab|pu|bo|an|inf)$/.test(k) ? x : m[k] + x;
+    for (const [k, x] of Object.entries(gest)) if (k in CERO && x !== null) m[k] = /^(a[ID][xyz]|[rfd][ID]|ab|pu|bo|an|inf)$/.test(k) ? x : m[k] + x;
     for (const k of LLAVES) if (m[k] !== meta[k]) { prev[k] = reloj < desde[k] + PARTE[k].tarde ? prev[k] : meta[k]; meta[k] = m[k]; desde[k] = reloj; }
   }
   const expresion = n => { if (!EXPRESIONES[n] || n === expr) return; expr = n; apuntar(); if (!quieto() && parp - reloj > .3) parp = reloj + .02; sigue = true; };   // la cara cambia con el párpado cerrado
@@ -233,7 +234,9 @@ function actor(f, op = {}) {
       const r = reloj * 1.55 + (op.semilla || 0), re = sin(r); p.pi -= .75 * re; p.hi += .55 * sin(r - .5); p.aIy += .012 * re; p.aDy += .012 * sin(r - .2); p.est += .0035 * re; p.hl += .5 * sin(reloj * .61 + 1.3 * (op.semilla || 1)); p.qg += (car.cola === undefined ? 9 : car.cola) * sin(reloj * .85 + (op.semilla || 0)); p.qc += 5 * sin(reloj * .85 - 1.1 + (op.semilla || 0));
       if (reloj > cambio) { cambio = reloj + 2.6 + 2.4 * azar(); turno = -turno; } const pes = turno * (an ? 0 : 1); posa += (pes - posa) * (1 - exp(-dt * 2.4)); p.cx += posa * .013; p.cl += posa * -1.7; p.pl += posa * 2.1; p.hl += posa * -.9;
       if (reloj > parp + .17) parp = reloj + 2.6 + 3.4 * azar() * (azar() < .16 ? .1 : 1); const d = reloj - parp; if (d > 0 && d < .17) p.ab = mez(p.ab, -.02, 1 - (abs(d - .075) / .095) ** 2 * (d < .17 ? 1 : 0));
-      if (an) { const m = an.mas; for (const k in m) if (k !== 'brazo') p[k] += m[k]; const b = m.brazo * .34, z = hypot(...Object.keys(gest)) ? 1 : 1; void z; if (!('aDx' in gest)) { p.aDz += b; p.aDy += abs(b) * .15; } if (!('aIx' in gest)) { p.aIz -= b; p.aIy += abs(b) * .15; } va = an.va; }
+      if (an) { const m = an.mas; for (const k in m) if (k !== 'brazo') p[k] += m[k]; brazoAnda = m.brazo * .34; va = an.va; }
+      // Al andar los brazos se sueltan y acompañan, salvo el que lleva algo o va a la espalda (`lleva`).
+      suelto += ((an ? 1 : 0) - suelto) * (1 - exp(-dt * 7)); if (suelto > .01) for (const l of ['I', 'D']) { if (gest['a' + l + 'x'] || gest['a' + l + 'y'] || (car.lleva || '').includes(l)) continue; const s = l === 'I' ? -1 : 1, b = an ? s * brazoAnda : 0, N0 = [s * .37, -.92 + abs(b) * .15, .12 + b]; ['x', 'y', 'z'].forEach((e, i) => { p['a' + l + e] = mez(p['a' + l + e], N0[i], suelto); }); p['e' + l] = mez(p['e' + l], 0, suelto); p['r' + l] = mez(p['r' + l], 0, suelto); }
     }
     if (p.ab > .2) p.ab += lim(c.oy, -1, 1) * (c.oy > 0 ? .16 : .12); if (p.ab < 0) p.ab = 0;   // el párpado sigue a la mirada
     // Los pies se quedan donde pisaron: si el cuerpo se mueve, la rodilla cede.
@@ -243,7 +246,7 @@ function actor(f, op = {}) {
       for (let i = 0; i < 2; i++) { const a = -78 * tela[i] - 5.4 * vt[i] + golpeT[i] * 6; vt[i] += a * dt; tela[i] = lim(tela[i] + vt[i] * dt, i ? -.4 : -.5, i ? .4 : .12); } p.qg += lim(-tela[1] * 60, -20, 20); p.oIr += tela[1] * 14; p.oDr -= tela[1] * 14; p.oIa -= tela[0] * 16; p.oDa -= tela[0] * 16; }
     E.poner(p, pa, [tela[0] + max(0, p.pi) * -.35 * G, tela[1]]); sigue = false; calma = !vivo && !anda && !cola.length && !(reloj > parp && reloj < parp + .17); return !calma || !q;
   }
-  let posa = 0, calma = false; apuntar(); for (const k of LLAVES) { c[k] = meta[k]; desde[k] = -9; }
+  let posa = 0, calma = false, suelto = 0, brazoAnda = 0; apuntar(); for (const k of LLAVES) { c[k] = meta[k]; desde[k] = -9; }
   return {
     ficha: f, huesos: E.H, boca: E.B, info: E.info, lugar, paso, expresion, gesto, apunta, soltar, andar,
     mirar(p) { mira = p; sigue = true; }, hablar(n) { vis = n === null || n === undefined ? null : SONIDO[n] || SONIDO[0]; sigue = true; },
