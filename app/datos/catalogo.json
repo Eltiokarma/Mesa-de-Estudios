@@ -967,7 +967,8 @@
        "/nucleo/kit/piezas/fis-fluidos.js",
        "/plantillas/fluidos/motor.js",
        "/nucleo/flotacion3d.js",
-       "/nucleo/kit/piezas/fis-flota-3d.js"
+       "/nucleo/kit/piezas/fis-flota-3d.js",
+       "/contenido/escenas/fisica/fluidos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1696,7 +1697,8 @@
        "/nucleo/kit/piezas/quim-vasos.js",
        "/nucleo/kit/piezas/quim-cocina.js",
        "/nucleo/materia3d.js",
-       "/nucleo/kit/piezas/quim-materia-3d.js"
+       "/nucleo/kit/piezas/quim-materia-3d.js",
+       "/contenido/escenas/quimica/materia-y-energia.js"
       ],
       "ideas": 6,
       "titulos": {

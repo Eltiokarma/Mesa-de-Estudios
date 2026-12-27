@@ -871,7 +871,7 @@
       });
       // El botón grande avanza paso por paso (lector en frío, 16 nov: con «Siguiente: La regla» desde el paso 1, el alumno
       // se saltaba la explicación). En el último paso, recién lleva a la regla.
-      function pintarSigMira(i) { if (i >= n) return rotuloSig('La regla'); const h = m.haz && m.haz[i - 1]; sig.innerHTML = h ? `<span class="lector">Paso ${i + 1} de ${n}: </span>${esc(h)} ›` : `Paso ${i + 1} de ${n} ›`; }
+      function pintarSigMira(i) { if (i >= n) return rotuloSig('La regla'); const h = m.haz && m.haz[i - 1]; sig.innerHTML = h ? `<span class="lector">Paso ${i + 1} de ${n}: </span>${esc(h)}&nbsp;›` : `Paso ${i + 1} de ${n} ›`; }
       function enSala(i) { if (window.Holo && Holo.enMira) Holo.enMira(fig, zona, P, m, i, x => E.html(x), sitio()); }
       function avanzar() { tocadoMira = true; lt.pausar(); lt.ir(lt.actual() + 1, true); }
       // Lo que se busca para el paso que viene: se responde tocando la figura (si su escena lo permite) o una opción.
