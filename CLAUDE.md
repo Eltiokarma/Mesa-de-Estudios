@@ -52,6 +52,7 @@ nucleo/mascota.js, app/mascotas/  hueco de mascotas Rive con respaldo SVG; proba
 nucleo/personaje.js, app/personajes/  los ocho compañeros en 3D, para el aula y la lección (docs/personajes-3d.md; se hacen en herramientas/personajes3d/)
 nucleo/personaje-guion.js  un compañero cuenta un guion grabado: boca, cara, mirada y señas (docs/personajes-guion.md)
 nucleo/pizarra-viva.js, letra-de-mano.js, pizarra-vista.js  la pizarra viva: el compañero escribe, dibuja, mueve y borra; nada aparece solo (docs/pizarra-viva.md)
+docs/teoria-en-un-mundo.md     el personaje explica la teoría dentro de un lugar 3D (maqueta, parque, cascada); muestra en herramientas/teoria-mundos/, fuera de la app
 nucleo/repaso.js, app/repaso.js  cola de repaso (versión R): preguntas de generadores en días distintos y mezcladas; estado en est.repaso
 nucleo/datos-problema.js       separa las fórmulas del recuadro «Datos» de un problema: ocultas en el simulacro, plegadas en la práctica (docs/auditoria-respuestas.md)
 nucleo/papel-opciones.js       alternativas de los problemas de papel calculadas por el motor (docs/papel-opciones.md; molde: gases)
