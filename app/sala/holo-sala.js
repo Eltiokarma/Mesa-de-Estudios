@@ -96,7 +96,7 @@
     const t = ahora(), medio = e.a && e.modo === 'escena' && !quieto() && t - e.t0 < duraDe(e.a) ? H.entre(e.de, e.a.cuerpos, pasa(e.a, (t - e.t0) / duraDe(e.a)), modoDe(e.a)) : e.a && e.modo === 'escena' ? e.a.cuerpos : null;
     if (e.fin) { const f = e.fin; e.fin = null; f(); } e.fin = fin || null; if (!medio) e.vu = undefined;
     e.de = medio && medio.map(H.clon); if (!e.modo) e.p0 = t; e.modo = 'escena'; e.t0 = t;
-    e.a = Object.assign({}, escena); pedir();
+    e.a = Object.assign({}, escena); if (H.seguido(e, t) && !fin) { e.de = escena.cuerpos; e.vu = undefined; e.t0 = -Infinity; } pedir();
   }
   // La escena se agranda hasta llenar el sitio que tiene, sin pasarse.
   function escala(a) {

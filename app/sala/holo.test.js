@@ -32,6 +32,10 @@ test('el paso entre dos estados empieza en uno y termina en el otro', () => {
   assert.equal(Holo.entre(a, b, 0).find(c => c.k === 'x').p[0], 0); assert.equal(Holo.entre(a, b, 1).find(c => c.k === 'x').p[0], 2);
 });
 
+test('lo que cambia sin parar se sigue al instante; un cambio suelto sí se anima', () => {
+  const u = {}; assert.deepEqual([0, 33, 66, 100].map(t => Holo.seguido(u, t)), [false, false, true, true]); assert.equal(Holo.seguido(u, 900), false);
+});
+
 const unidad = require('../../contenido/teoria/algebra/ecuaciones-lineales-y-cuadraticas.js');
 const Kit = require('../../nucleo/kit/kit.js');
 for (const r of unidad.requiere) require(path.join(RAIZ, r));

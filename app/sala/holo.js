@@ -320,5 +320,8 @@
     for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (cabe(m)) lo = m; else hi = m; }
     return { esc: lo, alza: LENTE.z + 0.004 + f * sn * lo, y0, cs };
   }
-  return { CAMARAS, LENTE, COLOR, PIEL, MATERIAL, camara, entre, pintar, escribir, haz, sombra, encuadrar, apilar, tocado, suave, casco, clon };
+  // Lo que cambia sin parar (un ángulo que gira solo, un control bajo el dedo) no se anima: se sigue. Con una transición
+  // por cuadro, cada una empezaría de cero antes de avanzar y el dibujo se quedaría quieto mientras los números corren.
+  const seguido = (u, t) => { u.racha = t - (u.antes === undefined ? -Infinity : u.antes) < 260 ? (u.racha || 0) + 1 : 0; u.antes = t; return u.racha >= 2; };
+  return { CAMARAS, LENTE, COLOR, PIEL, MATERIAL, camara, entre, seguido, pintar, escribir, haz, sombra, encuadrar, apilar, tocado, suave, casco, clon };
 });
