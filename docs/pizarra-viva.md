@@ -134,4 +134,4 @@ La pizarra es la misma; la forma de dirigirla sale del carácter (docs/personaje
 
 ## Lo que falta
 
-Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Tilo tiene voz grabada; Los otros siete van con subtítulos.
+Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Tilo tiene voz grabada; los otros siete van con subtítulos.
