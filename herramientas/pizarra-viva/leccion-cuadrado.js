@@ -7,16 +7,17 @@ const hoja = (x, y, e) => ({ x: u => x + e * u, y: v => y + e * v, p: (u, v) => 
 const caja = (h, u, v, a, b = a) => [[h.p(u, v), h.p(u + a, v), h.p(u + a, v + b), h.p(u, v + b), h.p(u, v)]], pinta = (h, u, v, a, b = a) => [[h.p(u, v + b / 2), h.p(u + a, v + b / 2)]];
 /** Cuadrados iguales, en el orden en que se cuentan: [u, v] de su esquina. */
 const centro = (h, l, a) => l.map(([u, v]) => h.p(u + a / 2, v + a / 2));
-const C4 = [[0, 0], [0, 4], [0, 8]], C6 = [[12, 0], [12, 6], [0, 0], [6, 0], [0, 6], [6, 6]], D4 = [[12, 0], [16, 0]], TODO4 = Array.from({ length: 15 }, (_, i) => [4 * (i % 5), 4 * Math.floor(i / 5)]);
+const AL = 7.4, C4 = [[0, 0], [0, 4], [0, 8]], C6 = [[12, 0], [12, 6], [0, 0], [6, 0], [0, 6], [6, 6]], D4 = [[12, 0], [16, 0]], TODO4 = Array.from({ length: 15 }, (_, i) => [4 * (i % 5), 4 * Math.floor(i / 5)]);
 const de4 = V => { const l = []; for (let i = 0; i < Math.max(V.kb, V.ka ? 1 : 0); i++) for (let j = 0; j < V.ka; j++) l.push([4 * i, 4 * j]); return l; }, de6 = V => C6.slice(0, V.k6), falta = V => C6.slice(2).filter((_, i) => i + 2 >= V.k6), dD = V => D4.slice(0, V.kd), velo = (tinta, a, de, h, f = .3) => trazo(V => de(V).flatMap(([u, v]) => pinta(h, u, v, a)), tinta, a * h.e, { velo: f }), orilla = (tinta, a, de, h) => trazo(V => de(V).flatMap(([u, v]) => caja(h, u, v, a)), tinta, 1.2, { encima: 1 });
-const nro = (k, l, h, a, tinta) => texto(V => String(V[k] || 1), V => centro(h, l, a)[Math.max(1, V[k]) - 1][0], V => centro(h, l, a)[Math.max(1, V[k]) - 1][1] - 4, tinta, 8, { centro: 1 });
-const AL = 7.4, P = {
+/** Cuántos van, siempre con lo que se cuenta: un número suelto dentro de un cuadrado parece la medida de su lado. */
+const van = (k, x) => texto(V => `${V[k] || 1} cuadrado${V[k] > 1 ? 's' : ''}`, x, 80.6, 'o', AL);
+const P = {
   p4: velo('e', 4, de4, A), q12: trazo(V => falta(V).flatMap(([u, v]) => pinta(A, u, v, 6)), 'e', 6 * A.e, { velo: .22 }), p6: velo('o', 6, de6, A), sobra: trazo(pinta(A, 16, 0, 2, 12), 'v', 12 * A.e, { velo: .24 }),
   b12: trazo(pinta(B, 0, 0, 12), 'e', 12 * B.e, { velo: .22 }), b8: trazo(pinta(B, 12, 4, 8), 'i', 8 * B.e, { velo: .26 }), p4b: velo('o', 4, dD, B),
   r1: trazo(caja(A, 0, 0, 18, 12), 't', 1.5), l1: texto('18 cm', A.x(9), 71.2, 't', AL, { centro: 1 }), l2: texto('12 cm', 8.5, 36.5, 't', AL),
-  o4: orilla('e', 4, de4, A), n4: texto(V => String(V.kb || V.ka || 1), V => (V.kb ? A.x(4 * V.kb - 2) : A.x(2)), V => A.y(V.kb ? 2 : 4 * Math.max(1, V.ka) - 2) - 4, 'e', 8, { centro: 1 }), ns: texto('sobran 2 cm', A.x(18), 2, 'v', AL, { }),
-  c12: trazo(caja(A, 0, 0, 12), 'e', 1.5, { encima: 1 }), m12: texto('12 cm', A.x(6), 2, 'e', AL, { centro: 1 }), m6: texto('6 cm', A.x(15), 2, 'o', AL, { centro: 1 }), o6: orilla('o', 6, de6, A), n6: nro('k6', C6, A, 6, 'o'), resta: texto('18 − 12 = [o:6]', 8, 80.6, 't', AL), mcd: texto('MCD(18, 12) = [o:6]', 82, 80.6, 't', AL),
-  r2: trazo(caja(B, 0, 0, 20, 12), 't', 1.5), t1: texto('20 cm', B.x(10), 69.8, 't', AL, { centro: 1 }), t2: texto('12 cm', H2 + 3, 36.5, 't', AL), c12b: trazo(caja(B, 0, 0, 12), 'e', 1.5, { encima: 1 }), m8: texto('8 cm', B.x(16), 2.6, 'i', AL, { centro: 1 }), c8: trazo(caja(B, 12, 4, 8), 'i', 1.5, { encima: 1 }), m4: texto('4 cm', B.x(20) + 3, B.y(2) - 3.7, 'o', AL), o4b: orilla('o', 4, dD, B), n4b: nro('kd', D4, B, 4, 'o'),
+  o4: orilla('e', 4, de4, A), n4: texto(V => (V.kb ? `${V.kb} a lo largo` : `${V.ka || 1} a lo alto`), 82, 80.6, 'e', AL), ns: texto('sobran 2 cm', A.x(18), 2, 'v', AL, { }),
+  c12: trazo(caja(A, 0, 0, 12), 'e', 1.5, { encima: 1 }), m12: texto('12 cm', A.x(6), 2, 'e', AL, { centro: 1 }), m6: texto('6 cm', A.x(15), 2, 'o', AL, { centro: 1 }), o6: orilla('o', 6, de6, A), n6: van('k6', 82), resta: texto('18 − 12 = [o:6]', 8, 80.6, 't', AL), mcd: texto('MCD(18, 12) = [o:6]', 82, 80.6, 't', AL),
+  r2: trazo(caja(B, 0, 0, 20, 12), 't', 1.5), t1: texto('20 cm', B.x(10), 69.8, 't', AL, { centro: 1 }), t2: texto('12 cm', H2 + 3, 36.5, 't', AL), c12b: trazo(caja(B, 0, 0, 12), 'e', 1.5, { encima: 1 }), m8: texto('8 cm', B.x(16), 2.6, 'i', AL, { centro: 1 }), c8: trazo(caja(B, 12, 4, 8), 'i', 1.5, { encima: 1 }), m4: texto('4 cm', B.x(20) + 3, B.y(2) - 3.7, 'o', AL), o4b: orilla('o', 4, dD, B), n4b: van('kd', H2 + 42),
   red: trazo([4, 8, 16].map(u => [B.p(u, 0), B.p(u, 12)]).concat([4, 8].map(v => [B.p(0, v), B.p(20, v)])), 'o', 1.2, { encima: 1 }), mcd2: texto('MCD(20, 12) = [o:4]', H2 + 42, 80.6, 't', AL),
 };
 P.ns.x = A.x(18) - K.ancho('sobran 2 cm', AL) + 1;
@@ -37,13 +38,13 @@ const frases = {
   b5: [ENFRENTA([A.x(9), 74], [18, 40], 0, 'compruebo', { dura: 2.2 })],
   smitad: [], stira: [], sdiv: [], sns: [],
   c1: [TOCA([28, 79], 'sobra', .8)],
-  c2: [ESCRIBE('mcd', 'máximo'), RESALTA('fm')],
+  c2: [BORRA('n6', 0, { rapidez: 1.6 }), ESCRIBE('mcd', 'máximo'), RESALTA('fm')],
   d1: [CAMARA(DOS, 0, 1.8), DIBUJA('r2', undefined, undefined, L), ESCRIBE('t1', undefined, undefined, L), ESCRIBE('t2', undefined, undefined, L)],
   d2: [DIBUJA('c12b', 'cuadrado', undefined, L), RESALTA('b12', undefined, L), ESCRIBE('m8', '8 cm')],
   t8: [], t4: [], t2: [], tns: [],
   e1: [DIBUJA('c8', 'cuadrado', undefined, L), RESALTA('b8', undefined, L), ESCRIBE('m4', '4 cm')],
   e2: [CUENTA('n4b', 'kd', centro(B, D4, 4), 'dos', { cada: .7, g: 'x' })],
-  e3: [DIBUJA('red', 'tamaño'), ESCRIBE('mcd2', 'máximo'), RESALTA('fm2')],
+  e3: [BORRA('n4b', 0, { rapidez: 1.6 }), DIBUJA('red', 'tamaño'), ESCRIBE('mcd2', 'máximo'), RESALTA('fm2')],
   e4: [ENFRENTA([B.x(10), 73], [H2 + 12, 40], 0, 'compruebo', { dura: 2.2 })],
 };
 const guion = SinVoz.frases([
