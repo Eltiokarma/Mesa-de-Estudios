@@ -289,6 +289,7 @@
       noCoincide: `La ecuación es una proporción: ${P1.nNH3} mol de NH₃ por 6/4 dan ${P1.nH2O} mol de agua.`,
     },
     mira: {
+      haz: ['Calcula los moles de agua', 'Llena los otros dos cilindros', 'Mide los gases en litros'],
       pieza: 'quim-reaccion',
       datos: invOst([{ et: 'NH₃', izq: [Mo('4')], der: [Mo(`${P1.nNH3} mol`)], desde: 1 }, { et: 'H₂O', izq: [Mo('6')], der: [Mo(`${P1.nH2O} mol`)], desde: 2 },
         { et: 'O₂', izq: '5', der: '10 mol', desde: 3 }, { et: 'NO', izq: '4', der: `${P1.nNH3} mol`, desde: 3 }],
@@ -520,6 +521,7 @@
       noCoincide: `28 g de N₂ son ${f(P2.nN)} mol, que piden ${f(P2.nH)} mol de H₂; esos moles pesan ${f(P2.mH)} g.`,
     },
     mira: {
+      haz: ['Pasa los gramos a moles', 'Busca los moles de H₂', 'Pésalos en gramos', 'Junta las dos masas'],
       pieza: 'quim-cadena',
       datos: { columnas: [{ titulo: P2.r.txt, nodos: [
         { texto: '28 g de N₂', color: 'o', desde: 1 }, { texto: `${f(P2.nN)} mol de N₂`, color: 'f', desde: 2 },
@@ -791,6 +793,7 @@
       noCoincide: `Los ${P3.H} H₂ solo alcanzan para ${P3.v} ${(P3.v) === 1 ? 'vez' : 'veces'} la ecuación: ${P3.P} NH₃, y sobra ${P3.sN} N₂.`,
     },
     mira: {
+      haz: ['Divide entre los coeficientes', 'Forma el amoniaco', 'Busca lo que sobra', 'Vuelve a la ecuación'],
       datos: lupa([
         caja('Antes', [{ e: 'N2', n: P3.N, desde: 1 }, { e: 'H2', n: P3.H, desde: 1 }], [{ e: 'N2', texto: `N₂: ${P3.N}`, desde: 1 }, { e: 'H2', texto: `H₂: ${P3.H}`, desde: 1 }]),
         caja('Después', [{ e: 'NH3', n: P3.P, desde: 3 }, { e: 'N2', n: P3.sN, resalta: true, desde: 4 }], [{ e: 'NH3', texto: `NH₃: ${P3.P}`, desde: 3 }, { e: 'N2', texto: `N₂: ${P3.sN}`, desde: 4 }]),
@@ -1040,6 +1043,7 @@
       noCoincide: `${P4.mO} g de O₂ son ${f(P4.nO)} mol y limitan: dan ${f(P4.mA)} g de agua, y sobran ${f(P4.sobraH)} g de H₂.`,
     },
     mira: {
+      haz: ['Divide entre los coeficientes', 'Pesa el agua que se forma', 'Busca el H₂ que sobra', 'Compara las dos balanzas'],
       pieza: 'quim-estequio',
       datos: { vista: 'balanza', filas: [{ titulo: 'Antes', tramos: [{ t: 'H₂', m: P4.mH }, { t: 'O₂', m: P4.mO }] }, { titulo: 'Después', tramos: [{ t: 'H₂O', m: P4.mA, desde: 3 }, { t: 'H₂', m: P4.sobraH, sobra: true, desde: 4 }], desde: 3 }],
         alt: `Balanza: antes, ${P4.mH} g de H₂ y ${P4.mO} g de O₂; después, ${f(P4.mA)} g de agua y ${f(P4.sobraH)} g de H₂ que sobran.` },
@@ -1295,6 +1299,7 @@
       noCoincide: `Primero la pureza (${f(P5.teo)} g teóricos) y después el 75 % de eso: ${f(P5.real)} g.`,
     },
     mira: {
+      haz: ['Saca lo que no es CaCO₃', 'Pásala por el horno', 'Multiplica los dos recortes'],
       datos: barra(P5.siPura, P5.pur, P5.ren),
       voz: 'Un porcentaje a la vez, sobre lo que queda.',
       pasos: [
@@ -1537,6 +1542,7 @@
       noCoincide: `Aquí sale un solo H⁺: θ = 1, así que la masa equivalente es ${f(P6.M)}/1 = ${f(P6.M)} g.`,
     },
     mira: {
+      haz: ['Calcula un equivalente', 'Pon un OH⁻ frente a cada H⁺', 'Mira si cede un solo H⁺'],
       datos: { fichas: [{ t: 'H⁺', carga: 1, n: 2, color: 'h', desde: 1 }, { t: 'OH⁻', carga: -1, n: 2, color: 'i', desde: 3 }], neta: 'H⁺ sin un OH⁻ enfrente', serif: true, alt: 'Fichas: dos H⁺ del ácido y dos OH⁻ de la base, uno frente a otro.' },
       voz: 'Cuenta lo que se intercambia en cada reacción.',
       pasos: [
@@ -1692,7 +1698,8 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/plantillas/balance-reacciones/motor.js', '/plantillas/mol-composicion/motor.js', '/plantillas/limitante-particulas/motor.js', '/nucleo/quimica3d.js', '/nucleo/elementos.js', '/nucleo/kit/piezas/quim-particulas.js',
-      '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/barra-porcentaje.js', '/nucleo/kit/piezas/quim-fichas.js', '/nucleo/kit/piezas/quim-reaccion.js', '/nucleo/kit/piezas/quim-estequio.js', '/nucleo/kit/piezas/quim-reactor-3d.js'],
+      '/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/barra-porcentaje.js', '/nucleo/kit/piezas/quim-fichas.js', '/nucleo/kit/piezas/quim-reaccion.js', '/nucleo/kit/piezas/quim-estequio.js', '/nucleo/kit/piezas/quim-reactor-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/estequiometria.js'],
     letras: { n: 'cantidad de sustancia, en mol', m: 'masa, en g', M: 'masa molar, en g/mol', 
       V: 'volumen de un gas', P: 'presión', T: 'temperatura', 'θ': 'lo que intercambia una unidad de la sustancia en la reacción', M_eq: 'masa equivalente, en g',
       n_A: 'moles de la sustancia dato', n_B: 'moles de la sustancia buscada',
