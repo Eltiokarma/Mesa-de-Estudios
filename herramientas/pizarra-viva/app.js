@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const $ = id => document.getElementById(id), LS = window.LECCIONES, V = window.PizarraViva, M = window.PizarraMagica, G = window.GUION, PAL = window.PALABRAS || {}; let L = LS[(location.hash || '').slice(1)] || Object.values(LS).find(l => l.def.magia) || Object.values(LS)[0], U = L.pasos;
-  const FR = {}; for (const f of G.frases) FR[f.id] = Object.assign({ palabras: PAL[f.id] }, f); const frase = id => FR[id] || (FR[id] = { id, dur: 0, sub: '', mudo: true }); for (const l of Object.values(LS)) for (const f of l.guion || []) FR[f.id] = f; const nombre = () => (L.quien ? L.quien.nombre : 'Tilo');
+  const FR = {}; for (const f of G.frases) FR[f.id] = Object.assign({ palabras: PAL[f.id] }, f); const MIAS = {}; for (const l of Object.values(LS)) if (l.guion) MIAS[l.id] = Object.fromEntries(l.guion.map(f => [f.id, f])); /* dos lecciones pueden usar el mismo nombre de frase */ const frase = id => { const M = MIAS[L.id] || FR; return M[id] || (M[id] = { id, dur: 0, sub: '', mudo: true }); }; const nombre = () => (L.quien ? L.quien.nombre : 'Tilo');
   let quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); const ancha = () => !!(window.matchMedia && matchMedia('(min-width:900px)').matches), cual = () => (ancha() ? 'pc' : 'cel');
   const guardar = (k, v) => { try { localStorage.setItem('pizarra-' + k, v); } catch (e) { /* sin almacenamiento */ } }, leer = (k, d) => { try { return localStorage.getItem('pizarra-' + k) || d; } catch (e) { return d; } }, ahora = () => performance.now() / 1000;
   const inicial = () => ({ V: Object.assign({}, L.def.inicio), u: Object.fromEntries(L.def.hay.map(i => [i, 1])), c: L.def.mira });
@@ -26,7 +26,7 @@
   function sigue() { if (k >= cola.length) return acabar(); empezar(frase(cola[k])); }
   function empezar(f) {
     act = f; S0 = S; modo = 'suena'; plan = tilo.frase(f, L.frases[f.id] || [], S); reloj = { t: 0, antes: ahora(), audio: false }; if (f.sub) { ultima = { f, S0 }; $('sub').textContent = f.sub; } parte(f.p);
-    const src = f.mudo || sinAudio ? null : fuente(f.id); if (src) { reloj.audio = true; audio.src = src; audio.muted = mudo; audio.defaultPlaybackRate = audio.playbackRate = vel; const p = audio.play(); if (p && p.catch) p.catch(e => { if (e && e.name === 'AbortError') return; if (act === f && modo === 'suena') fallo(); }); } estado();
+    const src = f.mudo || sinAudio || L.sinVoz ? null : fuente(f.id); if (src) { reloj.audio = true; audio.src = src; audio.muted = mudo; audio.defaultPlaybackRate = audio.playbackRate = vel; const p = audio.play(); if (p && p.catch) p.catch(e => { if (e && e.name === 'AbortError') return; if (act === f && modo === 'suena') fallo(); }); } estado();
   }
   function fallo() { sinAudio = true; if (reloj.audio) reloj = { t: audio.currentTime || 0, antes: ahora(), audio: false }; nota('No se pudo cargar la voz. Sigue con los subtítulos.'); estado(); }
   audio.addEventListener('error', () => { if (modo === 'suena' && reloj.audio) fallo(); });
