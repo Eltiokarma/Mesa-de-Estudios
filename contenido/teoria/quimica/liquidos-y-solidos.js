@@ -318,6 +318,7 @@
       noCoincide: 'El aire se aprieta mucho porque sus partículas están lejos unas de otras; en el agua ya están juntas.',
     },
     mira: {
+      haz: ['Mira el agua líquida', 'Mira el hielo', 'Cambia de estado', 'Compara las moléculas'],
       datos: lupa([
         { titulo: 'Aire', forma: 'cilindro', nivel: 0.45, particulas: AIRE(5), cuenta: [{ e: 'N2', texto: 'N₂' }, { e: 'O2', texto: 'O₂' }] },
         { titulo: 'Agua', forma: 'vaso', nivel: 0.62, particulas: [{ e: 'H2O', n: 12 }], cuenta: [{ e: 'H2O', texto: 'H₂O' }] },
@@ -532,6 +533,7 @@
       noCoincide: 'El vidrio es un sólido: sus partículas están fijas, pero sin un orden que se repita.',
     },
     mira: {
+      haz: ['Mira el vidrio', 'Calienta los dos', 'Cuenta los átomos de una celda'],
       pieza: 'quim-particulas',
       datos: salVidrio(true).datos,
       voz: 'Comparemos el orden de los dos sólidos.',
@@ -728,6 +730,7 @@
       noCoincide: 'El mercurio se atrae a sí mismo más que al vidrio: no lo moja, y en el tubo baja.',
     },
     mira: {
+      haz: ['Mete los tubos en agua', 'Prueba con mercurio', 'Compara agua y miel'],
       datos: { vista: 'capilar', paneles: [tuboAgua(1, { desde: 1 }), tuboAgua(0.5, { desde: 2 }), { liquido: 'mercurio', r: 0.5, h: -11, rotulo: 'baja', desde: 3 }],
         alt: `Tres tubos: agua en uno de 1 mm, que sube ${f(subida(1), 1)} mm; agua en uno de 0,5 mm, que sube ${f(subida(0.5), 1)} mm, y mercurio en uno de 0,5 mm, que baja.` },
       voz: 'Separemos lo que jala del líquido de lo que lo frena.',
@@ -933,6 +936,7 @@
       noCoincide: 'En los dos frascos el vapor llega a la misma presión: depende de la temperatura, no del tamaño.',
     },
     mira: {
+      haz: ['Caliéntalo', 'Pon la olla en Lima', 'Pon la olla en Juliaca', 'Prueba con alcohol'],
       datos: ejesPv({
         y: { min: 0, max: 800, paso: 200, nombre: 'P', unidad: 'mmHg', decimales: 0, color: 'o' },
         curvas: [{ puntos: curvaPv.filter(([t]) => t <= 100), color: 'o', desde: 1 }, linea(760, { desde: 3 }), linea(0.62 * 760, { desde: 4 }),
@@ -1159,6 +1163,7 @@
       noCoincide: 'El hielo ocupa más que el agua líquida: si lo aprietas mucho, se funde aunque esté bajo 0 °C.',
     },
     mira: {
+      haz: ['Calienta a 1 atm', 'Baja la presión al mínimo', 'Sigue la curva hasta el final', 'Aprieta el hielo'],
       pieza: 'quim-liquidos',
       datos: Object.assign({}, mapaAgua({ triple: 3, critico: 4, recta: { w: W1, desde: 2 } }).datos),
       voz: 'Leamos el mapa del agua por partes.',
@@ -1372,6 +1377,7 @@
       noCoincide: `A ${P6.c2} °C caben ${f(P6.ps2, 1)} mmHg de vapor; había ${f(P6.pv, 1)} mmHg: el resto se condensa.`,
     },
     mira: {
+      haz: ['Enfría el cuarto a 20 °C', 'Enfríalo a 15 °C', 'Recoge un gas sobre agua'],
       datos: conGotas(lupa([
         Object.assign(cajaHR(P6.c1, true), { rotulo: `HR ${P6.hr} %` }), cajaHR(20, true), cajaHR(P6.c2, true),
       ], { flechas: true, separacion: 20, cuentaPorFila: 1, alt: `Lupa (un modelo): el mismo aire, con ${f(P6.pv, 1)} mmHg de vapor, a ${P6.c1} °C (${P6.hr} %), a 20 °C y a ${P6.c2} °C, donde una molécula de agua queda como gota.` })).datos,
@@ -1714,7 +1720,8 @@
     estado: 'completa',
     requiere: ['/plantillas/liquidos-y-solidos/motor.js', '/plantillas/liquidos-practica/motor.js', '/nucleo/elementos.js',
       '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-liquidos.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/quim-red-3d.js',
-      '/nucleo/cristal3d.js', '/nucleo/kit/piezas/quim-cristal-3d.js'],
+      '/nucleo/cristal3d.js', '/nucleo/kit/piezas/quim-cristal-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/liquidos-y-solidos.js'],
     letras: LETRAS_U,
     historia: HISTORIA,
     glosario: [...GLOS_1, ...GLOS_2, ...GLOS_3, ...GLOS_4, ...GLOS_5, ...GLOS_6],
