@@ -697,6 +697,7 @@
       noCoincide: 'Revisemos: gira una pieza de y por x y compárala con una de x por y.',
     },
     mira: {
+      haz: ['Gira una pieza', 'Junta las dos cuentas', 'Suma los coeficientes', 'Prueba una tira y una loseta', 'Resta un pedido'],
       pieza: 'alg-losetas',
       datos: MIRA_GIRO,
       voz: 'Giremos una pieza y veamos cuánto cubre.',
@@ -1090,6 +1091,7 @@
       noCoincide: 'Revisemos: con lado 1 dm, una loseta cubre 1 · 1 = 1 dm², igual que una tira y que un cuadradito.',
     },
     mira: {
+      haz: ['Usa losetas de 1 dm', 'Achica la loseta a 0', 'Prueba con un negativo', 'Halla P(1) con x = 0'],
       pieza: 'alg-losetas',
       datos: { objeto: 'tamano', filas: [{ nombre: 'Pedido', cuenta: PEDV }], areas: true, total: true, ladoMax: 3,
         pasos: [{ lado: 3 }, { lado: 1 }, { lado: 0 }, { lado: 'x', areas: false, total: false }, { lado: 1 }] },
@@ -1468,6 +1470,7 @@
       noCoincide: 'Revisemos: busca la fila con más fichas. Ese término da el grado del polinomio.',
     },
     mira: {
+      haz: ['Cuenta las fichas de cada fila', 'Busca la fila más larga', 'Cuenta solo las fichas x', 'Cuenta solo las fichas y'],
       pieza: 'alg-losetas',
       datos: { objeto: 'medidas', terminos: PRED3, pasos: [{}, { grado: true }, { grado: true, mayor: true, resaltar: 1 }, { grado: true, resaltar: 0 }, { grado: true, resaltar: 1 }] },
       voz: 'Primero dentro de cada término; después, entre términos.',
@@ -1854,6 +1857,7 @@
       noCoincide: 'Revisemos: escribe una casilla por potencia, x⁵, x⁴, x³, x², x y x⁰, y cuéntalas.',
     },
     mira: {
+      haz: ['Arma todas las casillas', 'Pon 0 en las vacías', 'Cuenta las casillas', 'Compara el grado de cada fila'],
       pieza: 'alg-losetas',
       datos: { objeto: 'casillero', grado: 5, filas: [{ coef: { 5: 1, 2: -3, 0: 1 } }], colorPot: 'o',
         pasos: [{ solo: [5, 2, 0] }, {}, { ceros: true }, { ceros: true }, { objeto: 'medidas', terminos: [[1, 2, 1], [3, 1, 2], [-1, 0, 3]], grado: true }] },
@@ -2199,6 +2203,7 @@
       noCoincide: 'Revisemos: prueba con losetas de 3 dm. Una loseta y un cuadradito cubren 9 + 1; dos tiras, 3 + 3.',
     },
     mira: {
+      haz: ['Usa losetas de 3 dm', 'Compara casilla por casilla', 'Haz que coincidan todas', 'Pon 0 en todas'],
       pieza: 'alg-losetas',
       datos: { objeto: 'tamano', filas: [{ nombre: 'P', cuenta: [1, 0, 1], color: 'o' }, { nombre: 'Q', cuenta: [0, 2, 0], color: 'i' }], areas: true, ladoMax: 3,
         pasos: [{ lado: 1 }, { lado: 3 },
@@ -2586,6 +2591,7 @@
       noCoincide: 'Revisemos: x² · x³ = (x · x) · (x · x · x). Cuenta cuántas x se multiplican.',
     },
     mira: {
+      haz: ['Multiplica por el 2', 'Junta las semejantes', 'Mira el grado que sale'],
       pieza: 'alg-tabla',
       datos: tablaProducto(PRODP, PRODQ, { f0: 1, f1: 2, resaltar: [[0, 1], [1, 0], [0, 2], [1, 1]], desdeR: 3 }),
       voz: 'Cada fila multiplica a todas las columnas.',
@@ -2841,7 +2847,7 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-losetas.js',
-      '/nucleo/polinomios3d.js', '/nucleo/kit/piezas/alg-polinomio-3d.js'],
+      '/nucleo/polinomios3d.js', '/nucleo/kit/piezas/alg-polinomio-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/contenido/escenas/algebra/polinomios.js'],
     colores: COLORES,
     // Tabla de letras de la unidad (propuesta §5; docs/metodo/unidad/reglas-validador.md, letras-datos).
     letras: {

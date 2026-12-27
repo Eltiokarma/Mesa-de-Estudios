@@ -643,6 +643,7 @@
       noCoincide: 'Revisemos: d · q tiene que llegar al grado 7 de D, y al multiplicar los grados se suman.',
     },
     mira: {
+      haz: ['Alarga el pasadizo 1 dm', 'Pon 3 tramos', 'Mira el grado de lo que sobra', 'Resta los grados'],
       pieza: 'alg-reparto',
       datos: { objeto: 'pasadizo', ancho: [1, 2], pedido: PEDIDO, tope: [1, 4], pasos: [{ largo: [1, 0] }, { largo: [1, 1] }, { largo: [1, 3] }, { largo: [1, 3] }, { largo: [1, 3] }] },
       voz: 'Alarguemos tramo por tramo y miremos lo que sobra.',
@@ -1046,6 +1047,7 @@
       noCoincide: 'Revisemos: 3x² · 2x² = 6x⁴, y así se borra la columna de x⁴.',
     },
     mira: {
+      haz: ['Halla el primer término', 'Mira lo que queda', 'Sigue con el siguiente', 'Lee el resto', 'Hazlo con Horner'],
       pieza: 'alg-reparto',
       datos: Object.assign(larga(DP2, dP2, { hasta: 0, cabeza: [lineaD(DP2, dP2)] }), { pasos: [0, 1, 1, 2, 3, 'h'].map(k => (k === 'h' ? horner(DP2, dP2, { cabeza: [[['Horner: ', null, 700], ['2', 'i', 700], [' y, con el signo cambiado, ', null, 400], ['−1 y 1', 'i', 700]]] }) : larga(DP2, dP2, { hasta: k, cabeza: [lineaD(DP2, dP2)] }))) }),
       voz: 'Columna por columna, como en el colegio.',
@@ -1401,6 +1403,7 @@
       noCoincide: 'Revisemos: 2x³ − 5x + 1 no tiene x²; su columna lleva 0 y la tabla tiene cuatro columnas.',
     },
     mira: {
+      haz: ['Baja el primer número', 'Multiplica y suma', 'Repite con el 4', 'Repite con el 3', 'Lee el cociente'],
       pieza: 'alg-reparto',
       datos: Object.assign(rufTabla(PR3, 2, { hasta: 0, cabeza: cabezaRuf(PR3, 2) }), { pasos: [0, 1, 2, 3, 4, 4].map(k => rufTabla(PR3, 2, { hasta: k, cabeza: cabezaRuf(PR3, 2) })) }),
       voz: 'Una columna por vez, de izquierda a derecha.',
@@ -1746,6 +1749,7 @@
       noCoincide: 'Revisemos: la tabla dividió entre x − 1/2, y 2x − 1 = 2(x − 1/2) es el doble.',
     },
     mira: {
+      haz: ['Llena la tabla con −1', 'Compara los dos divisores', 'Divide el cociente entre 2', 'Revisa el resto'],
       pieza: 'alg-reparto',
       datos: { objeto: 'cuaderno', tipo: 'ruffini', coefs: ['6', '6', '1'], a: { t: '−1', c: 'i' }, medio: ['−6', '0'], abajo: [{ t: '6', c: 'f' }, { t: '0', c: 'f' }, { t: '1', c: 'o' }], cabeza: [lineaD(PED4, [2, 2])],
         pasos: [{ pie: [] }, { pie: [[['q′ = ', null, 400], ['6x', 'f', 700]]] }, { pie: [[['2x + 2 = 2(x + 1)', null, 400]]] }, { pie: [[['q = 6x ÷ 2 = ', null, 400], ['3x', 'f', 700]]] }, { pie: [[['q = ', null, 400], ['3x', 'f', 700], ['    r = ', null, 400], ['1', 'o', 700]]] }] },
@@ -2106,6 +2110,7 @@
       noCoincide: 'Revisemos: con x = −1, el divisor x + 1 vale 0 y de D solo queda el resto.',
     },
     mira: {
+      haz: ['Usa losetas de 3 dm', 'Usa losetas de 2 dm', 'Cambia el 2 por otra a', 'Prueba cuando D(a) = 0'],
       pieza: 'alg-reparto',
       datos: Object.assign({ objeto: 'angosto', x: 5 }, PISO, { pasos: [{ x: 5 }, { x: 3 }, { x: 2 }, { x: 2 }, { x: 2 }] }),
       voz: 'Achiquemos la loseta hasta el ancho 0.',
@@ -2451,6 +2456,7 @@
       noCoincide: 'Revisemos: los términos son x⁵, 2x⁴, 4x³, … y el cuarto viene después de 4x³.',
     },
     mira: {
+      haz: ['Multiplica cada vez por 2', 'Cuenta los términos', 'Revisa la última casilla', 'Lee los exponentes'],
       pieza: 'alg-reparto',
       datos: Object.assign(rufTabla(P6, 2, { hasta: 0, cabeza: cabezaRuf(P6, 2), flechas: false }), { pasos: [0, 3, 6, 7, 7].map(k => rufTabla(P6, 2, { hasta: k, cabeza: cabezaRuf(P6, 2), flechas: false })) }),
       voz: 'Miremos la tabla entera.',
@@ -2643,7 +2649,7 @@
     version: '0.3.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-losetas.js', '/nucleo/kit/piezas/alg-reparto.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/division3d.js', '/nucleo/kit/piezas/alg-division-3d.js'],
+    requiere: ['/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-losetas.js', '/nucleo/kit/piezas/alg-reparto.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/division3d.js', '/nucleo/kit/piezas/alg-division-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-puesto.js', '/contenido/escenas/algebra/division-de-polinomios.js'],
     colores: COLORES,
     // Tabla de letras de la unidad (propuesta §5; docs/metodo/unidad/reglas-validador.md, letras-datos).
     letras: {

@@ -540,6 +540,7 @@
       noCoincide: 'Revisemos: 2³ · 2⁻³ tiene que dar 1, así que 2⁻³ es lo que, por 8, da 1.',
     },
     mira: {
+      haz: ['Desdobla una vez', 'Desdóblala del todo', 'Cuenta las partes de la hoja', 'Junta las 8 partes'],
       pieza: HO,
       datos: MIRA,
       voz: 'Desdoblemos la hoja de a un doblez.',
@@ -975,6 +976,7 @@
       noCoincide: 'Revisemos: primero (−5)² = 25; después, √25 es el número no negativo que, al cuadrado, da 25.',
     },
     mira: {
+      haz: ['Prueba con un negativo', 'Mide la distancia al cero', 'Reparte la raíz', 'Prueba con índice 3'],
       pieza: 'ejes',
       datos: ejesRaiz({
         curvas: [{ puntos: [[-6, -6], [6, 6]], discontinua: true, rotulo: 'y = x', en: [4, 4], desde: 1 },
@@ -1407,6 +1409,7 @@
       noCoincide: 'Revisemos: 27 elevado a 1/3 es la arista, 3 dm; la tapa es esa arista al cuadrado.',
     },
     mira: {
+      haz: ['Halla el lado de la loseta', 'Cambia de caja', 'Mide la tapa', 'Eleva primero'],
       pieza: HO,
       datos: MIRA_FRAC,
       voz: 'Cada exponente deshace una potencia.',
@@ -1553,7 +1556,7 @@
     // Un color fijo por magnitud (cabecera); lo comprueba exponentes-y-productos-notables.test.js.
     colores: COLORES,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/ejes.js'],
+    requiere: ['/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/ejes.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/contenido/escenas/algebra/exponentes-y-productos-notables.js'],
     laboratorio: [mesaIndice, mesaSigno],
     // «raíz» (de una ecuación) se define en Ecuaciones; aquí no se marca: la raíz de esta unidad es la raíz cuadrada.
     glosarioSin: ['raíz'],

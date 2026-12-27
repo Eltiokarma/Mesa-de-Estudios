@@ -3499,7 +3499,10 @@
       "requiere": [
        "/nucleo/kit/piezas/alg-objeto.js",
        "/nucleo/kit/piezas/alg-tabla.js",
-       "/nucleo/kit/piezas/ejes.js"
+       "/nucleo/kit/piezas/ejes.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/contenido/escenas/algebra/exponentes-y-productos-notables.js"
       ],
       "ideas": 3,
       "titulos": {
@@ -3628,7 +3631,10 @@
        "/nucleo/kit/piezas/alg-tabla.js",
        "/nucleo/kit/piezas/alg-taller.js",
        "/nucleo/ecuacion3d.js",
-       "/nucleo/kit/piezas/alg-ecuacion-3d.js"
+       "/nucleo/kit/piezas/alg-ecuacion-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/contenido/escenas/algebra/ecuaciones-lineales-y-cuadraticas.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3819,7 +3825,10 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/alg-losetas.js",
        "/nucleo/polinomios3d.js",
-       "/nucleo/kit/piezas/alg-polinomio-3d.js"
+       "/nucleo/kit/piezas/alg-polinomio-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/contenido/escenas/algebra/polinomios.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3887,7 +3896,11 @@
        "/nucleo/kit/piezas/alg-reparto.js",
        "/nucleo/kit/piezas/arit-calculadora.js",
        "/nucleo/division3d.js",
-       "/nucleo/kit/piezas/alg-division-3d.js"
+       "/nucleo/kit/piezas/alg-division-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-puesto.js",
+       "/contenido/escenas/algebra/division-de-polinomios.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -3957,7 +3970,10 @@
        "/nucleo/kit/piezas/alg-losetas.js",
        "/nucleo/kit/piezas/alg-reparto.js",
        "/nucleo/factores3d.js",
-       "/nucleo/kit/piezas/alg-factores-3d.js"
+       "/nucleo/kit/piezas/alg-factores-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/contenido/escenas/algebra/factorizacion.js"
       ],
       "ideas": 6,
       "titulos": {

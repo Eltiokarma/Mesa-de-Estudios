@@ -493,6 +493,7 @@
       noCoincide: 'Revisemos: al quitar 2x de los dos lados quedan 5 kg contra 9 kg. Ningún peso de x los iguala.',
     },
     mira: {
+      haz: ['Quita una x de cada lado', 'Quita 4 kg de cada lado', 'Deja la mitad en cada plato', 'Prueba el 4 en la ecuación', 'Suelta la otra balanza', 'Pon cajas de 4 kg'],
       datos: balanza([
         { izq: { x: 3, pesa: 4 }, der: { x: 1, pesa: 12 } },
         { izq: { x: 2, pesa: 4 }, der: { pesa: 12 }, quita: { izq: { x: 1 }, der: { x: 1 } } },
@@ -837,6 +838,7 @@
       noCoincide: 'Revisemos: con 3 computadoras hay 12 alumnos. Solo A = 4C da 12 = 4 · 3.',
     },
     mira: {
+      haz: ['Pasa 12 años para los dos', 'Escribe la ecuación', 'Resuélvela como la balanza', 'Comprueba con las edades'],
       pieza: 'alg-tabla',
       datos: {
         columnas: ['hoy', 'en 12 años', 'si x = 12'], rotulosFila: ['Hijo', 'Madre'],
@@ -1147,6 +1149,7 @@
       noCoincide: 'Revisemos: con x = 0 los dos lados dan 0, y con x = 3 dan 9. Son las dos.',
     },
     mira: {
+      haz: ['Resta 3x en los dos lados', 'Saca x de factor común', 'Iguala cada factor a 0', 'Mira qué pasa si divides'],
       datos: rectaSol([
         { tipo: 'punto', x: 0, color: 'f', rotulo: 'x = 0', desde: 4 },
         { tipo: 'punto', x: 3, color: 'f', rotulo: 'x = 3', desde: 4 },
@@ -1480,6 +1483,7 @@
       noCoincide: 'Revisemos: con la esquina de 9 en los dos lados queda (x + 3)² = 25, y x + 3 vale 5 o −5.',
     },
     mira: {
+      haz: ['Pon la esquina de 3 por 3', 'Halla las dos raíces', 'Cambia los números por letras', 'Parte b/a en dos tiras', 'Saca la raíz con su ±', 'Despeja la x'],
       pieza: 'alg-taller',
       datos: { objeto: 'cuadrado', h: 3, tope: 5, esquina: false, abajo: 'x² + 6x = 16',
         pasos: [{ esquina: false, abajo: 'x² + 6x = 16' }, { esquina: true, abajo: 'x² + 6x + 9 = 16 + 9' }, { esquina: true, abajo: '(x + 3)² = 25' }] },
@@ -1804,6 +1808,7 @@
       noCoincide: 'Revisemos: Δ = 16 − 24 = −8 es negativo. La parábola no llega al eje x.',
     },
     mira: {
+      haz: ['Cambia el 0 por y', 'Busca los cortes con el eje', 'Pide 25 dm²', 'Pide 27 dm²'],
       pieza: 'ejes',
       // Lector en frío (1 dic): los rótulos 3, 7 y 5 tapaban las curvas y las punteadas no decían qué área eran. El eje
       // numera cada unidad, los puntos van sin rótulo y cada parábola dice su A.
@@ -2134,6 +2139,7 @@
       noCoincide: 'Revisemos: el 2 de adelante no cambia las raíces. Dividida entre 2 queda x² − 5x + 6, y suman 5.',
     },
     mira: {
+      haz: ['Suma las dos raíces', 'Multiplica las dos raíces', 'Multiplica todo por 2'],
       pieza: 'alg-tabla',
       datos: { columnas: ['cuenta', 'raíces', 'ecuación'], colorCol: [null, 'f', 'o'], filas: [
         [{ t: 'suma' }, { t: '2 + 3 = 5', desde: 2 }, { t: 'b = −5', desde: 2 }],
@@ -2402,7 +2408,7 @@
     version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/balanza.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-taller.js', '/nucleo/ecuacion3d.js', '/nucleo/kit/piezas/alg-ecuacion-3d.js'],
+    requiere: ['/nucleo/kit/piezas/balanza.js', '/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-taller.js', '/nucleo/ecuacion3d.js', '/nucleo/kit/piezas/alg-ecuacion-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/contenido/escenas/algebra/ecuaciones-lineales-y-cuadraticas.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

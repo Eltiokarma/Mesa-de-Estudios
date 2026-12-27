@@ -705,6 +705,7 @@
       noCoincide: 'Revisemos: 3x² es un término entero; entre sí mismo deja 1, y ese 1 no se borra.',
     },
     mira: {
+      haz: ['Busca la menor potencia', 'Divide entre 3x²', 'Revisa que quede el 1', 'Agrupa de a dos', 'Saca x + 2 afuera'],
       pieza: 'alg-tabla',
       datos: { columnas: ['paso', 'cómo'], filas: [
         [{ t: 'número', desde: 1 }, { t: '3 divide a 6 y a 3', desde: 1 }],
@@ -1076,6 +1077,7 @@
       noCoincide: 'Revisemos: x⁴ − 16 es un cuadrado menos otro, y lo que sale se sigue abriendo.',
     },
     mira: {
+      haz: ['Busca una resta de cuadrados', 'Escribe x⁴ como cuadrado', 'Abre también x² − 4', 'Prueba una suma de cubos', 'Saca primero el común'],
       pieza: 'alg-tabla',
       datos: { columnas: ['polinomio', 'factorizado'], filas: [
         [{ t: 'x² + 6x + 9', desde: 1 }, { t: '(x + 3)²', desde: 1, color: 'i' }],
@@ -1447,6 +1449,7 @@
       noCoincide: 'Revisemos: cada número multiplica en cruz al término con x de la otra fila.',
     },
     mira: {
+      haz: ['Multiplica en cruz', 'Parte 2x² y el 3', 'Suma los dos cruces', 'Prueba con signos', 'Cambia la partición'],
       pieza: 'alg-tabla',
       datos: { columnas: ['', '', '', 'en cruz'], filas: [
         [{ t: 'x', color: 'i', fuerte: true, desde: 1 }, '', { t: '3', color: 'i', fuerte: true, desde: 1 }, { t: '3x', desde: 2 }],
@@ -1838,6 +1841,7 @@
       noCoincide: 'Revisemos: del 9x², los extremos ya ponen x² · 2 + 1 · x² = 3x².',
     },
     mira: {
+      haz: ['Cruza las x con las y', 'Cruza las y con el número', 'Cruza los extremos', 'Pasa al aspa especial', 'Parte lo que falta en x²', 'Revisa cada factor'],
       pieza: 'alg-tabla',
       datos: { columnas: null, filas: [
         [{ t: 'x', desde: 1 }, '', { t: 'y', desde: 1 }, '', { t: 'número', desde: 1 }],
@@ -2204,6 +2208,7 @@
       noCoincide: 'Revisemos: el factor es x − a con a = −3, y x − (−3) = x + 3.',
     },
     mira: {
+      haz: ['Prueba con a = 2', 'Escribe el factor', 'Prueba con a = −3', 'Abre lo que queda', 'Prueba otro divisor'],
       pieza: 'alg-reparto',
       datos: Object.assign(rufTabla(PJ5, 1, { cabeza: cabezaP(PJ5, 1) }), { pasos: [
         rufTabla(PJ5, 1, { cabeza: cabezaP(PJ5, 1) }), rufTabla(PJ5, 2, { cabeza: cabezaP(PJ5, 2) }), rufTabla(PJ5, 2, { cabeza: cabezaP(PJ5, 2) }),
@@ -2660,6 +2665,7 @@
       noCoincide: 'Revisemos: primero se factoriza cada uno; Q es un cuadrado perfecto.',
     },
     mira: {
+      haz: ['Junta solo los comunes', 'Junta todos los factores', 'Multiplica MCD por MCM', 'Prueba sin nada común'],
       pieza: 'alg-tabla',
       datos: Object.assign(tablaExp([['x − 1', 1, 2, 1], ['x + 1', 1, 0, 1]]), { alt: 'Exponentes de x − 1 y x + 1 en P y en Q, con el MCD y el MCM' }),
       voz: 'Primero se factoriza; después se compara.',
@@ -2860,7 +2866,7 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-baldosas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-losetas.js', '/nucleo/kit/piezas/alg-reparto.js',
-      '/nucleo/factores3d.js', '/nucleo/kit/piezas/alg-factores-3d.js'],
+      '/nucleo/factores3d.js', '/nucleo/kit/piezas/alg-factores-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/contenido/escenas/algebra/factorizacion.js'],
     colores: COLORES,
     letras: LETRAS,
     laboratorio: LAB,
