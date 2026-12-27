@@ -550,6 +550,7 @@
       noCoincide: 'Revisemos: AH ÷ BH = BH ÷ HC, así que BH · BH = 4 · 9 = 36, y BH = 6 m.',
     },
     mira: {
+      haz: ['Mira los dos que quedan', 'Compara corto con largo', 'Multiplica en cruz', 'Compara ABH con ABC', 'Haz lo mismo con BC'],
       pieza: GO,
       datos: figRec(4, 9, { techo: true, tri: 1, rot: { AH: '4 m', HC: '9 m' }, alt: 'El techo con AH = 4 m y HC = 9 m: los triángulos ABH y BCH, sombreados, son semejantes al triángulo ABC.' }),
       voz: 'Dos triángulos chicos con los mismos ángulos que el grande.',
@@ -993,6 +994,7 @@
       noCoincide: 'Revisemos: frente a 20 cm está el ángulo mayor, y 400 es menor que 468, como con el codo cerrado: ese ángulo es agudo, y los otros también.',
     },
     mira: {
+      haz: ['Mide la proyección BH', 'Usa Pitágoras dos veces', 'Reemplaza', 'Abre el codo a 120°', 'Prueba con el codo recto'],
       pieza: GO,
       datos: M2,
       voz: 'Dos triángulos rectángulos escondidos en cada caso.',
@@ -1392,6 +1394,7 @@
       noCoincide: 'Revisemos: 70² + 110² = 2 · BM² + (140² ÷ 2), así que 2 · BM² = 7 200 y BM = 60 m.',
     },
     mira: {
+      haz: ['Lleva el canal al medio', 'Despeja el canal', 'Escríbelo con letras', 'Prueba con la bisectriz'],
       pieza: GO,
       datos: figCev(T7_11, 70, { chacra: true, marcas: true, letraD: 'M', rot: { BA: '70 m', BC: '110 m', AC: '140 m' }, alt: 'La chacra con AB = 70 m, BC = 110 m y AC = 140 m, y el canal BM al punto medio del cerco.' }),
       voz: 'Una sola regla para cualquier canal, y dos casos especiales.',
@@ -1762,6 +1765,7 @@
       noCoincide: 'Revisemos: ningún lado es la altura. Con Pitágoras dos veces, la altura sobre el lado de 14 m mide 12 m, y 14 · 12 ÷ 2 = 84.',
     },
     mira: {
+      haz: ['Usa Pitágoras en los dos', 'Mide la altura', 'Saca el semiperímetro', 'Resta y saca la raíz'],
       pieza: GO,
       datos: figTer(14, 15, 13, { altura: true, rot: { a: '14 m', b: '15 m', c: '13 m', h: 'h' }, alt: 'El triángulo de lados 13 m, 14 m y 15 m con su altura h desde A, que cae en H sobre BC.' }),
       voz: 'Primero el camino largo; después, el atajo de Herón.',
@@ -2187,6 +2191,7 @@
       noCoincide: 'Revisemos: desde P, la secante entera mide 4 + 12 = 16 m, y PT² = PA · PB = 64, así que PT = 8 m.',
     },
     mira: {
+      haz: ['Compara el ángulo en T con B', 'Compara los dos triángulos', 'Multiplica en cruz', 'Mete P en el círculo'],
       pieza: GO,
       datos: figFuera({ escala: true, tri: 1, rot: { PA: '4 m', AB: '12 m' }, alt: 'La entrada P con la secante PAB y la tangente PT: los triángulos PTA y PBT, sombreados, tienen el ángulo P común y otro ángulo igual.' }),
       voz: 'Dos triángulos con el ángulo P en común.',
@@ -2556,6 +2561,7 @@
       noCoincide: `Revisemos: con D fuera, AC · BD ≈ ${f(QF.izq, 0)} cm² y la suma ≈ ${f(QF.der, 0)} cm². La igualdad solo vale con las cuatro en el borde.`,
     },
     mira: {
+      haz: ['Mira cuándo vale la igualdad', 'Prueba con un rectángulo', 'Compara las diagonales'],
       pieza: GO,
       datos: figMesa(DFUERA, { luego: 2, alt: 'La mesa con la silla D separada del borde; después, D vuelve al borde, enfrente de B, y las cuatro sillas forman un rectángulo cuyas diagonales son diámetros.' }),
       voz: 'La igualdad pide las cuatro sillas en la misma circunferencia.',
@@ -2838,7 +2844,7 @@
     version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/metricas3d.js', '/nucleo/kit/piezas/geo-metricas-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/metricas3d.js', '/nucleo/kit/piezas/geo-metricas-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-maqueta.js', '/contenido/escenas/geometria/relaciones-metricas.js'],
     historia: {
       texto: 'La tablilla babilónica YBC 7289, en Yale, dibuja un cuadrado con sus diagonales y anota una aproximación muy precisa de la raíz de dos. Muestra una práctica de cálculo anterior a los textos griegos, pero no una demostración general. Resolver un caso, tener una regla y justificarla para todos los triángulos rectángulos son tres cosas distintas.',
       pregunta: '¿Qué agrega una demostración a un cálculo que ya funciona?',

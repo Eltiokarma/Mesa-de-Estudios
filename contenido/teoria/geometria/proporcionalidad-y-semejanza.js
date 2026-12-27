@@ -748,6 +748,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
       noCoincide: 'Revisemos: las cuadras de la avenida 2 van en la misma razón que las de la 1, 3 : 5. Los 160 m son 8 partes de 20 m: DE = 60 m.',
     },
     mira: {
+      haz: ['Marca la avenida cada 20 m', 'Pasa una paralela por marca', 'Compara los tramos de enfrente', 'Cuenta los tramos de DE y EF'],
       pieza: GO,
       datos: figCalles(0.4, { rot: { AB: '40 m', BC: '60 m', DE: '60 m', EF: '90 m' }, corteDE: 3, marcas: [0.2, 0.6, 0.8], en: { AB: 0.72, DE: 0.72, BC: 0.44, EF: 0.47 }, corteMarcas: 1, corteParalelas: 2, corteMarcas2: 3,
         alt: 'El barrio con AB = 40 m y BC = 60 m partidos en tramos de 20 m; por cada marca pasa una paralela, que parte la avenida 2 en tramos de 30 m.' }),
@@ -1112,6 +1113,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
       noCoincide: 'Revisemos: los tramos copian la razón de las cercas, 6 : 9 = 2 : 3. Los 10 m en 5 partes de 2 m: BD = 4 m y DC = 6 m.',
     },
     mira: {
+      haz: ['Traza por C una paralela a AD', 'Copia las dos mitades', 'Aplica Thales en BPC', 'Cambia AP por AC'],
       pieza: GO,
       datos: figBis(6, 4, ANG_A, { AB: 'AB', AC: 'AC', BD: 'BD', DC: 'DC' }, { aux: { desde: 1 }, iso: 2, refAC: 'B', enAC: 0.3, vista: { x: [-5.6, 4.6], y: [-6.2, 5.6] },
         alt: 'El triángulo ABC con su bisectriz AD; por C, una paralela a AD corta la prolongación de BA en P, y el triángulo APC sale isósceles.' }),
@@ -1492,6 +1494,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
       noCoincide: 'Revisemos: la sombra del poste llega hasta la punta, 3 + 2 = 5 m, que es 2,5 veces 2 m. El poste es 2,5 veces el alumno: 4 m.',
     },
     mira: {
+      haz: ['Mira los ángulos rectos', 'Mira el tercer ángulo', 'Corre la alumna hasta C', 'Compara los lados'],
       pieza: GO,
       datos: figSol({ s: 2, rot: { AB: '4,5 m', DE: '1,5 m', BC: '6 m', EF: '2 m' }, angulos: 0, rectos: 1, fantasma: 2,
         alt: 'El poste y la alumna al sol: los ángulos del sol son iguales, los dos ángulos rectos también, y la alumna corrida hasta C cabe dentro del triángulo del poste.' }),
@@ -1870,6 +1873,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
       noCoincide: 'Revisemos: el ángulo de D es el de C. AD, frente a E, va con AC, frente a B: AD/6 = 3/9, así que AD = 2 cm.',
     },
     mira: {
+      haz: ['Busca el ángulo que comparten', 'Empareja las esquinas', 'Empareja los lados', 'Pon los números'],
       pieza: GO,
       datos: figRampa(2.4, { rot: { AE: '2,4 m', AD: '3 m', AB: '5 m', AC: '4 m' }, recto: 0, angulos: 1, alt: 'La rampa y el puntal: los dos triángulos son rectángulos y comparten el ángulo A.' }),
       voz: 'Dos ángulos iguales, y los lados se emparejan por ellos.',
@@ -2196,6 +2200,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
       noCoincide: 'Revisemos: los lados del de arriba son la mitad, a lo largo y a lo ancho. Caben cuatro como él en el terreno: es la cuarta parte.',
     },
     mira: {
+      haz: ['Marca el punto medio de BC', 'Mira el triángulo de arriba', 'Prueba con cualquier k'],
       pieza: GO,
       datos: figLindero(0.5, { medio: 1, arriba: 2, rot: { BC: '2 · MN' }, alt: 'El terreno ABC con el cerco MN entre los puntos medios; desde el punto medio Q de BC, los trazos QM y QN lo parten en cuatro triángulos iguales.' }),
       voz: 'Partimos el terreno en triángulos iguales y contamos.',
@@ -2598,6 +2603,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
       noCoincide: 'Revisemos: aunque E quede fuera, con largos el producto vuelve a dar 1. Es el teorema de Menelao.',
     },
     mira: {
+      haz: ['Traza por C una paralela', 'Aplica Thales desde B', 'Mira los triángulos en A', 'Multiplica las tres razones'],
       pieza: GO,
       datos: figMene(0.25, 0.5, { paralela: 1, colores: true, alt: 'El triángulo ABC con la recta FDE; por C, una paralela a esa recta corta AB en G.' }),
       voz: 'Una paralela por C, y Thales dos veces.',
@@ -2830,7 +2836,7 @@ const D_THALES = ['Thales: paralelas que cortan una secante en A, B, C y otra en
     version: '0.3.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/semejanza3d.js', '/nucleo/kit/piezas/geo-semejanza-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/semejanza3d.js', '/nucleo/kit/piezas/geo-semejanza-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-maqueta.js', '/contenido/escenas/geometria/proporcionalidad-y-semejanza.js'],
     historia: {
       texto: 'El libro VI de los Elementos conecta forma y proporción. En su proposición 2, una paralela a un lado corta proporcionalmente los otros dos, y el texto también demuestra el recíproco. La prueba pasa por áreas de triángulos con alturas iguales. El nombre escolar de «Thales» no basta para saber quién descubrió cada versión.',
       pregunta: '¿Qué tienen que ver las áreas con las proporciones?',

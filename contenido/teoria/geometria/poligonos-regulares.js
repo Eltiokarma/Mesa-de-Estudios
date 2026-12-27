@@ -629,6 +629,7 @@
       noCoincide: 'Revisemos: el paño abre 360° ÷ 10 = 36° en el centro; los otros dos ángulos son iguales y suman 144°: 72° cada uno.',
     },
     mira: {
+      haz: ['Reparte la vuelta', 'Mira los ángulos de la punta', 'Junta dos paños'],
       pieza: GO,
       datos: figPol(10, 3, { zoom: true, radios: 'todos', sinA: true, R: 'R', th: '36°', base: '72°', base2: '72°', base3: '72°', tri: 0, desde: { th: 1, base: 2, alfa: 3 }, obj: { tipo: 'sombrilla' },
         alt: 'De cerca, un paño de la sombrilla de 10 varillas: abre 36° en el centro y 72° en cada punta; en una punta, el paño vecino pone otros 72°.' }),
@@ -1024,6 +1025,7 @@
       noCoincide: 'Revisemos: la altura de cada triángulo es la apotema. 8 · 4 · 4,83 ÷ 2 = 77,28: unos 77 m².',
     },
     mira: {
+      haz: ['Mira un triángulo', 'Junta los ocho', 'Prueba con el radio'],
       pieza: GO,
       datos: pileta(8, { R: 'R', a: 'a', l: '4 m', radios: 'todos', tri: 1, medio: 3, margen: 0.2, alt: 'La pileta octogonal partida en 8 triángulos: la apotema es la altura de cada uno, y con medio lado y el radio forma un triángulo rectángulo.' }),
       voz: 'La altura de cada triángulo es la apotema, no el radio.',
@@ -1435,6 +1437,7 @@
       noCoincide: 'Revisemos: el centro del triángulo es su baricentro. El radio es la parte larga de la altura, y la apotema, la corta: 6 ÷ 2 = 3 dm.',
     },
     mira: {
+      haz: ['Ubica el radio y la apotema', 'Saca medio lado', 'Dobla el medio lado'],
       pieza: GO,
       datos: tablero(3, { sinA: false, R: 'R = 6 dm', refR: [3, -1.5], a: '3 dm', l: 'ℓ', medio: 2, desde: {}, alt: 'El triángulo equilátero inscrito en el tablero de 6 dm: el centro es el baricentro, la apotema mide 3 dm, y con el radio y medio lado se forma un triángulo rectángulo.' }),
       voz: 'Un notable a la vez: aquí, el triángulo.',
@@ -1854,6 +1857,7 @@
       noCoincide: 'Revisemos: AP es la hipotenusa del triángulo con medio lado, 7,07 cm, y la flecha, 10 − 7,07 = 2,93 cm. Da unos 7,65 cm.',
     },
     mira: {
+      haz: ['Mide OM y AM', 'Mide la flecha MP', 'Mira el triángulo AMP', 'Escríbelo para todo n'],
       pieza: GO,
       datos: figPlato({ zoom: true, apo: true, desde: 1, desde2: 2, rot: {}, alt: 'El cuadrado inscrito en el plato de 10 cm: la apotema OM, la flecha MP y el triángulo AMP, recto en M, cuya hipotenusa es el lado del octógono.' }),
       voz: 'El lado nuevo es la hipotenusa de un triángulo chico.',
@@ -2243,6 +2247,7 @@
       noCoincide: 'Revisemos: la diagonal parte en sección áurea y es φ veces el lado: 4,5 · 1,618 ≈ 7,28 cm.',
     },
     mira: {
+      haz: ['Cruza la diagonal BE', 'Compara APB con ABC', 'Mira cómo queda la diagonal', 'Mide con el lado de 4,5 cm'],
       pieza: GO,
       datos: figPenta({ alto: 300, diags: ['AC', 'BE'], cruce: true, dBE: 1, angs: [{ en: 'B', de: 'A', a: 'C', texto: '108°', radio: 10, holgura: 2, hasta: 0 }, { en: 'B', de: 'C', a: 'E', texto: '72°', desde: 1, radio: 16 }],
         alt: 'El pentágono regular ABCDE de lado 4,5 cm con las diagonales AC y BE, que se cruzan en P: el triángulo ABC tiene 36° en A y en C, y PC mide lo mismo que el lado.' }),
@@ -2423,7 +2428,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/poligonos3d.js', '/nucleo/kit/piezas/geo-poligonos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/poligonos3d.js', '/nucleo/kit/piezas/geo-poligonos-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-maqueta.js', '/contenido/escenas/geometria/poligonos-regulares.js'],
     historia: {
       texto: 'Los polígonos regulares juntan dos preguntas: medirlos y construirlos con regla y compás. Los Elementos de Euclides construyen el triángulo, el cuadrado, el pentágono y el hexágono inscritos. Siglos después, Gauss demostró que también se puede construir el de diecisiete lados. En China, Liu Hui duplicó lados hasta 3 072 para calcular π.',
       pregunta: '¿Por qué más lados acercan el polígono al círculo sin igualarlo?',

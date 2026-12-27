@@ -545,6 +545,7 @@
       noCoincide: 'Revisemos: el diámetro es 40 cm, y una vuelta avanza 40π cm. Por 50 son 2 000π cm, unos 62,8 m.',
     },
     mira: {
+      haz: ['Da una vuelta', 'Da 50 vueltas', 'Pásalo a metros'],
       pieza: GO,
       datos: MIRA1,
       voz: 'Una vuelta avanza el borde: π por el diámetro.',
@@ -933,6 +934,7 @@
       noCoincide: 'Revisemos: la chica cubre 100π cm² y la grande 400π cm²: cuatro veces. El radio va al cuadrado.',
     },
     mira: {
+      haz: ['Mide la torta grande', 'Divide las dos áreas', 'Mira qué se duplica'],
       pieza: GO,
       datos: MIRA2,
       voz: 'El área va con el radio al cuadrado.',
@@ -1314,6 +1316,7 @@
       noCoincide: 'Revisemos: la circunferencia mide 30π cm, y la tajada toma la sexta parte: 5π, unos 15,7 cm.',
     },
     mira: {
+      haz: ['Mide toda la vuelta', 'Toma la sexta parte', 'Compara arco y cuerda', 'Mide lo que cubre la tajada'],
       pieza: GO,
       datos: MIRA3,
       voz: 'Cada tajada toma su parte de la vuelta.',
@@ -1717,6 +1720,7 @@
       noCoincide: 'Revisemos: el borde de afuera está a 7 m. La vereda es π · 7² − π · 5² = 49π − 25π = 24π.',
     },
     mira: {
+      haz: ['Mide el círculo grande', 'Mide la pileta', 'Resta', 'Evita el error del ancho'],
       pieza: GO,
       datos: MIRA4,
       voz: 'Primero el círculo grande, después se le quita la pileta.',
@@ -2203,6 +2207,7 @@
       noCoincide: 'Revisemos: los chicos suman 4,5π + 8π = 12,5π, igual que el grande. Lo que queda es el triángulo: 6 · 8 ÷ 2 = 24.',
     },
     mira: {
+      haz: ['Mide los semicírculos chicos', 'Mide el grande', 'Suma y resta las partes', 'Mira qué se cancela'],
       pieza: GO,
       datos: MIRA5,
       voz: 'Se suman las piezas de arriba, y se resta la que sobra.',
@@ -2348,7 +2353,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/redondos3d.js', '/nucleo/kit/piezas/geo-redondos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/redondos3d.js', '/nucleo/kit/piezas/geo-redondos-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-maqueta.js', '/contenido/escenas/geometria/longitud-y-areas-circulares.js'],
     historia: {
       texto: 'Arquímedes, en Siracusa, encerró un círculo entre dos polígonos de 96 lados, uno por dentro y otro por fuera. Así probó que el borde mide entre 223/71 y 22/7 veces el diámetro: 22/7 es un poco más que π, no su valor. Siglos después, en China, Zu Chongzhi halló 355/113.',
       pregunta: '¿Cómo se mide algo curvo con piezas rectas?',

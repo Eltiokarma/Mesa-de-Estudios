@@ -870,6 +870,7 @@
       noCoincide: 'Revisemos: G parte la mediana en tres partes de 4 cm, y dos de ellas quedan del lado de A. Por eso AG = 8 cm.',
     },
     mira: {
+      haz: ['Traza las otras dos medianas', 'Apóyala en G', 'Une los puntos medios', 'Compara GMN con GAB', 'Parte los 12 cm', 'Mira los seis triángulos'],
       pieza: GO,
       datos: figMed(PA, PB, PC, { objeto: 'carton', medianas: ['A', 'B', 'C'], desde: { B: 1, C: 1 }, G: 1, base: 3, seis: 6,
         colores: true, vista: VPRED, alto: 250,
@@ -1258,6 +1259,7 @@
       noCoincide: 'Revisemos: las mediatrices se cortan debajo de BC. Ese punto O está a unos 44,72 m de las tres casas.',
     },
     mira: {
+      haz: ['Traza la mediatriz de BC', 'Traza la mediatriz de AB', 'Busca dónde se cortan', 'Prueba con la de AC', 'Pasa un círculo por las casas'],
       pieza: GO,
       datos: figCirc(QA, QB, QC, { objeto: 'casas', O: 3, med: { BC: 1, AB: 2, AC: 4 }, radios: 3, circ: 5, vista: VQ, alto: 250,
         alt: 'Las mediatrices de BC, AB y AC se cortan en O, fuera del triángulo; la circunferencia de centro O pasa por las tres casas.' }),
@@ -1677,6 +1679,7 @@
       noCoincide: 'Revisemos: desde A, las dos tangentes miden x; desde B miden 7 − x, y desde C, 8 − x. Como (7 − x) + (8 − x) = 9, sale x = 3 m.',
     },
     mira: {
+      haz: ['Busca su centro', 'Compara los tramos desde A', 'Mira los tramos de B y de C', 'Suma los tramos de BC', 'Escríbelo para todo triángulo', 'Une I con los vértices'],
       pieza: GO,
       datos: figIn(LA, LB, LC, { I: 1, bis: 1, circ: 0, toques: 0, radios: 1, objeto: 'parque', partes: 6, rot: { AF: 'x', AK: 'x', BF: '7 − x', BD: '7 − x', CD: '8 − x', CK: '8 − x', r: 'r' },
         rotDesde: { AF: 2, AK: 2, BF: 3, BD: 3, CD: 3, CK: 3, r: 1 }, alt: 'El parque con su pileta: las bisectrices se cortan en I; las tangentes desde A miden x, desde B 7 − x y desde C 8 − x.' }),
@@ -2061,6 +2064,7 @@
       noCoincide: 'Revisemos: las trochas de A y de C caen en las prolongaciones de los lados. Si se prolongan las tres, se cruzan en H, fuera del triángulo.',
     },
     mira: {
+      haz: ['Baja la trocha de A', 'Baja la trocha de C', 'Prolonga las dos trochas', 'Prolonga la de B'],
       pieza: GO,
       datos: figOrto(XA, OB, OC, { objeto: 'pueblos', H: 3, prolongar: true, alturas: { A: 1, C: 2, B: 4 }, vista: VX, alto: 250,
         alt: 'El triángulo con el ángulo en B obtuso: las alturas desde A y C caen en las prolongaciones; prolongadas, las tres se cortan en H, fuera.' }),
@@ -2442,6 +2446,7 @@
       noCoincide: 'Revisemos: además de la pileta y la glorieta de BC, hay una glorieta frente a CA y otra frente a AB. Son cuatro.',
     },
     mira: {
+      haz: ['Parte los ángulos de afuera', 'Parte el ángulo A', 'Mide de E a las avenidas', 'Busca las otras glorietas', 'Mide la tangente desde A'],
       pieza: GO,
       datos: figEx(T5.A, T5.B, T5.C, { ins: 0, exs: { A: 1, B: 4, C: 4 }, bisE: 1, bisI: 2, radioE: 3, T: 5, objeto: 'avenidas', rot: { AT: 's' }, rotDesde: { AT: 5 }, vista: { x: [-7.6, 14.4], y: [-12, 10.4] },
         alt: 'Las bisectrices exteriores de B y C y la interior de A se cortan en E; la exinscrita de centro E toca BC y las prolongaciones; hay otra frente a cada lado; AT mide s.' }),
@@ -2808,6 +2813,7 @@
       noCoincide: 'Revisemos: la recta que pasa por O y H pasa también por G. I queda fuera de ella.',
     },
     mira: {
+      haz: ['Pasa una recta por O y H', 'Mira dónde queda G', 'Mira dónde queda I', 'Marca los puntos medios', 'Marca los pies de las alturas', 'Busca su centro'],
       pieza: GO,
       datos: figEuler(EA, { recta: 1, d: 2, nueve: { m: 4, f: 5, n: 6 }, letrasFijas: LE,
         alt: 'El escaleno con su recta de Euler: OG = d y GH = 2d; la circunferencia de nueve puntos pasa por los puntos medios de los lados y los pies de las alturas.' }),
@@ -3098,7 +3104,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/puntosnotables3d.js', '/nucleo/kit/piezas/geo-puntosnotables-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/puntosnotables3d.js', '/nucleo/kit/piezas/geo-puntosnotables-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-maqueta.js', '/contenido/escenas/geometria/puntos-notables.js'],
     historia: {
       texto: 'Los puntos notables no llegaron como un solo descubrimiento. La circunferencia de nueve puntos es un ejemplo: Brianchon y Poncelet describieron sus propiedades en 1821, y Feuerbach publicó en 1822 su tangencia con la inscrita y las exinscritas. Cada afirmación (qué puntos están, dónde está el centro, con qué es tangente) necesita su propia justificación.',
       pregunta: '¿Qué tienen en común nueve puntos tan distintos?',

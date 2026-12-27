@@ -7,6 +7,7 @@
  *   Holo.plano(M, q, o).escena()
  *   o.pie: true, la figura se mira de frente (un tijeral, una escalera); si no, está acostada y se mira desde arriba
  *   o.suelo: el material de lo que hay debajo · o.vuelca, o.tam (letra) · o.objetos: { nombre: (T) → cuerpos }, los de la escena
+ *   o.ajusta: el piso no cuenta para el tamaño; la figura llena la escena y el piso sigue hasta el borde
  *   o.mueve: (texto, dice) → [dx, dy], para correr un rótulo que en 3D quedaría debajo de un asa o de un objeto
  *   T: { L, grupo, F, U, placa, cinta, punto, … }: los trazos de ese objeto y las herramientas para reemplazarlos
  */
@@ -19,13 +20,13 @@
   // ---------- leer la figura ----------
   // Un trazo SVG a listas de puntos. Los arcos se parten en tramos cortos y recuerdan su centro: de ahí sale la cuña.
   function camino(d) {
-    const t = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e-?\d+)?/g) || [], out = []; let i = 0, c = '', x = 0, y = 0, s = null; const n = () => +t[i++];
+    const t = d.match(/[a-zA-Z]|-?\d*\.?\d+(?:e-?\d+)?/g) || [], out = []; let i = 0, c = '', x = 0, y = 0, s = null, ma = null; const n = () => +t[i++];
     const nuevo = () => { s = { pts: [[x, y]], arcos: [] }; out.push(s); }, va = (a, b) => { x = a; y = b; if (!s || s.cerrada) nuevo(); else s.pts.push([x, y]); };
     while (i < t.length) {
       if (/[a-zA-Z]/.test(t[i])) c = t[i++]; const re = c === c.toLowerCase(), C = c.toUpperCase(), ox = re ? x : 0, oy = re ? y : 0;
       if (C === 'Z') { if (s) s.cerrada = true; continue; }
       if (C === 'M') { x = ox + n(); y = oy + n(); nuevo(); c = re ? 'l' : 'L'; } else if (C === 'L') { const a = n(); va(ox + a, oy + n()); } else if (C === 'H') va(ox + n(), y); else if (C === 'V') va(x, oy + n());
-      else if (C === 'Q' || C === 'C') { const k = C === 'Q' ? 2 : 3, p = [[x, y]]; for (let j = 0; j < k; j++) { const a = n(); p.push([ox + a, oy + n()]); } const N = 10; for (let j = 1; j <= N; j++) { let w = p; const u = j / N; while (w.length > 1) w = w.slice(1).map((b, m) => [w[m][0] + (b[0] - w[m][0]) * u, w[m][1] + (b[1] - w[m][1]) * u]); va(...w[0]); } }
+      else if (C === 'Q' || C === 'C' || C === 'T') { const k = C === 'C' ? 3 : 2, p = [[x, y]]; if (C === 'T') p.push(ma ? [2 * x - ma[0], 2 * y - ma[1]] : [x, y]); for (let j = p.length - 1; j < k; j++) { const a = n(); p.push([ox + a, oy + n()]); } ma = p[k - 1]; const N = 10; for (let j = 1; j <= N; j++) { let w = p; const u = j / N; while (w.length > 1) w = w.slice(1).map((b, m) => [w[m][0] + (b[0] - w[m][0]) * u, w[m][1] + (b[1] - w[m][1]) * u]); va(...w[0]); } }
       else if (C === 'A') {
         const rx = n(), ry = n(); n(); const gr = n(), se = n(), a = n(), fx = ox + a, fy = oy + n(), r = Math.max((rx + ry) / 2, Math.hypot(fx - x, fy - y) / 2), mx = (x + fx) / 2, my = (y + fy) / 2, L = Math.hypot(fx - x, fy - y) || 1e-6, h = Math.sqrt(Math.max(0, r * r - L * L / 4)), g = gr === se ? 1 : -1, cx = mx + g * h * (fy - y) / L, cy = my - g * h * (fx - x) / L;
         let a0 = Math.atan2(y - cy, x - cx), a1 = Math.atan2(fy - cy, fx - cx); if (se && a1 < a0) a1 += 2 * PI; if (!se && a1 > a0) a1 -= 2 * PI; const N = Math.max(3, Math.ceil(Math.abs(a1 - a0) / 0.16)); s.arcos.push({ c: [cx, cy], r, a0, a1 });
@@ -37,20 +38,23 @@
   const circulo = (cx, cy, rx, ry, N = 40) => Array.from({ length: N }, (_, i) => [cx + rx * Math.cos(2 * PI * i / N), cy + (ry || rx) * Math.sin(2 * PI * i / N)]);
   const limpio = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&');
   const tinte = c => { const m = /--c-([a-z])/.exec(c || ''); return m ? m[1] : c === TIN || !c ? 't' : /card/.test(c) ? 'papel' : 't'; };
+  // translate y rotate de los <g>: el de más adentro va primero.
+  const gira = (l, p) => l.slice().reverse().reduce((q, t) => [...t.matchAll(/(translate|rotate)\(([^)]*)\)/g)].reverse().reduce(([x, y], [, f, n]) => { const [a, b = 0, c = 0] = n.split(/[ ,]+/).map(Number); if (f === 'translate') return [x + a, y + b]; const w = a * PI / 180, k = Math.cos(w), s = Math.sin(w); return [b + (x - b) * k - (y - c) * s, c + (x - b) * s + (y - c) * k]; }, q), p);
   // [{ t: 'trazo' | 'circulo' | 'texto', obj: nombre del objeto o '', … }] en el orden en que se dibujan.
   function leer(svg) {
     const out = [], pila = [], re = /<(\/?)([a-zA-Z]+)([^>]*?)(\/?)>([^<]*)/g; let m, tx = null; const vb = /viewBox="([-\d. ]+)"/.exec(svg), veces = {};
     while ((m = re.exec(svg))) {
       const [, fin, tag, crudo, solo, dice] = m, a = {}; for (const z of crudo.matchAll(/([a-zA-Z][a-zA-Z0-9-]*)="([^"]*)"/g)) a[z[1]] = z[2];
-      if (tag === 'g') { if (fin) pila.pop(); else if (!solo) pila.push(Object.assign({}, pila[pila.length - 1], a['data-objeto'] ? { obj: a['data-objeto'] } : null, a.opacity ? { op: +a.opacity } : null)); continue; }
+      if (tag === 'g') { if (fin) pila.pop(); else if (!solo) pila.push(Object.assign({}, pila[pila.length - 1], a['data-objeto'] ? { obj: a['data-objeto'] } : null, a.opacity ? { op: +a.opacity } : null, a.transform ? { gira: [...((pila[pila.length - 1] || {}).gira || []), a.transform] } : null)); continue; }
       if (tag === 'text') { if (fin) { if (tx.partes.some(p => p.t.trim())) out.push(tx); tx = null; } else { tx = { t: 'texto', obj: (pila[pila.length - 1] || {}).obj || '', x: +a.x, y: +a.y, tam: +a['font-size'] || 16, peso: +a['font-weight'] || 500, ancla: a['text-anchor'] || 'start', c: tinte(a.fill), op: a['fill-opacity'] ? +a['fill-opacity'] : a.opacity ? +a.opacity : 1, partes: [] }; if (dice) tx.partes.push({ t: limpio(dice) }); } continue; }
       if (tag === 'tspan' && tx) { if (!fin) { const s = a['font-size'] && parseFloat(a['font-size']) < tx.tam * 0.9 || a['baseline-shift'] || +a.dy > 0; tx.partes.push({ t: limpio(dice), ...(s ? { sub: true } : null), ...(/italic/.test(a['font-style'] || '') ? { i: true } : null), ...(a.fill ? { c: tinte(a.fill) } : null) }); } else if (dice) tx.partes.push({ t: limpio(dice) }); continue; }
       if (fin || !['path', 'line', 'rect', 'circle', 'ellipse', 'polygon', 'polyline'].includes(tag)) continue;
-      const y = pila[pila.length - 1] || {}, sin = v => !v || v === 'none' || v === 'transparent', est = { obj: y.obj || '', op: y.op === undefined ? 1 : y.op, relleno: sin(a.fill) ? (tag !== 'line' && a.fill === undefined ? TIN : null) : a.fill, ro: a['fill-opacity'] === undefined ? 1 : +a['fill-opacity'], raya: sin(a.stroke) ? null : a.stroke, so: a['stroke-opacity'] === undefined ? 1 : +a['stroke-opacity'], w: +a['stroke-width'] || 1, guion: a['stroke-dasharray'] && a['stroke-dasharray'] !== 'none' ? true : undefined };
+      const y = pila[pila.length - 1] || {}, sin = v => !v || v === 'none' || v === 'transparent', est = { obj: y.obj || '', op: y.op === undefined ? 1 : y.op, relleno: sin(a.fill) ? (tag !== 'line' && a.fill === undefined ? TIN : null) : a.fill, ro: a['fill-opacity'] === undefined ? 1 : +a['fill-opacity'], raya: sin(a.stroke) ? null : a.stroke, so: a['stroke-opacity'] === undefined ? 1 : +a['stroke-opacity'], w: +a['stroke-width'] || 1, guion: a['stroke-dasharray'] && a['stroke-dasharray'] !== 'none' ? true : undefined, ...(y.gira ? { gira: y.gira } : null) };
       if (a.opacity) est.op *= +a.opacity;
       if (tag === 'circle' || tag === 'ellipse') out.push({ t: 'circulo', x: +a.cx, y: +a.cy, r: +(a.r || a.rx), ry: +(a.r || a.ry), ...est });
       else { const d = tag === 'path' ? camino(a.d || '') : tag === 'line' ? [{ pts: [[+a.x1, +a.y1], [+a.x2, +a.y2]], arcos: [] }] : tag === 'rect' ? [{ pts: [[+a.x, +a.y], [+a.x + +a.width, +a.y], [+a.x + +a.width, +a.y + +a.height], [+a.x, +a.y + +a.height]], arcos: [], cerrada: true, rect: true }] : [{ pts: (a.points || '').trim().split(/\s+/).map(p => p.split(',').map(Number)), arcos: [], cerrada: tag === 'polygon' }]; out.push({ t: 'trazo', L: d.filter(s => s.pts.length > 1), ...est }); }
     }
+    for (const p of out) if (p.gira) { if (p.t === 'circulo') [p.x, p.y] = gira(p.gira, [p.x, p.y]); else p.L.forEach(s => { s.pts = s.pts.map(z => gira(p.gira, z)); s.rect = undefined; }); }
     for (const p of out) { const f = `${p.obj}${p.t[0]}`; p.n = veces[f] = (veces[f] || 0) + 1; }
     return { L: out, vb: vb ? vb[1].trim().split(/\s+/).map(Number) : [0, 0, 320, 240] };
   }
@@ -64,10 +68,10 @@
     const pie = !!o.pie, J = q.momento === 'juega', mira = q.momento === 'mira';
     // Lo que ocupa la figura de verdad: el fondo pintado (un rectángulo casi de borde a borde) no cuenta.
     const tela = p => p.t === 'trazo' && p.L.length === 1 && p.L[0].rect && p.ro <= 0.12 && p.L[0].pts[1][0] - p.L[0].pts[0][0] > 200 && !p.raya;
-    const B = [1e9, 1e9, -1e9, -1e9], suma = b => { B[0] = Math.min(B[0], b[0]); B[1] = Math.min(B[1], b[1]); B[2] = Math.max(B[2], b[2]); B[3] = Math.max(B[3], b[3]); };
-    for (const p of L) { if (tela(p)) { if (!o.fondoCuenta) continue; } if (p.t === 'texto') { const w = p.partes.reduce((s, z) => s + z.t.length * p.tam * (z.sub ? 0.36 : 0.54), 0), x = p.ancla === 'middle' ? p.x - w / 2 : p.ancla === 'end' ? p.x - w : p.x; suma([x, p.y - p.tam * 0.8, x + w, p.y + p.tam * 0.2]); } else if (p.t === 'circulo') suma([p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r]); else p.L.forEach(s => suma(caja(s.pts))); }
+    const B = [1e9, 1e9, -1e9, -1e9], suma = b => { if (b[3] - b[1] > vb[3] * 1.5) b = [b[0], Math.max(b[1], vb[1]), b[2], Math.min(b[3], vb[1] + vb[3])]; B[0] = Math.min(B[0], b[0]); B[1] = Math.min(B[1], b[1]); B[2] = Math.max(B[2], b[2]); B[3] = Math.max(B[3], b[3]); };
+    for (const p of L) { if (tela(p)) { if (!o.fondoCuenta) continue; } if (o.ajusta && p.obj && p.t === 'trazo' && (p.raya && !p.relleno && p.w <= 1.6 && p.so <= 0.45 && !p.guion || p.L[0].rect && largo(p.L[0].pts[0], p.L[0].pts[1]) > 200)) continue; if (p.t === 'texto') { const w = p.partes.reduce((s, z) => s + z.t.length * p.tam * (z.sub ? 0.36 : 0.54), 0), x = p.ancla === 'middle' ? p.x - w / 2 : p.ancla === 'end' ? p.x - w : p.x; suma([x, p.y - p.tam * 0.8, x + w, p.y + p.tam * 0.2]); } else if (p.t === 'circulo') suma([p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r]); else p.L.forEach(s => suma(caja(s.pts))); }
     if (o.marco) suma(o.marco); const mg = o.margen === undefined ? 10 : o.margen; B[0] = Math.max(vb[0] - 4, B[0] - mg); B[2] = Math.min(vb[0] + vb[2] + 4, B[2] + mg); if (o.lados) { B[0] -= o.lados; B[2] += o.lados; } B[3] += o.baja || 0; B[1] -= pie ? 2 : mg * 0.7; B[3] += pie ? 4 : mg * 0.7;
-    const HL = o.h || 0.1, cx = (B[0] + B[2]) / 2, cy = (B[1] + B[3]) / 2, W = (B[2] - B[0]) / 2 * U, A = (B[3] - B[1]) * U, h0 = o.alza || 0;
+    const HL = o.h || 0.1, ZL = HL > 0.3 ? HL : 0.06, cx = (B[0] + B[2]) / 2, cy = (B[1] + B[3]) / 2, W = (B[2] - B[0]) / 2 * U, A = (B[3] - B[1]) * U, h0 = o.alza || 0;
     // Del papel a la mesa: h es lo que sale hacia quien mira (hacia arriba, si la figura está acostada).
     const F = pie ? (x, y, h = 0) => [(x - cx) * U, -h, (B[3] - y) * U + h0] : (x, y, h = 0) => [(x - cx) * U, (cy - y) * U, h];
     const mat = (m, a) => Object.assign({}, m ? { m } : null, a);
@@ -83,7 +87,7 @@
     T.puntos = () => { try { const f = P.escena ? P.escena(q.datos).fig : q.datos, D = q.datos.figura || q.datos; const r = {}; for (const z of f.puntos || []) { const w = (P.aPantalla || Kit.piezas['geo-objeto'].aPantalla)(q.datos, z.id); r[z.id] = [w.x, w.y]; } return r; } catch { return {}; } };
 
     // ---------- lo que se repite en toda figura ----------
-    const letra = p => { const c = p.c === 't' || p.c === 'papel' ? undefined : p.c, tam = o.tam || 15; return M.l(clave(p, 't'), F(p.x, p.y - p.tam * 0.35, 0.06), p.partes.map(z => ({ t: z.t, ...(z.c && z.c !== 't' ? { c: z.c } : c ? { c } : null), ...(z.sub ? { sub: true } : null), ...(z.i ? { i: true } : null) })), { tam: p.tam < 15 ? tam * Math.max(0.86, p.tam / 16) : tam, peso: p.peso, atras: -8, op: p.op, ...(p.ancla === 'middle' ? null : { ancla: p.ancla === 'end' ? 'der' : 'izq' }) }); };
+    const letra = p => { const c = p.c === 't' || p.c === 'papel' ? undefined : p.c, tam = o.tam || 15; return M.l(clave(p, 't'), F(p.x, p.y - p.tam * 0.35, ZL), p.partes.map(z => ({ t: z.t, ...(z.c && z.c !== 't' ? { c: z.c } : c ? { c } : null), ...(z.sub ? { sub: true } : null), ...(z.i ? { i: true } : null) })), { tam: p.tam < 15 ? tam * Math.max(0.86, p.tam / 16) : tam, peso: p.peso, atras: -8, op: p.op, ...(p.ancla === 'middle' ? null : { ancla: p.ancla === 'end' ? 'der' : 'izq' }) }); };
     function trazo(p, m) {
       const k = clave(p, 'z'), out = []; if (p.t === 'circulo') return redondo(p, k, m);
       p.L.forEach((s, i) => {
@@ -117,7 +121,7 @@
       if (!J || !q.arrastres || !q.valores) return []; const v = q.valores;
       return q.arrastres.map(a => { const p = a.donde(v), mueve = []; for (const c of q.controles || []) { if (c.opciones || !(c.max > c.min)) continue; const paso = (c.max - c.min) / 40, s = v[c.id] + paso <= c.max ? 1 : -1; let z; try { z = a.donde(Object.assign({}, v, { [c.id]: v[c.id] + s * paso })); } catch { continue; } const dx = (z.x - p.x) * s, dy = (z.y - p.y) * s, l = Math.hypot(dx, dy); if (l > 0.05) mueve.push({ control: c.id, dir: [F(p.x + dx / l * 30, p.y + dy / l * 30, 0), F(p.x, p.y, 0)].reduce((x, y) => x.map((n, i) => n - y[i])) }); }
         const e = [[1, 0], [0, 1]].map(([x, y]) => { const w = F(p.x + x * 10, p.y + y * 10, 0), z = F(p.x, p.y, 0); return w.map((n, i) => (n - z[i]) / 10); });
-        return Object.assign(M.asa(`asa-${a.id}`, F(p.x, p.y, 0.25), mueve, (/c-([a-z])$/.exec(a.color || '') || [])[1]), { toma: a.id, en: [p.x, p.y], base: e }); });
+        return Object.assign(M.asa(`asa-${a.id}`, F(p.x, p.y, ZL > 0.3 ? HL + 0.1 : 0.25), mueve, (/c-([a-z])$/.exec(a.color || '') || [])[1]), { toma: a.id, en: [p.x, p.y], base: e }); });
     }
 
     function escena() {

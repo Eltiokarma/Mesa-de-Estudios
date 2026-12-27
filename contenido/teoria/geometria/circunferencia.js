@@ -934,6 +934,7 @@
       noCoincide: 'Revisemos: a 10 cm, la superficie queda 40 cm debajo del centro; a 90 cm, 40 cm encima. Igual de lejos del centro: miden igual, 60 cm.',
     },
     mira: {
+      haz: ['Baja la perpendicular desde O', 'Mira dónde cae en AB', 'Sube el agua a 90 cm', 'Vacía el tanque'],
       pieza: GO,
       datos: figTanque(10, { otra: 90, corteCD: 3, cortePerp: 1, corteT: 4, hastaAB: 3, alt: 'El tanque con dos superficies, a 10 cm y a 90 cm de alto: las dos quedan a 40 cm del centro y miden 60 cm. Abajo, el piso toca el tanque en T.' }),
       voz: 'Paso a paso: los radios, la perpendicular y la mitad.',
@@ -1351,6 +1352,7 @@
       noCoincide: 'Revisemos: los tramos de cada esquina miden igual, así que AB + CD = BC + DA: 38 + 30 = 32 + DA, y DA = 36 cm.',
     },
     mira: {
+      haz: ['Compara los tramos de A y C', 'Haz lo mismo en B y en D', 'Junta los lados opuestos'],
       pieza: GO,
       datos: figBandeja([18, 20, 12, 18], { AB: '38 cm', BC: '32 cm', CD: '30 cm', DA: '36 cm' }, { contactos: true, pares: { A: { marcas: 1, desde: 1, hasta: 1 }, C: { marcas: 2, desde: 1, hasta: 1 }, B: { marcas: 1, desde: 2, hasta: 2 }, D: { marcas: 2, desde: 2, hasta: 2 } },
         alt: 'La bandeja ABCD con el plato que roza sus bordes en E, F, G y H: los dos tramos de cada esquina miden igual.' }),
@@ -1689,6 +1691,7 @@
       noCoincide: 'Revisemos: se tocan por dentro con d = 20 cm y por fuera con d = 80 cm. Solo entre esos dos valores, sin ellos, se cortan en dos puntos.',
     },
     mira: {
+      haz: ['Tócalos por fuera', 'Tócalos por dentro', 'Busca cuándo se cortan'],
       pieza: GO,
       datos: figLuces(50, 50, 30, { d: false, textoChica: 'd = 50 cm', extra: [{ d: 20, dir: 130, texto: 'd = 20 cm', desde: 2 }, { d: 80, dir: -30, texto: 'd = 80 cm', desde: 1 }], vista: { x: [-2.8, 6.3], y: [-4.1, 2.8] }, alt: 'La luz chica a 20 cm, a 50 cm y a 80 cm del centro grande, cada una con su centro marcado.' }),
       voz: 'Primero los dos casos en que apenas se tocan.',
@@ -2040,6 +2043,7 @@
       noCoincide: 'Revisemos: con P en A, el ángulo queda entre la tangente y la cuerda, y sigue abarcando el arco AB. Mide su mitad: 50°.',
     },
     mira: {
+      haz: ['Pon a P frente a B', 'Suma los dos ángulos iguales', 'Traza la tangente en A', 'Busca lo que falta para 90°'],
       pieza: GO,
       datos: figPruebaInscrito(),
       voz: 'Paso a paso: el central, el isósceles y la tangente.',
@@ -2378,6 +2382,7 @@
       noCoincide: 'Revisemos: con Q fuera, el arco cercano resta: (110° − 30°) ÷ 2 = 40°.',
     },
     mira: {
+      haz: ['Une A con C', 'Mira el ángulo en A', 'Junta los dos en QAC'],
       pieza: GO,
       datos: figExterior(110, 30, { prueba: 1, alt: 'La cuerda AC arma el triángulo QAC: el inscrito ACB mide 55°, el CAD mide 15° y el ángulo en Q, 40°.' }),
       voz: 'Una cuerda más arma un triángulo con Q.',
@@ -2690,6 +2695,7 @@
       noCoincide: 'Revisemos: con D en el borde, m∠D = 110°. Al meterlo, el ángulo se abre: la suma pasa de 180°.',
     },
     mira: {
+      haz: ['Sigue el arco que abarca B', 'Sigue el arco que abarca D', 'Junta los dos arcos'],
       pieza: GO,
       datos: figCordel(200, { arcos: 1, textosArcos: ['140°', '220°'], textos: { B: '70°', D: '110°' }, alt: 'El ángulo en B abarca el arco ADC y el de D, el arco ABC: los dos arcos juntos son la circunferencia entera.' }),
       voz: 'Cada ángulo abarca un arco. Junta los dos arcos.',
@@ -2854,7 +2860,7 @@
     version: '0.3.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/circunferencia3d.js', '/nucleo/kit/piezas/geo-circunferencia-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/circunferencia3d.js', '/nucleo/kit/piezas/geo-circunferencia-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-maqueta.js', '/contenido/escenas/geometria/circunferencia.js'],
     historia: {
       texto: 'El libro III de los Elementos reúne cuerdas, tangentes y ángulos de la circunferencia. Su proposición 20 compara dos observadores del mismo arco: uno en el centro y otro sobre la circunferencia. La prueba usa radios iguales y distingue casos según dónde queda el centro. La condición decisiva sigue siendo la misma: los dos ángulos se apoyan en el mismo arco.',
       pregunta: '¿Qué cambia si el vértice sale de la circunferencia?',

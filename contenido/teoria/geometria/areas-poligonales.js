@@ -642,6 +642,7 @@
       noCoincide: 'Revisemos: la altura cae fuera, en la prolongación de BC, y mide 16 m. La base sigue siendo BC: 24 · 16 ÷ 2 = 192.',
     },
     mira: {
+      haz: ['Usa Pitágoras en AHB', 'Mide el triángulo grande', 'Mide el que queda fuera', 'Resta y compara'],
       pieza: GO,
       datos: MIRA1,
       voz: 'La altura se mide hasta la recta del canal, aunque caiga fuera.',
@@ -1051,6 +1052,7 @@
       noCoincide: 'Revisemos: AM deja 600 m² en ABM, y MN parte ABM en dos lotes iguales de 300 m².',
     },
     mira: {
+      haz: ['Mira ABM desde la esquina M', 'Compara BMN con el terreno'],
       pieza: GO,
       datos: MIRA2,
       voz: 'Cada cerca a un punto medio parte en dos el triángulo de donde sale.',
@@ -1459,6 +1461,7 @@
       noCoincide: 'Revisemos: la altura bajó a 4 dm. 8 · 4 = 32: el marco encierra 8 dm² menos que antes.',
     },
     mira: {
+      haz: ['Corta el triángulo del costado', 'Mide el rectángulo', 'Pasa a un rombo', 'Enciérralo en un rectángulo'],
       pieza: GO,
       datos: MIRA3,
       voz: 'Corta un triángulo de un costado y pégalo en el otro.',
@@ -1863,6 +1866,7 @@
       noCoincide: 'Revisemos: dos triángulos de base 90 cm, con alturas que suman 60 cm. 90 · 60 ÷ 2 = 2 700.',
     },
     mira: {
+      haz: ['Mide el primer triángulo', 'Mide el segundo', 'Junta los dos'],
       pieza: GO,
       datos: MIRA4,
       voz: 'Una diagonal parte cualquier cuadrilátero en dos triángulos.',
@@ -2262,6 +2266,7 @@
       noCoincide: 'Revisemos: con cada diagonal, dos esquinas suman un cuarto. Las cuatro suman la mitad: quedan 400 m².',
     },
     mira: {
+      haz: ['Mira la esquina de C', 'Traza la otra diagonal', 'Suma las cuatro esquinas'],
       pieza: GO,
       datos: MIRA5,
       voz: 'Una diagonal parte el problema en triángulos conocidos.',
@@ -2464,7 +2469,7 @@
     version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/areas3d.js', '/nucleo/kit/piezas/geo-areas-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-objeto.js', '/nucleo/areas3d.js', '/nucleo/kit/piezas/geo-areas-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-maqueta.js', '/contenido/escenas/geometria/areas-poligonales.js'],
     historia: {
       texto: 'Los Elementos de Euclides comparan áreas sin medirlas. Un paralelogramo y un triángulo con la misma base y entre las mismas dos paralelas cumplen siempre lo mismo: el paralelogramo es el doble del triángulo. De ahí salen todas las áreas de este tema.',
       pregunta: '¿Cómo sabes que dos figuras distintas tienen la misma área?',

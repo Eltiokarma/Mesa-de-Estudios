@@ -6363,7 +6363,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-objeto.js",
        "/nucleo/circunferencia3d.js",
-       "/nucleo/kit/piezas/geo-circunferencia-3d.js"
+       "/nucleo/kit/piezas/geo-circunferencia-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-maqueta.js",
+       "/contenido/escenas/geometria/circunferencia.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6429,7 +6432,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-objeto.js",
        "/nucleo/semejanza3d.js",
-       "/nucleo/kit/piezas/geo-semejanza-3d.js"
+       "/nucleo/kit/piezas/geo-semejanza-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-maqueta.js",
+       "/contenido/escenas/geometria/proporcionalidad-y-semejanza.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6495,7 +6501,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-objeto.js",
        "/nucleo/puntosnotables3d.js",
-       "/nucleo/kit/piezas/geo-puntosnotables-3d.js"
+       "/nucleo/kit/piezas/geo-puntosnotables-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-maqueta.js",
+       "/contenido/escenas/geometria/puntos-notables.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6565,7 +6574,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-objeto.js",
        "/nucleo/metricas3d.js",
-       "/nucleo/kit/piezas/geo-metricas-3d.js"
+       "/nucleo/kit/piezas/geo-metricas-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-maqueta.js",
+       "/contenido/escenas/geometria/relaciones-metricas.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -6630,7 +6642,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-objeto.js",
        "/nucleo/poligonos3d.js",
-       "/nucleo/kit/piezas/geo-poligonos-3d.js"
+       "/nucleo/kit/piezas/geo-poligonos-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-maqueta.js",
+       "/contenido/escenas/geometria/poligonos-regulares.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -6750,7 +6765,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-objeto.js",
        "/nucleo/areas3d.js",
-       "/nucleo/kit/piezas/geo-areas-3d.js"
+       "/nucleo/kit/piezas/geo-areas-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-maqueta.js",
+       "/contenido/escenas/geometria/areas-poligonales.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -6814,7 +6832,10 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-objeto.js",
        "/nucleo/redondos3d.js",
-       "/nucleo/kit/piezas/geo-redondos-3d.js"
+       "/nucleo/kit/piezas/geo-redondos-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-maqueta.js",
+       "/contenido/escenas/geometria/longitud-y-areas-circulares.js"
       ],
       "ideas": 5,
       "titulos": {
