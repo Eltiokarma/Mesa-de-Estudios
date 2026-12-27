@@ -1205,7 +1205,7 @@
       noCoincide: `${f(P6.na, 1)} mmol de H₂SO₄ piden el doble de NaOH, ${f(P6.nb, 0)} mmol: a ${f(P6.Mb, 2)} mol/L son ${f(P6.Vb, 0)} mL.`,
     },
     mira: {
-      haz: ['Cuenta la base que hace falta', 'Mide cuánta base echar', 'Cuenta los H⁺ que entrega', 'Hazlo con normalidades'],
+      haz: ['Cuenta los moles de base', 'Mide cuánta base echar', 'Cuenta los H⁺ que entrega', 'Hazlo con normalidades'],
       datos: lupa([{ titulo: 'H₂SO₄', forma: 'vaso', nivel: 0.5, particulas: [{ e: 'H', n: 10, desde: 1 }], cuenta: [{ e: 'H', texto: `${f(P6.nb, 0)} mmol H⁺`, desde: 2 }] },
         { titulo: 'NaOH', forma: 'vaso', nivel: 0.5, particulas: [{ e: 'OH', n: 10, desde: 3 }], cuenta: [{ e: 'OH', texto: `${f(P6.nb, 0)} mmol OH⁻`, desde: 3 }] }],
         { separacion: 22, alt: 'Lupa (un modelo): el ácido sulfúrico con sus H⁺ y la base con sus OH⁻, en la misma cantidad.' }).datos,
