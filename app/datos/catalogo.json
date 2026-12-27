@@ -2166,7 +2166,8 @@
        "/nucleo/kit/piezas/quim-composicion.js",
        "/nucleo/kit/piezas/quim-mol.js",
        "/nucleo/mol3d.js",
-       "/nucleo/kit/piezas/quim-mol-3d.js"
+       "/nucleo/kit/piezas/quim-mol-3d.js",
+       "/contenido/escenas/quimica/mol-y-composicion.js"
       ],
       "ideas": 6,
       "titulos": {
