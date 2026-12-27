@@ -71,7 +71,7 @@
     const B = [1e9, 1e9, -1e9, -1e9], suma = b => { if (b[3] - b[1] > vb[3] * 1.5) b = [b[0], Math.max(b[1], vb[1]), b[2], Math.min(b[3], vb[1] + vb[3])]; B[0] = Math.min(B[0], b[0]); B[1] = Math.min(B[1], b[1]); B[2] = Math.max(B[2], b[2]); B[3] = Math.max(B[3], b[3]); };
     for (const p of L) { if (tela(p)) { if (!o.fondoCuenta) continue; } if (o.ajusta && p.obj && p.t === 'trazo' && (p.raya && !p.relleno && p.w <= 1.6 && p.so <= 0.45 && !p.guion || p.L[0].rect && largo(p.L[0].pts[0], p.L[0].pts[1]) > 200)) continue; if (p.t === 'texto') { const w = p.partes.reduce((s, z) => s + z.t.length * p.tam * (z.sub ? 0.36 : 0.54), 0), x = p.ancla === 'middle' ? p.x - w / 2 : p.ancla === 'end' ? p.x - w : p.x; suma([x, p.y - p.tam * 0.8, x + w, p.y + p.tam * 0.2]); } else if (p.t === 'circulo') suma([p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r]); else p.L.forEach(s => suma(caja(s.pts))); }
     if (o.marco) suma(o.marco); const mg = o.margen === undefined ? 10 : o.margen; B[0] = Math.max(vb[0] - 4, B[0] - mg); B[2] = Math.min(vb[0] + vb[2] + 4, B[2] + mg); if (o.lados) { B[0] -= o.lados; B[2] += o.lados; } B[3] += o.baja || 0; B[1] -= pie ? 2 : mg * 0.7; B[3] += pie ? 4 : mg * 0.7;
-    const HL = o.h || 0.1, ZL = HL > 0.3 ? HL : 0.06, cx = (B[0] + B[2]) / 2, cy = (B[1] + B[3]) / 2, W = (B[2] - B[0]) / 2 * U, A = (B[3] - B[1]) * U, h0 = o.alza || 0;
+    const HL = o.h || 0.1, ZL = HL > 0.3 ? HL : 0.06, HC = Math.max(0.15, HL + 0.02), cx = (B[0] + B[2]) / 2, cy = (B[1] + B[3]) / 2, W = (B[2] - B[0]) / 2 * U, A = (B[3] - B[1]) * U, h0 = o.alza || 0;
     // Del papel a la mesa: h es lo que sale hacia quien mira (hacia arriba, si la figura está acostada).
     const F = pie ? (x, y, h = 0) => [(x - cx) * U, -h, (B[3] - y) * U + h0] : (x, y, h = 0) => [(x - cx) * U, (cy - y) * U, h];
     const mat = (m, a) => Object.assign({}, m ? { m } : null, a);
@@ -103,7 +103,7 @@
         if (p.guion) out.push(hilo(kk, pts, c, { g: Math.max(1.8, p.w), guion: [6, 5], op: Math.max(0.55, suave), h: HL }));
         else if (recto && suave > 0.6 && p.w >= 1.9 && pts.length === 2 && largo(...pts) > 14) out.push(vara(kk, pts[0], pts[1], p.w >= 2.5 ? 0.055 : c === 't' ? 0.034 : 0.045, c, null, HL));
         else if (recto && suave > 0.6 && p.w >= 1.9 && s.cerrada) pts.slice(1).forEach((z, j) => out.push(vara(`${kk}l${j}`, pts[j], z, p.w >= 2.5 ? 0.055 : 0.034, c, null, HL)));
-        else out.push(hilo(kk, pts, c, { g: Math.max(1.2, p.w * 1.1), op: suave < 0.3 ? 0.35 : suave, h: HL + 0.01 }));
+        else out.push(hilo(kk, pts, c, { g: Math.max(1.2, p.w * 1.1), op: suave < 0.3 ? 0.35 : suave, ...(s.pts.length > 5 && !s.cerrada && p.w >= 2.5 ? { h: HC + 0.02, atras: -1 } : { h: HL + 0.01 }) }));
       });
       return out;
     }
@@ -112,7 +112,7 @@
       const c = tinte(p.raya), cr = p.relleno ? tinte(p.relleno) : null, out = [];
       if (p.r <= 7) return [M.esfera(k, F(p.x, p.y, HL), Math.max(0.07, p.r * U * 0.95), cr && cr !== 't' && cr !== 'papel' ? cr : c !== 't' && p.raya ? c : undefined, mat(cr === 'papel' && c === 't' || !p.raya && cr === 'papel' ? 'hueso' : cr === 't' || !cr && c === 't' ? 'noche' : undefined))];
       const pts = circulo(p.x, p.y, p.r, p.ry); if (cr === 'papel' || m) out.push(placa(`${k}f`, pts, 0.02, 0.14, m || 'cartulina', { sinFilo: true })); else if (cr) out.push(M.lamina(`${k}f`, pts.map(z => F(z[0], z[1], HL - 0.045)), cr === 't' ? undefined : cr, mat(cr === 't' ? 'piedra' : undefined, { a: Math.min(0.5, p.ro * 2.2), a0: Math.min(0.5, p.ro * 2.2), borde: 0 })));
-      if (p.raya) out.push(hilo(k, [...pts, pts[0]], c, { g: Math.max(1.4, p.w), op: Math.max(0.4, p.so * p.op), ...(p.guion ? { guion: [6, 5] } : null), h: 0.15 })); return out;
+      if (p.raya) out.push(hilo(k, [...pts, pts[0]], c, { g: Math.max(1.4, p.w), op: Math.max(0.4, p.so * p.op), ...(p.guion ? { guion: [6, 5] } : null), h: HC })); return out;
     }
     Object.assign(T, { trazo, redondo, letra });
 
