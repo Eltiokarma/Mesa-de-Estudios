@@ -1197,7 +1197,12 @@
        "/nucleo/kit/piezas/fis-electro.js",
        "/nucleo/kit/piezas/fis-circuito.js",
        "/plantillas/electrostatica/motor.js",
-       "/nucleo/kit/piezas/fis-cargas-3d.js"
+       "/nucleo/kit/piezas/fis-cargas-3d.js",
+       "/app/sala/holo-tiro.js",
+       "/app/sala/holo-lab.js",
+       "/app/sala/holo-circuito.js",
+       "/app/sala/holo-electro.js",
+       "/contenido/escenas/fisica/electrostatica.js"
       ],
       "ideas": 6,
       "titulos": {

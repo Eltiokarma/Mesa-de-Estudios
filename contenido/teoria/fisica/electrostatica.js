@@ -367,6 +367,7 @@
       coincide: 'Coincide: los papelitos saltan hacia el globo y siguen sin carga. Sus electrones solo se corrieron un poco.',
     },
     mira: {
+      haz: ['Mira quién jala más', 'Suma las dos cargas', 'Cuenta los electrones', 'Haz que se toquen'],
       pieza: 'fis-electro',
       datos: { pasos: [
         { escena: 'papel', cerca: 'lado cercano', lejos: 'lado lejano', abajo: 'carga total del papel: 0 nC' },
@@ -720,6 +721,7 @@
       coincide: 'Coincide: 40 μN sobre cada una. Cada esferita empuja a la otra con la misma fuerza, en sentido opuesto.',
     },
     mira: {
+      haz: ['Calcula la fuerza', 'Mira las dos esferas', 'Aléjalas al doble', 'Cambia el signo de una'],
       pieza: 'fis-electro',
       datos: { pasos: [
         parFig(2, 8, 6).datos,
@@ -1069,6 +1071,7 @@
       coincide: 'Coincide: el campo lo pone la esfera y sigue igual; la sonda negativa siente la fuerza al revés, hacia la esfera.',
     },
     mira: {
+      haz: ['Pon una sonda de +2 nC', 'Cámbiala por una de −2 nC', 'Cambia el signo de la fuente', 'Pon dos fuentes'],
       pieza: 'fis-electro',
       datos: { pasos: [
         sondaFig(6, 2, { F: false, E: 'E' }).datos,
@@ -1417,6 +1420,7 @@
       coincide: 'Coincide: 300 V de cada esfera suman 600 V. El campo es cero y el potencial no.',
     },
     mira: {
+      haz: ['Pon dos esferas', 'Cambia el signo de una', 'Pon una carga en P', 'Cámbialas por dos placas'],
       pieza: 'fis-electro',
       datos: { pasos: [
         potFig(-1, 6).datos,
@@ -1760,6 +1764,7 @@
       coincide: 'Coincide: 9 V en el de 2 μF y 3 V en el de 6 μF. Con la misma carga, el de menos capacidad tiene más voltaje.',
     },
     mira: {
+      haz: ['Mide cada voltaje', 'Júntalos en uno solo', 'Compara con el paralelo'],
       pieza: 'fis-circuito',
       datos: circuito('serie', 2, 6, { v: true, desde: 1 }).datos,
       pasos: [
@@ -2096,6 +2101,7 @@
       coincide: 'Coincide: la carga se queda en 2 nC, la capacidad baja a la mitad y el voltaje sube al doble, 40 V.',
     },
     mira: {
+      haz: ['Calcula la capacidad', 'Calcula el voltaje', 'Calcula la energía', 'Conéctalo a la fuente'],
       pieza: 'fis-electro',
       datos: { pasos: [
         aislado('?').datos,
@@ -2569,7 +2575,8 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-electro.js', '/nucleo/kit/piezas/fis-circuito.js', '/plantillas/electrostatica/motor.js', '/nucleo/kit/piezas/fis-cargas-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-electro.js', '/nucleo/kit/piezas/fis-circuito.js', '/plantillas/electrostatica/motor.js', '/nucleo/kit/piezas/fis-cargas-3d.js',
+      '/app/sala/holo-tiro.js', '/app/sala/holo-lab.js', '/app/sala/holo-circuito.js', '/app/sala/holo-electro.js', '/contenido/escenas/fisica/electrostatica.js'],
     glosario: GLOSARIO,
     laboratorio: MESAS,
     laboratorioIdeas: MESA_IDEAS,
