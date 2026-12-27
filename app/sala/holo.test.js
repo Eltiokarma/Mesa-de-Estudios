@@ -119,3 +119,8 @@ test('en el transformador, el doble de vueltas se ve como el doble de aros', () 
   const E = require('../../contenido/escenas/fisica/induccion-electromagnetica.js'), aros = (np, ns) => { const s = E({ unidad: 'induccion-electromagnetica', idea: 'transformador', momento: 'juega', pieza: 'fis-induccion', valores: { np, ns }, datos: { modo: 'transformador', bobinas: { np, ns, ac: true, vp: '220 V alterna', vs: 'V' } }, estado: {} }, M); return ['p', 's'].map(k => s.cuerpos.filter(c => new RegExp(`^${k}\\d+$`).test(c.k)).length); };
   for (const [np, ns] of [[200, 400], [100, 800], [400, 100], [300, 300]]) { const [p, s] = aros(np, ns); assert.ok(p > 0 && s > 0); assert.equal(p * ns, s * np, `${np} y ${ns}`); }
 });
+
+test('cada archivo del salón y del holograma se puede leer: un nombre repetido lo apagaría entero en el navegador', () => {
+  const vm = require('node:vm');
+  for (const f of fs.readdirSync(__dirname).filter(f => f.endsWith('.js') && !f.endsWith('.test.js'))) { const s = fs.readFileSync(path.join(__dirname, f), 'utf8'); if (/^\s*(import|export)\b/m.test(s)) continue; assert.doesNotThrow(() => new vm.Script(s, { filename: f }), f); }
+});

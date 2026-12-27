@@ -87,18 +87,18 @@
         c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); }
         const r = H.pintar(c, e.cam, lista, o); c.restore(); e.toques = r.toques; e.asas = r.asas;
         if (en < 1) { const g = c.createLinearGradient(0, top - 14, 0, top + 14); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(e.cam.lente[0] - 170 * esc, top - 14, 340 * esc, 28); }
-        c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); } H.mover(r.letras, e.de === e.a.cuerpos ? null : e.sitioDe, sitio, H.suave(k)); H.escribir(c, r.letras, ancho, LETRA, e.a.caja ? 88 : 0); c.restore();
+        c.save(); if (en < 1) { c.beginPath(); c.rect(0, top, an, al); c.clip(); } H.mover(r.letras, e.de === e.a.cuerpos ? null : e.sitioDe, sitio, H.suave(k)); H.escribir(c, r.letras, ancho, TIPO, e.a.caja ? 88 : 0); c.restore();
       }
     }
     if (k < 1 || en < 1) pedir(); else { e.de = e.a && e.a.cuerpos; e.vu = e.a && e.a.vuelca; } if (k >= 1 && e.fin) { const f = e.fin; e.fin = null; f(); }
   }
   // Dónde cabe cada letra de una escena ya quieta (Holo.acomodar). Se calcula una vez por escena y por tamaño de pantalla; mientras la escena cambia, cada
   // letra va de su sitio anterior al nuevo.
-  const LETRA = 'Archivo, system-ui, sans-serif';
+  const TIPO = 'Archivo, system-ui, sans-serif';
   function sitioDe(a, esc, ancho) {
     const v = `${e.cam.an}x${e.cam.al}·${e.cam.lente[1].toFixed(0)}·${e.fuentes ? 1 : 0}`; if (a._sitio && a._sitio.v === v) return a._sitio.s;
     if (e.ultimo && e.ultimo !== a) e.sitioDe = e.ultimo._sitio && e.ultimo._sitio.s; e.ultimo = a;
-    a._sitio = { v, s: a.caja ? H.acomodar(e.ctx, e.cam, a.cuerpos, { giro: a.giro || 0, vuelca: a.vuelca || 0, esc, alza: e.alza, orden: true }, ancho, LETRA, 88) : {} }; return a._sitio.s;
+    a._sitio = { v, s: a.caja ? H.acomodar(e.ctx, e.cam, a.cuerpos, { giro: a.giro || 0, vuelca: a.vuelca || 0, esc, alza: e.alza, orden: true }, ancho, TIPO, 88) : {} }; return a._sitio.s;
   }
   // ---------- quién sale a la mesa y cuándo ----------
   // Un personaje puede dirigir los objetos de la escena que está puesta (docs/holograma.md, «Objetos con señal»):
