@@ -13,7 +13,7 @@
     if (!(D.regiones || []).some(espejo)) return espacio(M, q, { m: 'jabon', vidrio: 0.42 }).escena();
     return espacio(M, q, {
       quita: { regiones: espejo, circulos: () => true },
-      mueve: (t, T) => (T.J && t === 'P' ? [9, 0] : T.J && t === 'H' ? [-9, 0] : null),
+      mueve: (t, T) => (t === 'P' ? [T.J ? 17 : 6, 0] : t === 'P′' ? [7, 0] : t === 'H' ? [T.J ? -14 : -4, 0] : null),
       objetos: T => { const r = T.D.regiones.find(espejo).puntos, X = [r[0][0], r[1][0]], Z = [r[0][2], r[2][2]], w = 0.16, P = T.P0('P'), Q = T.P0('Q');
         const lado = (k, a, b, c, d) => T.losa(k, a, b, c, d, 0.04, 0.12, 'madera', { atras: 6 });
         return [['el espejo', [T.losa('es', X[0], Z[0], X[1], Z[1], 0, 0.05, 'agua', { vidrio: 0.45, atras: 8 }), T.hoja('br', [[X[0], 0.01, Z[0]], [X[1], 0.01, Z[0]], [X[1], 0.01, Z[1]], [X[0], 0.01, Z[1]]], 'i', { a: 0.2, a0: 0.2, borde: 1.4, atras: 7 }), lado('m1', X[0] - w, Z[0] - w, X[1] + w, Z[0]), lado('m2', X[0] - w, Z[1], X[1] + w, Z[1] + w), lado('m3', X[0] - w, Z[0], X[0], Z[1]), lado('m4', X[1], Z[0], X[1] + w, Z[1])]],
