@@ -376,7 +376,9 @@
        "/nucleo/fisica3d.js",
        "/nucleo/kit/piezas/fis-espacio-3d.js",
        "/nucleo/tiro3d.js",
-       "/nucleo/kit/piezas/fis-patio-3d.js"
+       "/nucleo/kit/piezas/fis-patio-3d.js",
+       "/app/sala/holo-tiro.js",
+       "/contenido/escenas/fisica/movimiento-parabolico-y-circular.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -446,7 +448,10 @@
        "/nucleo/kit/piezas/fis-giro.js",
        "/plantillas/movimiento-circular/motor.js",
        "/nucleo/circular3d.js",
-       "/nucleo/kit/piezas/fis-giro-3d.js"
+       "/nucleo/kit/piezas/fis-giro-3d.js",
+       "/app/sala/holo-tiro.js",
+       "/app/sala/holo-giro.js",
+       "/contenido/escenas/fisica/movimiento-circular.js"
       ],
       "ideas": 6,
       "titulos": {

@@ -655,6 +655,7 @@
       coincide: 'Coincide: la vuelta mide 2π radios, unos 6,28 radios, así que son 2π rad.',
     },
     mira: {
+      haz: ['Gira hasta 3 rad', 'Completa media vuelta', 'Completa la vuelta', 'Pásalo a grados'],
       pieza: 'fis-giro',
       datos: MIRA_B1,
       pasos: [
@@ -1034,6 +1035,7 @@
       coincide: 'Coincide: dos vueltas en cada segundo, así que cada una dura medio segundo.',
     },
     mira: {
+      haz: ['Mira un solo segundo', 'Mira una sola vuelta', 'Compruébalo con el minuto'],
       pieza: 'fis-giro',
       datos: MIRA_B2,
       pasos: [
@@ -1413,6 +1415,7 @@
       coincide: 'Coincide: el borde del piñón mide la mitad, y la cadena lo recorre dos veces.',
     },
     mira: {
+      haz: ['Mira cuánto gira el piñón', 'Compara los dos bordes'],
       pieza: 'fis-giro',
       datos: MIRA_B3,
       pasos: [
@@ -1784,6 +1787,7 @@
       coincide: 'Coincide: la velocidad cambia de dirección todo el tiempo, y ese cambio apunta al centro.',
     },
     mira: {
+      haz: ['Avanza un cuarto de vuelta', 'Júntalas en un punto', 'Dibuja el cambio', 'Mira hacia dónde apunta'],
       pieza: 'fis-giro',
       datos: MIRA_B4,
       pasos: [
@@ -2151,6 +2155,7 @@
       coincide: 'Coincide: 2, 6 y 10 rad, segundo a segundo, suman 18 rad. Con el triple de tiempo, gira nueve veces más.',
     },
     mira: {
+      haz: ['Espera otro segundo', 'Espera hasta los 3 s', 'Compara 1 s con 3 s'],
       pieza: 'fis-giro',
       datos: MIRA_B5,
       pasos: [
@@ -2519,6 +2524,7 @@
       coincide: 'Coincide: sin cambio de rapidez, la tangencial vale cero; queda la que cambia la dirección.',
     },
     mira: {
+      haz: ['Avanza hasta 1 s', 'Avanza hasta los 2 s', 'Junta las dos', 'Deja que gire parejo'],
       pieza: 'fis-giro',
       datos: MIRA_B6,
       pasos: [
@@ -2742,7 +2748,8 @@
     // En una curva la velocidad es un vector: desde la idea B4 se escribe v⃗ (y a⃗, Δv⃗). v sin flecha es la rapidez.
     notacion: { vectores: true, motivo: 'En una curva la velocidad es un vector, v⃗, que gira con el cuerpo; v sin flecha es la rapidez, su largo.' },
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-giro.js', '/plantillas/movimiento-circular/motor.js', '/nucleo/circular3d.js', '/nucleo/kit/piezas/fis-giro-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-giro.js', '/plantillas/movimiento-circular/motor.js', '/nucleo/circular3d.js', '/nucleo/kit/piezas/fis-giro-3d.js',
+      '/app/sala/holo-tiro.js', '/app/sala/holo-giro.js', '/contenido/escenas/fisica/movimiento-circular.js'],
     // Glosario del giro (docs/teoria.md, 4d): las once palabras que vinieron de «Movimiento parabólico y circular»
     // (partición partidoPC) y cuatro nuevas (arco, transmisión, cambio de velocidad y aceleración total). Velocidad,
     // rapidez y MRU vienen de Movimiento rectilíneo uniforme; aceleración y MRUV, de MRUV y caída libre; vector, de

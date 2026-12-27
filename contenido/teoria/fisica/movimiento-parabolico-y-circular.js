@@ -425,6 +425,7 @@
       coincide: 'Coincide: en cada instante las dos están a la misma altura, así que tocan el agua juntas.',
     },
     mira: {
+      haz: ['Espera un segundo', 'Espera hasta los 2 s', 'Déjalas llegar al agua', 'Mira solo hacia abajo', 'Mira solo de lado', 'Junta los dos movimientos'],
       datos: MIRA_A1,
       pasos: [
         { estado: { corte: 0 }, texto: 'Las dos salen a la vez: una lanzada de lado a 10 m/s y la otra soltada.', ecuacion: [Mv0, ' = ', pv('10 m/s')] },
@@ -876,6 +877,7 @@
       coincide: 'Coincide: 15 m/s de lado y 20 m/s hacia abajo arman 25 m/s.',
     },
     mira: {
+      haz: ['Avanza un segundo', 'Avanza hasta los 2 s', 'Junta las dos partes', 'Mira hacia dónde apunta', 'Dibuja la gravedad'],
       datos: MIRA_A2,
       pasos: [
         { estado: { corte: 0 }, texto: 'Sale de lado a 15 m/s: toda su velocidad es horizontal.', ecuacion: [Mvx, ' = ', pv('15 m/s'), ';   ', Mvy, ' = 0'] },
@@ -1300,6 +1302,7 @@
       coincide: 'Coincide: arriba ya no sube, pero sigue avanzando de lado a 15 m/s.',
     },
     mira: {
+      haz: ['Avanza un segundo', 'Llega a lo más alto', 'Mira qué le queda', 'Déjala caer', 'Mide lo que avanzó'],
       datos: MIRA_A3,
       pasos: [
         { estado: { corte: 0 }, texto: 'La rapidez de salida se parte en dos componentes; las flechas miden velocidad, en m/s, no distancia.', ecuacion: [Mv0x, ' = ', pv('25'), ' · cos 53° = ', pv('15 m/s'), ';   ', Mv0y, ' = ', pv('25'), ' · sen 53° = ', pv('20 m/s')] },
@@ -1701,6 +1704,7 @@
       coincide: 'Coincide: vuela el doble de tiempo y avanza el doble cada segundo.',
     },
     mira: {
+      haz: ['Busca lo más alto', 'Mide hasta dónde llega', 'Dobla la rapidez', 'Mide el nuevo alcance', 'Saca la fórmula'],
       datos: MIRA_A4,
       pasos: [
         { estado: { corte: 0 }, texto: 'El agua sube con 5 m/s, y la gravedad la frena 10 m/s en cada segundo.',
@@ -2093,6 +2097,7 @@
       coincide: 'Coincide: 30 m y 40 m son los catetos; la distancia es la hipotenusa.',
     },
     mira: {
+      haz: ['Avanza un segundo', 'Avanza hasta los 5 s', 'Busca el triángulo', 'Usa Pitágoras', 'Compara con sumar'],
       datos: MIRA_A5,
       pasos: [
         { estado: { corte: 0 }, texto: 'Al salir, el dron está en la plaza: x = 0 e y = 0.' },
@@ -2356,7 +2361,8 @@
       h: 'lo que ha caído, hacia abajo', H: 'altura máxima', R: 'alcance', d: 'distancia al origen', g: 'gravedad', a_y: 'aceleración vertical',
       'θ': 'ángulo con la horizontal' },
     requiere: ['/nucleo/kit/piezas/fis-tiro.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/tiro-parabolico/motor.js', '/nucleo/fisica3d.js',
-      '/nucleo/kit/piezas/fis-espacio-3d.js', '/nucleo/tiro3d.js', '/nucleo/kit/piezas/fis-patio-3d.js'],
+      '/nucleo/kit/piezas/fis-espacio-3d.js', '/nucleo/tiro3d.js', '/nucleo/kit/piezas/fis-patio-3d.js',
+      '/app/sala/holo-tiro.js', '/contenido/escenas/fisica/movimiento-parabolico-y-circular.js'],
     // Glosario del tema (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso. Velocidad, rapidez y MRU
     // vienen de Movimiento rectilíneo uniforme; aceleración, caída libre, gravedad, parábola y altura máxima, de MRUV y
     // caída libre; componente, de Vectores: aquí no se definen y el lector las marca «se explica en…». Las once palabras
