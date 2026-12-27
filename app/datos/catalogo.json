@@ -240,7 +240,10 @@
        "/nucleo/kit/piezas/fis-ventana.js",
        "/nucleo/rectilineo3d.js",
        "/nucleo/kit/piezas/fis-rectilineo-3d.js",
-       "/nucleo/kit/piezas/fis-rectilineo-2d.js"
+       "/nucleo/kit/piezas/fis-rectilineo-2d.js",
+       "/app/sala/holo-lab.js",
+       "/app/sala/holo-avenida.js",
+       "/contenido/escenas/fisica/movimiento-rectilineo.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -306,7 +309,10 @@
        "/nucleo/kit/piezas/fis-mruv.js",
        "/plantillas/mruv/motor.js",
        "/nucleo/mruv3d.js",
-       "/nucleo/kit/piezas/fis-mruv-3d.js"
+       "/nucleo/kit/piezas/fis-mruv-3d.js",
+       "/app/sala/holo-lab.js",
+       "/app/sala/holo-avenida.js",
+       "/contenido/escenas/fisica/mruv-y-caida-libre.js"
       ],
       "ideas": 6,
       "titulos": {

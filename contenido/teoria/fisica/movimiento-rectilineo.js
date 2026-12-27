@@ -410,6 +410,7 @@
       coincide: 'Coincide: en 5 s se mueve 60 m hacia el paradero, y 80 − 60 = 20.',
     },
     mira: {
+      haz: ['Mira hacia dónde va', 'Avanza un segundo', 'Avanza hasta los 5 s', 'Súmalo a la salida', 'Compara los dos 60'],
       datos: Object.assign({ vista: 'avenida' }, PRED, { segundos: 5, posiciones: [{ en: 80, texto: 'x₀', color: 'f' }] }),
       pasos: [
         { estado: { corte: 0 }, texto: 'Al arrancar el reloj, la combi está en la marca de 80 m.', ecuacion: [Mx0, ' = ', px('80 m')] },
@@ -836,6 +837,7 @@
       coincide: 'Coincide: entre los dos puntos sube 12 m en 3 s, 4 m cada segundo.',
     },
     mira: {
+      haz: ['Mide el tiempo', 'Mide lo que sube', 'Divide los dos cambios', 'Mira dónde empieza', 'Revisa la otra cuenta'],
       pieza: 'fis-xt',
       datos: (e => Object.assign(e, { puntos: [...e.puntos, { t: 0, x: 18, texto: 'x₀ = 18 m', color: 'f', lado: 'abajoDer', desde: 3 }] }))(conEscalon(CICLISTA, 1, 2)),
       pasos: [
@@ -1244,6 +1246,7 @@
       coincide: 'Coincide: 120 m en 30 s + 10 s = 40 s. La ida, más lenta, dura más.',
     },
     mira: {
+      haz: ['Vuelve corriendo', 'Suma todo el camino', 'Saca la rapidez media', 'Mira dónde terminaste', 'Revisa el promedio'],
       pieza: 'fis-pista',
       datos: Object.assign({}, PRED_A3, { mira: 'izq', tramos: PRED_A3.tramos.map((x, k) => Object.assign({}, x, { desde: k + 1 })), reloj: { texto: 'Δt = 40 s', color: 'i', desde: 3 } }),
       pasos: [
@@ -1637,6 +1640,7 @@
     // «Mira» con la gráfica x–t de A2: cada vehículo es una recta (el mismo violeta, trazo distinto) y el alcance es el
     // cruce; en el cruce las pendientes son distintas.
     mira: {
+      haz: ['Mide la ventaja', 'Descuenta cada segundo', 'Busca el cruce', 'Compara las rapideces'],
       pieza: 'fis-xt',
       datos: Object.assign(plano(20, 0, 200), {
         lineas: [{ puntos: [[0, 0], [20, 200]], rotulo: 'combi', rotuloEn: 6, rotuloLado: 'abajo' }, { puntos: [[0, 60], [20, 180]], trazo: 'discontinua', rotulo: 'mototaxi', rotuloEn: 6 }],
@@ -2024,6 +2028,7 @@
       coincide: 'Coincide: el agua lo lleva 2 m cada segundo, además de sus 5 m.',
     },
     mira: {
+      haz: ['Mira la corriente', 'Súmalas desde la orilla', 'Rema río arriba', 'Descarta Pitágoras'],
       pieza: 'fis-rio',
       datos: Object.assign({}, PRED_A5, { total: { texto: '7 m/s', desde: 2 } }),
       pasos: [
@@ -2291,7 +2296,8 @@
     calidad: 2,
     requiere: ['/nucleo/kit/piezas/fis-combi.js', '/nucleo/kit/piezas/fis-sonido.js', '/nucleo/kit/piezas/fis-xt.js', '/nucleo/kit/piezas/fis-pista.js',
       '/nucleo/kit/piezas/fis-rio.js', '/nucleo/kit/piezas/fis-ventana.js',
-      '/nucleo/rectilineo3d.js', '/nucleo/kit/piezas/fis-rectilineo-3d.js', '/nucleo/kit/piezas/fis-rectilineo-2d.js'],
+      '/nucleo/rectilineo3d.js', '/nucleo/kit/piezas/fis-rectilineo-3d.js', '/nucleo/kit/piezas/fis-rectilineo-2d.js',
+      '/app/sala/holo-lab.js', '/app/sala/holo-avenida.js', '/contenido/escenas/fisica/movimiento-rectilineo.js'],
     colores: COLORES,
     // En una recta, las magnitudes con dirección son números con signo (decisiones, 18 nov): la unidad no escribe «⃗».
     notacion: { vectores: false, motivo: 'En una recta, v, a y Δx son números con signo sobre el eje: el signo hace de flecha. La flecha se dibuja sobre la combi y el eje lleva su «+».' },

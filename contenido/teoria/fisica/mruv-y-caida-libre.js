@@ -589,6 +589,7 @@
       coincide: 'Coincide: perdió 12 m/s en 4 s, 3 m/s cada segundo, y a apunta hacia la izquierda.',
     },
     mira: {
+      haz: ['Avanza hasta los 4 s', 'Resta las velocidades', 'Repártelo en 4 s', 'Dibuja la aceleración', 'Mira por qué frena'],
       datos: Object.assign({ vista: 'avenida' }, MIRA_B1),
       pasos: [
         { estado: { corte: 0, flechaA: false }, texto: 'Al arrancar el reloj, la combi va a 20 m/s hacia la derecha.', ecuacion: [Mv0, ' = ', pv('20 m/s')] },
@@ -1082,6 +1083,7 @@
       coincide: 'Coincide: tarda el doble en parar y su velocidad media es el doble, así que recorre cuatro veces la distancia.',
     },
     mira: {
+      haz: ['Déjala parar', 'Saca la media', 'Halla lo que avanza', 'Compara con 10 m/s', 'Prueba sin el tiempo', 'Prueba con la horaria'],
       datos: MIRA_B2,
       pasos: [
         { estado: { corte: 0 }, texto: 'Llega a 20 m/s y pierde 2 m/s cada segundo.', ecuacion: [Mv0, ' = ', pv('20 m/s'), ';   ', Ma, ' = ', pa('−2 m/s²')] },
@@ -1505,6 +1507,7 @@
       coincide: 'Coincide: avanzó 12 m y retrocedió 6 m; termina a 6 m de donde empezó.',
     },
     mira: {
+      haz: ['Pinta la ida', 'Pinta la vuelta', 'Suma con signo', 'Suma sin signo', 'Mira la pendiente'],
       datos: Object.assign({ vista: 'grafica' }, idaVueltaB3(true, { a1: 1, a2: 2 })),
       pasos: [
         { estado: { corte: 0 }, texto: 'Primero va 3 s a 4 m/s; después, 4 s a −1,5 m/s.', ecuacion: [Mv, ' = ', pv('+4 m/s'), ' y luego ', Mv, ' = ', pv('−1,5 m/s')] },
@@ -1936,6 +1939,7 @@
       coincide: 'Coincide: a los 5 s la combi va a 2 · 5 = 10 m/s, como el mototaxi.',
     },
     mira: {
+      haz: ['Compara inclinaciones', 'Pasa a la velocidad', 'Busca dónde se cortan', 'Pasa a la aceleración', 'Pinta el área', 'Busca el alcance'],
       datos: TRES_B4,
       pasos: [
         { estado: { corte: 1 }, texto: 'En x–t, la combi dibuja una parábola, porque cada segundo avanza más que en el anterior.', ecuacion: [Mx, ' = ½ · ', pa('2'), ' · ', Mt2, ' = ', Mt2] },
@@ -2293,6 +2297,7 @@
       coincide: 'Coincide: sin aire, la gravedad acelera igual a las dos; llegan juntas a los 0,8 s.',
     },
     mira: {
+      haz: ['Suéltalas', 'Espera otros 0,2 s', 'Compara los tramos', 'Déjalas llegar', 'Piensa en la masa'],
       datos: Object.assign({}, PAB_B5, { pelotas: [{ chica: true, rotulo: 'canica', pasos: PASOS_B5, pasosV: VEL_B5 }, { grande: true, rotulo: 'piedra', pasos: PASOS_B5, pasosV: VEL_B5, texto: '' }] }),
       pasos: [
         { estado: { corte: 0 }, texto: 'Las dos se sueltan juntas desde 3,2 m, sin velocidad.', ecuacion: [Mv0, ' = 0'] },
@@ -2666,6 +2671,7 @@
     // El juego muestra la pelota y «Mira» pasa a v–t a propósito: la flecha de v que se vio achicarse es la altura de la
     // recta, y la g que no cambia es su pendiente, la misma también en la cima.
     mira: {
+      haz: ['Llega a la cima', 'Mide la pendiente', 'Pinta la subida', 'Pinta la bajada', 'Compara los tiempos'],
       pieza: 'fis-mruv',
       datos: VT_B6,
       pasos: [
@@ -2859,7 +2865,8 @@
     estado: 'completa',
     calidad: 2,
     requiere: ['/nucleo/kit/piezas/pista.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/fis-combi.js', '/nucleo/kit/piezas/fis-mruv.js',
-      '/plantillas/mruv/motor.js', '/nucleo/mruv3d.js', '/nucleo/kit/piezas/fis-mruv-3d.js'],
+      '/plantillas/mruv/motor.js', '/nucleo/mruv3d.js', '/nucleo/kit/piezas/fis-mruv-3d.js',
+      '/app/sala/holo-lab.js', '/app/sala/holo-avenida.js', '/contenido/escenas/fisica/mruv-y-caida-libre.js'],
     colores: COLORES,
     // En una recta, las magnitudes con dirección son números con signo (decisiones, 18 nov): la unidad no escribe «⃗».
     notacion: { vectores: false, motivo: 'En una recta, v, a y Δx son números con signo sobre el eje: el signo hace de flecha. La flecha se dibuja sobre la combi y el eje lleva su «+».' },
