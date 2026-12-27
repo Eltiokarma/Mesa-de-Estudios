@@ -24,7 +24,9 @@
     return armar([...rueda(n, r, h * 0.6, gi), [0, 0, h * 1.2], [0, 0, 0]], [...i.map(k => [k, s(k), n]), ...i.map(k => [k, s(k), n + 1])]);
   }
   // Cada cara es una hoja de dos lados, para que se pueda separar del resto.
-  const hoja = (k, pts, c, o) => M.poli(k, pts, c, Object.assign({ caras: [pts.map((_, i) => i), pts.map((_, i) => pts.length - 1 - i)] }, o));
+  // Los sólidos son cosas: la caja de bombones y la de la varilla, de cartón; el jabón, jabón; las pirámides, cartulina.
+  const DE = { elementos: 'carton', euler: juega ? undefined : 'jabon', regulares: 'papel', medidas: 'carton' }[q.idea];
+  const hoja = (k, pts, c, o) => M.poli(k, pts, c, Object.assign({ m: c === 't' ? DE : undefined, caras: [pts.map((_, i) => i), pts.map((_, i) => pts.length - 1 - i)] }, o));
   const ver = (P, i) => M.pto(P.n[i], [0, -0.92, 0.42]) > 0.02;   // las caras que alcanza a ver un ojo de frente y algo arriba
   const vidrio = (P, o) => P.cs.map((c, i) => hoja(`c${i}`, c.map(k => P.vs[k]), 't', Object.assign({ vidrio: 0.22, sinFilo: true }, o)));
   const varas = (P, as, c, o = {}) => as.map(e => M.vara(`a${e.a}-${e.z}`, o.va ? o.va(e, P.vs[e.a]) : P.vs[e.a], o.va ? o.va(e, P.vs[e.z]) : P.vs[e.z], o.g || 0.055, c));
@@ -46,7 +48,11 @@
     if (ap === 'bases') return E([...vidrio(S), ...varas(S, S.as.filter(e => e.z < n || e.a >= n), 'f'), pie([{ t: '6 arriba y 6 abajo: 12', c: 'f' }])], caja);
     if (ap === 'doble') return E([...S.cs.flatMap((c, i) => { const pt = c.map(k => abre(i, S.vs[k])); return [hoja(`c${i}`, pt, 't', { vidrio: 0.35, sinFilo: true }), ...pt.map((p, j) => M.vara(`d${i}-${j}`, p, pt[(j + 1) % pt.length], 0.05, 'f'))]; }), pie([{ t: 'los bordes de las 8 caras: 36', c: 'f' }])], caja);
     if (ap) return E([...vidrio(S), ...varas(S, S.as, 'f'), pie([{ t: 'arriba, abajo y a los lados: 18', c: 'f' }])], caja);
-    if (q.momento === 'predice' && !real) return E(hojas('t'), caja);
+    // La cinta cruza la tapa y baja por delante; al medio, su moño.
+    const tz = alza + 2.2 + 0.02, ce = medio(S.vs.slice(n, 2 * n)), lado = i => en2(S.vs[n + i], S.vs[n + (i + 1) % n], 1.015), en2 = (p, r2, f) => p.map((x, i) => (i === 2 ? tz : ((x + r2[i]) / 2) * f)), baja = p => [p[0], p[1], alza], CI = { m: 'teja', sinSombra: true, sinFilo: true, atras: -1 }, va = (k, a, z) => M.vara(k, a, z, 0.055, undefined, CI);
+    const cinta = [0, 1, 2].flatMap(i => { const a = lado(i), c = lado(i + 3); return i === 1 ? [] : [va(`ci${i}`, a, c), ...[[a, i], [c, i + 3]].filter(([, j]) => ver(S, 2 + j)).map(([p, j]) => va(`cb${j}`, p, baja(p)))]; });
+    const mono = [...[20, 160, 250, 300].map((g, i) => M.globo(`mo${i}`, [ce[0], ce[1], tz + 0.1], [ce[0] + 0.5 * Math.cos(g * R), ce[1] + 0.5 * Math.sin(g * R), tz + (i < 2 ? 0.3 : 0.06)], 0.06, i < 2 ? 0.17 : 0.09, undefined, { m: 'teja', atras: -2 })), M.esfera('mon', [ce[0], ce[1], tz + 0.14], 0.13, undefined, { m: 'teja', atras: -3 })];
+    if (q.momento === 'predice' && !real) return E([...hojas('t'), ...cinta, ...mono], caja);
     if (real) return E([...pisos('6'), pie([{ t: '6 + 6 + 6 = 18 aristas', c: 'f' }], { tam: 20 }), ...(q.apuesta !== 'c' ? [M.apuesta([0, y, 0], { vistas: 13, bases: 12, doble: 36 }[q.apuesta], { dy: 48 })] : [])], caja);
     if (mira && st === 0) return E([...vidrio(S), ...varas(S, vis, 't', { g: 0.04 }), ...tapadas.map(e => M.linea(`o${e.a}-${e.z}`, [S.vs[e.a], S.vs[e.z]], 't', { guion: [5, 5], g: 2 }))], caja);
     if (mira && st === 1) return E([...S.cs.map((c, i) => hoja(`c${i}`, c.map(k => abre(i, S.vs[k])), 'o')), l('n1', [0, 0, alza + 3.4], [{ t: 'tapa y fondo: 2', c: 'o' }], { tam: 18 }), pie([{ t: 'a los lados: 6', c: 'o' }])], caja);
@@ -60,7 +66,7 @@
     const a = 2.2, k = 0.8, g = Math.PI - 14 * R, tz = p => [p[0] * Math.cos(g) - p[1] * Math.sin(g), p[0] * Math.sin(g) + p[1] * Math.cos(g), p[2]], co = [[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]].map(p => [p[0] * a / 2, p[1] * a / 2, p[2] * a]);
     const W = co.map(tz), e = [[a / 2 - k, a / 2, a], [a / 2, a / 2 - k, a], [a / 2, a / 2, a - k]].map(tz), V = [W[0], W[1], W[2], W[3], W[4], W[5], W[7], ...e];   // la esquina 6 es la del tajo: arriba y adelante
     const C = [[0, 1, 2, 3], [0, 1, 5, 4], [0, 3, 6, 4], [4, 5, 8, 7, 6], [1, 2, 9, 8, 5], [3, 2, 9, 7, 6], [7, 8, 9]], P = armar(V, C), nueva = x => x.a >= 7, cubo = armar(W, [[0, 1, 2, 3], [0, 1, 5, 4], [0, 3, 7, 4], [4, 5, 6, 7], [1, 2, 6, 5], [3, 2, 6, 7]]), caja = [2.35, 1.7, 3.2], y = -1.6;
-    const va = M.uno(M.res(W[6], [0, 0, a / 2])), pedazo = (d, o) => M.poli('ped', [W[6], ...e].map(p => suma(p, por(va, d))), 't', o), caras = (c, o) => C.map((s, i) => hoja(`c${i}`, s.map(j => V[j]), i === 6 ? c : 't', o)), pie = (t, o) => l('t', [0, y, 0], t, Object.assign({ dy: 24, tam: 19 }, o)), vid = { vidrio: 0.55, sinFilo: true };
+    const va = M.uno(M.res(W[6], [0, 0, a / 2])), pedazo = (d, o) => M.poli('ped', [W[6], ...e].map(p => suma(p, por(va, d))), 't', Object.assign({ m: 'jabon' }, o)), caras = (c, o) => C.map((s, i) => hoja(`c${i}`, s.map(j => V[j]), i === 6 ? c : 't', o)), pie = (t, o) => l('t', [0, y, 0], t, Object.assign({ dy: 24, tam: 19 }, o)), vid = { vidrio: 0.55, sinFilo: true };
     if (ap) {
       const [vs, as, t] = { c: [todos(P), P.as, conteo(7, 10, 15)], quita: [todos(P).slice(0, 7), P.as.filter(x => !nueva(x)), conteo(7, 7, 12)], pone: [todos(P), P.as, conteo(7, 11, 15)], menos: [todos(P).slice(0, 7), P.as.filter(x => x.z < 7), conteo(6, 7, 9)] }[ap];
       return E([...caras(ap === 'menos' ? 't' : 'o', vid), ...varas(P, as, 'f'), ...bolas(P, vs, 'i'), ...(ap === 'pone' ? [M.esfera('v10', W[6], 0.14, 'i')] : []), pie(t)], caja);

@@ -21,7 +21,7 @@
     out.push(b('bb', x0 + a + s, y0 + a + s, 0, x0 + T + s, y0 + T + s, h, 'i', { txt: q.momento === 'juega' ? `${k * k}` : 'b²', cara: 'tapa', tam: 15 }));
     out.push(l('ta', [x0 + a / 2, y0, 0], [{ t: q.momento === 'juega' ? `a = ${a} m` : 'a', c: 'o' }], { dy: 14 }), l('tb', [x0 + a + s + k / 2, y0, 0], [{ t: q.momento === 'juega' ? `b = ${k}` : 'b', c: 'i' }], { dy: 14 }));
     if (q.momento === 'juega') out.push(M.asa('asa', [x0 + T + s, y0 + T + s, h], [{ control: 'b', dir: [0.5, 0.5, 0] }], 'i'));
-    const m = q.momento === 'juega' ? Math.max(12, T) / 2 + 0.5 : T / 2 + 0.6; return { cuerpos: out, caja: [m, m, 1.2], ancho: m, alto: 3, vuelca: 0.72, aire: 14, dice: 'Jala la esquina para ensanchar las franjas, o usa − y +.' };
+    const m = q.momento === 'juega' ? Math.max(12, T) / 2 + 0.5 : T / 2 + 0.6; out.unshift(b('pasto', -m, -m, -0.12, m, m, -0.01, undefined, { m: 'pasto', sinFilo: true })); return { cuerpos: out, caja: [m, m, 1.2], ancho: m, alto: 3, vuelca: 0.72, aire: 14, dice: 'Jala la esquina para ensanchar las franjas, o usa − y +.' };
   }
   if (d.objeto === 'terreno') {
     const { a, b: k } = d, r = a - k, fase = q.momento === 'mira' || q.momento === 'regla' ? Math.min(4, (q.estado || {}).paso || 0) : q.real ? 3 : 0, C = M.cede(a, k, fase, { celdas: true }), out = C.cuerpos, y = C.y0, x = C.x0;
@@ -37,6 +37,7 @@
       if (fase === 0) out.push(l('ta', [0, y, 0], [{ t: '7 m', c: 'o' }], { dy: 14 })); else if (fase >= 3) out.push(l('ta', [x + r / 2, y, 0], [{ t: '5 m', c: 'o' }], { dy: 14 }));
       if (q.real && q.apuesta && q.apuesta !== 'c') out.push(M.apuesta([x + a / 2, y, 0], { al8: '45 m²', esquina: '21 m²', una: '35 m²' }[q.apuesta], { dy: 34 }));
     }
+    out.unshift(b('pasto', -3.9, -3.9, -0.12, 5.9, 3.9, -0.01, undefined, { m: 'pasto', sinFilo: true }));
     return { cuerpos: M.corre(out, -1.0), caja: [4.9, 3.9, 3.0], ancho: 4.4, alto: 3.4, vuelca: 0.62, dura: q.momento === 'mira' || q.real ? DURA : 0, aire: 8 };
   }
 
@@ -73,9 +74,9 @@
     if (q.momento === 'predice' && !q.real && ap) {   // la apuesta: del taco de 343 se saca un bocado de ese tamaño
       const X = -L / 2, bl = { 313: [2, 5, 3], 273: [2, 5, 7], 343: null }[ap];
       if (ap === 133) out.push(b('p000', X, X, 0, X + a, X + a, a, 'o'), b('p111', X + a, X + a, a, X + L, X + L, L, 'i'), b('todo', X, X, 0, X + L, X + L, L, 'f', { hueco: true, op: 0.6 }));
-      else if (!bl) out.push(b('ent', X, X, 0, X + L, X + L, L, 't')); else { const [bw, bd, bh] = bl; out.push(b('r1', X, X, 0, X + L - bw, X + L, L, 't'), b('r2', X + L - bw, X + bd, 0, X + L, X + L, L, 't')); if (bh < L) out.push(b('r3', X + L - bw, X, 0, X + L, X + bd, L - bh, 't')); out.push(b('boc', X + L - bw + 1.2, X - 1.6, L - bh, X + L + 1.2, X + bd - 1.6, L, 'f', { hueco: true })); }
+      else if (!bl) out.push(b('ent', X, X, 0, X + L, X + L, L, undefined, { m: 'madera' })); else { const [bw, bd, bh] = bl; out.push(b('r1', X, X, 0, X + L - bw, X + L, L, undefined, { m: 'madera' }), b('r2', X + L - bw, X + bd, 0, X + L, X + L, L, undefined, { m: 'madera' })); if (bh < L) out.push(b('r3', X + L - bw, X, 0, X + L, X + bd, L - bh, undefined, { m: 'madera' })); out.push(b('boc', X + L - bw + 1.2, X - 1.6, L - bh, X + L + 1.2, X + bd - 1.6, L, 'f', { hueco: true })); }
       out.push(l('sale', [0, L / 2, L], ap === 133 ? 'a³ + b³ = 133' : ap === 343 ? '7³ = 343, el taco entero' : `343 − ${343 - ap} = ${ap}`, { dy: -20, tam: 19 }));
-    } else if (ent) out.push(b('ent', -L / 2, -L / 2, 0, L / 2, L / 2, L, 't', { txt: q.momento === 'mira' ? '343' : undefined, ctxt: 't', tam: 26 }), l('ar', [0, -L / 2, 0], [{ t: 'a', c: 'o' }, { t: ' + ' }, { t: 'b', c: 'i' }, { t: ` = ${L}` }], { dy: 16, tam: 18 }));
+    } else if (ent) out.push(b('ent', -L / 2, -L / 2, 0, L / 2, L / 2, L, undefined, { m: 'madera', txt: q.momento === 'mira' ? '343' : undefined, ctxt: 't', tam: 26 }), l('ar', [0, -L / 2, 0], [{ t: 'a', c: 'o' }, { t: ' + ' }, { t: 'b', c: 'i' }, { t: ` = ${L}` }], { dy: 16, tam: 18 }));
     else {
       const solo = q.real ? 'esquinas' : e.solo, n = { 0: 0, 1: 0 };
       for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let m = 0; m < 2; m++) {
