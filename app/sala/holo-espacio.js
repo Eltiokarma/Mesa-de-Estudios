@@ -56,6 +56,8 @@
       else if (s.discontinua) out.push(M.linea(ky, [a, z], c, mat(c, null, { g: v ? 3 : s.grosor === 'fino' ? 1.4 : 2, guion: v ? [7, 5] : [6, 5], halo: 0, ...(o.tapa ? { atras: -0.5 } : null) })));
       else if (s.grosor === 'fino') out.push(M.linea(ky, [a, z], c, mat(c, null, { g: 1.5, halo: 0 })));
       else out.push(M.vara(ky, a, z, v ? 0.055 : 0.032, c, mat(c)));
+      // Las rayitas que dicen «miden lo mismo», atravesadas a la mitad.
+      for (let i = 0; i < (s.marcas || 0); i++) { const n = M.largo(M.res(z, a)), e = M.res(z, a).map(x => x / n), w = Math.abs(e[2]) > 0.9 ? [1, 0, 0] : M.uno(M.cruz(e, [0, 1, 0])), m = a.map((x, j) => (x + z[j]) / 2 + e[j] * (i - (s.marcas - 1) / 2) * 0.16); out.push(M.linea(`${ky}m${i}`, [-0.2, 0.2].map(h => m.map((x, j) => x + w[j] * h)), c, mat(c, null, { g: 2.2, halo: 0 }))); }
       if (s.texto) { const m = a.map((n, i) => (n + z[i]) / 2), dx = z[0] - a[0], dz = z[2] - a[2], n = Math.hypot(dx, dz) || 1; let ux = -dz / n, uz = dx / n; if ((m[0] - cen[0]) * ux + (m[2] - cen[2]) * uz < 0) { ux = -ux; uz = -uz; } if (s.lado === -1) { ux = -ux; uz = -uz; } out.push(letra(`${ky}t`, m, s.texto, c, { dx: ux * 14, dy: -uz * 14, ancla: Math.abs(ux) < 0.4 ? undefined : ux > 0 ? 'izq' : 'der' })); }
       return out;
     }
@@ -85,6 +87,8 @@
     const region = r => { const ky = clave(`r${r.puntos.length}${r.color || ''}`), c = tinta(r.color), pts = r.puntos.map(P), esc = r.puntos.length === 4 && (r.opacidad || 0) <= 0.06 && r.sinBorde === false && M.largo(M.res(pts[0], pts[1])) < 1.2;
       // La escuadra del ángulo recto: solo su filo.
       if (esc) return [M.lamina(`${ky}f`, pts, c, mat(c, 'piedra', { a: 0.35, a0: 0.35, borde: 0 })), M.linea(ky, [pts[1], pts[2], pts[3]], c, mat(c, null, { g: 2, halo: 0 }))];
+      // Un plano que atraviesa el cuerpo: contorno punteado y un velo claro, para que se vean también los otros.
+      if (r.discontinua) { const v = (r.opacidad === undefined ? 0.16 : r.opacidad) * 0.8; return [M.lamina(ky, pts, c, mat(c, 'piedra', { a: v, a0: v, borde: 0 })), M.linea(`${ky}b`, [...pts, pts[0]], c, mat(c, null, { g: 2, halo: 0, guion: [6, 5] }))]; }
       const a = Math.min(0.6, (r.opacidad === undefined ? 0.16 : r.opacidad) * 2.4); return [M.lamina(ky, pts, c, mat(c, 'piedra', { a, a0: a, borde: r.sinBorde === false ? 1 : 0 }))]; };
 
     // El asa: la manija de la figura plana, puesta en el punto del espacio que le toca.

@@ -6702,7 +6702,10 @@
        "/nucleo/solidos3d.js",
        "/nucleo/kit/piezas/geo-simetria-3d.js",
        "/nucleo/simetria3d.js",
-       "/nucleo/kit/piezas/geo-objetos-simetria-3d.js"
+       "/nucleo/kit/piezas/geo-objetos-simetria-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-espacio.js",
+       "/contenido/escenas/geometria/simetria.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -7170,7 +7173,9 @@
        "/nucleo/kit/piezas/geo-figura.js",
        "/nucleo/kit/piezas/geo-lugar.js",
        "/nucleo/analitica3d.js",
-       "/nucleo/kit/piezas/geo-analitica-3d.js"
+       "/nucleo/kit/piezas/geo-analitica-3d.js",
+       "/app/sala/holo-plano.js",
+       "/contenido/escenas/geometria/geometria-analitica.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -7229,7 +7234,9 @@
       "requiere": [
        "/nucleo/kit/piezas/geo-razona.js",
        "/nucleo/solidos3d.js",
-       "/nucleo/kit/piezas/geo-cubitos-3d.js"
+       "/nucleo/kit/piezas/geo-cubitos-3d.js",
+       "/app/sala/holo-plano.js",
+       "/contenido/escenas/geometria/razonamiento-con-figuras.js"
       ],
       "ideas": 6,
       "titulos": {

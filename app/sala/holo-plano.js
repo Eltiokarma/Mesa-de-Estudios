@@ -9,7 +9,9 @@
  *   o.suelo: el material de lo que hay debajo · o.vuelca, o.tam (letra) · o.objetos: { nombre: (T) → cuerpos }, los de la escena
  *   o.ajusta: el piso no cuenta para el tamaño; la figura llena la escena y el piso sigue hasta el borde
  *   o.derecha: px de más a la derecha, para una cosa que va al costado de la figura (T.B[2] ya los cuenta)
+ *   o.hoja: el material de la hoja cuadriculada (papel, corcho…): la cuadrícula se imprime en ella, y los ejes encima
  *   o.mueve: (texto, dice) → [dx, dy], para correr un rótulo que en 3D quedaría debajo de un asa o de un objeto
+ *   o.letra: (texto, dice) → lo que cambia de ese rótulo (tam, clavada: que no lo muevan a buscar otro sitio)
  *   T: { L, grupo, F, U, placa, cinta, punto, … }: los trazos de ese objeto y las herramientas para reemplazarlos
  */
 (function (root, fabrica) {
@@ -70,7 +72,7 @@
     // Lo que ocupa la figura de verdad: el fondo pintado (un rectángulo casi de borde a borde) no cuenta.
     const tela = p => p.t === 'trazo' && p.L.length === 1 && p.L[0].rect && p.ro <= 0.12 && p.L[0].pts[1][0] - p.L[0].pts[0][0] > 200 && !p.raya;
     const B = [1e9, 1e9, -1e9, -1e9], suma = b => { if (b[3] - b[1] > vb[3] * 1.5) b = [b[0], Math.max(b[1], vb[1]), b[2], Math.min(b[3], vb[1] + vb[3])]; B[0] = Math.min(B[0], b[0]); B[1] = Math.min(B[1], b[1]); B[2] = Math.max(B[2], b[2]); B[3] = Math.max(B[3], b[3]); };
-    for (const p of L) { if (tela(p)) { if (!o.fondoCuenta) continue; } if (o.ajusta && p.obj && p.t === 'trazo' && (p.raya && !p.relleno && p.w <= 1.6 && p.so <= 0.45 && !p.guion || p.L[0].rect && largo(p.L[0].pts[0], p.L[0].pts[1]) > 200)) continue; if (p.t === 'texto') { const w = p.partes.reduce((s, z) => s + z.t.length * p.tam * (z.sub ? 0.36 : 0.54), 0), x = p.ancla === 'middle' ? p.x - w / 2 : p.ancla === 'end' ? p.x - w : p.x; suma([x, p.y - p.tam * 0.8, x + w, p.y + p.tam * 0.2]); } else if (p.t === 'circulo') suma([p.x - p.r, p.y - p.r, p.x + p.r, p.y + p.r]); else p.L.forEach(s => suma(caja(s.pts))); }
+    for (const p of L) { if (tela(p)) { if (!o.fondoCuenta) continue; } if (o.ajusta && p.obj && p.t === 'trazo' && (p.raya && !p.relleno && p.w <= 1.6 && p.so <= 0.45 && !p.guion || p.L[0].rect && largo(p.L[0].pts[0], p.L[0].pts[1]) > 200)) continue; if (p.t === 'texto') { const w = p.partes.reduce((s, z) => s + z.t.length * p.tam * (z.sub ? 0.36 : 0.54), 0), x = p.ancla === 'middle' ? p.x - w / 2 : p.ancla === 'end' ? p.x - w : p.x; suma([x, p.y - p.tam * 0.8, x + w, p.y + p.tam * 0.2]); } else if (p.t === 'circulo') suma([p.x - p.r, p.y - (p.ry || p.r), p.x + p.r, p.y + (p.ry || p.r)]); else p.L.forEach(s => suma(caja(s.pts))); }
     if (o.marco) suma(o.marco); const mg = o.margen === undefined ? 10 : o.margen; B[0] = Math.max(vb[0] - 4, B[0] - mg); B[2] = Math.min(vb[0] + vb[2] + 4, B[2] + mg); if (o.lados) { B[0] -= o.lados; B[2] += o.lados; } B[3] += o.baja || 0; B[2] += o.derecha || 0; B[1] -= pie ? 2 : mg * 0.7; B[3] += pie ? 4 : mg * 0.7;
     const HL = o.h || 0.1, ZL = HL > 0.3 ? HL : 0.06, HC = Math.max(0.15, HL + 0.02), cx = (B[0] + B[2]) / 2, cy = (B[1] + B[3]) / 2, W = (B[2] - B[0]) / 2 * U, A = (B[3] - B[1]) * U, h0 = o.alza || 0;
     // Del papel a la mesa: h es lo que sale hacia quien mira (hacia arriba, si la figura está acostada).
@@ -88,7 +90,7 @@
     T.puntos = () => { try { const f = P.escena ? P.escena(q.datos).fig : q.datos, D = q.datos.figura || q.datos; const r = {}; for (const z of f.puntos || []) { const w = (P.aPantalla || Kit.piezas['geo-objeto'].aPantalla)(q.datos, z.id); r[z.id] = [w.x, w.y]; } return r; } catch { return {}; } };
 
     // ---------- lo que se repite en toda figura ----------
-    const letra = p => { const c = p.c === 't' || p.c === 'papel' ? undefined : p.c, tam = o.tam || 15; return M.l(clave(p, 't'), F(p.x, p.y - p.tam * 0.35, ZL), p.partes.map(z => ({ t: z.t, ...(z.c && z.c !== 't' ? { c: z.c } : c ? { c } : null), ...(z.sub ? { sub: true } : null), ...(z.i ? { i: true } : null) })), { tam: p.tam < 15 ? tam * Math.max(0.86, p.tam / 16) : tam, peso: p.peso, atras: -8, op: p.op, ...(p.ancla === 'middle' ? null : { ancla: p.ancla === 'end' ? 'der' : 'izq' }) }); };
+    const letra = p => { const c = p.c === 't' || p.c === 'papel' ? undefined : p.c, tam = o.tam || 15; return M.l(clave(p, 't'), F(p.x, p.y - p.tam * 0.35, ZL), p.partes.map(z => ({ t: z.t, ...(z.c && z.c !== 't' ? { c: z.c } : c ? { c } : null), ...(z.sub ? { sub: true } : null), ...(z.i ? { i: true } : null) })), { tam: p.tam < 15 ? tam * Math.max(0.86, p.tam / 16) : tam, peso: p.peso, atras: -8, op: p.op, ...(p.ancla === 'middle' ? null : { ancla: p.ancla === 'end' ? 'der' : 'izq' }), ...(o.letra && o.letra(p, p.partes.map(z => z.t).join(''))) }); };
     function trazo(p, m) {
       const k = clave(p, 'z'), out = []; if (p.t === 'circulo') return redondo(p, k, m);
       p.L.forEach((s, i) => {
@@ -108,6 +110,9 @@
       });
       return out;
     }
+    // La cuadrícula: una hoja de verdad con sus rayitas. Si la figura trae el borde de la hoja, las rayas llegan hasta él.
+    const reja = o.hoja && L.find(p => p.t === 'trazo' && !p.obj && !p.relleno && p.w <= 1 && p.L.length >= 5 && p.L.every(s => s.pts.length === 2)), bj = reja && caja(reja.L.flatMap(s => s.pts)), marco = reja && L.find(p => p.t === 'trazo' && !p.obj && p.relleno && p.ro <= 0.05 && p.L[0].cerrada && (b => (b[2] - b[0]) * (b[3] - b[1]) > 0.6 * (bj[2] - bj[0]) * (bj[3] - bj[1]))(caja(p.L[0].pts))), hoja = reja && (marco ? caja(marco.L[0].pts) : [bj[0] - 5, bj[1] - 5, bj[2] + 5, bj[3] + 5]); T.hoja = hoja;
+    const cuaderno = () => [placa('hoja', [[hoja[0], hoja[1]], [hoja[2], hoja[1]], [hoja[2], hoja[3]], [hoja[0], hoja[3]]], 0, 0.045, o.hoja, { atras: 16 }), ...reja.L.map((s, i) => { const v = Math.abs(s.pts[0][0] - s.pts[1][0]) < 0.1, e = v ? 0 : 1, d = 1 - e, c = s.pts.map(z => { const w = z.slice(); w[d] = Math.max(hoja[d] + 1, Math.min(hoja[d + 2] - 1, z[d])); return w; }); return s.pts[0][e] < hoja[e] + 1 || s.pts[0][e] > hoja[e + 2] - 1 ? null : hilo(`rj${i}`, c, 't', { g: 1, op: 0.26, h: 0.05, atras: 15 }); }).filter(Boolean)];
     // Un círculo chico es un punto (una bolita); uno grande, un disco o un aro.
     function redondo(p, k, m) {
       const c = tinte(p.raya), cr = p.relleno ? tinte(p.relleno) : null, out = [];
@@ -128,6 +133,7 @@
     function escena() {
       const grupos = new Map(), suelto = [], ab = {}; for (const p of L) { if (p.t === 'texto') continue; if (p.obj) { if (!grupos.has(p.obj)) grupos.set(p.obj, []); grupos.get(p.obj).push(p); } else suelto.push(p); }
       const actos = [], fondo = [], hechos = Object.assign({}, plano.OBJETOS, o.objetos); T.suelto = suelto; T.grupos = grupos;
+      if (reja) { actos.push(['la hoja', cuaderno()]); suelto.splice(0, suelto.length, ...suelto.filter(p => p !== reja && p !== marco)); }
       if (o.antes) for (const [n, c] of o.antes(T) || []) actos.push([n, c]);
       for (const [n, g] of grupos) { const h = hechos[`${n}-${q.datos.tipo}`] || hechos[n], r = h ? h(Object.assign(ab, T, { grupo: g })) : g.flatMap(p => trazo(p)); if (r && r.length) actos.push([o.nombres && o.nombres[n] || n, r.filter(Boolean)]); }
       const quita = T.quita || ab.quita || new Set(); actos.push(['la figura', suelto.filter(p => !quita.has(p)).flatMap(p => (o.suelto && o.suelto(p, T)) || trazo(p))]); actos.push(['los nombres', L.filter(p => p.t === 'texto' && !quita.has(p)).map(letra)]);

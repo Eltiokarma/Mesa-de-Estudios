@@ -344,6 +344,7 @@
       noCoincide: 'Revisemos: 1 parte para AP y 2 para PB son 3 partes. Un tercio de 6 es 2, así que desde A se avanza 2 a lo ancho y 2 a lo alto: (3; 4).',
     },
     mira: {
+      haz: ['Cuenta las partes del camino', 'Avanza un tercio desde A', 'Comprueba con el otro tramo'],
       datos: camino([1, 2], [7, 8], { base: cuadricula([-1, 9], [-1, 9]), Pp: [3, 4], partes: 3, dx: '6', dy: '6', c: { p: 3, d: 1 }, alt: 'De A(1; 2) a B(7; 8) se avanza 6 y 6; P(3; 4) está a un tercio' }),
       pasos: [
         { estado: { corte: 1 }, texto: 'De A a B se avanza 6 a lo ancho y 6 a lo alto. Con esos dos avances, la distancia sale de Pitágoras.', ecuacion: EC('AB = √(6² + 6²) = 6√2') },
@@ -533,6 +534,7 @@
       noCoincide: 'Revisemos: y sube 4, pero x no avanza: Δx = 2 − 2 = 0. Habría que dividir 4 entre 0, y eso no se puede. La recta es vertical y no tiene pendiente.',
     },
     mira: {
+      haz: ['Sube el doble de lo que avanzas', 'Pasa todo a un solo lado', 'Mira ahora la recta vertical'],
       datos: Object.assign(cuadricula([-2, 7], [-1, 6]), { alt: 'La recta que pasa por (1; 1) y (3; 5), con sus avances 2 y 4; después, la recta vertical x = 5',
         puntos: [pt('A', [1, 1], { rotulo: '(1; 1)', lado: 315 }), pt('B', [3, 5], { rotulo: '(3; 5)', lado: 180 }), mudo('Q', [3, 1]), mudo('V', [5, 0], { desde: 4 }), mudo('W', [5, 5], { desde: 4 })],
         segmentos: [{ de: 'A', a: 'B', recta: true, grosor: 'variable' }, { de: 'A', a: 'Q', color: 'o', grosor: 'variable', discontinua: true, texto: '2', lado: -1, desde: 1 }, { de: 'Q', a: 'B', color: 'i', grosor: 'variable', discontinua: true, texto: '4', lado: -1, desde: 1 }, { de: 'V', a: 'W', recta: true, color: 'f', grosor: 'variable', desde: 4 }],
@@ -731,6 +733,7 @@
       noCoincide: 'Revisemos: la distancia no puede ser negativa ni llegar a 5, el camino vertical. El valor −20, sin su signo, se divide entre √(9 + 16) = 5, y sale 4.',
     },
     mira: {
+      haz: ['Baja en ángulo recto a la recta', 'Quítale el signo', 'Divide entre la raíz'],
       datos: Object.assign(cuadricula([-2, 6], [-3, 4]), { alt: 'Del punto P(0; −2) a la recta 3x + 4y − 12 = 0: 5 en vertical y 4 en perpendicular',
         puntos: [pt('Pp', [0, -2], { rotulo: 'P', lado: 200 }), mudo('T', [0, 3]), mudo('X', [4, 0]), mudo('H', U.pie([0, -2], [0, 3], [4, 0]))],
         segmentos: [{ de: 'T', a: 'X', recta: true, grosor: 'variable' }, { de: 'Pp', a: 'T', color: 'i', grosor: 'variable', discontinua: true, texto: '5', lado: 1, desde: 1 }, { de: 'Pp', a: 'H', color: 'f', grosor: 'variable', texto: '4', lado: -1, desde: 2 }], angulos: [{ en: 'H', de: 'Pp', a: 'T', color: 'f', desde: 2 }] }),
@@ -906,6 +909,7 @@
       noCoincide: 'Revisemos: al sumar 4 y 9 a los dos lados, a la derecha queda 3 + 4 + 9 = 16. La ecuación es (x − 2)² + (y + 3)² = 16: el centro es (2; −3) y el radio, 4.',
     },
     mira: {
+      haz: ['Completa cada cuadrado', 'Lee el centro', 'Saca la raíz del 16'],
       datos: circFig(2, -3, 4, { base: cuadricula([-5, 9], [-8, 2]), C: 'C(2; −3)', r: '4', g: 20, c: { c: 3, r: 4 }, alt: 'Circunferencia de centro (2; −3) y radio 4' }),
       pasos: [
         { estado: { corte: 1 }, texto: 'La ecuación describe la curva, pero no muestra su centro. Primero se pasa el −3 al otro lado.', ecuacion: EC('x² − 4x + y² + 6y = 3') },
@@ -1106,6 +1110,7 @@
       noCoincide: 'Revisemos: 8 es 4p, y p = 2. La curva abre hacia arriba, así que el foco es (0; 2). Desde ahí, el punto (4; 2) está a 4, igual que de la recta y = −2.',
     },
     mira: {
+      haz: ['Mide de (4; 2) al foco', 'Iguala las dos distancias', 'Lleva el vértice a (h; k)'],
       datos: parFig(2, { base: cuadricula([-6, 6], [-3, 5]), ancho: 6, c: { f: 1, d: 1 }, rotulos: [{ x: -6, y: -1.25, texto: 'directriz', color: 'i', ancla: 'start', desde: 1 }], alt: 'La parábola x² = 8y, su foco (0; 2), su directriz y = −2 y el punto (4; 2), a 4 de los dos',
         mas: [pt('Pp', [4, 2], { rotulo: '(4; 2)', lado: 60, desde: 2 }), mudo('D', [4, -2], { rotulo: 'D', lado: 270, desde: 2 }), mudo('D2', [5, -2], { desde: 2 })], segs: [{ de: 'F', a: 'Pp', color: 'f', grosor: 'variable', texto: '4', desde: 2 }, { de: 'Pp', a: 'D', color: 'f', grosor: 'variable', texto: '4', desde: 2 }], angulos: [{ en: 'D', de: 'Pp', a: 'D2', desde: 2 }] }),
       pasos: [
@@ -1283,6 +1288,7 @@
       noCoincide: 'Revisemos: en la punta del semieje menor hay un triángulo rectángulo de hipotenusa 5 y cateto 3. El otro cateto va del centro al foco: √(25 − 9) = 4.',
     },
     mira: {
+      haz: ['Suma los dos tramos', 'Párate en la punta de arriba', 'Compara c con a'],
       datos: elFig(5, 3, { base: cuadricula([-6, 6], [-4, 4]), tri: ['3', '4', '5'], c: { t: 3, f: 1 }, alt: 'La elipse de semiejes 5 y 3, con sus focos a 4 del centro y el triángulo 3, 4 y 5' }),
       pasos: [
         { estado: { corte: 1 }, texto: 'El número mayor, 25, está bajo x²: el eje mayor es horizontal. Los focos están en él, a una distancia c del centro.', ecuacion: EC('a = √(25) = 5', 'b = √(9) = 3') },
@@ -1627,7 +1633,7 @@
     version: '0.3.0',
     estado: 'completa',
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-lugar.js', '/nucleo/analitica3d.js', '/nucleo/kit/piezas/geo-analitica-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/kit/piezas/geo-lugar.js', '/nucleo/analitica3d.js', '/nucleo/kit/piezas/geo-analitica-3d.js', '/app/sala/holo-plano.js', '/contenido/escenas/geometria/geometria-analitica.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

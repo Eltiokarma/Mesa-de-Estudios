@@ -549,6 +549,7 @@
       noCoincide: 'Revisemos: con el doblez inclinado ya no se cruza en horizontal ni en vertical. Se cruza por la perpendicular: de (5; 1) a (3; 3), y otro tanto hasta (1; 5).',
     },
     mira: {
+      haz: ['Camina de P hasta el doblez', 'Repite el paso al otro lado', 'Comprueba el ángulo recto en M'],
       pieza: PZ,
       datos: oblicuo({ sol: true, pasos: { m: 1, q: 2 }, alt: 'La hoja con el doblez inclinado: de P(5; 1) sale la perpendicular al doblez, que lo toca en M(3; 3); del otro lado, a la misma distancia, está P′(1; 5)' }),
       voz: 'Perpendicular al doblez, y la misma distancia del otro lado.',
@@ -913,6 +914,7 @@
       noCoincide: 'Revisemos: O está en la mitad de las dos diagonales, así que con media vuelta A cae sobre C y B sobre D. Al voltear sobre AC, en cambio, B no cae sobre D.',
     },
     mira: {
+      haz: ['Dale media vuelta sobre O', 'Voltéalo sobre AC', 'Compara las dos pruebas', 'Piensa en otras figuras'],
       pieza: PZ,
       datos: romboide({ sol: true, pasos: { m: 1, mh: 2, b: 3 }, alt: 'El romboide ABCD: O está en la mitad de cada diagonal, y al voltear sobre AC el vértice B cae en B′, fuera del romboide y lejos de D' }),
       voz: 'Primero la media vuelta; después, el volteo sobre la diagonal.',
@@ -1233,6 +1235,7 @@
       noCoincide: 'Revisemos: el primer reflejo lo pasa a la izquierda; el segundo, abajo. El banderín final queda al otro lado de O, derecho y de cabeza: media vuelta.',
     },
     mira: {
+      haz: ['Refleja ahora en s', 'Une P con P″ y mira O', 'Compara el giro con los 90°'],
       pieza: PZ,
       datos: cruz({ sol: true, pasos: { a: 1, b: 2, c: 3 }, alt: 'Los dos espejos en ángulo recto: el banderín se refleja en r y esa imagen, en s; el banderín final queda al otro lado de O, girado media vuelta respecto del original' }),
       voz: 'Sigue la punta P por los dos reflejos.',
@@ -1570,6 +1573,7 @@
       noCoincide: 'Revisemos por clases: 3 planos paralelos a las caras, por el centro, y 6 que pasan por dos aristas opuestas. En total, 9.',
     },
     mira: {
+      haz: ['Corta ahora por dos aristas', 'Busca si queda otro plano'],
       pieza: PZ,
       datos: cubo({ planos: true, pasos: { p1: 1, h1: 1, p2: 2 }, alt: 'El cubo con sus planos de simetría por clases: los tres paralelos a las caras y dos de los seis que pasan por aristas opuestas' }),
       voz: 'Primero una clase de planos; después, la otra.',
@@ -1837,7 +1841,7 @@
     version: '1.0.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-simetria-3d.js', '/nucleo/simetria3d.js', '/nucleo/kit/piezas/geo-objetos-simetria-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-simetria-3d.js', '/nucleo/simetria3d.js', '/nucleo/kit/piezas/geo-objetos-simetria-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-espacio.js', '/contenido/escenas/geometria/simetria.js'],
     historia: {
       texto: 'La simetría aparece en muchas prácticas visuales y no tiene un único inventor. Un cambio bien documentado es el programa de Erlangen de Felix Klein, en 1872: organizar las geometrías según las transformaciones y lo que estas conservan. Así, una reflexión importa por lo que hace con puntos, distancias y orientación, no solo por verse bonita.',
       pregunta: '¿Qué conserva una reflexión y qué cambia?',

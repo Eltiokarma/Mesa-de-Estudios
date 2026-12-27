@@ -412,6 +412,7 @@
       noCoincide: 'Revisemos: hay 7 uniones, y cada una esconde dos lados. Quedan 24 − 14 = 10 lados de 15 cm: 150 cm.',
     },
     mira: {
+      haz: ['Cuenta las uniones', 'Quita dos lados por unión', 'Multiplica por los 15 cm'],
       pieza: GR,
       datos: { escena: 'baldosas', celdas: R23, lado: '15 cm', uniones: true, nota: [{ t: '24 − 2 · 7 = 10 lados', desde: 2 }, { t: '10 · 15 = 150 cm', papel: 'seguro', desde: 3 }], notas: 2,
         alt: 'Seis baldosas de 15 cm en un rectángulo de 2 por 3, con sus 7 uniones en turquesa.' },
@@ -772,6 +773,7 @@
       noCoincide: 'Revisemos: 100 ÷ 4 deja resto 0 y 100 ÷ 3 deja resto 1. La flecha, como la 4.ª; las rayas, como la 1.ª.',
     },
     mira: {
+      haz: ['Divide 100 entre 4', 'Divide 100 entre 3', 'Junta la flecha y las rayas'],
       pieza: GR,
       datos: { escena: 'serie', tarjetas: [1, 2, 3, 4, 100].map(n => Object.assign(may(n, C4R3), { rotulo: n === 100 ? { t: '100.ª', papel: 'seguro' } : ORD(n) })),
         nota: [{ t: '100 = 4 · 25 + 0', papel: 'dato', desde: 1 }, { t: '100 = 3 · 33 + 1', papel: 'factor', desde: 2 }], notas: 2,
@@ -1099,6 +1101,7 @@
       noCoincide: 'Revisemos: varias reglas cumplen en la 1.ª tarjeta, pero solo a · b − c cumple en las tres. En la cuarta da 11.',
     },
     mira: {
+      haz: ['Prueba las reglas en la 2.ª', 'Prueba a · b − c en la 3.ª', 'Aplícala en la cuarta'],
       pieza: GR,
       datos: { escena: 'tarjetas', alt: 'Las cuatro tarjetas de la predicción; al centro de la cuarta aparece el resultado.',
         figs: CARTAS_P.map(c => ({ forma: 'tri', esquinas: c.slice(0, 3).map(String), centro: String(c[3]) })).concat([{ forma: 'tri', esquinas: FALTA_P.map(String), centro: { t: '11', papel: 'seguro', desde: 3 } }]),
@@ -1425,6 +1428,7 @@
       noCoincide: 'Revisemos: cada triángulo usa dos maderos y la viga. Con 6 maderos hay 5 + 4 + 3 + 2 + 1 = 15 parejas.',
     },
     mira: {
+      haz: ['Fija el madero 1', 'Pasa a los otros maderos', 'Cuenta parejas de 6 maderos'],
       pieza: GR,
       datos: { escena: 'abanico', r: 6, t: 1, objeto: 'tijeral', numeros: true, alt: 'El tijeral de 6 maderos y una viga; se pintan los triángulos del madero 1 con cada uno de los otros.',
         marcar: [{ i: 0, j: 1, k: 0, papel: 'dato', desde: 1 }, { i: 0, j: 5, k: 0, papel: 'factor', desde: 2 }], nota: [{ t: '5 + 4 + 3 + 2 + 1 = 15', papel: 'seguro', desde: 3 }], notas: 1 },
@@ -1752,6 +1756,7 @@
       noCoincide: 'Revisemos: hay 4 listones horizontales, con 6 parejas, y 5 verticales, con 10. Cada pareja va con cada pareja: 60.',
     },
     mira: {
+      haz: ['Mira qué fija un vidrio solo', 'Mira ahora uno grande', 'Multiplica las parejas'],
       pieza: GR,
       datos: { escena: 'ventana', f: 3, c: 4, colores: true, alt: 'La ventana de 3 por 4 con los listones horizontales en naranja y los verticales en turquesa; se marcan dos rectángulos.',
         marcar: [{ c0: 0, c1: 0, f0: 0, f1: 0, papel: 'dato', desde: 1 }, { c0: 1, c1: 3, f0: 1, f1: 2, papel: 'factor', desde: 2 }], nota: [{ t: '6 · 10 = 60', papel: 'seguro', desde: 3 }], notas: 1 },
@@ -2066,6 +2071,7 @@
       noCoincide: 'Revisemos: los pisos de arriba y de abajo tocan la pintura. En los dos del medio quedan 2 · 2 sin pintura: 8 en total.',
     },
     mira: {
+      haz: ['Mira arriba y abajo', 'Mira los pisos del medio', 'Cuenta el cubo escondido', 'Reparte los demás cubitos'],
       pieza: GR,
       datos: { escena: 'pisos', pisos: pisosDe(4, 'dato', k => (k === 0 ? 'arriba' : k === 3 ? 'abajo' : { t: `piso ${k + 1}`, papel: 'dato', desde: 2 })),
         nota: [{ t: 'pisos 2 y 3: 2 · 2 · 2 = 8', papel: 'seguro', desde: 3 }], notas: 1, alt: 'Los 4 pisos del cubo vistos desde arriba; en los dos del medio, el cuadrado de 2 por 2 del centro en naranja.' },
@@ -2201,7 +2207,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-razona.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-cubitos-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-razona.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-cubitos-3d.js', '/app/sala/holo-plano.js', '/contenido/escenas/geometria/razonamiento-con-figuras.js'],
     historia: {
       texto: 'George Pólya, un matemático húngaro, publicó en 1945 «Cómo plantear y resolver problemas». Su consejo central: antes de calcular, entender qué se pide y preguntarse si se conoce un problema parecido ya resuelto. Contar tramos, triángulos y rectángulos es el mismo problema disfrazado: contar parejas.',
       pregunta: '¿Qué tienen en común contar tramos, triángulos y rectángulos?',
