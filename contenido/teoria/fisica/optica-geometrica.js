@@ -399,6 +399,7 @@
       coincide: 'Coincide: al salir al aire, la luz se aleja de la normal y forma unos 53°.',
     },
     mira: {
+      haz: ['Deja entrar la luz', 'Compara los dos lados', 'Hazla salir del agua', 'Mándala por la normal'],
       pieza: 'fis-optica',
       datos: { pasos: [
         frontera({ ta: 53, tb: null, reflejado: true, rotA: 'θ_{1} = 53°', rotR: '53°', alt: 'El láser llega con 53° desde la normal y el rayo reflejado sale del otro lado con 53°.' }).datos,
@@ -753,6 +754,7 @@
       coincide: 'Coincide: pasado el ángulo crítico, la luz no sale y rebota entera hacia el agua.',
     },
     mira: {
+      haz: ['Llega al ángulo crítico', 'Pásate del crítico', 'Hazla entrar desde el aire'],
       pieza: 'fis-optica',
       datos: { pasos: [
         frontera({ desde: -1, ta: 30, tb: snellDe(N_AGUA, 1, 30), fuente: 'linterna', reflejado: true, rotA: 'θ_{1} = 30°', rotB: `θ_{2} ≈ ${f(snellDe(N_AGUA, 1, 30), 0)}°`, alt: 'Con 30° adentro, la luz sale con unos 42° y una parte pequeña rebota.' }).datos,
@@ -1208,6 +1210,7 @@
       coincide: 'Coincide: al retroceder, Martina sigue viéndose de la cintura para arriba.',
     },
     mira: {
+      haz: ['Prolonga los rayos', 'Pon a Martina al espejo', 'Hazla retroceder'],
       pieza: 'fis-optica',
       datos: { pasos: [
         banco({ tipo: 'plano', d: 8, h: H3, vista: V3, alto: 11, oculta: true, alt: 'Dos rayos salen de la punta de la llama y rebotan en el espejo con el mismo ángulo con que llegan.' }).datos,
@@ -1551,6 +1554,7 @@
       coincide: 'Coincide: el espejo más curvo junta los rayos más cerca, y la imagen real queda a unos 6,7 cm, de un tercio del alto.',
     },
     mira: {
+      haz: ['Mira dónde se cruzan', 'Curva más el espejo', 'Acerca la vela', 'Cambia a un convexo'],
       pieza: 'fis-optica',
       datos: { pasos: [
         banco({ tipo: 'espejo', fv: F4, d: 30, h: H4, vista: V4, oculta: true, alt: 'Tres rayos salen de la punta de la llama: el paralelo rebota por el foco, el que pasa por el foco rebota paralelo y el que llega al vértice, el centro del espejo, rebota simétrico respecto al eje.' }).datos,
@@ -1875,6 +1879,7 @@
       coincide: 'Coincide: la imagen sigue entera, porque la mitad de abajo de la lupa recibe luz de todos los puntos de la vela; solo pierde brillo.',
     },
     mira: {
+      haz: ['Mira dónde se cruzan', 'Tapa la mitad de la lente', 'Acerca la vela', 'Cambia a una divergente'],
       pieza: 'fis-optica',
       datos: { pasos: [
         banco({ tipo: 'lente', fv: F5, d: 20, h: 5, vista: V5B, oculta: true, alt: 'Tres rayos salen de la punta de la llama: el paralelo sale por el foco del otro lado, el del centro sigue recto y el que pasa por el foco sale paralelo.' }).datos,
@@ -2246,6 +2251,7 @@
       coincide: 'Coincide: dentro del agua, la lupa sigue siendo convergente, pero junta la luz cuatro veces más lejos.',
     },
     mira: {
+      haz: ['Curva más las caras', 'Compara los índices', 'Métela en el agua', 'Hunde las dos caras'],
       pieza: 'fis-optica',
       datos: { pasos: [
         haz(20, { grosor: 0.5, textos: [{ x: -7, y: 14, t: 'n = 1,5' }, { x: -7, y: 10.5, t: 'R = 20 cm' }], alt: 'Una lente biconvexa de índice 1,5 y caras de radio 20 cm junta el haz a 20 cm.' }).datos,
@@ -2747,7 +2753,8 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-optica.js', '/nucleo/kit/piezas/fis-interfaz.js', '/nucleo/kit/piezas/fis-banco-optico.js', '/nucleo/optica3d.js', '/nucleo/kit/piezas/fis-optica-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-optica.js', '/nucleo/kit/piezas/fis-interfaz.js', '/nucleo/kit/piezas/fis-banco-optico.js', '/nucleo/optica3d.js', '/nucleo/kit/piezas/fis-optica-3d.js',
+      '/app/sala/holo-tiro.js', '/app/sala/holo-optica.js', '/contenido/escenas/fisica/optica-geometrica.js'],
     glosario: GLOSARIO,
     laboratorio: LAB.laboratorio,
     historia: LAB.historia,
