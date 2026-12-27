@@ -278,7 +278,7 @@ function actor(f, op = {}) {
       if (reloj > parp + .17) parp = reloj + 2.6 + 3.4 * azar() * (azar() < .16 ? .1 : 1); const d = reloj - parp; if (d > 0 && d < .17) p.ab = mez(p.ab, -.02, 1 - (abs(d - .075) / .095) ** 2 * (d < .17 ? 1 : 0));
       if (an) { const m = an.mas; for (const k in m) if (k !== 'brazo') p[k] += m[k]; brazoAnda = m.brazo * .34; pies = an.va; }
       // Al andar los brazos se sueltan y acompañan, salvo el que lleva algo o va a la espalda (`lleva`).
-      suelto += ((an ? 1 : 0) - suelto) * (1 - exp(-dt * 7)); if (suelto > .01) for (const l of ['I', 'D']) { if (gest['a' + l + 'x'] || gest['a' + l + 'y'] || (car.lleva || '').includes(l)) continue; const s = l === 'I' ? -1 : 1, b = an ? s * brazoAnda : 0, N0 = [s * .37, -.92 + abs(b) * .15, .12 + b]; ['x', 'y', 'z'].forEach((e, i) => { p['a' + l + e] = mez(p['a' + l + e], N0[i], suelto); }); p['e' + l] = mez(p['e' + l], 0, suelto); p['r' + l] = mez(p['r' + l], 0, suelto); }
+      for (const l of ['I', 'D']) { const libre = an && !(gest['a' + l + 'x'] || gest['a' + l + 'y'] || (car.lleva || '').includes(l)); sueltos[l] += ((libre ? 1 : 0) - sueltos[l]) * (1 - exp(-dt * 9)); const suelto = sueltos[l]; if (suelto < .01) continue; const s = l === 'I' ? -1 : 1, b = an ? s * brazoAnda : 0, N0 = [s * .37, -.92 + abs(b) * .15, .12 + b]; ['x', 'y', 'z'].forEach((e, i) => { p['a' + l + e] = mez(p['a' + l + e], N0[i], suelto); }); p['e' + l] = mez(p['e' + l], 0, suelto); p['r' + l] = mez(p['r' + l], 0, suelto); }
     }
     const vu = va ? (q ? { y: lugar.y, r: lugar.r, g: lugar.g, k: 1, I: [-.012, -.19, -.12], D: [.012, -.235, -.03] } : volar(dt, p)) : null; if (golpe > 0) { golpe = max(0, golpe - dt / .32); if (!q) { p.cy -= .045 * sin(PI * golpe) ; p.pi += 5 * sin(PI * golpe); } }
     if (p.ab > .2) p.ab += lim(c.oy, -1, 1) * (c.oy > 0 ? .16 : .12); if (p.ab < 0) p.ab = 0;   // el párpado sigue a la mirada
@@ -291,7 +291,8 @@ function actor(f, op = {}) {
       const e = enCuerpo(a.q[0], a.q[2]); (ll = ll || {})[l] = { p: [e[0], a.q[1], e[1]], k: a.s, cierra: a.c * a.s }; vivo = true; }
     E.poner(p, pa, [tela[0] + max(0, p.pi) * -.35 * G, tela[1]], ll, vu); sigue = false; calma = !vivo && !anda && !va && !golpe && !cola.length && !(reloj > parp && reloj < parp + .17); return !calma || !q;
   }
-  let posa = 0, calma = false, suelto = 0, brazoAnda = 0; apuntar(); for (const k of LLAVES) { c[k] = meta[k]; desde[k] = -9; }
+  const sueltos = { I: 0, D: 0 };      // si a mitad del paso empieza un gesto, el brazo pasa de uno a otro sin saltar
+  let posa = 0, calma = false, brazoAnda = 0; apuntar(); for (const k of LLAVES) { c[k] = meta[k]; desde[k] = -9; }
   return {
     ficha: f, huesos: E.H, boca: E.B, info: E.info, lugar, paso, expresion, gesto, apunta, toca, postura, soltar, andar, vuela,
     mirar(p) { mira = p; sigue = true; }, hablar(n) { vis = n === null || n === undefined ? null : SONIDO[n] || SONIDO[0]; sigue = true; },
