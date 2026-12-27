@@ -43,10 +43,9 @@
 
   // ---------- vasos con sus partículas ----------
   if (d.cajas) {
-    const AT = { H: { el: 'H', r: 4.6 }, Hp: { el: 'H', r: 5.6, carga: '+' }, Cl: { el: 'Cl', r: 8 }, Clm: { el: 'Cl', r: 8, carga: '-' }, F: { m: 'hoja', r: 7 }, Fm: { m: 'hoja', r: 7, carga: '-' }, Na: { el: 'Na', r: 7, carga: '+' }, O: { el: 'O', r: 6 }, Om: { el: 'O', r: 6.4, carga: '-' } }, n = d.cajas.length, W = n > 1 ? 4.5 : 3.4, a = L(W, { atomos: AT });
-    const neutra = q.idea === 'neutralizacion', cs = d.cajas;
+    const AT = { H: { el: 'H', r: 4.6 }, Hp: { el: 'H', r: 5.6, carga: '+' }, Cl: { el: 'Cl', r: 8 }, Clm: { el: 'Cl', r: 8, carga: '-' }, F: { m: 'hoja', r: 7 }, Fm: { m: 'hoja', r: 7, carga: '-' }, Na: { el: 'Na', r: 7, carga: '+' }, O: { el: 'O', r: 6 }, Om: { el: 'O', r: 6.4, carga: '-' } }, n = d.cajas.length, neutra = q.idea === 'neutralizacion', cs = d.cajas, W = n > 1 ? 4.5 : neutra ? 5 : 3.4, a = L(W, { atomos: AT });
     if (n > 1) return E(W, 4.6, a.vasos(cs, { H: 4.1, R: 1.75, s: 1.02, por: 1, flecha: q.idea === 'constante-de-acidez' }));
-    const partes = a.vasos(cs, { H: 3.7, R: neutra ? 1.7 : 2.1, s: 1.1, por: 3 });
+    const partes = a.vasos(cs, { H: 3.7, R: neutra ? 1.7 : 2.1, s: neutra ? 0.76 : 1.1, por: 3 });
     if (!neutra) return E(W, 4.2, partes);
     // Cada OH⁻ sale de la bureta: baja lo que se agrega.
     const puso = juega ? v.b || 0 : corte >= 2 || predice ? 4 : 0;
@@ -65,7 +64,7 @@
   // ---------- la titulación ----------
   if (q.idea === 'titulacion') {
     const W = 5.2, a = L(W), g = a.grafica(d, { x0: -0.65, x1: 4.75, z0: 1.05, z1: 5.2 }), P = (d.puntos || []).filter(ve), p = P[P.length - 1], x = -3.4, V = juega ? v.v || 0 : predice && !q.real ? 0 : 25, pH = juega ? p.y : q.real || corte >= 3 ? p.y : corte === 1 ? 7 : 3, rosa = pH >= ROSA;
-    return E(W, 6.2, [['la bureta', [...O.bureta('bu', [x + 0.2, 0, 0], 2.05, 3, 1 - V / 50, { gota: V > 0 && V < 50, pie: 1.2 })]], ['el matraz', O.erlenmeyer('er', [x + 0.2, 0, 0.09], 1.85, 0.34 + 0.4 * V / 50, { liquido: rosa ? 'goma' : 'agua' })], ['cuánto cayó', a.pie('nv', x + 0.2, [{ t: `${M.num(V)} mL`, c: 'i', peso: 700 }, juega || corte >= 3 || q.real ? { t: `pH ${M.num(pH, 2)}`, c: 'h', peso: 700 } : null], { y: -1 })], ['la curva', g.cuerpos], ...(juega ? [['el asa', [M.asa('asa', [g.X(p.x), -0.25, g.Z(p.y)], [{ control: 'v', dir: [g.X(1) - g.X(0), 0, 0.03] }], 'i')]]] : [])], { vuelca: 0.08, ...(juega ? { dice: 'Jala el punto por la curva', toque: () => null } : {}) });
+    return E(W, 6.2, [['la bureta', [...O.bureta('bu', [x + 0.2, 0, 0], 2.05, 3, 1 - V / 50, { gota: V > 0 && V < 50, pie: 1.2 })]], ['el matraz', O.erlenmeyer('er', [x + 0.2, 0, 0.09], 1.85, 0.34 + 0.4 * V / 50, rosa ? { liquido: 'goma', claro: 0.85 } : {})], ['cuánto cayó', a.pie('nv', x + 0.2, [{ t: `${M.num(V)} mL`, c: 'i', peso: 700 }, juega || corte >= 3 || q.real ? { t: `pH ${M.num(pH, 2)}`, c: 'h', peso: 700 } : null], { y: -1 })], ['la curva', g.cuerpos], ...(juega ? [['el asa', [M.asa('asa', [g.X(p.x), -0.25, g.Z(p.y)], [{ control: 'v', dir: [g.X(1) - g.X(0), 0, 0.03] }], 'i')]]] : [])], { vuelca: 0.08, ...(juega ? { dice: 'Jala el punto por la curva', toque: () => null } : {}) });
   }
   return null;
 });
