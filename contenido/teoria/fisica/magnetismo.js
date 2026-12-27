@@ -391,6 +391,7 @@
       coincide: 'Coincide: cada pedazo es un imán completo, con su polo norte y su polo sur.',
     },
     mira: {
+      haz: ['Parte otra vez un pedazo', 'Dibuja las líneas del campo', 'Mide cerca y lejos', 'Pon dos imanes'],
       pieza: 'fis-iman',
       datos: { pasos: [
         { vista: V_PED, imanes: [PEDAZO(-3), PEDAZO(3)], brujulas: [{ x: 0, y: -1.5, ang: entrePedazos }], alt: 'Los dos pedazos del imán y una brújula entre ellos: su punta marcada apunta del pedazo izquierdo al derecho.' },
@@ -796,6 +797,7 @@
       coincide: 'Coincide: son dos vueltas. El campo mide los mismos 20 μT y apunta como al principio.',
     },
     mira: {
+      haz: ['Invierte la corriente', 'Pasa la brújula al otro lado', 'Compara el tamaño del campo', 'Acerca la brújula', 'Mira los dos lados del cable'],
       pieza: 'fis-iman',
       datos: { pasos: [
         cableFig(4, 4, true, { circulo: true }).datos,
@@ -1185,6 +1187,7 @@
       coincide: 'Coincide: las mismas vueltas en la mitad del largo son el doble de vueltas por metro, y el campo se duplica.',
     },
     mira: {
+      haz: ['Apriétalas en 10 cm', 'Calcula el campo', 'Quédate con una sola espira', 'Busca el sentido'],
       pieza: 'fis-iman',
       datos: { pasos: [
         dosCarretes('B = ?').datos,
@@ -1601,6 +1604,7 @@
       coincide: 'Coincide: un campo magnético no empuja a una carga quieta. El electrón sigue donde estaba.',
     },
     mira: {
+      haz: ['Usa la mano derecha', 'Mide la fuerza', 'Ponle 0,6 mT', 'Deja quieto al electrón'],
       pieza: 'fis-iman',
       datos: { pasos: [teleFig(0.6, true).datos, PALMA.datos, teleFig(0.6, true).datos, teleFig(0.6, true).datos, teleQuieto(true).datos] },
       pasos: [
@@ -1977,6 +1981,7 @@
       coincide: 'Coincide: con el doble de rapidez, el círculo tiene el doble de radio y cada vuelta tarda lo mismo.',
     },
     mira: {
+      haz: ['Busca qué lo hace girar', 'Duplica la rapidez', 'Mide el tiempo de una vuelta', 'Ponle 2 mT'],
       pieza: 'fis-iman',
       datos: { pasos: [ampollaFig(2, true).datos, ampollaFig(2, true).datos, ampollaFig(2, true, { sinF: true, sinRadio: true, doble: true, abajoIzq: `r: de ${f(rAmp(2), 1)} cm a ${f(rAmp(2, 2 * V_AMP), 1)} cm`, abajoDer: `T ≈ ${f(tAmp(2, 2 * V_AMP), 1)} ns, igual` }).datos,
         ampollaFig(2, true, { sinF: true, sinRadio: true, doble: true, abajoIzq: `r: de ${f(rAmp(2), 1)} cm a ${f(rAmp(2, 2 * V_AMP), 1)} cm`, abajoDer: `T ≈ ${f(tAmp(2, 2 * V_AMP), 1)} ns, igual` }).datos, ampollaFig(2, true).datos] },
@@ -2371,6 +2376,7 @@
       coincide: 'Coincide: la ida y la vuelta son corrientes opuestas. Cada lado empuja al otro hacia afuera y la U se abre.',
     },
     mira: {
+      haz: ['Mira el campo del cable 1', 'Busca la fuerza en el cable 2', 'Mira la fuerza en el cable 1', 'Calcula la fuerza por metro', 'Pon las corrientes iguales'],
       pieza: 'fis-iman',
       datos: { pasos: [
         paralelosFig(false, { t1: '10 A, sale', t2: '10 A, entra' }).datos,
@@ -2728,7 +2734,8 @@
     estado: 'completa',
     letras: LETRAS,
     requiere: ['/nucleo/kit/piezas/fis-iman.js', '/plantillas/magnetismo/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js',
-      '/nucleo/campo3d.js', '/nucleo/kit/piezas/fis-campo-3d.js'],
+      '/nucleo/campo3d.js', '/nucleo/kit/piezas/fis-campo-3d.js',
+      '/app/sala/holo-tiro.js', '/app/sala/holo-iman.js', '/contenido/escenas/fisica/magnetismo.js'],
     glosario: GLOSARIO,
     laboratorio: MESAS,
     laboratorioIdeas: MESA_IDEAS,

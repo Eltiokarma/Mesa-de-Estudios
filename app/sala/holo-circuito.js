@@ -118,6 +118,6 @@
       partes.push(['el nudo', [O.palo('n0', [0, 0, 0], [0, 0, 0.5], 0.34, 'cobre'), O.palo('n1', [0, 0, 0.5], [0, 0, 0.78], 0.24, 'bronce')]], ['los datos', [...(d.titulo ? [l('ti', [0, 2.3, 0.9], d.titulo, {})] : []), ...(d.textos || []).map((t, i) => l(`tx${i}`, [(t.x - 160) * 0.028, (118 - t.y) * 0.028, 0.1], t.t, { c: col(t.color) }))]]);
       return E(partes, { caja: [4.4, 2.7, 0.9], ancho: 4.4, alto: 1, vuelca: 0.72 }); };
     const de = { alambres, aparatos, grafica, nudo }[d.escena] || (d.fuente ? (d.estilo === 'objeto' ? mesa : hoja) : null);
-    return { escena: () => (de ? de() : null) };
+    return { foco, escena: () => (de ? de() : null) };
   };
 });

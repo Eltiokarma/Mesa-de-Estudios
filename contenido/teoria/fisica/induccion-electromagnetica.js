@@ -397,6 +397,7 @@
       coincide: 'Coincide: la normal forma 60° con el campo, y la sombra mide la mitad de la espira.',
     },
     mira: {
+      haz: ['Mira lo que le muestra al campo', 'Mide la sombra', 'Ponla de canto', 'Compara con otra espira'],
       pieza: 'flechas',
       datos: canto([{ cx: 0, A: AREA, th: 60, sombra: 2 }], { B: 0.6 }),
       pasos: [
@@ -767,6 +768,7 @@
       coincide: 'Coincide: la A cambia 2 Wb por segundo y la B, 0,4 Wb por segundo.',
     },
     mira: {
+      haz: ['Mira la bobina B', 'Compara las inclinaciones', 'Deja quieto el flujo', 'Une las puntas'],
       datos: ejesAB(true, { a: 1, b: 2 }),
       pasos: [
         { estado: { corte: 1 }, texto: 'En la A, el flujo cambia 0,2 Wb en 0,1 s: 2 Wb por segundo. Por las 100 vueltas:', ecuacion: ['|', EP, '| = 100 · ', frac('0,2', '0,1'), ' = 200 V'] },
@@ -1142,6 +1144,7 @@
       coincide: 'Coincide: el flujo que entra baja, y la espira hace un campo que entra para reponerlo.',
     },
     mira: {
+      haz: ['Mira qué hace la espira', 'Busca el sentido de la corriente', 'Haz que el campo suba', 'Acércale un imán'],
       datos: { pasos: [
         lenzFig({ campo: 'entra', cambio: 'baja' }),
         lenzFig({ campo: 'entra', cambio: 'baja', corr: 'horaria' }),
@@ -1419,6 +1422,7 @@
       coincide: 'Coincide: la corriente en la barra hace que el campo la empuje hacia atrás.',
     },
     mira: {
+      haz: ['Mira el foco', 'Busca la fuerza en la barra', 'Suelta la barra', 'Empújala a 4 m/s'],
       datos: barraDib(0.6, 4, 4, { F: true }).datos,
       pasos: [
         { estado: {}, texto: 'En 1 s, la barra avanza 4 m y el área crece 0,5 · 4 = 2 m². El flujo crece B por eso cada segundo: esa es la fem.', ecuacion: [EP, ' = ', BB, ' · ℓ · v = 0,6 · 0,5 · 4 = 1,2 V'] },
@@ -1715,6 +1719,7 @@
       coincide: 'Coincide: unos 220 V continuos calientan igual que la alterna de 311 V de pico.',
     },
     mira: {
+      haz: ['Compara las dos áreas', 'Mira cuánto calienta', 'Saca el valor eficaz', 'Busca qué sube el pico'],
       datos: toma({
         areas: [{ puntos: Array.from({ length: 41 }, (_, k) => [k / 80 * T_MS, vToma(k / 80 * T_MS)]), color: 'o', rotulo: '+', desde: 1 },
           { puntos: Array.from({ length: 41 }, (_, k) => [(0.5 + k / 80) * T_MS, vToma((0.5 + k / 80) * T_MS)]), color: 'o', rotulo: '−', desde: 1 }],
@@ -2004,6 +2009,7 @@
       coincide: 'Coincide: 220 · Ip = 440 · Is, así que Is es la mitad de Ip.',
     },
     mira: {
+      haz: ['Mira las dos bobinas', 'Compara las potencias', 'Calcula la corriente', 'Conéctalo a una batería'],
       datos: trafoDib(200, 400).datos,
       pasos: [
         { estado: { paso: 1 }, texto: 'La corriente alterna del primario hace cambiar el flujo del núcleo todo el tiempo.', ecuacion: [VP, ' = 220 V'] },
@@ -2241,7 +2247,8 @@
     letras: LETRAS,
     requiere: ['/nucleo/kit/piezas/flechas.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/fis-espira.js', '/nucleo/kit/piezas/fis-iman.js',
       '/plantillas/induccion/motor.js', '/nucleo/fisica3d.js', '/nucleo/kit/piezas/fis-espacio-3d.js',
-      '/nucleo/induccion3d.js', '/nucleo/kit/piezas/fis-induccion-3d.js'],
+      '/nucleo/induccion3d.js', '/nucleo/kit/piezas/fis-induccion-3d.js',
+      '/app/sala/holo-tiro.js', '/app/sala/holo-lab.js', '/app/sala/holo-circuito.js', '/app/sala/holo-iman.js', '/contenido/escenas/fisica/induccion-electromagnetica.js'],
     // Glosario del tema (docs/teoria.md, 4d). Campo magnético, tesla, espira y solenoide vienen de Magnetismo; voltaje,
     // fuerza electromotriz y resistencia, de Corriente y circuitos. Cada término va en la primera idea que lo usa.
     glosario: [

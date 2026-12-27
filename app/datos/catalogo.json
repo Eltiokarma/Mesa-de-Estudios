@@ -1335,7 +1335,10 @@
        "/nucleo/fisica3d.js",
        "/nucleo/kit/piezas/fis-espacio-3d.js",
        "/nucleo/campo3d.js",
-       "/nucleo/kit/piezas/fis-campo-3d.js"
+       "/nucleo/kit/piezas/fis-campo-3d.js",
+       "/app/sala/holo-tiro.js",
+       "/app/sala/holo-iman.js",
+       "/contenido/escenas/fisica/magnetismo.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -1404,7 +1407,12 @@
        "/nucleo/fisica3d.js",
        "/nucleo/kit/piezas/fis-espacio-3d.js",
        "/nucleo/induccion3d.js",
-       "/nucleo/kit/piezas/fis-induccion-3d.js"
+       "/nucleo/kit/piezas/fis-induccion-3d.js",
+       "/app/sala/holo-tiro.js",
+       "/app/sala/holo-lab.js",
+       "/app/sala/holo-circuito.js",
+       "/app/sala/holo-iman.js",
+       "/contenido/escenas/fisica/induccion-electromagnetica.js"
       ],
       "ideas": 6,
       "titulos": {
