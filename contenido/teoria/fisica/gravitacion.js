@@ -574,6 +574,7 @@ function construirGr1(Kit) {
       verificacion: predCaso.verificacion,
     },
     mira: {
+      haz: ['Multiplica las dos masas', 'Divide por la distancia', 'Junta los tres cambios'],
       pieza: 'fis-gravitacion', datos: { ...figura(pred).datos, cortes: [figura(pred).datos, figura({ ...pred, resultado: predCaso.resultado, unidad: 'N', color: 'h', simboloTexto: 'F_nueva' }, true).datos] },
       pasos: [
         { estado: { corte: 0 }, texto: 'Dividimos el ensayo nuevo entre la referencia; como G es la misma en los dos, se cancela.', ecuacion: leyRazones },
@@ -886,7 +887,9 @@ function caso(c) {
       opciones:[{id:'c',texto:textoValor(predResultado,'N/kg'),correcta:true},...predErrores.map(e=>({id:e.id,texto:textoValor(e.valor,'N/kg'),error:`GR2-predice-${e.id}`,siFuera:`${e.causa} Así sale ${textoValor(e.valor,'N/kg')}.`}))],
       coincide:'La altura empieza en la superficie, pero la ley mide desde el centro, así que la distancia es el radio más la altura.',
       verificacion:{tipo:'prediccion-altura',...pred,respuesta:{valor:predResultado,unidad:'N/kg',aproximado:false},errores:predErrores.map(e=>({id:e.id,valor:e.valor}))}},
-    mira: { pieza:'fis-gravitacion',datos:{...figuraPred(false).datos,cortes:[figuraPred(false).datos,figuraPred(true).datos]},pasos:[
+    mira: {
+      haz: ['Divide los dos campos', 'Divide entre 3 al cuadrado'],
+      pieza:'fis-gravitacion',datos:{...figuraPred(false).datos,cortes:[figuraPred(false).datos,figuraPred(true).datos]},pasos:[
       {estado:{corte:0},texto:'Sumamos el radio y la altura para medir desde el centro.',ecuacion:[r,' = ',R,' + ',h,' = ',R,' + 2',R,' = 3',R]},
       {estado:{corte:0},texto:'Como el planeta es el mismo, GM se cancela al dividir los dos campos y solo quedan las distancias.',ecuacion:[{frac:[g,g0]},' = ',{sup:[{par:[{frac:[R,r]}]},'2']}]},
       {estado:{corte:1},texto:'La sonda está tres veces más lejos del centro, así que el campo se divide entre tres al cuadrado.',ecuacion:[g,' = 18 · (1/3)² = ',valor(predResultado,'N/kg')]}
@@ -1228,7 +1231,9 @@ function construirGr3(Kit) {
       opciones: [{ id: 'c', texto: opcion(pc.resultado, 'GJ'), correcta: true }, ...erroresPred.map(e => ({ id: e.id, texto: e.texto, error: e.error, siFuera: e.siFuera }))],
       coincide: 'El cambio es la energía final menos la inicial, aunque las dos sean negativas.', verificacion: pc.verificacion,
     },
-    mira: { pieza: 'fis-gravitacion', datos: { ...figura(p).datos, cortes: [figura(p).datos, figura({ ...p, resultado: pc.resultado, unidad: 'GJ', simboloTexto: 'ΔE_PG' }, true).datos] },
+    mira: {
+      haz: ['Calcula la inicial', 'Calcula la final', 'Resta final menos inicial'],
+      pieza: 'fis-gravitacion', datos: { ...figura(p).datos, cortes: [figura(p).datos, figura({ ...p, resultado: pc.resultado, unidad: 'GJ', simboloTexto: 'ΔE_PG' }, true).datos] },
       pasos: [{ estado: { corte: 0 }, texto: 'Con el cero en el infinito, calculamos la energía potencial en cada posición.', ecuacion: leyEP },
         { estado: { corte: 0 }, texto: 'Calculamos la energía potencial en la posición inicial.', ecuacion: [sub('E', 'PG,1'), ` = ${numero(ep(p.GM, p.m, p.r1) / 1e9)} GJ`] },
         { estado: { corte: 0 }, texto: 'Con el mismo cero, calculamos la energía potencial en la posición final.', ecuacion: [sub('E', 'PG,2'), ` = ${numero(ep(p.GM, p.m, p.r2) / 1e9)} GJ`] },
@@ -1618,7 +1623,9 @@ function construirGr4(Kit) {
       coincide: 'Al aumentar el radio, la rapidez circular disminuye, pero según la raíz del radio, no en la misma proporción.',
       verificacion: { tipo: 'predice', v1: predV, kr: predK, respuesta: { valor: predNueva, unidad: 'km/s' }, errores: Object.entries(predErrores).map(([id, valor]) => ({ id, valor })) },
     },
-    mira: { pieza: 'fis-gravitacion', datos: { ...figuraPred().datos, cortes: [figuraPred().datos, figuraPred(true).datos] }, pasos: [
+    mira: {
+      haz: ['Cancela la masa del satélite', 'Compara las dos órbitas', 'Saca la raíz', 'Calcula una vuelta', 'Suma las energías'],
+      pieza: 'fis-gravitacion', datos: { ...figuraPred().datos, cortes: [figuraPred().datos, figuraPred(true).datos] }, pasos: [
       { estado: { corte: 0 }, texto: 'La gravedad es la fuerza que lleva al satélite hacia el centro; no hay otra fuerza centrípeta aparte.', ecuacion: ['G·', M, '·', m, '/', r, '² = ', m, '·', v, '²/', r] },
       { estado: { corte: 0 }, texto: 'La masa del satélite está a los dos lados y se cancela; también se cancela un factor r.', ecuacion: leyV },
       { estado: { corte: 0 }, texto: 'Como las dos órbitas tienen el mismo GM, el cociente de los cuadrados de las rapideces depende solo de los radios.', ecuacion: [sub(v, '2'), '²/', sub(v, '1'), '² = ', sub(r, '1'), '/', sub(r, '2'), ` = 1/${numero(predK)}`] },
@@ -1928,7 +1935,9 @@ function construirGr5(Kit) {
       dibujo: figura(predDatos), revelar: figura({ ...predDatos, resultado: pred.resultado, simboloTexto: 'T_B', unidad: 'años', color: 'd' }, true),
       opciones: [{ id: 'c', texto: textoValor(pred.resultado, 'años'), correcta: true }, ...pred.errores.slice(0, 3).map(e => ({ id: e.id, texto: e.texto, error: e.error, siFuera: e.siFuera }))],
       coincide: 'El período no aumenta en la misma proporción que el semieje: intervienen un cubo y una raíz.', verificacion: pred.verificacion },
-    mira: { pieza: 'fis-gravitacion', datos: { ...figura(predDatos).datos, cortes: [figura(predDatos).datos, figura({ ...predDatos, resultado: pred.resultado, simboloTexto: 'T_B', unidad: 'años', color: 'd' }, true).datos] },
+    mira: {
+      haz: ['Compara área y tiempo', 'Compara las dos órbitas', 'Despeja el período de B'],
+      pieza: 'fis-gravitacion', datos: { ...figura(predDatos).datos, cortes: [figura(predDatos).datos, figura({ ...predDatos, resultado: pred.resultado, simboloTexto: 'T_B', unidad: 'años', color: 'd' }, true).datos] },
       pasos: [{ estado: { corte: 0 }, texto: 'Primera ley: cada órbita es una elipse con la estrella en uno de sus focos.', ecuacion: [a, ': tamaño fijo de la elipse; ', r, ': separación que cambia'] },
         { estado: { corte: 0 }, texto: 'Segunda ley: en una misma órbita, la fracción de área barrida es igual a la fracción del período.', ecuacion: ley2 },
         { estado: { corte: 0 }, texto: 'Tercera ley: en dos órbitas del mismo astro, los cuadrados de los períodos van como los cubos de los semiejes.', ecuacion: ley3 },
@@ -2246,7 +2255,9 @@ function construirGr6(Kit) {
       opciones: [{ id: 'c', texto: opcion(pc.resultado, 'km/s'), correcta: true }, ...erroresPred.map(e => ({ id: e.id, texto: e.texto, error: e.error, siFuera: e.siFuera }))],
       coincide: 'La distancia está dentro de la raíz, así que cuadruplicarla no divide la rapidez entre cuatro.', verificacion: pc.verificacion,
     },
-    mira: { pieza: 'fis-gravitacion', datos: { ...figura(p).datos, cortes: [figura(p).datos, figura({ ...p, resultado: pc.resultado, unidad: 'km/s', simboloTexto: 'v_{esc}' }, true).datos] },
+    mira: {
+      haz: ['Despeja la rapidez', 'Compara las dos salidas', 'Divide entre la raíz de 4'],
+      pieza: 'fis-gravitacion', datos: { ...figura(p).datos, cortes: [figura(p).datos, figura({ ...p, resultado: pc.resultado, unidad: 'km/s', simboloTexto: 'v_{esc}' }, true).datos] },
       pasos: [{ estado: { corte: 0 }, texto: 'En el umbral, la energía mecánica es cero: la cinética compensa justo la potencial.', ecuacion: [EC, ' + ', EP, ' = 0'] },
         { estado: { corte: 0 }, texto: 'Despejamos la rapidez; la masa de la sonda se cancela.', ecuacion: leyEscape },
         { estado: { corte: 0 }, texto: 'Comparamos dos salidas del mismo planeta; solo cambia la distancia al centro.', ecuacion: [sub(v, 'esc,nueva'), ' = ', sub(v, 'esc,ref'), ' / ', { raiz: [p.kr] }] },
@@ -2432,7 +2443,8 @@ function construirLaboratorioGr(Kit, orbitas) {
   const bloques = [construirGr1, construirGr2, construirGr3, construirGr4, construirGr5, construirGr6].map(crear => crear(Kit));
   return {
     unidad: 'fisica.gravitacion', version: '0.4.0', calidad: 2, estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/fis-gravitacion.js', '/nucleo/kit/piezas/fis-espacio-3d.js', '/nucleo/orbitas3d.js', '/nucleo/kit/piezas/fis-orbita-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-gravitacion.js', '/nucleo/kit/piezas/fis-espacio-3d.js', '/nucleo/orbitas3d.js', '/nucleo/kit/piezas/fis-orbita-3d.js',
+      '/app/sala/holo-tiro.js', '/app/sala/holo-cielo.js', '/contenido/escenas/fisica/gravitacion.js'],
     letras: Object.assign({}, ...bloques.map(b => b.letras), {
       G: 'constante de gravitación universal', M: 'masa de la fuente gravitatoria', m: 'masa del cuerpo estudiado',
       r: 'distancia al centro de la fuente', R: 'radio de la fuente esférica', h: 'altura sobre su superficie',
