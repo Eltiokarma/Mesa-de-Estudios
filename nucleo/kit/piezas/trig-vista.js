@@ -183,7 +183,7 @@
   // ---------- Objetos ----------
   function objeto(o, E, e, d) {
     const x = num(enPaso(o.x, e), 0), y = num(enPaso(o.y, e), 0), h = num(enPaso(o.h, e), 0), lado = o.lado === -1 ? -1 : 1;
-    const P = E.P, op = o.tenue ? 0.35 : 1, g = s => `<g stroke-opacity="${op}" fill-opacity="${op}">${s}</g>`;
+    const P = E.P, op = o.tenue ? 0.35 : 1, g = s => `<g data-objeto="vista-icono" stroke-opacity="${op}" fill-opacity="${op}">${s}</g>`;
     const [X1, Y0] = P([x, y]), X0 = X1 + (ICONO[o.tipo] ? num(o.dx, 0) : 0);   // dx: corre el ícono en px (que no tape el vértice)
     switch (o.tipo) {
       case 'cometa': {

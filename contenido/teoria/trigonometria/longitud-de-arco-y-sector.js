@@ -625,6 +625,7 @@
       noCoincide: 'Revisemos: primero el ángulo en radianes; después, por la cadena.',
     },
     mira: {
+      haz: ['Pasa los grados a radianes', 'Multiplica por la cadena', 'Prueba con 60 sin convertir'],
       pieza: OB,
       datos: columpio(2, PI / 3, { r: 'r = 2 m', t: [{ t: '60°' }, { t: 'π/3 rad', paso: 1 }], s: [{ t: 's = ?' }, { t: 's = 2π/3 m', paso: 2 }] }),
       voz: 'La cadena es la regla con que medimos el arco.',
@@ -964,6 +965,7 @@
       noCoincide: 'Revisemos con 90°: el arco pasa de 10π a 20π cm y el área, de 100π a 400π cm².',
     },
     mira: {
+      haz: ['Compáralo con el círculo entero', 'Suma los pliegues', 'Cuenta cuántas veces entra r', 'Dobla el radio'],
       pieza: OB,
       datos: abanico(90, { r: 'r = 20 cm', t: [{ t: '90°' }, { t: 'π/2 rad', paso: 2 }, { t: 'θ', paso: 4 }], s: [{ t: '' }, { t: 's = 10π cm', paso: 2 }, { t: '10π cm', paso: 4 }], A: [{ t: 'A = ?' }, { t: 'A = 100π cm²', paso: 1 }, { t: '100π cm²', paso: 4 }] },
         { otro: [{ v: null }, { v: { r: 40, rot: { r: '40 cm', s: '20π cm', A: '400π cm²' } }, paso: 4 }] }),
@@ -1295,6 +1297,7 @@
       noCoincide: 'Revisemos: al sector de todo el brazo se le quita el pedazo donde no hay jebe.',
     },
     mira: {
+      haz: ['Mira todo lo que barre el brazo', 'Quita lo que no toca el jebe', 'Resta los dos sectores', 'Mídelo como un trapecio'],
       pieza: OB,
       datos: limpia(40, 20, { r1: 'r₁ = 20 cm', r2: 'r₂ = 40 cm', t: '120°', A: [{ t: 'A = ?' }, { t: 'A = 400π cm²', paso: 3 }],
         s1: [{ t: '' }, { t: 's₁ = 40π/3 cm', paso: 4 }], s2: [{ t: '' }, { t: 's₂ = 80π/3 cm', paso: 4 }], h: [{ t: '' }, { t: 'h = 20 cm', paso: 4 }] }, { k: 3.6 }),
@@ -1641,6 +1644,7 @@
       noCoincide: 'Revisemos con la marca: a mitad de camino ya dio una vuelta entera.',
     },
     mira: {
+      haz: ['Rodéala con la otra moneda', 'Mira la marca a medio camino', 'Completa la vuelta', 'Piensa en rodar por dentro'],
       pieza: OB,
       datos: { objeto: 'monedas', pos: [{ v: [0] }, { v: [0, 90, 180], paso: 2 }, { v: [0, 90, 180, 270], paso: 3 }], camino: [{ v: false }, { v: true, paso: 1 }],
         rot: { fija: 'fija', camino: [{ t: '' }, { t: 'camino del centro: radio 2r', paso: 1 }] } },
@@ -1951,6 +1955,7 @@
       noCoincide: 'Revisemos: la rueda y el piñón están fijos a la misma barra; giran juntos.',
     },
     mira: {
+      haz: ['Sigue la cadena hasta el piñón', 'Mira la rueda del mismo eje', 'Compara los dos bordes', 'Cambia cadena por engranajes'],
       pieza: OB,
       datos: bici(1, 5, { r1: 'r₁ = 10 cm', r2: 'r₂ = 5 cm', r3: 'r₃ = 30 cm', n1: 'n₁ = 1', n2: [{ t: '' }, { t: 'n₂ = 2', paso: 1 }], n3: [{ t: '' }, { t: 'n₃ = 2', paso: 2 }] }, { rueda: [{ v: 'punteada' }, { v: true, paso: 2 }], r3: 30 }),
       voz: 'Cadena: mismo arco. Eje: mismo ángulo.',
@@ -2164,7 +2169,7 @@
     version: '0.2.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-arco.js', '/nucleo/kit/piezas/trig-plano.js', '/nucleo/enrollar3d.js', '/nucleo/kit/piezas/trig-enrollar-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-arco.js', '/nucleo/kit/piezas/trig-plano.js', '/nucleo/enrollar3d.js', '/nucleo/kit/piezas/trig-enrollar-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-obra.js', '/contenido/escenas/trigonometria/longitud-de-arco-y-sector.js'],
     historia: {
       texto: 'Arquímedes comparó el círculo con un triángulo: la altura es el radio y la base, la circunferencia estirada. Por eso un sector mide medio arco por radio. La fórmula con radianes es moderna, no la escribió él; pero conserva su idea: el radio entra una vez en el arco y dos veces en el área.',
       pregunta: '¿Por qué el radio aparecería una vez en el arco y dos en el área?',

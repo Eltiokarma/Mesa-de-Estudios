@@ -7417,7 +7417,10 @@
        "/nucleo/kit/piezas/trig-arco.js",
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/enrollar3d.js",
-       "/nucleo/kit/piezas/trig-enrollar-3d.js"
+       "/nucleo/kit/piezas/trig-enrollar-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-obra.js",
+       "/contenido/escenas/trigonometria/longitud-de-arco-y-sector.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -7477,7 +7480,10 @@
        "/nucleo/kit/piezas/triangulo.js",
        "/nucleo/kit/piezas/trig-objeto.js",
        "/nucleo/razones3d.js",
-       "/nucleo/kit/piezas/trig-razones-3d.js"
+       "/nucleo/kit/piezas/trig-razones-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-obra.js",
+       "/contenido/escenas/trigonometria/razones-trigonometricas-agudas.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -7538,7 +7544,10 @@
        "/nucleo/kit/piezas/trig-vista.js",
        "/nucleo/kit/piezas/triangulo.js",
        "/plantillas/trig-angulos-verticales/motor.js",
-       "/nucleo/kit/piezas/trig-campo-3d.js"
+       "/nucleo/kit/piezas/trig-campo-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-obra.js",
+       "/contenido/escenas/trigonometria/triangulos-rectangulos.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -8303,7 +8312,10 @@
        "/nucleo/kit/piezas/trig-plano.js",
        "/nucleo/kit/piezas/triangulo.js",
        "/plantillas/trig-angulos-verticales/motor.js",
-       "/nucleo/kit/piezas/trig-campo-3d.js"
+       "/nucleo/kit/piezas/trig-campo-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-obra.js",
+       "/contenido/escenas/trigonometria/triangulos-oblicuangulos.js"
       ],
       "ideas": 6,
       "titulos": {

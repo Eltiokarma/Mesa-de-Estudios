@@ -873,6 +873,7 @@
       noCoincide: 'Revisemos: desde 37°, el suelo es el cateto adyacente, y lo da el coseno.',
     },
     mira: {
+      haz: ['Despeja lo que toca a 37°', 'Reemplaza la pita', 'Pasa a la altura', 'Comprueba con Pitágoras'],
       pieza: VI,
       datos: cometa(50, 37, { H: 'H = 50 m', t: 'θ = 37°', d: [{ t: '?' }, { t: 'CA = 40 m', paso: 2 }], h: [{ t: '' }, { t: 'CO = 30 m', paso: 3 }] }),
       voz: 'Primero el nombre del lado; después, la razón.',
@@ -1286,6 +1287,7 @@
       noCoincide: 'Revisemos: el cable es la hipotenusa; no puede ser más corto que la antena.',
     },
     mira: {
+      haz: ['Pon lo buscado arriba', 'Despeja el cable', 'Hazlo con el seno', 'Compara cable y antena'],
       pieza: VI,
       datos: antenaDe(10, 30, { h: 'CO = 10 m', t: 'θ = 30°', H: [{ t: 'H = ?' }, { t: 'H = 20 m', paso: 2 }] }, { antena: true }),
       voz: 'El buscado arriba; el que tienes, abajo.',
@@ -1719,6 +1721,7 @@
       noCoincide: 'Revisemos: las dos horizontales son paralelas, y la visual las corta igual arriba y abajo.',
     },
     mira: {
+      haz: ['Sube y mira hacia abajo', 'Compara las dos horizontales', 'Compara los dos ángulos', 'Ubica la altura y el suelo'],
       pieza: VI,
       datos: globoFig(16, 30, { t: '30°', dep: [{ t: '?' }, { t: '30°', paso: 3 }] }, { dep: 1 }),
       voz: 'Primero la horizontal; después el ángulo.',
@@ -2143,6 +2146,7 @@
       noCoincide: 'Revisemos: los 200 m son la resta de las dos distancias al pie, y las dos salen de la misma altura.',
     },
     mira: {
+      haz: ['Mide desde el lugar lejano', 'Mide desde el cercano', 'Resta las dos distancias', 'Despeja la altura'],
       pieza: VI,
       datos: cerroFig(173.2, 30, 60, { h: [{ t: '?' }, { t: '100√3 m', paso: 4 }], a: '30°', b: '60°', m: '200 m' }),
       voz: 'Las dos distancias salen de la misma altura.',
@@ -2500,6 +2504,7 @@
       noCoincide: `Revisemos: a 1 m, φ ya bajó a unos ${f(phiDe(1, A1, A2), 1)}°.`,
     },
     mira: {
+      haz: ['Sube la mirada al borde', 'Resta los dos ángulos', 'Párate a 2√3 m', 'Prueba más cerca y más lejos'],
       pieza: VI,
       datos: letreroFig(DMAX, A1, A2, { d: 'd = 2√3 m', h1: '2 m', h2: '6 m', a: [{ t: '' }, { t: 'α', paso: 1 }], b: [{ t: '' }, { t: 'β', paso: 2 }], f: [{ t: '' }, { t: 'φ', paso: 3 }] }, { escala: true }),
       voz: 'Dos elevaciones desde el mismo ojo; φ es su diferencia.',
@@ -2884,7 +2889,7 @@
     version: '0.2.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-vista.js', '/nucleo/kit/piezas/triangulo.js', '/plantillas/trig-angulos-verticales/motor.js', '/nucleo/kit/piezas/trig-campo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-vista.js', '/nucleo/kit/piezas/triangulo.js', '/plantillas/trig-angulos-verticales/motor.js', '/nucleo/kit/piezas/trig-campo-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-obra.js', '/contenido/escenas/trigonometria/triangulos-rectangulos.js'],
     historia: {
       texto: 'Hacia 1021, al-Biruni escribió un tratado sobre las sombras: relacionaba la altura del Sol, los instrumentos y el cálculo con razones. Para medir algo inalcanzable hacía falta lo mismo que hoy: fijar la horizontal, leer bien el ángulo y conocer una distancia que sí se puede medir.',
       pregunta: '¿Cómo medirías la altura de un edificio sin subir a él?',

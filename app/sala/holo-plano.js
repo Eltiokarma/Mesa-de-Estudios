@@ -10,7 +10,7 @@
  *   o.ajusta: el piso no cuenta para el tamaño; la figura llena la escena y el piso sigue hasta el borde
  *   o.derecha: px de más a la derecha, para una cosa que va al costado de la figura (T.B[2] ya los cuenta)
  *   o.hoja: el material de la hoja cuadriculada (papel, corcho…): la cuadrícula se imprime en ella, y los ejes encima
- *   o.mueve: (texto, dice) → [dx, dy], para correr un rótulo que en 3D quedaría debajo de un asa o de un objeto
+ *   o.mueve: (texto, dice, trazos) → [dx, dy], para correr un rótulo que en 3D quedaría debajo de un asa o de un objeto
  *   o.letra: (texto, dice) → lo que cambia de ese rótulo (tam, clavada: que no lo muevan a buscar otro sitio)
  *   T: { L, grupo, F, U, placa, cinta, punto, … }: los trazos de ese objeto y las herramientas para reemplazarlos
  */
@@ -67,7 +67,7 @@
 
   function plano(M, q, o = {}) {
     const O = M.cosas, Kit = typeof module === 'object' && module.exports ? require('../../nucleo/kit/kit.js') : root.Kit, P = Kit && Kit.piezas && Kit.piezas[q.pieza]; if (!P) return { escena: () => null };
-    const { L, vb } = leer(P.dibujar(q.datos, q.estado || {})); if (o.mueve) for (const p of L) if (p.t === 'texto') { const d = o.mueve(p, p.partes.map(z => z.t).join('')); if (d) { p.x += d[0]; p.y += d[1]; } }
+    const { L, vb } = leer(P.dibujar(q.datos, q.estado || {})); if (o.mueve) for (const p of L) if (p.t === 'texto') { const d = o.mueve(p, p.partes.map(z => z.t).join(''), L); if (d) { p.x += d[0]; p.y += d[1]; } }
     const pie = !!o.pie, J = q.momento === 'juega', mira = q.momento === 'mira';
     // Lo que ocupa la figura de verdad: el fondo pintado (un rectángulo casi de borde a borde) no cuenta.
     const tela = p => p.t === 'trazo' && p.L.length === 1 && p.L[0].rect && p.ro <= 0.12 && p.L[0].pts[1][0] - p.L[0].pts[0][0] > 200 && !p.raya;
@@ -84,7 +84,7 @@
     const vara = (k, a, b, r, c, m, h = 0.1, x) => M.vara(k, F(a[0], a[1], h), F(b[0], b[1], h), r, c === 't' ? undefined : c, mat(c === 't' ? m || 'noche' : undefined, x)), hilo = (k, pts, c, x) => M.linea(k, pts.map(p => F(p[0], p[1], (x && x.h) || 0.1)), c === 't' || c === 'papel' ? undefined : c, Object.assign({ g: 2, halo: 0 }, c === 'papel' ? { m: 'tiza' } : c === 't' ? { m: 'noche' } : null, x, { h: undefined }));
     // La clave de cada trazo: al jugar, su lugar en la lista (se mueve con el control); en el cuento, su forma (lo que ya estaba no se mueve).
     const firma = s => { let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }, vistas = {}, clave = (p, pre) => { const b = J ? `${pre}${p.n}` : `${pre}${firma(JSON.stringify(p.t === 'texto' ? [p.partes, p.x, p.y] : p.t === 'circulo' ? [p.x, p.y, p.r] : p.L.map(s => s.pts)))}`; vistas[b] = (vistas[b] || 0) + 1; return vistas[b] > 1 ? `${b}_${vistas[b]}` : b; };
-    const T = { L, q, d: q.datos, B, F, U, W, A, cx, cy, M, O, placa, cinta, vara, hilo, mat, caja, largo, circulo, pie, J, vb, clave };
+    const T = { L, q, P, d: q.datos, B, F, U, W, A, cx, cy, M, O, placa, cinta, vara, hilo, mat, caja, largo, circulo, pie, J, vb, clave };
     // Un objeto de verdad parado en el punto (x, y) de la figura acostada, girado para mirar según dir (en px de la figura).
     T.pon = (k, x, y, lista, dir, h = 0) => O.pon(k, F(x, y, h), lista, dir ? Math.atan2(-dir[1], dir[0]) * 180 / PI : 0);
     T.puntos = () => { try { const f = P.escena ? P.escena(q.datos).fig : q.datos, D = q.datos.figura || q.datos; const r = {}; for (const z of f.puntos || []) { const w = (P.aPantalla || Kit.piezas['geo-objeto'].aPantalla)(q.datos, z.id); r[z.id] = [w.x, w.y]; } return r; } catch { return {}; } };

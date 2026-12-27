@@ -994,6 +994,7 @@
       noCoincide: 'Revisemos con una altura: cada lado va con el seno de su ángulo.',
     },
     mira: {
+      haz: ['Baja la altura desde C', 'Mira el ángulo de afuera', 'Iguala las dos cuentas', 'Despeja el lado b'],
       pieza: TRI,
       datos: tri({ g: [30, 120], base: 4, rot: { A: '30°', B: '120°', a: '4 cm' }, altura: { pie: 'H', texto: 'h', paso: 1 },
         extra: { angulos: [{ en: 'B', de: 'H', a: 'C', texto: '60°', color: 'h', paso: 2 }], lados: [{ de: 'A', a: 'C', color: 'i', texto: 'b = 4√3 cm', paso: 4 }] } }),
@@ -1287,6 +1288,7 @@
       r.datos.rotulos.push({ x: x1 + 0.9, y: -1.25, texto: '143°', color: 'h', ancla: 'start', desde: 4 });
       r.datos.segmentos.push({ de: [x1, 0], a: [x2, 0], color: 'o', grosor: 'contorno', desde: 3 });
       return {
+        haz: ['Corta la base con el compás', 'Busca el otro corte', 'Compara los dos ángulos', 'Suma 143° con el ángulo A'],
         pieza: PL,
         datos: r.datos,
         voz: 'Dos cortes, dos ángulos con el mismo seno.',
@@ -1517,6 +1519,7 @@
     mira: (() => {
       const B = anguloB(120, 3, 5);
       return {
+        haz: ['Baja la altura desde C', 'Mide hasta el pie H', 'Usa Pitágoras en BHC', 'Compara con cos 120°'],
         pieza: TRI,
         datos: tri({ g: [120, B], base: 5, rot: { A: '120°', b: '3', c: '5' }, altura: { pie: 'H', texto: 'h', paso: 1 },
           extra: { angulos: [{ en: 'A', de: 'H', a: 'C', texto: '60°', color: 'h', paso: 1 }], lados: [{ de: 'B', a: 'C', color: 'o', texto: 'a = 7', paso: 4 }], cotas: [{ de: 'H', a: 'A', texto: '1,5', lado: -1, dist: 16, paso: 2 }] } }),
@@ -1744,6 +1747,7 @@
       noCoincide: 'Revisemos con la altura: deja dos triángulos notables.',
     },
     mira: {
+      haz: ['Baja la altura desde A', 'Mide los dos tramos', 'Despeja la altura', 'Elige qué ley usar'],
       pieza: TRI,
       datos: tri({ v: ['B', 'C', 'A'], g: [53, 45], rot: { B: '53°', C: '45°', a: '14 cm' }, altura: { pie: 'H', texto: 'h', paso: 1, cota: 58 },
         extra: { cotas: [{ de: 'B', a: 'H', texto: '3h/4', lado: 1, dist: 30, paso: 2 }, { de: 'H', a: 'C', texto: 'h', lado: 1, dist: 30, paso: 2 }] } }),
@@ -1970,6 +1974,7 @@
       noCoincide: 'Revisemos las sombras: la de b cae afuera.',
     },
     mira: {
+      haz: ['Baja la altura desde C', 'Mide la sombra de b', 'Mide la sombra de a', 'Resta las dos sombras'],
       pieza: TRI,
       datos: tri({ g: [127, 37], base: 7, rot: { A: '127°', B: '37°', a: '20', b: '15' }, altura: { pie: 'H', texto: 'h', paso: 1 },
         extra: { angulos: [{ en: 'A', de: 'H', a: 'C', texto: '53°', color: 'h', paso: 2 }], cotas: [
@@ -2233,6 +2238,7 @@
       noCoincide: 'Revisemos midiendo los dos rumbos desde el norte.',
     },
     mira: {
+      haz: ['Mide el rumbo de A', 'Mide el rumbo de B', 'Resta los dos ángulos', 'Une los dos botes'],
       pieza: PL,
       datos: rumbosFig([['N', 50, 'E'], ['S', 70, 'E']], { largos: [8, 5], entre: '60°', une: '7 km', nombres: ['A (8 km)', 'B (5 km)'],
         desde: { a0: 1, a1: 2, entre: 3, une: 4 } }),
@@ -2468,7 +2474,7 @@
     version: '0.2.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/triangulo.js', '/plantillas/trig-angulos-verticales/motor.js', '/nucleo/kit/piezas/trig-campo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/trig-plano.js', '/nucleo/kit/piezas/triangulo.js', '/plantillas/trig-angulos-verticales/motor.js', '/nucleo/kit/piezas/trig-campo-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-obra.js', '/contenido/escenas/trigonometria/triangulos-oblicuangulos.js'],
     letras: { A: 'un vértice del triángulo y la medida de su ángulo', B: 'un vértice del triángulo y la medida de su ángulo', C: 'un vértice del triángulo y la medida de su ángulo', a: 'el lado opuesto al ángulo A', b: 'el lado opuesto al ángulo B', c: 'el lado opuesto al ángulo C', h: 'una altura del triángulo', 'θ': 'el ángulo de un rumbo', N: 'el norte', S: 'el sur', E: 'el este', O: 'el oeste, o el puerto de partida' },
     glosario: GLOSARIO,
     ideas: [leySenos, ambiguo, leyCosenos, queLey, proyecciones, rumbos],

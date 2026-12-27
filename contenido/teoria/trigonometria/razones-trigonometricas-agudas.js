@@ -750,6 +750,7 @@
       noCoincide: 'Revisemos: α lo forman la escalera y la pared. Frente a α queda el piso.',
     },
     mira: {
+      haz: ['Busca frente al ángulo recto', 'Párate en θ y mira el piso', 'Desde θ, mira la pared', 'Ahora párate en α', 'Compara los nombres'],
       pieza: OB,
       // Cada cateto toma su color cuando se nombra; desde α, el rótulo suma el otro nombre (la regla muestra el final:
       // «CO de θ = 4 m» y «CA de α» en la pared, el mismo lado con dos nombres; lector en frío, 17 nov).
@@ -1185,6 +1186,7 @@
       noCoincide: 'Revisemos: los rayos miden 10 m y 2,5 m; los dos cocientes dan 0,6.',
     },
     mira: {
+      haz: ['Divide altura entre sombra', 'Mide los rayos', 'Divide entre el rayo', 'Prueba con la sombra', 'Compara los tamaños'],
       pieza: OB,
       datos: somb(8, { poste: { color: 'o', texto: '6 m' }, sombra: { color: 'i', texto: '8 m' }, rayo: { texto: [{ t: '10 m', paso: 2 }] },
         primo: { color: 'o', texto: '1,5 m' }, sombra2: { color: 'i', texto: '2 m' }, rayo2: { texto: [{ t: '2,5 m', paso: 2 }] } },
@@ -1658,6 +1660,7 @@
       noCoincide: 'Revisemos: frente a 60° está la altura, 20√3 cm, sobre la hipotenusa de 40 cm.',
     },
     mira: {
+      haz: ['Halla el otro cateto', 'Párate en los 30°', 'Ahora párate en los 60°', 'Pasa a la otra escuadra', 'Párate en los 45°'],
       pieza: OB,
       datos: ESCUADRAS,
       voz: 'Primero los tres lados; después, los cocientes.',
@@ -2063,6 +2066,7 @@
       noCoincide: `Revisemos: el ángulo de tangente 3/4 mide ${f(EX37)}°, no 37°.`,
     },
     mira: {
+      haz: ['Párate en θ', 'Saca el ángulo exacto', 'Dobla los tres lados', 'Prueba otra terna', 'Redondea como el examen'],
       pieza: OB,
       datos: { objeto: 'cuerda', marco: [4, 6], medidas: { base: 4, estaca: 3 },
         lados: { base: { color: 'i', texto: [{ t: '4 m' }, { t: '4k', paso: 3 }] }, estaca: { color: 'o', texto: [{ t: '3 m' }, { t: '3k', paso: 3 }] }, cuerda: { texto: [{ t: '5 m' }, { t: '5k', paso: 3 }] } },
@@ -2489,6 +2493,7 @@
       noCoincide: 'Revisemos el poste: es opuesto a 25° y adyacente a 65°.',
     },
     mira: {
+      haz: ['Mira el poste desde el alero', 'Míralo desde la cumbre', 'Compara los dos cocientes', 'Haz lo mismo con la viga', 'Dale vuelta al cociente'],
       pieza: OB,
       // Desde el paso 3, la figura pasa de los números a las letras de la regla: θ en el alero y 90° − θ arriba (lector en
       // frío, 17 nov: la figura de la regla tenía 25° y 65°, y las fórmulas, θ y 90° − θ, sin nada que las uniera).
@@ -2603,7 +2608,7 @@
     estado: 'completa',
     // Etapa 2 (17 nov): la unidad pasó por el contrato; el validador exige misión, leyenda, datos, glosario con `simple`…
     calidad: 2,
-    requiere: ['/nucleo/kit/piezas/triangulo.js', '/nucleo/kit/piezas/trig-objeto.js', '/nucleo/razones3d.js', '/nucleo/kit/piezas/trig-razones-3d.js'],
+    requiere: ['/nucleo/kit/piezas/triangulo.js', '/nucleo/kit/piezas/trig-objeto.js', '/nucleo/razones3d.js', '/nucleo/kit/piezas/trig-razones-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-obra.js', '/contenido/escenas/trigonometria/razones-trigonometricas-agudas.js'],
     historia: {
       texto: 'Aryabhata, en la India del año 499, calculó tablas de la semicuerda para la astronomía: el antepasado de nuestro seno. Los griegos usaban la cuerda entera. Esas tablas todavía no eran gráficas en ejes; funcionaban porque figuras semejantes conservan los cocientes de sus lados, y por eso un valor se podía tabular.',
       pregunta: '¿Por qué se podría tabular un seno, pero no el largo de un lado?',
