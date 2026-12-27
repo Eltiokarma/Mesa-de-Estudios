@@ -521,6 +521,7 @@
       noCoincide: 'Revisemos: la base de 8 cm de radio mide 64π cm², cuatro veces la de 4 cm. Con la misma altura, cabe cuatro veces más.',
     },
     mira: {
+      haz: ['Pinta las dos bases', 'Compara lo que les cabe', 'Abre la etiqueta', 'Corta la lata en diagonal'],
       pieza: GF,
       datos: (() => {
         const latas = junta(cilPartes(4, 10, { k: 0.15, dx: -2.05, pre: 'a', r: '4 cm', h: '10 cm', base: true, hIzq: true }), cilPartes(8, 10, { k: 0.15, dx: 1.1, pre: 'b', r: '8 cm', h: '10 cm', base: true }));
@@ -932,6 +933,7 @@
       noCoincide: 'Revisemos: a la maceta le caben π · 3 ÷ 3 · (36 + 12 + 4) = 52π cm³, y al vaso, 48π cm³. Le cabe un poco más a la maceta.',
     },
     mira: {
+      haz: ['Mete una pirámide de 6 lados', 'Pásala a 12 lados', 'Llena el vaso con el cono', 'Corta la punta del cono'],
       pieza: GF,
       datos: (() => {
         const k = 0.38, base = junta(conoPartes(3, 8, { k, r: '3 cm', h: '8 cm' }), cilPartes(3, 8, { k, pre: 'c' }));
@@ -1311,6 +1313,7 @@
       noCoincide: 'Revisemos: el sector de 120° es un tercio del círculo de 144π cm². Su área es 48π cm².',
     },
     mira: {
+      haz: ['Sigue el arco del sector', 'Compáralo con el círculo', 'Mide la cartulina', 'Piensa en un tronco de cono'],
       pieza: GF,
       datos: (() => {
         const d = sectorYCono(12, 120, 'El sector de 12 cm y 120° con su arco resaltado, y el gorro de 4 cm de radio con el borde de su base resaltado. Al final, un tronco de cono abierto en un trozo de corona.', { g: '12 cm', th: '120°', r: '4 cm', circulo: true });
@@ -1659,6 +1662,7 @@
       noCoincide: 'Revisemos: la cáscara entera mide como la pared del tarro, 2π · 5 · 10 = 100π cm². Eso son cuatro círculos de 25π cm².',
     },
     mira: {
+      haz: ['Mira la tapa de la punta', 'Compara las dos cáscaras', 'Mira qué es lo que importa', 'Toma la naranja entera'],
       pieza: GF,
       datos: (() => {
         const d = zonaCorte(5, [[-1, 1], [3, 5]], 'Corte de una naranja de 5 cm de radio en su tarro: la rodaja del medio y la tapa de la punta con sus bandas. Al final, la esfera entera y su tarro.', { R: '5 cm', h: ['2 cm', '2 cm'], tarro: true, banda: true });
@@ -2023,6 +2027,7 @@
       noCoincide: 'Revisemos: el círculo mide π · 4² = 16π cm², y el anillo, π · 5² − π · 3² = 16π cm². Son iguales.',
     },
     mira: {
+      haz: ['Corta la media pelota', 'Corta el tarro y el cono', 'Compara los volúmenes', 'Dobla para la pelota entera'],
       pieza: GF,
       datos: cavalieri(5, 3, 'Media pelota de 5 cm de radio junto a un tarro de 5 cm de radio y 5 cm de alto con un cono adentro de vértice abajo. Un plano a 3 cm de altura corta un círculo en la media pelota y un anillo entre el cilindro y el cono.',
         { desde: 1, rotulos: [{ x: -1.6, y: 0.95, texto: 'media pelota' }, { x: 1.6, y: 0.95, texto: 'tarro − cono' }] }),
@@ -2377,6 +2382,7 @@
       noCoincide: 'Revisemos: el área del círculo, 4π dm², por el camino de su centro, 2π · 5 = 10π dm, da 40π² dm³.',
     },
     mira: {
+      haz: ['Mide el camino del centro', 'Mira qué lado compensa', 'Llévalo al flotador', 'Vale también para una línea'],
       pieza: GF,
       datos: pappusCorte({ rect: [2, 4] }, 3, 'Un rectángulo de 2 cm por 4 cm con su centro a 3 cm del eje y el camino que recorre su centro.', { d: '3 cm', medidas: ['2 cm', '4 cm'], camino: true }),
       voz: 'Área por camino del centroide.',
@@ -2773,7 +2779,7 @@
     version: '1.0.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-revolucion-3d.js', '/nucleo/torno3d.js', '/nucleo/kit/piezas/geo-torno-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-revolucion-3d.js', '/nucleo/torno3d.js', '/nucleo/kit/piezas/geo-torno-3d.js', '/app/sala/holo-espacio.js', '/contenido/escenas/geometria/solidos-de-revolucion.js'],
     // La historia no dice qué parte del cilindro ocupa la esfera: eso lo descubre el «Mira» de la idea 5, después de su Predice.
     historia: {
       texto: 'Arquímedes demostró muchas cosas, pero una le gustó más que todas: la relación entre una esfera y el cilindro que la envuelve justo. Pidió que la grabaran en su tumba. Más de un siglo después, Cicerón la buscó en Sicilia y la halló entre la maleza: la reconoció por esa figura.',

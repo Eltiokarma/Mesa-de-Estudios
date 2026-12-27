@@ -559,6 +559,7 @@
       noCoincide: 'Revisemos: las bases son los frentes, de 3 · 2 ÷ 2 = 3 m². Entre ellos hay 4 m. Son 12 m³.',
     },
     mira: {
+      haz: ['Busca las dos caras iguales', 'Mide la distancia entre ellas', 'Multiplica base por altura', 'Suma la lona de los lados'],
       pieza: GF,
       datos: carpaFig(3, 2, 4, { bases: true, hLargo: true, pasos: { b: 1, h: 2 }, alt: 'La carpa: sus dos frentes triangulares sombreados son las bases; el largo de 4 m, en turquesa, es la altura del prisma.' }),
       voz: 'Primero encuentra las bases; después, la altura.',
@@ -855,6 +856,7 @@
       noCoincide: 'Revisemos: al resbalar, cada carta sigue igual y la pila sigue de 2 cm. Base 54 por 2: siempre 108 cm³.',
     },
     mira: {
+      haz: ['Mide el alto de la pila', 'Multiplica base por altura', 'Compara los cortes', 'Compara con la caja del juego'],
       pieza: GF,
       datos: mazo(3, { h: dI('h = 2 cm'), alt: 'El mazo empujado, con su altura de 2 cm a escuadra.' }),
       voz: 'Mira una carta y después la pila entera.',
@@ -1146,6 +1148,7 @@
       noCoincide: 'Revisemos: cada cara sube por la apotema, √(3² + 4²) = 5 m. Cuatro caras de 20 m²: 80 m².',
     },
     mira: {
+      haz: ['Mide del centro al lado', 'Sube por la cara', 'Mide una de las caras', 'Junta las cuatro caras'],
       pieza: GF,
       datos: pirFig(8, 3, { esc: 0.34, lado: '8 m', h: dI('3 m'), r: '4 m', tresD: TD3B, ap: dO('Ap'), cara: true, pasos: { r: 1, ap: 2, cara: 3 }, alt: 'La pirámide de la carpa: la altura, la apotema de la base, la apotema y una cara sombreada.' }),
       voz: 'Primero el triángulo de adentro; después, las caras.',
@@ -1460,6 +1463,7 @@
       noCoincide: 'Revisemos: el molde tiene un tercio de la caja de su altura: 36 · 9 ÷ 3 = 108 cm³. En la caja, 3 cm.',
     },
     mira: {
+      haz: ['Mete la pirámide en su caja', 'Calcula el agua del molde', 'Vacía el agua en la caja'],
       pieza: GF,
       datos: aguaFig(6, 9, 3, { lado: '6 cm', y: '3 cm', molde: true, alt: 'La caja de base 6 cm por 6 cm con el molde de pirámide adentro; al vaciarlo, el agua llega a 3 cm.' }),
       voz: 'Primero el agua del molde; después, en la caja.',
@@ -1733,6 +1737,7 @@
       noCoincide: 'Revisemos: la punta mide la mitad en sus tres direcciones, 1/8 de la pirámide. El tronco tiene 7/8: 7 puntas.',
     },
     mira: {
+      haz: ['Mide el lado del corte', 'Compara los volúmenes', 'Resta la punta'],
       pieza: GF,
       datos: cortePir(4, 6, 3, { vista: VISTA5, sube: 1, lado: '4', lado1: '2', h1: dI('3'), h2: dI('3'), alt: 'La punta separada del tronco: lado 2 y altura 3; el tronco, abajo, también mide 3 de alto.' }),
       voz: 'Mira cuántas medidas se achican a la mitad.',
@@ -2011,6 +2016,7 @@
       noCoincide: 'Revisemos: el tronco vale lo mismo que un prisma recto de altura (4 + 6 + 8) ÷ 3 = 6. Son 60 cm³.',
     },
     mira: {
+      haz: ['Pon una tapa plana ahí', 'Mide el prisma recto'],
       pieza: GF,
       datos: tpFig([4, 6, 8], { rot: ['4', '6', '8'], m: dI('6'), recto: true, alt: 'El tronco con la altura sobre el centro de la base y la tapa del prisma recto de su mismo volumen.' }),
       voz: 'Mira la tapa inclinada y la tapa plana.',
@@ -2313,7 +2319,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/prismas3d.js', '/nucleo/kit/piezas/geo-corte-3d.js', '/nucleo/kit/piezas/geo-piramides-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/prismas3d.js', '/nucleo/kit/piezas/geo-corte-3d.js', '/nucleo/kit/piezas/geo-piramides-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-espacio.js', '/contenido/escenas/geometria/prisma-y-piramide.js'],
     historia: {
       texto: 'El problema 14 del papiro de Moscú, escrito en Egipto hace más de 3800 años, calcula el volumen de un tronco de pirámide de bases cuadradas: lados 4 y 2, altura 6. El procedimiento da 56, igual que la fórmula exacta de hoy. El papiro no explica cómo se obtuvo la regla.',
       pregunta: '¿Por qué el volumen no es el promedio de las bases por la altura?',

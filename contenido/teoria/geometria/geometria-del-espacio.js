@@ -674,6 +674,7 @@
       noCoincide: 'Revisemos: para inclinarse hacia c, la varilla tendría que acercarse a m o a n. Como forma 90° con las dos, también forma 90° con c.',
     },
     mira: {
+      haz: ['Pinta la recta c en el piso', 'Marca su ángulo con la varilla', 'Mira el triángulo que se arma'],
       datos: varilla(0, { c: true, pasos: { c: 1, cEsc: 2 }, alt: 'La varilla L forma 90° con m y con n; aparece una tercera recta c por O, y la varilla también forma 90° con ella.' }),
       voz: 'Dos rectas que se cortan fijan la varilla.',
       pasos: [
@@ -939,6 +940,7 @@
       noCoincide: 'Revisemos: la vertical y el piso forman 90°. Si la viga forma 60° con la vertical, con el piso forma 30°, y su proyección mide unos 8,66 m.',
     },
     mira: {
+      haz: ['Baja la plomada desde B', 'Marca el ángulo con el piso', 'Mide la sombra y la altura'],
       datos: proy(30, { AB: '10 m', ABp: '5√3 m', BB: '5 m', pasos: { p: 1, a: 2 }, alt: 'La viga AB de 10 m, su proyección AB′ y la altura BB′: un triángulo rectángulo con 30° en A.' }),
       voz: 'El ángulo con el plano se mide con la proyección.',
       pasos: [
@@ -1220,6 +1222,7 @@
       noCoincide: 'Revisemos: el punto más cercano del borde es el que está frente al pie. Con la altura de 12 m y los 5 m del piso, la hipotenusa mide 13 m.',
     },
     mira: {
+      haz: ['Mide del pie al borde', 'Une el foco con ese punto', 'Marca el ángulo recto en B'],
       datos: tres(4, 3, { PA: '12 m', AB: '5 m', PB: '13 m', pasos: { b: 1, p: 2, e: 3 }, alt: 'PA perpendicular al piso, AB perpendicular al borde ℓ y PB, que también resulta perpendicular a ℓ.' }),
       voz: 'Dos perpendiculares dadas; la tercera sale sola.',
       pasos: [
@@ -1474,6 +1477,7 @@
       noCoincide: 'Revisemos: en la sección perpendicular a la bisagra hay un triángulo rectángulo con 30° en la bisagra e hipotenusa de 24 cm. La altura está frente a 30°: 12 cm.',
     },
     mira: {
+      haz: ['Traza el rayo del teclado', 'Baja la plomada desde P', 'Mide la altura PH'],
       datos: diedro(30, { vista: V30, r: 3, OP: '24 cm', PH: '12 cm', pasos: { a: 1, h: 2 }, alt: 'La sección perpendicular a la bisagra: OP de 24 cm, el ángulo de 30° en O y la altura PH de 12 cm.' }),
       voz: 'El diedro vive en la sección perpendicular a la arista.',
       pasos: [
@@ -1744,6 +1748,7 @@
       noCoincide: 'Revisemos: AE es perpendicular a la base, así que forma 90° con AO. Y AO, media diagonal, forma 90° con BD. AO mide la mitad de 4√2 cm.',
     },
     mira: {
+      haz: ['Traza la otra diagonal', 'Marca los ángulos en A', 'Mide de A al centro'],
       datos: caja({ segs: [['A', 'E', NAR], ['B', 'D', {}], ['A', 'C', { grosor: 'contorno', discontinua: true, desde: 1 }], ['A', 'O', Object.assign({ texto: '2√2 cm', desde: 2 }, TUR)]], pts: [{ id: 'O', pos: [0, -1, 0], rotulo: 'O', lado: 60, desde: 1 }],
         alt: 'El cubo con AE y BD; la diagonal AC corta a BD en O; AO es perpendicular a AE y a BD.' }),
       voz: 'Perpendicular a una y a la otra.',
@@ -2016,6 +2021,7 @@
       noCoincide: 'Revisemos: la tercera tiene que pasar de la diferencia, 20°, y quedar por debajo de lo que les falta a 150° y 130° para 360°, 80°. De las cuatro, solo 70° está entre 20° y 80°.',
     },
     mira: {
+      haz: ['Suma las tres caras', 'Compara la tercera cara', 'Prueba cada opción'],
       datos: triDes(150, 130, 70, { alt: 'Caras de 150°, 130° y 70° alrededor del vértice O: suman 350°.' }),
       voz: 'Dos condiciones: la cara mayor y la suma.',
       pasos: [
@@ -2263,7 +2269,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-espacio-3d.js'],
+    requiere: ['/nucleo/kit/piezas/geo-figura.js', '/nucleo/solidos3d.js', '/nucleo/kit/piezas/geo-espacio-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-espacio.js', '/contenido/escenas/geometria/geometria-del-espacio.js'],
     historia: {
       texto: 'Un dibujo en perspectiva deforma ángulos y longitudes. En 1799, Gaspard Monge publicó un método para dibujar un objeto con dos proyecciones ortogonales sobre planos perpendiculares: una vista desde arriba y otra de frente. Con ellas, ingenieros y canteros podían medir en el papel las longitudes y los ángulos reales de una pieza antes de cortarla.',
       pregunta: '¿Por qué el ángulo que ves dibujado no siempre es el real?',
