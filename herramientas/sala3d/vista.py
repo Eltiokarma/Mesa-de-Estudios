@@ -30,6 +30,11 @@ d = {f: 'base64,' + base64.b64encode(open(f, 'rb').read()).decode() if f.endswit
 for k in {re.split(r'[.]', os.path.basename(f))[0] for f in d}:
     y = {f: t for f, t in d.items() if os.path.basename(f).startswith(k + '.')}; nombres.append('aula-' + k); json.dump(y, open(f'{sal}/paquetes/aula-{k}.json', 'w'), separators=(',', ':'))
     for f in y: donde.setdefault(f, []).append(len(nombres) - 1)
+# Los compañeros, uno por paquete: el salón pide las mallas de lejos y la lección, solo la suya.
+for k in sorted({os.path.basename(f)[:-5] for f in glob.glob('app/personajes/*.json')}):
+    y = {f: 'base64,' + base64.b64encode(open(f, 'rb').read()).decode() if f.endswith('.bin') else open(f, encoding='utf8').read() for f in [f'app/personajes/{k}.json'] + sorted(glob.glob(f'app/personajes/{k}-*.bin'))}
+    nombres.append('personaje-' + k); json.dump(y, open(f'{sal}/paquetes/personaje-{k}.json', 'w'), separators=(',', ':'))
+    for f in y: donde.setdefault(f, []).append(len(nombres) - 1)
 for f in glob.glob('app/sala/**/*.webp', recursive=True) + glob.glob('app/sala/fuentes/*.woff2') + ['app/iconos/icono.svg']:
     os.makedirs(os.path.dirname(f'{sal}/{f}'), exist_ok=True); shutil.copy(f, f'{sal}/{f}')
 html = open('app/index.html', encoding='utf8').read()
