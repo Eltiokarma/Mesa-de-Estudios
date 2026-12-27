@@ -440,6 +440,7 @@
       noCoincide: 'Revisemos: en una geométrica no se suma lo mismo, se multiplica por lo mismo. ¿Por qué número se multiplica dos veces para ir de 4 a 16?',
     },
     mira: {
+      haz: ['Pon los números y halla r', 'Halla el segundo término', 'Usa el atajo del medio', 'Prueba con una aritmética'],
       pieza: 'alg-tabla',
       datos: {
         columnas: ['a₁', 'a₂', 'a₃'], colorCol: ['o', 'o', 'o'],
@@ -763,6 +764,7 @@
       noCoincide: 'Revisemos: n² + 6n cuenta todas las filas hasta la n. La fila 5 sola es lo que se agrega al pasar de cuatro filas a cinco.',
     },
     mira: {
+      haz: ['Agrega la quinta fila', 'Resta las dos sumas', 'Hazlo con cualquier fila', 'Mira la primera fila'],
       pieza: 'alg-tabla',
       datos: {
         columnas: ['n', 'Sₙ', 'aₙ'], colorCol: [null, 'f', 'o'],
@@ -1083,6 +1085,7 @@
       noCoincide: 'Revisemos: cada término es (1/2) por una resta. Primero se anulan las de en medio y al final se multiplica por 1/2.',
     },
     mira: {
+      haz: ['Tacha los que se anulan', 'Suma los que quedan', 'Mira qué pasa sin el 1/2'],
       datos: Object.assign(tablaTel(5, { pasos: true, impares: true }), { pie: '' }),
       voz: 'Se anulan los de en medio; el 1/2 queda delante.',
       pasos: [
@@ -1411,6 +1414,7 @@
       noCoincide: 'Revisemos: cuando n es muy grande, los números sueltos casi no cuentan. Divide arriba y abajo entre n.',
     },
     mira: {
+      haz: ['Divide todo entre n', 'Haz crecer n', 'Mira lo que falta para 5', 'Prueba con una potencia'],
       datos: ejes(21, 0, 7, {
         puntos: puntosDe(PRED, 20).map(p => Object.assign(p, { desde: 0 })),
         // «L = 5» va a la izquierda y «a menos de 0,5» sobre el borde de arriba de la banda: en el centro de la banda los dos
@@ -1733,6 +1737,7 @@
       noCoincide: 'Revisemos: si los términos se acercan a un número L, con n grande el término y el siguiente valen casi L. Prueba L = L/3 + 6.',
     },
     mira: {
+      haz: ['Pon L en la regla', 'Despeja L', 'Mira cuánto falta cada vez', 'Sigue hasta el término 10'],
       datos: ejes(11, 0, 12, {
         puntos: PRED_REC.slice(0, 10).map((y, i) => ({ x: i + 1, y, color: 'o', desde: i < 4 ? 0 : 3 })),
         curvas: [{ puntos: [[0, 9], [11, 9]], color: 'f', discontinua: true, rotulo: 'L = 9', desde: 2 }],
@@ -2071,6 +2076,7 @@
     mira: (() => {
       const G = parciales(0.5, 8), H = armonica(16);
       return {
+      haz: ['Mira a dónde se acercan', 'Compárala con la armónica', 'Suma por bloques', 'Empieza más adelante'],
         datos: ejesS(16, 4, {
           puntos: [...G.map(o => Object.assign(o, { color: 'f', desde: 0 })), ...[1, 2, 4, 8, 16].map(m => ({ x: m, y: H[m - 1], abierto: true, desde: 2, rotulo: m === 16 ? `armónica: ${f(H[15], 1)}` : undefined }))],
           // Leyenda en la figura (lector, 23 dic): puntos llenos violeta, la geométrica; huecos en tinta, la armónica.
@@ -2366,7 +2372,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/arit-sucesion.js', '/nucleo/series3d.js', '/nucleo/kit/piezas/alg-series-3d.js'],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/arit-sucesion.js', '/nucleo/series3d.js', '/nucleo/kit/piezas/alg-series-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-tienda.js', '/app/sala/holo-coliseo.js', '/contenido/escenas/algebra/sucesiones-y-series.js'],
     colores: COLORES,
     letras: LETRAS,
     // Laboratorio: la mesa 3D (tal cual, primera) y tres mesas propias con gesto directo (banda ε, razón libre,

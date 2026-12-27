@@ -544,6 +544,7 @@
       noCoincide: 'Revisemos: (3; 10), (5; 6), (8; 0) y también (4,5; 7) cumplen la boleta 1. Todos quedan en fila: forman una recta.',
     },
     mira: {
+      haz: ['Prueba también con decimales', 'Dibuja la boleta 2', 'Busca el cruce'],
       datos: Object.assign({}, VJ1, {
         curvas: [Object.assign({ desde: 2 }, lin1), Object.assign({ desde: 3 }, lin2)],
         puntos: [...PARES1.map(([p, q]) => ({ x: p, y: q, color: null, desde: 1 })), { x: 4.5, y: 7, color: null, desde: 2 },
@@ -890,6 +891,7 @@
       noCoincide: 'Revisemos: 3y y −3y son opuestos y al sumarlos dan 0. La suma de las filas deja 6x = 48.',
     },
     mira: {
+      haz: ['Halla la entrada de niño', 'Despeja la y', 'Reemplaza en la otra boleta', 'Comprueba en las dos boletas'],
       pieza: 'alg-tabla',
       datos: TABLA([filaT(...F1), filaT(...F3), filaT([6, 0], 48, 1)], { extra: { rotulosFila: ['fila 1', 'fila 2', 'suma'], separador: { fila: 2 }, alt: 'Las filas 2x + 3y = 31 y 4x − 3y = 17, y su suma 6x = 48' } }).datos,
       voz: 'Juntemos las filas y miremos la y.',
@@ -1217,6 +1219,7 @@
       noCoincide: 'Revisemos: Δ solo usa los kilos y sigue en 10, pero Δx y Δy usan los totales y se duplican. Los precios pasan a S/ 10 y S/ 8.',
     },
     mira: {
+      haz: ['Cambia la columna del mango', 'Divide Δx entre Δ', 'Cambia la columna de la papaya', 'Compara con los totales de antes'],
       pieza: 'alg-tabla',
       datos: tablaPizarra(1, 4, 46, 42).datos,
       voz: 'Separemos lo que usa los kilos y lo que usa los totales.',
@@ -1553,6 +1556,7 @@
       noCoincide: 'Revisemos: al restar 2 veces la primera, x e y se van y queda 0 = −2, que es falso. Las rectas son paralelas: ninguna solución.',
     },
     mira: {
+      haz: ['Resta dos veces la primera', 'Mira las dos rectas', 'Prueba con 12 en vez de 10', 'Compara las razones'],
       datos: Object.assign({}, VJ4, { curvas: [rectaDe(VJ4, [1, 2], 6), rectaDe(VJ4, [2, 4], 10, { discontinua: true, desde: 1 })],
         alt: 'x + 2y = 6 y 2x + 4y = 10, paralelas' }),
       voz: 'Eliminemos y miremos lo que queda.',
@@ -1901,6 +1905,7 @@
       noCoincide: 'Revisemos: la fila 2 menos 2 veces la fila 1 da 0 = 0. Quedan dos ecuaciones para tres letras: infinitas ternas, como (1; 2; 3) y (4; 2; 0).',
     },
     mira: {
+      haz: ['Resta la fila 1 a la fila 3', 'Pon y = 2 en la fila 1', 'Mira qué fila no aporta'],
       pieza: 'alg-tabla',
       // Rótulos cortos (F1, F2, F3): «fila 2 − 2·fila 1» no cabía en la columna de rótulos y se montaba sobre la tabla.
       datos: tablaFP([[0, 0, 0, 0, 1, 'F2 − 2F1'], [0, -2, 0, -4, 2, 'F3 − F1']]).datos,
@@ -2243,6 +2248,7 @@
       noCoincide: 'Revisemos: (7; 3) y (3; 7) suman 10 y multiplican 21. Son dos pares distintos.',
     },
     mira: {
+      haz: ['Factoriza', 'Halla la y de cada x', 'Prueba con 25 y con 30 m²'],
       pieza: 'ejes',
       datos: Object.assign({}, VJ6, { curvas: [rectaDe(VJ6, [1, 1], 10), { puntos: hiperbola(21), color: null, discontinua: true, desde: 3 }, ROT73(3)],
         puntos: [{ x: 3, y: 7, color: null, rotulo: '(3; 7)', desde: 3 }, { x: 7, y: 3, color: null, desde: 3 }], alt: 'La recta x + y = 10 y la curva xy = 21, con sus dos puntos de corte' }),
@@ -2497,7 +2503,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-sistema.js', '/plantillas/matrices/motor.js', '/nucleo/kit/piezas/alg-planos-3d.js', '/nucleo/sistemas3d.js', '/nucleo/kit/piezas/alg-sistemas-3d.js'],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-sistema.js', '/plantillas/matrices/motor.js', '/nucleo/kit/piezas/alg-planos-3d.js', '/nucleo/sistemas3d.js', '/nucleo/kit/piezas/alg-sistemas-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/contenido/escenas/algebra/sistemas-de-ecuaciones.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

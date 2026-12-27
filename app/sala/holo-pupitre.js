@@ -5,7 +5,7 @@
  * el cuaderno de espiral, la hoja cuadriculada con su alambre (ejes) y la regla de madera con sus banderitas (recta).
  * Cada figura dice con qué se arma: aquí se mira qué pieza es y qué objeto trae, no de qué unidad viene. Va después de holo-plano.js.
  *
- *   Holo.pupitre.de(q)       cómo se mira la figura, según su pieza y su objeto
+ *   Holo.pupitre.de(q, mas)  cómo se mira la figura, según su pieza y su objeto; mas: los objetos de otro taller (holo-vereda.js)
  *   Holo.pupitre.OBJETOS     { objeto: (T) → cuerpos }
  */
 (function (root, fabrica) {
@@ -148,7 +148,7 @@
     suelto: (p, T) => {
       const k = T.clave(p, 'al'), c = tinta(p.raya);
       if (curva(p) && !p.guion) return p.L.map((s, i) => T.hilo(`${k}${i}`, s.pts, c, { ...(c === 't' ? { m: 'hierro' } : null), g: 5, h: 0.12, atras: 4 }));
-      if (recta2(p) && !p.guion && p.w >= 2.9) return [T.vara(k, ...p.L[0].pts, 0.065, c, 'hierro', 0.12, { atras: 4 })];
+      if (recta2(p) && !p.guion && p.w >= 2.9) return [T.vara(k, ...p.L[0].pts, c === 't' ? 0.065 : 0.075, c, 'hierro', c === 't' ? 0.12 : 0.2, { atras: c === 't' ? 4 : 2 })];
       if (p.t === 'circulo' && p.r <= 8) return p.relleno && !/card/.test(p.relleno) ? [T.M.vara(`${k}p`, T.F(p.x, p.y, 0.05), T.F(p.x, p.y, 0.3), 0.035, undefined, { m: 'acero', atras: 2 }), T.M.esfera(k, T.F(p.x, p.y, 0.32), 0.14, color(c), { ...(c === 't' ? { m: 'noche' } : null), atras: 0 })] : [T.hilo(k, [...T.circulo(p.x, p.y, 5, 5, 20), T.circulo(p.x, p.y, 5, 5, 20)[0]], c, { g: 4, h: 0.16, atras: 1 })];
       return null;
     },
@@ -189,6 +189,12 @@
     marco: (p, d, L, q) => { if (q.momento === 'juega' || p.y > 24) return null; const y = Math.min(...L.filter(rect).map(z => bordes(z)[1])); return y < 1e8 ? [0, Math.max(0, y - 17 - p.y)] : null; },
     cuadrado: (p, d, L, q) => { if (q.momento === 'juega' || p.y < 195) return null; const y = Math.max(...L.filter(rect).map(z => bordes(z)[3])); return [0, Math.min(0, y + 26 - p.y)]; },
   };
-  const de = q => { const obj = pasoDe(q).objeto || q.datos.objeto, o = DE[q.pieza] || Object.assign({ vuelca: 0.78, h: 0.24, margen: 8 }, POR[obj]); return Object.assign({ objetos: OBJETOS }, o, { mueve: o.mueve ? o.mueve(q) : (p, d, L) => { const c = CORRE[obj] && CORRE[obj](p, d, L, q); return c || (o.pie ? null : separa(p, d, L)); } }); };
+  // mas: otro taller con sus objetos por pieza ({ pieza: { objeto: { f, ve, mueve } } }); si la figura es suya, manda él.
+  const de = (q, mas) => {
+    const obj = pasoDe(q).objeto || q.datos.objeto, suyos = mas && mas[q.pieza], uno = suyos && (suyos[obj] || Object.values(suyos)[0]);
+    if (uno) return Object.assign({ margen: 8, objetos: Object.fromEntries(Object.entries(suyos).map(([k, v]) => [k, v.f])), mueve: (p, d, L) => (uno.mueve ? uno.mueve(p, d, L, q) : null) }, uno.ve);
+    const o = DE[q.pieza] || Object.assign({ vuelca: 0.78, h: 0.24, margen: 8 }, POR[obj]);
+    return Object.assign({ objetos: OBJETOS }, o, { mueve: o.mueve ? o.mueve(q) : (p, d, L) => { const c = CORRE[obj] && CORRE[obj](p, d, L, q); return c || (o.pie ? null : separa(p, d, L)); } });
+  };
   return { de, OBJETOS, DE, POR };
 });

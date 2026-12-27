@@ -531,6 +531,7 @@
       noCoincide: 'Revisemos: de −3 al 0 hay 3, y del 0 al 2 hay 2. Los tramos se suman: 5. La resta −3 − 2 da −5, y las barras le quitan el signo.',
     },
     mira: {
+      haz: ['Junta los dos tramos', 'Resta y pon las barras', 'Resta en el otro orden', 'Resta las distancias al 0'],
       datos: fig1([{ tipo: 'punto', x: 2, color: 'o', fila: 0, rotulo: 'a' }, { tipo: 'punto', x: -3, color: 'f', fila: 0, rotulo: 'x' },
         { tipo: 'distancia', a: -3, b: 0, color: null, fila: 1, rotulo: '3', desde: 1 }, { tipo: 'distancia', a: 0, b: 2, color: null, fila: 1, rotulo: '2', desde: 1 },
         { tipo: 'distancia', a: -3, b: 2, color: 'i', fila: 2, rotulo: '5', desde: 2 }], '|x − a| con x = −3 y a = 2: los tramos 3 y 2 suman 5'),
@@ -906,6 +907,7 @@
       noCoincide: 'Revisemos: −1 y 5 están a 3 del 2, y |5 − 2| = 3, no −3. Ningún número está a una distancia negativa.',
     },
     mira: {
+      haz: ['Prueba el caso x − 2 = −3', 'Busca una distancia negativa', 'Pon 0 a la derecha', 'Pon barras en los dos lados'],
       datos: fig2([{ tipo: 'punto', x: 2, color: 'o', fila: 0, rotulo: 'centro 2' },
         { tipo: 'distancia', a: 2, b: 5, color: null, fila: 1, rotulo: '3', desde: 1 }, { tipo: 'punto', x: 5, color: null, abierto: true, fila: 2, rotulo: '5 ✗', desde: 1 },
         { tipo: 'distancia', a: -1, b: 2, color: null, fila: 1, rotulo: '3', desde: 2 }, { tipo: 'punto', x: -1, color: null, abierto: true, fila: 2, rotulo: '−1 ✗', desde: 2 }],
@@ -1271,6 +1273,7 @@
       noCoincide: 'Revisemos: con x = 6 la distancia al 1 es 5, y con x = −4 también es 5; con x = 0 es 1. Cumplen los de afuera, a los dos lados.',
     },
     mira: {
+      haz: ['Prueba x = −4 y x = 0', 'Marca los bordes', 'Quédate con los de afuera'],
       datos: fig3([{ tipo: 'punto', x: 1, color: 'o', fila: 0, rotulo: 'centro 1' },
         { tipo: 'punto', x: 6, color: 'f', fila: 1, rotulo: '6 cumple', desde: 1 }, { tipo: 'punto', x: -4, color: 'f', fila: 1, rotulo: '−4 cumple', desde: 2 },
         { tipo: 'punto', x: 0, color: null, fila: 1, rotulo: '0 no', desde: 2 },
@@ -1628,6 +1631,7 @@
       noCoincide: 'Revisemos: con x = 3, √9 = 3, y cumple. Con x = −2, √4 = 2, pero el lado derecho es −2: no cumple.',
     },
     mira: {
+      haz: ['Eleva al cuadrado', 'Revisa el −2', 'Comprueba en la de partida'],
       datos: fig4({ fantasma: '−√(x + 6)', enFantasma: [-6, -3.3], fantasmaDesde: 3, rotulos: [menos2(3)], puntos: [{ x: 3, y: 3, color: 'f', rotulo: '3 ✓', desde: 4 }, { x: -2, y: -2, color: null, abierto: true, desde: 3 }],
         alt: '√(x + 6) = x: al elevar se suma la rama −√(x + 6); solo x = 3 cumple la de partida' }),
       voz: 'Al elevar pueden aparecer candidatos de más. Veamos cuál sirve.',
@@ -1953,6 +1957,7 @@
       noCoincide: 'Revisemos: la raíz existe desde x = 1, y ahí vale 0 o más, siempre mayor que −2. Antes de 1, no existe.',
     },
     mira: {
+      haz: ['Compara la raíz con −2', 'Prueba elevar al cuadrado', 'Marca todo el dominio'],
       datos: fig5({ tramo: [[1, 0], [12, 0]], tramoDesde: 3, puntos: [{ x: 1, y: 0, color: 'f', rotulo: 'empieza en 1', desde: 1 }, { x: 2, y: 1, color: 'o', rotulo: '√1 = 1', desde: 2 }],
         alt: '√(x − 1) ≥ −2: la raíz existe desde 1 y nunca baja de 0; la solución es todo el dominio' }),
       voz: '¿Hace falta elevar al cuadrado? Miremos el signo.',
@@ -2249,7 +2254,7 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-absoluto.js',
-      '/nucleo/alcance3d.js', '/nucleo/kit/piezas/alg-alcance-3d.js'],
+      '/nucleo/alcance3d.js', '/nucleo/kit/piezas/alg-alcance-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/contenido/escenas/algebra/valor-absoluto-y-radicales.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

@@ -3440,7 +3440,11 @@
       "requiere": [
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/kit/piezas/alg-tabla.js",
-       "/nucleo/kit/piezas/alg-reales.js"
+       "/nucleo/kit/piezas/alg-reales.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/contenido/escenas/algebra/numeros-reales.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -3698,7 +3702,11 @@
       "requiere": [
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/kit/piezas/ejes.js",
-       "/nucleo/kit/piezas/alg-limites.js"
+       "/nucleo/kit/piezas/alg-limites.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/contenido/escenas/algebra/inecuaciones.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -3763,7 +3771,11 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/alg-absoluto.js",
        "/nucleo/alcance3d.js",
-       "/nucleo/kit/piezas/alg-alcance-3d.js"
+       "/nucleo/kit/piezas/alg-alcance-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/contenido/escenas/algebra/valor-absoluto-y-radicales.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -4046,7 +4058,11 @@
        "/nucleo/kit/piezas/alg-objeto.js",
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/raices3d.js",
-       "/nucleo/kit/piezas/alg-raices-3d.js"
+       "/nucleo/kit/piezas/alg-raices-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/contenido/escenas/algebra/ecuaciones-polinomiales.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4445,7 +4461,11 @@
        "/plantillas/matrices/motor.js",
        "/nucleo/kit/piezas/alg-planos-3d.js",
        "/nucleo/sistemas3d.js",
-       "/nucleo/kit/piezas/alg-sistemas-3d.js"
+       "/nucleo/kit/piezas/alg-sistemas-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/contenido/escenas/algebra/sistemas-de-ecuaciones.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4571,7 +4591,12 @@
        "/nucleo/kit/piezas/alg-tabla.js",
        "/nucleo/kit/piezas/arit-sucesion.js",
        "/nucleo/series3d.js",
-       "/nucleo/kit/piezas/alg-series-3d.js"
+       "/nucleo/kit/piezas/alg-series-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-tienda.js",
+       "/app/sala/holo-coliseo.js",
+       "/contenido/escenas/algebra/sucesiones-y-series.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -4635,7 +4660,12 @@
        "/nucleo/kit/piezas/arit-calculadora.js",
        "/nucleo/kit/piezas/ejes.js",
        "/plantillas/cuadrado-crece/motor.js",
-       "/nucleo/kit/piezas/alg-cubo-3d.js"
+       "/nucleo/kit/piezas/alg-cubo-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-pupitre.js",
+       "/app/sala/holo-vereda.js",
+       "/app/sala/holo-puesto.js",
+       "/contenido/escenas/algebra/binomio-de-newton.js"
       ],
       "ideas": 6,
       "titulos": {

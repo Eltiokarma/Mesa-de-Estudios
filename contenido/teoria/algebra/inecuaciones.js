@@ -559,6 +559,7 @@
       noCoincide: 'Revisemos: con x = −5 queda 10 > 8, que es cierto; con x = 0 queda 0 > 8, que no. Cumplen los menores que −4.',
     },
     mira: {
+      haz: ['Prueba x = 0', 'Divide entre −2', 'Refleja la recta en el 0'],
       datos: recta(-8, 4, [
         { tipo: 'punto', x: -5, color: 'f', fila: 2, rotulo: '−5 cumple', desde: 1 },
         { tipo: 'punto', x: 0, color: null, fila: 2, rotulo: '0 no cumple', desde: 2 },
@@ -948,6 +949,7 @@
       noCoincide: 'Revisemos: la primera da x > 2 y la segunda, x ≤ 6. Entre los dos bordes quedan 3, 4, 5 y 6.',
     },
     mira: {
+      haz: ['Despeja la segunda condición', 'Junta las dos filas', 'Cuenta los enteros'],
       datos: recta(0, 9, [
         { tipo: 'intervalo', a: 2, ca: false, b: null, color: null, fila: 1, rotulo: 'x > 2', desde: 1 },
         { tipo: 'intervalo', a: null, b: 6, cb: true, color: null, fila: 2, rotulo: 'x ≤ 6', desde: 2 },
@@ -1315,6 +1317,7 @@
       noCoincide: 'Revisemos: con x = −4, (−4)² = 16 no es menor que 9; con x = 0 sí. Cumplen los que están entre −3 y 3.',
     },
     mira: {
+      haz: ['Prueba x = 0, entre las raíces', 'Prueba x = −4, fuera de ellas', 'Quédate con lo de adentro'],
       datos: ejesCuad(v => v * v - 9, -5, 5, [-3, 3], '<', { sol: [{ a: -3, b: 3 }], rotulo: 'y = x² − 9', raicesDesde: 1, solDesde: 3 }),
       voz: 'Todo a un lado, y después las raíces.',
       pasos: [
@@ -1654,6 +1657,7 @@
       noCoincide: 'Revisemos: con x = 0 queda 2 · 1 · (−3) = −6, y con x = 2, 4 · 1 · (−1) = −4. Negativo en los dos.',
     },
     mira: {
+      haz: ['Prueba a la derecha de 3', 'Cruza el 3 y después el 1', 'Junta los tramos negativos'],
       datos: rectaSignos(P3doble, [], 1, '≤', { solucion: true, signosDesde: 2, solucionDesde: 4 }),
       voz: '¿El signo cambia en cada punto crítico? Miremos el exponente.',
       pasos: [
@@ -1978,6 +1982,7 @@
       noCoincide: 'Revisemos: con x = −2 el denominador vale 0 y la fracción no existe; con x = 1 vale 0 y cumple ≥ 0.',
     },
     mira: {
+      haz: ['Prueba un número por tramo', 'Mira qué pasa en x = 1', 'Mira qué pasa en x = −2'],
       datos: rectaSignos(PRED5[0], PRED5[1], 1, '≥', { solucion: true, hueco: true, signosDesde: 2, solucionDesde: 4 }),
       voz: 'Dos ceros, pero no valen lo mismo.',
       pasos: [
@@ -2171,7 +2176,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-limites.js'],
+    requiere: ['/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-limites.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/contenido/escenas/algebra/inecuaciones.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,

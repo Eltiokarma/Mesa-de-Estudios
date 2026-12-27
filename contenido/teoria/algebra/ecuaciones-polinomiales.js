@@ -802,6 +802,7 @@
       noCoincide: 'Revisemos: el grado cuenta todas las raíces, y la gráfica solo muestra las reales.',
     },
     mira: {
+      haz: ['Agrupa de a dos', 'Iguala x − 1 a cero', 'Iguala x² + 4 a cero', 'Cuenta las raíces'],
       pieza: 'ejes',
       datos: Object.assign({ ajustado: true }, EJES1, { y: { min: -12, max: 12, paso: 4, nombre: 'y', decimales: 0 },
         curvas: [{ puntos: curva(v => v * v * v - v * v + 4 * v - 4, -3, 3, -12, 12), color: null }],
@@ -1145,6 +1146,7 @@
       noCoincide: 'Revisemos: el 2 de adelante no cambia las raíces; dentro del paréntesis, el producto es el último número con el signo cambiado.',
     },
     mira: {
+      haz: ['Suma las raíces', 'Multiplica de a dos y suma', 'Multiplica las tres', 'Multiplica todo por 2'],
       pieza: 'alg-tabla',
       datos: { columnas: ['cuenta', 'con las raíces', 'en P'], colorCol: [null, 'f', 'o'], filas: [
         [{ t: 'suma' }, { t: '1 + 2 + 3 = 6', desde: 2 }, { t: 'b = −6', desde: 2 }],
@@ -1496,6 +1498,7 @@
       noCoincide: 'Revisemos: arriba va un divisor del término independiente, 2, y abajo uno del principal, 3.',
     },
     mira: {
+      haz: ['Prueba con 1', 'Baja el grado con Ruffini', 'Abre el trinomio con aspa', 'Cuenta las raíces'],
       pieza: 'alg-tabla',
       datos: { columnas: ['número', 'P(número)'], colorCol: ['i', null], filas: [
         [{ t: '1' }, { t: '0: es raíz', desde: 2 }],
@@ -1834,6 +1837,7 @@
       noCoincide: 'Revisemos: la compañera conserva el 2 y cambia el signo de 3i, como 2 − √3 con 2 + √3.',
     },
     mira: {
+      haz: ['Suma con su conjugada', 'Multiplica por su conjugada', 'Arma el factor', 'Haz lo mismo con una raíz √'],
       pieza: 'alg-tabla',
       datos: { columnas: ['pareja', 'suma', 'producto'], filas: [
         [{ t: '2 ± 3i', desde: 1 }, { t: '4', desde: 2 }, { t: '13', desde: 3 }],
@@ -2179,6 +2183,7 @@
       noCoincide: 'Revisemos: u² + 3u − 4 = (u + 4)(u − 1). u = 1 da dos raíces reales; u = −4, ninguna real.',
     },
     mira: {
+      haz: ['Factoriza con u', 'Vuelve de u a x', 'Mira una recíproca', 'Divide entre x²', 'Vuelve de t a x'],
       pieza: 'recta',
       datos: recta5([1, 9], { desdeU: 2, desdeX: 3, alt: 'u = 1 y u = 9 en la recta, con las raíces ±1 y ±3' }).datos,
       voz: 'Primero en u; al final se vuelve a x.',
@@ -2518,6 +2523,7 @@
       noCoincide: 'Revisemos: en x² + 2x + 4 las dos raíces suman −b/a = −2.',
     },
     mira: {
+      haz: ['Resuelve x² − 4 = 0', 'Resuelve x² + 4 = 0', 'Cuenta las raíces', 'Prueba con exponente 3'],
       pieza: 'alg-tabla',
       datos: { columnas: ['ecuación', 'reales', 'no reales'], filas: [
         [{ t: 'x⁴ = 16', desde: 1 }, { t: '2 y −2', desde: 2, color: 'f' }, { t: '2i y −2i', desde: 3 }],
@@ -2816,7 +2822,7 @@
     calidad: 2,
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-caja.js', '/nucleo/kit/piezas/alg-reparto.js', '/nucleo/kit/piezas/alg-objeto.js', '/nucleo/kit/piezas/recta.js',
-      '/nucleo/raices3d.js', '/nucleo/kit/piezas/alg-raices-3d.js'],
+      '/nucleo/raices3d.js', '/nucleo/kit/piezas/alg-raices-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/contenido/escenas/algebra/ecuaciones-polinomiales.js'],
     colores: COLORES,
     // «recíproca» suelta es aquí una ecuación recíproca, no la recíproca de un condicional (Lógica y conjuntos).
     glosarioSin: ['recíproca'],

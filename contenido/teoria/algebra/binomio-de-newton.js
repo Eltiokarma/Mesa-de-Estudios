@@ -695,6 +695,7 @@
       noCoincide: 'Revisemos: el coeficiente cuenta de cuántas maneras se eligen, sin importar el orden, los 2 paréntesis que dan b.',
     },
     mira: {
+      haz: ['Pon la b en otro par', 'Cuenta con C(5, 2)', 'Cambia cuántas turquesas hay', 'Lee los seis números'],
       pieza: 'alg-cenefa',
       datos: { pasos: [
         { objeto: 'parentesis', eleccion: [0, 0, 0, 1, 1], terminos: ['a', 'b'], abajo: [['a · a · a · b · b = ', null, 400], ['a³', 'o', 700], ['b²', 'i', 700]] },
@@ -1055,6 +1056,7 @@
       noCoincide: 'Revisemos: el lugar 1 tiene b cero veces, así que el lugar 4 la tiene tres veces.',
     },
     mira: {
+      haz: ['Elige a tres veces y b tres', 'Cuenta con C(6, 3)', 'Multiplica todo'],
       pieza: 'alg-cenefa',
       datos: { objeto: 'parentesis', terminos: ['x', '−2'], eleccion: [0, 0, 0, 1, 1, 1] },
       voz: 'En el lugar 4, b sale tres veces: el lugar va uno adelante de k.',
@@ -1412,6 +1414,7 @@
       noCoincide: 'Revisemos: cada turquesa baja el exponente en 3, y de 10 no se llega justo a 0.',
     },
     mira: {
+      haz: ['Pide exponente 0', 'Prueba cada k de 0 a 5', 'Revisa los exponentes'],
       pieza: 'alg-cenefa',
       datos: { objeto: 'grupos', letras: ['x²', '1/x'], filas: [0, 1, 2, 3, 4, 5].map(k => ({ patron: patrones(5, k)[0], rotulo: lasN(k), cuenta: `x${sup(10 - 3 * k)}` })) },
       voz: 'El exponente depende de k: se iguala al que se busca.',
@@ -1725,6 +1728,7 @@
       noCoincide: 'Revisemos: con x = 1 cada término vale su coeficiente, y (2 · 1 − 1)⁵ = 1.',
     },
     mira: {
+      haz: ['Pon x = 1', 'Suma los términos', 'Pon x = 1 en el binomio', 'Busca los del medio'],
       pieza: 'alg-tabla',
       datos: { columnas: ['término', 'con x = 1'], colorCol: [null, 'f'],
         filas: [[5, 32], [4, -80], [3, 80], [2, -40], [1, 10], [0, -1]].map(([e, c]) => [`${f(c, 0)}${e ? pot('x', e) : ''}`, { t: f(c, 0), desde: 1 }]).concat([[{ t: 'suma', fuerte: true }, { t: '1', fuerte: true, color: 'f', desde: 2 }]]),
@@ -2074,6 +2078,7 @@
       noCoincide: 'Revisemos: con α = 1/2, α − k + 1 baja de 1 en 1 desde 1/2 y salta el 0.',
     },
     mira: {
+      haz: ['Multiplica por (α − 1)/2', 'Multiplica por (α − 2)/3', 'Mira si un factor da 0', 'Aproxima con un x chico'],
       pieza: 'alg-tabla',
       datos: tabla5([1, 2]),
       voz: 'Con α no natural ningún factor da 0.',
@@ -2398,6 +2403,7 @@
       noCoincide: 'Revisemos: primero se eligen los paréntesis de a, después los de b entre los que quedan, y las c ocupan el resto.',
     },
     mira: {
+      haz: ['Elige los 2 lugares de a', 'Elige los 2 lugares de b', 'Multiplica las elecciones', 'Compruébalo con factoriales'],
       pieza: 'alg-cenefa',
       datos: { objeto: 'cenefas', patrones: [[0, 0, 1, 1, 2, 2]], lado: 34 },
       voz: 'Repartir en tres grupos: primero uno, después otro.',
@@ -2752,7 +2758,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/alg-cenefa.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/cuadrado-crece/motor.js', '/nucleo/kit/piezas/alg-cubo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/alg-cenefa.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/arit-calculadora.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/cuadrado-crece/motor.js', '/nucleo/kit/piezas/alg-cubo-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/app/sala/holo-puesto.js', '/contenido/escenas/algebra/binomio-de-newton.js'],
     colores: COLORES,
     letras: LETRAS,
     laboratorio: LAB,

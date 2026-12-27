@@ -464,6 +464,7 @@
       noCoincide: 'Revisemos: con a = 1 y b = 3, 5 − a vale 4 y 5 − b vale 2. El orden se dio vuelta: 5 − a > 5 − b.',
     },
     mira: {
+      haz: ['Refleja los puntos en el 0', 'Súmale 5 a cada punto', 'Suma dos desigualdades'],
       datos: recta(-4, 8, PUNTOS1([1, 2, 3]), 'a = −1 y b = 2; −a = 1 y −b = −2; 5 − a = 6 y 5 − b = 3', { filas: 3 }),
       voz: 'Partamos 5 − a en dos pasos: cambiar de signo y sumar 5.',
       pasos: [
@@ -781,6 +782,7 @@
       noCoincide: 'Revisemos: el 4 cumple 4 ≥ 4 y entra con [. Del otro lado no hay un último número: +∞ va con ⟩.',
     },
     mira: {
+      haz: ['Prueba el 5, el 10 y el 1000', 'Escribe el lado sin fin', 'Mira hacia la izquierda'],
       datos: recta(-2, 10, [
         { tipo: 'punto', x: 4, color: 'f', fila: 1, rotulo: '4 cumple', desde: 1 },
         { tipo: 'intervalo', a: 4, b: null, ca: true, color: 'f', fila: 1, rotulo: '', desde: 2 },
@@ -1080,6 +1082,7 @@
       noCoincide: 'Revisemos: A llega hasta el 3 incluido y B empieza justo después del 3. El único candidato era el 3, y B lo deja fuera.',
     },
     mira: {
+      haz: ['Junta los dos tramos', 'Quítale B al tramo A', 'Mira lo que queda fuera de A'],
       datos: recta(-4, 7, [
         { tipo: 'intervalo', a: -1, b: 3, ca: false, cb: true, color: 'o', fila: 5, rotulo: 'A' },
         { tipo: 'intervalo', a: 2, b: 5, ca: true, cb: false, color: 'i', fila: 4, rotulo: 'B' },
@@ -1380,6 +1383,7 @@
       noCoincide: 'Revisemos: con x = 2, 1/x = 0,5, y con x = 5, 1/x = 0,2. Mientras x crece, 1/x baja: queda [1/5; 1/2].',
     },
     mira: {
+      haz: ['Prueba con x = 4', 'Marca de 0,2 a 0,5', 'Prueba con un k negativo'],
       datos: recta(0, 1, [
         { tipo: 'punto', x: 0.5, color: 'f', fila: 3, rotulo: '1/2', desde: 1 }, { tipo: 'punto', x: 0.2, color: 'f', fila: 3, rotulo: '1/5', desde: 1 },
         { tipo: 'punto', x: 0.25, color: 'f', fila: 2, rotulo: '1/4', desde: 2 },
@@ -1683,6 +1687,7 @@
       noCoincide: 'Revisemos: el 1 no está, y cualquier número menor que 1 tiene otro mayor entre él y el 1.',
     },
     mira: {
+      haz: ['Busca el punto medio hasta 1', 'Hazlo otra vez desde 0,9', 'Marca las cotas superiores'],
       datos: recta(0.7, 1.05, [
         { tipo: 'intervalo', a: null, b: 1, cb: false, color: 'o', fila: 3, rotulo: 'S = ⟨0; 1⟩, visto de cerca' },
         ...XS.map((v, k) => ({ tipo: 'punto', x: v, color: 'f', fila: 2 - (k % 2), rotulo: f(v, 3), desde: k + 1 })),
@@ -1962,7 +1967,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-reales.js'],
+    requiere: ['/nucleo/kit/piezas/recta.js', '/nucleo/kit/piezas/alg-tabla.js', '/nucleo/kit/piezas/alg-reales.js', '/app/sala/holo-plano.js', '/app/sala/holo-pupitre.js', '/app/sala/holo-vereda.js', '/contenido/escenas/algebra/numeros-reales.js'],
     colores: COLORES,
     letras: LETRAS,
     historia: HISTORIA,
