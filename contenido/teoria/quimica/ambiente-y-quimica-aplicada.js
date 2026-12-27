@@ -177,6 +177,7 @@
       noCoincide: 'El ozono filtra ultravioleta. El calentamiento es infrarrojo retenido por el CO₂.',
     },
     mira: {
+      haz: ['Trae un oxígeno suelto', 'Sigue al cloro', 'Suma los dos pasos'],
       datos: { columnas: [{ titulo: 'Cloro en la estratosfera', color: 'i', nodos: [
         { texto: 'Cl + O₃ → ClO + O₂', desde: 1 }, { texto: 'ClO + O → Cl + O₂', desde: 2 }, { texto: 'el Cl vuelve y ataca otro O₃', desde: 3 }, { texto: 'en total: O₃ + O → 2 O₂', desde: 4 }] }] },
       voz: 'Sigamos a un solo átomo de cloro.',
@@ -291,6 +292,7 @@
       noCoincide: 'Mira el vaso con la lupa: el agua clara todavía lleva microbios.',
     },
     mira: {
+      haz: ['Deja quieta el agua', 'Pásala por la arena', 'Míralo con lupa', 'Échale cloro', 'Piensa en lo disuelto'],
       datos: { modo: 'planta', dosis: 'justa', escena: true },
       voz: 'Vamos etapa por etapa, con lupa al final.',
       pasos: [
@@ -408,6 +410,7 @@
       noCoincide: 'Cuenta el O₂ de abajo: las bacterias gastaron casi todo.',
     },
     mira: {
+      haz: ['Espera unas semanas', 'Mira el fondo', 'Cuenta el O₂', 'Mira los peces'],
       datos: { modo: 'lago', escena: true },
       voz: 'Un eslabón por paso. Cuenta el O₂ de abajo.',
       pasos: [
@@ -529,6 +532,7 @@
       noCoincide: 'De 100 kg llegan 40 kg, y el 85 % de 40 kg son 34 kg.',
     },
     mira: {
+      haz: ['Junta las botellas', 'Llévalas a la planta', 'Busca la mayor pérdida', 'Piensa en botar menos'],
       datos: barra(40, 85).datos,
       voz: 'Sigamos los kilos, no los porcentajes.',
       pasos: [
@@ -686,6 +690,7 @@
       noCoincide: 'Cuatro etilenos traen 8 C y 16 H, y todos están en la cadena.',
     },
     mira: {
+      haz: ['Abre los dobles enlaces', 'Mira otra manera', 'Únelos', 'Ponle nombre'],
       datos: MIRA_POLI,
       voz: 'Comparemos dos maneras de unir.',
       pasos: [
@@ -808,6 +813,7 @@
       noCoincide: 'Son 6 cm² por cada parte de la arista: 6 × 10⁷ cm², unos 6000 m².',
     },
     mira: {
+      haz: ['Corta en 2', 'Corta en 10', 'Baja a la nanoescala', 'Mira el hierro', 'Compara con el clavo'],
       datos: { modo: 'cubo', a: 1, serie: [1, 2, 10, 10, 10, 10] },
       voz: 'Vamos del área a lo que pasa en ella.',
       pasos: [
@@ -937,7 +943,8 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/barra-porcentaje.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/cielo3d.js', '/nucleo/kit/piezas/quim-ambiente-3d.js', '/nucleo/kit/piezas/quim-ambiente.js', '/plantillas/ambiente-y-quimica-aplicada-practica/motor.js'],
+    requiere: ['/nucleo/kit/piezas/quim-cadena.js', '/nucleo/kit/piezas/barra-porcentaje.js', '/nucleo/kit/piezas/quim-molecula.js', '/nucleo/kit/piezas/ejes.js', '/nucleo/cielo3d.js', '/nucleo/kit/piezas/quim-ambiente-3d.js', '/nucleo/kit/piezas/quim-ambiente.js', '/plantillas/ambiente-y-quimica-aplicada-practica/motor.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/ambiente-y-quimica-aplicada.js'],
     letras: { m: 'masa, en kilogramos', A: 'área total, en centímetros cuadrados', a: 'arista de un cubo', k: 'número de partes en que se corta cada arista', n: 'número de monómeros de una cadena', R: 'el resto de la molécula', t: 'tiempo' },
     historia: {
       texto: 'Una sustancia poco reactiva junto al suelo no tiene por qué ser inofensiva en toda la atmósfera. En 1974, Mario Molina y Sherwood Rowland publicaron que los CFC de los aerosoles y las refrigeradoras podían subir a la estratosfera, donde la luz ultravioleta los rompe y suelta un cloro que destruye ozono. Para saber qué daño hace un gas hay que seguir su cadena completa.',

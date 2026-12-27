@@ -3188,7 +3188,9 @@
        "/nucleo/cielo3d.js",
        "/nucleo/kit/piezas/quim-ambiente-3d.js",
        "/nucleo/kit/piezas/quim-ambiente.js",
-       "/plantillas/ambiente-y-quimica-aplicada-practica/motor.js"
+       "/plantillas/ambiente-y-quimica-aplicada-practica/motor.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/ambiente-y-quimica-aplicada.js"
       ],
       "ideas": 6,
       "titulos": {
