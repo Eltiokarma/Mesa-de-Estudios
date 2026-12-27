@@ -2,7 +2,7 @@
 
 14 nov 2026 · Sesión `teoria/personajes`.
 
-> Hay una propuesta de cuerpos 3D animados para los ocho, con estos SVG como respaldo: `docs/personajes-3d.md`.
+> En el aula 3D los ocho tienen cuerpo 3D animado y estos SVG quedan de respaldo: `docs/personajes-3d.md`.
 >
 > **Provisional.** Estos dibujos solo ocupan el hueco de la mascota mientras no existan los `.riv`. El arte final es de Gerson: lo hará con su MCP e IA generativa y luego en Rive, siguiendo `docs/teoria/fuentes/guia-personajes.pdf`. Cuando llegue un `.riv`, se copia en `app/mascotas/<id>/` y se pone su nombre en `riv` de `mascota.json`; el respaldo queda para cuando el `.riv` no carga.
 

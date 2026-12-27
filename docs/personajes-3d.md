@@ -1,6 +1,6 @@
 # Los ocho compañeros en 3D
 
-26 dic 2026 · rama `sala/personajes` · **propuesta: falta la aprobación de Gerson.** Hasta entonces mandan los respaldos SVG y el plan de Rive (`docs/personajes.md`).
+27 dic 2026 · en la rama del aula 3D (`sala/navegacion`). Gerson prefirió este cuerpo y pidió una segunda pasada de diseño, que ya está hecha. En `main` siguen los respaldos SVG (`docs/personajes.md`).
 
 Cada compañero tiene un solo cuerpo, y ese cuerpo sirve en los dos sitios:
 
@@ -55,6 +55,23 @@ Reglas que revisan las pruebas (`nucleo/personaje.test.js`, `app/sala/aula-perso
 - Con movimiento reducido la pose cambia de una vez y nada se mueve solo.
 - En el salón nadie tapa un tema ni el proyector, y nadie le da la espalda al alumno.
 
+## Segunda pasada de diseño
+
+Lo que fallaba y cómo quedó. Si se cambia un modelo, se revisa esta lista.
+
+| Falla | Ahora |
+| --- | --- |
+| La manga y el tronco eran una sola tela: al levantar el brazo se estiraba como membrana | `C.brazo`: cada brazo es una pieza aparte, con la tela juntada sobre el puño |
+| Los colores eran cáscaras pegadas encima, con el borde dentado | `marcas` en un grupo: la malla se corta por la línea del color (`partir`, en `forma.js`) |
+| La sombra del brazo quedaba pintada en el costado | Lo que se mueve oscurece solo un tercio |
+| Todo tenía el mismo mate | `brillo` hasta 1 es pulido (nariz, pico, vidrio); de 1 a 2, pelusa (lana, pelo): se aclara en el contorno |
+| Los ojos eran chicos e iguales | Más grandes, con iris propio y dos brillos |
+| Todos se paraban igual | `reposo` propio: Nox con las alas atrás, Bruna con la mano en la cintura, Neri con las manos juntas… Un gesto suelta un brazo con `null` y vuelve a esa postura |
+| Todos celebraban igual | `celebra` e `hito` propios en casi todos |
+| Nadie llevaba nada de su curso | Un solo objeto por persona: ábaco (Luma), morral de cuadernos (Nox), cronómetro (Tilo), tubos de ensayo (Bruna), escuadra (Neri), transportador (Mara), lupa (Faro) y libro (Iris) |
+
+Al caminar los brazos se sueltan solos, menos el que carga algo o va a la espalda (`caracter.lleva`).
+
 ## En la lección
 
 `mascota.json` trae `"cuerpo": "<id>"`. Primero se pinta el SVG de siempre; cuando el navegador está libre llega el 3D y lo reemplaza. Si algo falla, queda el SVG. `data-expresion` (E0 a E9, ya lo pone `app/teoria.js`) manda sobre la cara; la pose es la de siempre. Pinta a 30 cuadros mientras reacciona, de dos a tres segundos, y se apaga. Para volver al SVG basta con borrar `cuerpo`.
@@ -67,13 +84,12 @@ Los sitios de `plano.json` están medidos para PC. En un celular el cuadro es an
 
 Solo se mueven el del curso donde está el alumno y el de su mesa. En la mesa espera el del curso de «Tu lección»; si no hay lección, Tilo. Como es el mismo de su módulo, nunca está en los dos sitios.
 
-### Cómo se une a `aula.js`
+### Cómo está unido
 
-El archivo tiene dueño, así que la unión no está hecha. `herramientas/personajes3d/union.js` guarda las nueve líneas y las aplica con `node herramientas/personajes3d/union.js`; sin argumentos solo dice si todavía calzan. Además:
-
-1. En `cascara.js`, pasar a `Aula.abrir` la opción `leccion: () => <id del curso de «Tu lección» o null>`.
-2. En la lista `sala` de `app/app.js`, cargar `/nucleo/personaje.js` y `/app/sala/aula-personajes.js` antes de `aula.js`.
-3. En `CASCARA` de `app/sw.js`, sumar `/nucleo/personaje.js`, `/nucleo/personaje-lienzo.js`, `/app/sala/aula-personajes.js`, `/app/personajes/sitios.json` y, de cada uno, `<id>.json` y sus `.bin`; subir `VERSION`.
+- `aula.js` abre `AulaPersonajes` cuando terminan de llegar los módulos. Si el archivo no carga, el salón funciona igual.
+- `cascara.js` pasa a `Aula.abrir` la opción `leccion`: el curso de «Tu lección», para saber quién espera en la mesa.
+- `sw.js` guarda para usar sin conexión el código, las fichas y la malla 1, que es la de la lección. Las otras mallas se guardan cuando se ven.
+- `herramientas/sala3d/vista.py` arma un paquete por personaje para la vista privada.
 
 ## Sin revisar todavía
 

@@ -1,6 +1,6 @@
 # Un compañero que cuenta con su voz
 
-26 dic 2026 · rama `sala/personajes` · **propuesta: falta la aprobación de Gerson.** Todavía no está en la app de los alumnos.
+26 dic 2026 · rama `sala/navegacion`. Todavía no está en la app de los alumnos.
 
 Un guion ya grabado se une al cuerpo 3D sin animar a mano. Todo sale del audio y del dibujo:
 
