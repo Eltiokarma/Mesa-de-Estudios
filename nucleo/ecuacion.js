@@ -106,6 +106,8 @@
       // (lector en frío, 18 nov: «> b⁶» y «x y b = 2» abrían renglón).
       if (typeof p === 'string' || typeof p === 'number') {
         let h = signos(esc(menos(p))).replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ')
+          // El número no se separa de su unidad al partir el renglón: «52,4 cm».
+          .replace(/(\d) (?=(?:[cmk]?m|[mk]?g|m?L|km\/h|m\/s|s|h|min|N|J|W|V|Pa|atm|mol|°C|%)(?:[²³]|(?![\p{L}\d\/])))/gu, '$1 ')
           .replace(/ ([+\-−×÷·]) /g, ' $1 ').replace(/ =/g, ' =')
           .replace(/ (&lt;|&gt;|<span class="ec-op">[≤≥≠≈]<\/span>)/g, ' $1')
           .replace(/= ([^\s <&]{1,3})(?=$|[,.;)]|[\s ]+(?:y|o|e|con|si)[\s ])/g, '= $1');
