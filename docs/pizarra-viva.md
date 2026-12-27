@@ -100,10 +100,27 @@ Es la forma que pidió Karma el 27 de diciembre: lo importante es que no tape. U
 - **Los brazos giran desde el hombro**, así las manos viajan en arco, llegan con peso y se asientan. El pecho y la cadera acompañan. Para girar o correrse da pasos: cerca para trabajar, un paso atrás para ver el conjunto.
 - **Ninguna mano hace dos cosas a la vez.** `planear` espera a que la izquierda suelte la pizarra antes de darle otra cosa.
 - **Las zonas** (`camara`) abrazan lo que se está haciendo, para que el dibujo llene la pizarra y quede centrado. En PC suele bastar una vista por idea; en celular entra menos, y él la corre de una parte a la otra. Su esquina, abajo a la derecha, queda libre. `def.mira` es la zona con que se abre la lección.
-- **Lo que no toca se apaga.** `luz` y `dentro` dicen cuánta luz lleva cada pieza: lo que cae fuera de la zona, o quedaría cortado en el borde, baja al 10 % junto con el movimiento. Lo que él está haciendo siempre se ve.
+- **Lo que no toca se apaga.** `luz` y `dentro` dicen cuánta luz lleva cada pieza: lo que cae fuera de la zona, o quedaría cortado en el borde, baja al 10 % junto con el movimiento, y si el marco lo cortaría, desaparece. Lo que él está haciendo siempre se ve.
 - **La mano termina con la voz.** `planear` prueba la frase a su ritmo y, si a la mano le va a faltar más de medio segundo, apura el trazo de esa frase (`PRISAS`, hasta 2,5 veces). Una frase sin voz trata de no pasar de 3,6 s. Si ni así alcanza, hay que pasar algo a la frase vecina.
 - La prueba «de lejos» de `lecciones.test.js` cuida todo eso y que la letra no baje de 14,3 px. Medido píxel a píxel, en las cuatro su cuerpo tapa menos del 0,3 % de lo que se explica.
 
+## Cada compañero, a su manera
+
+La pizarra es la misma; la forma de dirigirla sale del carácter (docs/personajes-3d.md). `def.quien` dice quién da la lección, `ESTILOS` en `nucleo/pizarra-magica.js` dice cómo mueve la pizarra, y `escenario.js` trae su cuerpo cuando hace falta.
+
+| | Tilo | Bruna |
+| --- | --- | --- |
+| Mueve la pizarra | Cierra la mano, toma y jala con todo el cuerpo | La empuja con la palma abierta, derecho y frenando en seco; el cuerpo casi no se mueve |
+| Mientras espera | Los brazos sueltos | La izquierda en la cintura (`diestra`: la derecha lleva el plumón) |
+| Explica | Dibuja el movimiento y lo suelta | `cuenta`: un golpecito por átomo y sube el número · `enfrenta`: una palma por lado, como una balanza; si son iguales se juntan |
+| Entre dos cosas | Se da vuelta al alumno seguido | Se planta, y se da vuelta cuando va a decir algo |
+
+- **`cuenta`** `{ que, va, p, g }`: `p` son los puntos, `va` la variable que sube, `que` la pieza que la escribe y `g` el grupo, para que el dibujo marque lo ya contado (`V.g`, `V.k`). Apenas empieza otra cosa, la marca se va.
+- **`enfrenta`** `{ a, b, dif }`: dónde está cada lado y cuál pesa más. Las dos manos quedan ocupadas, así que no escribe a la vez.
+- **Una lección sin grabación** lleva `sinVoz: true` y su `guion` pasa por `sin-voz.js`: del subtítulo salen el tiempo de cada palabra y la boca. Las anclas son palabras del subtítulo. Cuando haya voz, se cambia el guion y nada más.
+- **Hojas nuevas:** `def.h` puede ser más alta que la pizarra. La segunda ecuación del agua está 150 cm más arriba, y Bruna la baja con la palma.
+- **«El agua, átomo por átomo»:** el dibujo, la ecuación y el inventario comparten columnas. Un átomo que se va deja su silueta, para que «antes» se siga viendo; el que falta se dibuja como hueco.
+
 ## Lo que falta
 
-Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Los otros siete pueden hacerlo (es la misma ficha), pero solo Tilo tiene voz grabada, y el largo del brazo está medido en él (`CUERPO`).
+Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Tilo tiene voz grabada; Bruna va con subtítulos. A los otros seis les falta su estilo en `ESTILOS`, su gesto propio para explicar y una lección de su curso.

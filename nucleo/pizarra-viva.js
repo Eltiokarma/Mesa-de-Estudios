@@ -13,7 +13,7 @@
 (function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./letra-de-mano.js') : root.LetraDeMano, n ? require('./personaje-guion.js') : root.PersonajeGuion); if (n) module.exports = api; else root.PizarraViva = api; })(typeof self !== 'undefined' ? self : this, function (Letra, Guion) {
 'use strict';
 const { min, max, abs, hypot, sqrt, ceil } = Math, lim = (x, a, b) => max(a, min(b, x)), mez = (a, b, u) => a + (b - a) * u, suave = u => { u = lim(u, 0, 1); return u * u * (3 - 2 * u); };
-const lee = (v, V) => (typeof v === 'function' ? v(V) : v), PASO = .04;
+const PI2 = Math.PI * 2, lee = (v, V) => (typeof v === 'function' ? v(V) : v), PASO = .04;
 
 // ---------- Las piezas ----------
 // texto { t, x, y, alto, tinta, tintas, letras: [desde, hasta] para una parte del renglón } · trazo { de: [[[x, y]…]…] o V => …, tinta, g, velo: de resaltador }
@@ -69,11 +69,12 @@ function compas(f, t0, t1) {
 }
 
 // ---------- Las acciones ----------
-const UTIL = { escribe: 'plumon', dibuja: 'plumon', siembra: 'plumon', resalta: 'plumon', toca: 'plumon', recorre: 'plumon', borra: 'mota', mueve: 'mano', corre: 'mano' };
+const UTIL = { escribe: 'plumon', dibuja: 'plumon', siembra: 'plumon', resalta: 'plumon', toca: 'plumon', recorre: 'plumon', borra: 'mota', mueve: 'mano', corre: 'mano', cuenta: 'mano', enfrenta: 'palmas' };
 const MOTA = 9;
 const copia = S => { const r = { V: Object.assign({}, S.V), u: Object.assign({}, S.u) }; if (S.c) r.c = S.c; return r; };
 /** Prepara una acción sobre el dibujo como está: por dónde va la punta, cuánto tarda a gusto y cómo queda todo. */
 function arma(def, S, a, prisa = 1) {
+  if (S.V.g && a.haz !== 'cuenta') { S = copia(S); S.V.g = ''; }      // lo que se contó deja de estar marcado apenas empieza otra cosa
   const V = S.V, P = def.piezas, h = a.haz, que = a.que, p = typeof que === 'string' ? P[que] : null; if (typeof que === 'string' && !p) throw new Error(`No hay una pieza «${que}»`);
   const r = { a, haz: h, util: UTIL[h], tinta: a.tinta || (p && lee(p.tinta, V)) || 't', S0: S, S1: copia(S) };
   if (!r.util) throw new Error(`La pizarra no sabe «${h}»`);
@@ -84,6 +85,10 @@ function arma(def, S, a, prisa = 1) {
   else if (h === 'recorre') { const t = [Letra.curva(lee(a.camino, V).map(q => [q[0], q[1]]), 2)]; r.R = ruta(t); r.gusto = r.R.w / 45; r.poco = r.R.w / 90; r.aire = .22; r.pinta = () => {}; }
   else if (h === 'mueve') { const de = {}, a1 = a.V; for (const k in a1) de[k] = V[k]; const en = u => Object.assign({}, V, Object.fromEntries(Object.keys(a1).map(k => [k, mez(de[k], a1[k], u)]))); r.punta = u => { const q = lee(a.agarra, en(suave(u))); return { x: q[0], y: q[1], aire: 0 }; }; r.xs = Array.from({ length: 13 }, (_, i) => a.agarra(en(i / 12))); let l = 0; for (let i = 1; i < 13; i++) l += hypot(r.xs[i][0] - r.xs[i - 1][0], r.xs[i][1] - r.xs[i - 1][1]); r.gusto = a.dura || max(.5, l / 42); r.poco = a.dura ? a.dura * .75 : r.gusto * .6; Object.assign(r.S1.V, a1); Object.assign(r.S1.u, a.luego); r.pinta = (s, u) => { Object.assign(s.V, en(suave(u))); }; }
   else if (h === 'corre') { r.gusto = r.poco = a.dura; r.fijo = true; const q = a.agarra ? lee(a.agarra, V) : null; r.punta = u => (q ? { x: q[0], y: q[1], aire: lim(u * a.dura / .16, 0, 1) } : null); r.xs = q ? [q] : []; Object.assign(r.S1.V, a.V(a.dura)); Object.assign(r.S1.u, a.luego); r.pinta = (s, u) => { Object.assign(s.V, a.V(u * a.dura)); }; }
+  // Cuenta con la mano: un toque por cada punto de `p`, y con cada uno sube el número. que: la pieza que lo muestra · va: su variable · g: el grupo que se está contando (V.g) y por cuál va (V.k).
+  else if (h === 'cuenta') { const l = lee(a.p, V), n = l.length, van = u => Math.floor(lim(u, 0, 1) * n + .5); r.xs = l; r.gusto = n * (a.cada || .46); r.poco = r.gusto * .7; r.punta = u => { const x = lim(u, 0, 1) * n, i = min(n - 1, x | 0), v = min(1, x - i), e = suave(v * 2), p = l[max(0, i - 1)], q = l[i]; return { x: mez(p[0], q[0], e), y: mez(p[1], q[1], e), aire: v < .5 ? (i ? .7 * Math.sin(PI2 * v) : .7 * (1 - e)) : 0, golpe: v < .5 ? -1 : v * 2 - 1, n: i }; }; const deja = (s, c) => { s.V.g = a.g || que; s.V.k = c; if (c) { s.V[a.va] = c; s.u[que] = 1; } }; deja(r.S1, n); r.pinta = (s, u) => deja(s, van(u)); }
+  // Enfrenta las palmas: compara dos lados. a y b: dónde está cada uno · dif: + si pesa más el primero, 0 si son iguales.
+  else if (h === 'enfrenta') { const m = [(a.a[0] + a.b[0]) / 2, (a.a[1] + a.b[1]) / 2]; r.xs = [m]; r.gusto = a.dura || 1.3; r.poco = r.gusto * .75; r.punta = u => ({ x: m[0], y: m[1], aire: 0, a: a.a, b: a.b, dif: Math.sign(a.dif || 0), v: u }); r.pinta = () => {}; }
   if (a.rapidez) { r.gusto /= a.rapidez; r.poco /= a.rapidez; }
   if (h === 'borra' && !def.magia) { const x = r.trazos.flat().map(q => q[0]), z = (max(...x) - min(...x) - 40) / 80; r.poco = max(r.poco, z); r.gusto = max(r.gusto, z); }   // lo muy ancho se borra caminando, y nadie camina más rápido que esto
   if (prisa > 1 && !r.fijo) { const k = h === 'mueve' || h === 'toca' ? Math.sqrt(prisa) : prisa; r.gusto /= k; r.poco /= k; }
@@ -169,7 +174,7 @@ function planear(def, S0, f, acciones = [], op = {}) {
     if (magia && r.util !== 'plumon') { const c = cam[cam.length - 1]; if (c) t0 = max(t0, c.t + c.dura + .3); }
     if (p0) t0 = max(t0, fin + max(vuela(antes, p0) / Math.sqrt(prisa), d * (d > .6 ? .94 : .8))); else t0 = max(t0, fin); { const c = cam[cam.length - 1]; if (c && c.t <= t0 + .4) t0 = max(t0, c.t + c.dura * (magia ? .84 : .6)); }
     const tarde = a.en === undefined ? 0 : max(0, t0 - cuando(f, a.en) - .3); let t1 = a.hasta === undefined ? t0 + max(r.poco, r.gusto - tarde) : max(t0 + r.poco, min(cuando(f, a.hasta, true), t0 + r.gusto * (a.lento || 2.2))); if (r.fijo) t1 = t0 + r.gusto;
-    r.t0 = t0; r.t1 = t1; r.p = st.length ? st[st.length - 1][1] : null; r.x = r.p && r.p[0]; r.u = r.fijo || r.haz === 'mueve' ? t => lim((t - t0) / (t1 - t0), 0, 1) : compas(f, t0, t1);
+    r.t0 = t0; r.t1 = t1; r.p = st.length ? st[st.length - 1][1] : null; r.x = r.p && r.p[0]; r.u = r.fijo || /^(mueve|cuenta|enfrenta)$/.test(r.haz) ? t => lim((t - t0) / (t1 - t0), 0, 1) : compas(f, t0, t1);
     // Si hubo un buen rato libre, en medio se aparta para que se lea.
     if (!magia && l.length && (t0 - fin > VUELVE + .5 || t0 - fin > 1.2 && tapado(porVer(def, S), X) > TAPA)) { const q = aparte(def, S, X, ve(fin, x)); if (viaje(q, X) > 6) va(fin + .15, q, { hace: false }); hace = false; }
     lado = r.lado; const en1 = u => { let t = t0; while (t < t1 && r.u(t) < u) t += .04; return t; };
