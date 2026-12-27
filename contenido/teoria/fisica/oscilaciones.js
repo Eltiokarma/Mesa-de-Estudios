@@ -338,6 +338,7 @@
       coincide: 'Coincide: el resorte lo empujó hacia el centro todo el camino; en el centro deja de empujar y el carrito pasa con su mayor rapidez.',
     },
     mira: {
+      haz: ['Llega a mitad de camino', 'Llega al centro', 'Pásate al otro lado', 'Compara a con x'],
       pieza: 'fis-mas',
       datos: { pasos: [
         carrito({ A: 0.1, carro: { x: 0.1, F: -5, textoF: 'F = −5 N', a: -10, textoA: 'a = −10 m/s²' } }, { textos: [{ x: 8, y: 22, t: 'k = 50 N/m · m = 0,5 kg' }, { x: 188, y: 210, t: 'x = +10 cm = 0,1 m', ancla: 'middle', color: 'i' }] }).datos,
@@ -711,6 +712,7 @@
       coincide: 'Coincide: el doble de camino, hecho con el doble de rapidez, toma el mismo tiempo. El período no depende de la amplitud.',
     },
     mira: {
+      haz: ['Espera un momento', 'Espera a que crucen el centro', 'Espera la vuelta entera', 'Ponle cuatro veces la masa'],
       pieza: 'fis-mas',
       datos: { pasos: [0, 1 / 8, 1 / 4, 1, 1].map((u, i) => ({ escena: 'resorte', A: 0.2, regla: reglaCm(20), escalaF: 4, textos: [{ x: 8, y: 22, t: 'k = 50 N/m · m = 0,5 kg' }],
         crono: ['t = 0', 't ≈ 0,08 s', 't ≈ 0,16 s', 't ≈ 0,63 s', 'm × 4: T ≈ 1,26 s'][i],
@@ -1062,6 +1064,7 @@
       coincide: 'Coincide: el peso solo corre el centro del vaivén; medido desde ahí, el resorte empuja −k · x, como acostado.',
     },
     mira: {
+      haz: ['Baja la pesa 3 cm', 'Sube la pesa 3 cm', 'Mide desde el equilibrio', 'Mira cuánto se estiró'],
       pieza: 'fis-mas',
       datos: { pasos: [
         colgado({ delta: 0.08, pesa: '0,4 kg', textoDelta: 'δ = 8 cm', fuerzas: { arriba: '4 N', abajo: '4 N' } }).datos,
@@ -1432,6 +1435,7 @@
       coincide: 'Coincide: sale quieto y gana rapidez de a poco, así que en la primera mitad del tiempo recorre menos de la mitad del camino.',
     },
     mira: {
+      haz: ['Gira la rueda 45° más', 'Llega al centro', 'Llega al extremo de abajo', 'Dibuja la gráfica'],
       pieza: 'fis-mas',
       datos: { pasos: [
         { escena: 'sombra', fase: PI / 2, textoFase: '90°', textoA: 'A = 20 cm', pesa: true, textos: [{ x: 8, y: 210, t: 't = 0' }] },
@@ -1793,6 +1797,7 @@
       coincide: 'Coincide: la pesada tiene cuatro veces más peso, pero también cuatro veces más masa que mover. Van juntas, y el período no cambia.',
     },
     mira: {
+      haz: ['Suéltalas', 'Mira un solo péndulo', 'Cambia el largo', 'Llévalo a la Luna'],
       pieza: 'fis-mas',
       datos: { pasos: [
         pendulo1({ pendulos: [{ L: 1, ang: 8, tam: 10, relleno: 0.3, texto: '50 g' }, { L: 1, ang: 8, tam: 10, relleno: 0.95, texto: '200 g' }] }).datos,
@@ -2146,6 +2151,7 @@
       coincide: 'Coincide: a 10 cm el resorte guarda ½ · 100 · 0,1² = 0,5 J, un cuarto; los otros 1,5 J ya son de movimiento.',
     },
     mira: {
+      haz: ['Avanza hasta 10 cm', 'Llega al centro', 'Pasa al otro extremo', 'Despeja la rapidez'],
       pieza: 'fis-mas',
       datos: { pasos: [
         carrito({ A: 0.2, regla: reglaCm(20), carro: { x: 0.2 } }, { barras: barra(2, 0, { EM: 2 }) }).datos,
@@ -2536,7 +2542,8 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/fis-mas.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/mas/motor.js', '/nucleo/osciladores3d.js', '/nucleo/kit/piezas/fis-oscilador-3d.js'],
+    requiere: ['/nucleo/kit/piezas/fis-mas.js', '/nucleo/kit/piezas/ejes.js', '/plantillas/mas/motor.js', '/nucleo/osciladores3d.js', '/nucleo/kit/piezas/fis-oscilador-3d.js',
+      '/app/sala/holo-tiro.js', '/app/sala/holo-lab.js', '/app/sala/holo-vaiven.js', '/contenido/escenas/fisica/oscilaciones.js'],
     glosario: GLOSARIO,
     laboratorio: MESAS,
     laboratorioIdeas,

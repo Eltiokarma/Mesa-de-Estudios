@@ -859,7 +859,11 @@
        "/nucleo/kit/piezas/ejes.js",
        "/plantillas/mas/motor.js",
        "/nucleo/osciladores3d.js",
-       "/nucleo/kit/piezas/fis-oscilador-3d.js"
+       "/nucleo/kit/piezas/fis-oscilador-3d.js",
+       "/app/sala/holo-tiro.js",
+       "/app/sala/holo-lab.js",
+       "/app/sala/holo-vaiven.js",
+       "/contenido/escenas/fisica/oscilaciones.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -923,7 +927,11 @@
        "/nucleo/kit/piezas/ejes.js",
        "/nucleo/kit/piezas/fis-cuerda.js",
        "/plantillas/ondas/motor.js",
-       "/nucleo/kit/piezas/fis-ondas-3d.js"
+       "/nucleo/kit/piezas/fis-ondas-3d.js",
+       "/app/sala/holo-tiro.js",
+       "/app/sala/holo-lab.js",
+       "/app/sala/holo-onda.js",
+       "/contenido/escenas/fisica/ondas-mecanicas.js"
       ],
       "ideas": 6,
       "titulos": {

@@ -345,6 +345,7 @@
       coincide: 'Coincide: la compresión pasa de espira en espira; cada espira se corre un poco a lo largo y vuelve a su lugar.',
     },
     mira: {
+      haz: ['Espera un cuarto de segundo', 'Espera hasta los 0,5 s', 'Espera hasta 1 s', 'Prueba con el resorte'],
       pieza: 'fis-cuerda',
       datos: { pasos: [
         soga1(0, { textos: [{ x: 8, y: 22, t: 't = 0' }] }).datos,
@@ -712,6 +713,7 @@
       coincide: 'Coincide: la mano sigue a 2 Hz y f no cambia en el nudo; en la gruesa la onda va a la mitad, y λ se acorta a 0,5 m.',
     },
     mira: {
+      haz: ['Agítala a 2 Hz', 'Sigue una cresta', 'Pásala a la soga gruesa', 'Compara las dos sogas'],
       pieza: 'fis-cuerda',
       datos: { pasos: [
         soga2(1, { textos: [{ x: 8, y: 22, t: 'f = 1 Hz', color: 'h' }] }).datos,
@@ -1068,6 +1070,7 @@
       coincide: 'Coincide: de cresta a cresta pasan 0,5 s, el período; en ese tiempo la onda avanza 4 · 0,5 = 2 m.',
     },
     mira: {
+      haz: ['Lee el número de t', 'Espera 0,125 s', 'Cambia el signo', 'Mira un solo punto'],
       pieza: 'fis-cuerda',
       datos: { pasos: [
         soga3({ k: 2, w: 4, s: '−', t: 0 }, { llaves: [{ de: 1.25, a: 2.25, y: 2, color: 'f', texto: 'λ = 1 m' }] }).datos,
@@ -1418,6 +1421,7 @@
       coincide: 'Coincide: con 4 veces μ, la raíz da la mitad: 40 → 20 m/s.',
     },
     mira: {
+      haz: ['Ponle 64 N', 'Golpéala más fuerte', 'Cambia a la soga pesada', 'Saca la fórmula'],
       pieza: 'fis-cuerda',
       datos: { pasos: [
         soga4(16, MU4, 1.5, { textos: [{ x: 8, y: 22, t: 'F = 16 N;  t = 0,05 s' }] }).datos,
@@ -1769,6 +1773,7 @@
       coincide: 'Coincide: cuatro veces F duplica v; con un vientre λ sigue en 1,2 m, y la frecuencia sube al doble.',
     },
     mira: {
+      haz: ['Cruza dos pulsos', 'Fija los dos extremos', 'Sube a 300 Hz', 'Cuenta los nodos'],
       pieza: 'fis-cuerda',
       datos: { pasos: [
         rebote({ textos: [{ x: 8, y: 22, t: 'llega (lleno);  vuelve (punteado)' }] }).datos,
@@ -2106,8 +2111,9 @@
       coincide: 'Coincide: el doble de intensidad suma 10 · log 2 ≈ 3 dB.',
     },
     mira: {
+      haz: ['Compárala con el umbral', 'Aléjate a 2 m', 'Aléjate a 10 m', 'Prende otro parlante'],
       pieza: 'fis-cuerda',
-      datos: { pasos: [parl(1).datos, parl(1).datos, parl(2).datos, parl(10).datos, parl(10, { sonometro: '≈ 63 dB' }, { beta: 63 }).datos] },
+      datos: { pasos: [parl(1).datos, parl(1).datos, parl(2).datos, parl(10).datos, parl(10, { dos: true, sonometro: '≈ 63 dB' }, { beta: 63 }).datos] },
       pasos: [
         { estado: { paso: 0 }, texto: 'Este parlante emite 0,0004π W. A 1 m, esa potencia se reparte en una esfera de área 4π · 1² = 4π m².', ecuacion: [II, ' = ', frac('0,0004π', '4π · 1²'), ` = ${diez(-4)} W/m²`] },
         { estado: { paso: 1 }, texto: 'El nivel compara esa intensidad con el umbral de audición: es 10⁸ veces más.', ecuacion: [BB, ' = 10 · log', frac(diez(-4), diez(-12)), ' = 10 · 8 = 80 dB'] },
@@ -2632,7 +2638,8 @@
     calidad: 2,
     estado: 'completa',
     letras: LETRAS,
-    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/fis-cuerda.js', '/plantillas/ondas/motor.js', '/nucleo/kit/piezas/fis-ondas-3d.js'],
+    requiere: ['/nucleo/kit/piezas/ejes.js', '/nucleo/kit/piezas/fis-cuerda.js', '/plantillas/ondas/motor.js', '/nucleo/kit/piezas/fis-ondas-3d.js',
+      '/app/sala/holo-tiro.js', '/app/sala/holo-lab.js', '/app/sala/holo-onda.js', '/contenido/escenas/fisica/ondas-mecanicas.js'],
     glosario: GLOSARIO,
     // Laboratorio: juego libre, sin preguntas. La mesa 3D «Cinco ondas» va primera (Mesa 4); las demás, como estaban.
     laboratorio: LAB,
