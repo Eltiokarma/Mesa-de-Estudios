@@ -2,8 +2,7 @@
    Todo comparte dos columnas, antes y después, y un eje: el dibujo, la ecuación y el inventario hablan de lo mismo sin tener que buscarlo. */
 (function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./sin-voz.js') : root.SinVoz, n ? require('../../nucleo/letra-de-mano.js') : root.LetraDeMano); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).agua = api; })(typeof self !== 'undefined' ? self : this, function (K, SinVoz, Letra) {
 'use strict';
-const { texto, trazo, flecha, arco, franja, ESCRIBE, DIBUJA, SIEMBRA, BORRA, RESALTA, TOCA, MUEVE, CAMARA, NS } = K;
-const CUENTA = (que, va, p, en, mas) => Object.assign({ haz: 'cuenta', que, va, p }, en === undefined ? {} : { en }, mas), ENFRENTA = (a, b, dif, en, mas) => Object.assign({ haz: 'enfrenta', a, b, dif }, en === undefined ? {} : { en }, mas);
+const { texto, trazo, flecha, arco, franja, ESCRIBE, DIBUJA, SIEMBRA, BORRA, RESALTA, TOCA, MUEVE, CAMARA, CUENTA, ENFRENTA, NS } = K;
 
 // ---------- Los átomos ----------
 const TINTA = { H: 'e', O: 'h', N: 'n' }, RADIO = { H: 5.6, O: 7, N: 6.8 };
