@@ -610,6 +610,7 @@
       noCoincide: 'La lupa muestra una sola clase de partícula, H₂O, en dos fases: hielo arriba y agua abajo.',
     },
     mira: {
+      haz: ['Mira el agua con la lupa', 'Cuenta clases de partícula', 'Mira el agua con azúcar', 'Mira el agua con aceite', 'Compara los tres vasos'],
       pieza: 'quim-vasos',
       datos: mesa1([destilada(true, 1), conAzucar(true, 3), conAceite(true, 4)]).datos,
       voz: 'Comparemos los tres vasos: primero por fuera, después con la lupa.',
@@ -1142,6 +1143,7 @@
       noCoincide: 'Las dos marcan unos 87 °C: la temperatura de ebullición no depende de cuánta agua hay.',
     },
     mira: {
+      haz: ['Compara Juliaca con la costa', 'Pesa el agua de cada olla', 'Divide masa entre volumen', 'Reconoce el oro', 'Separa alcohol y agua', 'Separa arena, aceite y sal'],
       pieza: 'quim-cocina',
       datos: coc([
         { tipo: 'olla', titulo: '1 L de agua', tam: 0.75, nivel: 0.55, fuego: true, hierve: true, vapor: 1, termometro: '87 °C', colorT: 'd',
@@ -1702,6 +1704,7 @@
       noCoincide: 'Las gotitas son moléculas de H₂O del aire: pasaron de gas a líquido sobre el vidrio frío.',
     },
     mira: {
+      haz: ['Prende la hornilla', 'Cuenta los átomos otra vez', 'Pésalo en un frasco cerrado', 'Compara con la olla que hierve', 'Compara con el hueso'],
       pieza: 'quim-particulas',
       datos: { atomos: AT1, especies: ESP1, flechas: true, alto: 140, separacion: 30, cajas: [
         { titulo: 'Antes', particulas: [{ e: 'O2', n: 1, desde: 1 }, { e: 'C3H8', n: 1, desde: 1 }, { e: 'O2', n: 4, desde: 1 }], rotulo: 'C 3 · O 10 · H 8' },
@@ -2147,6 +2150,7 @@
       noCoincide: 'Mientras queda hielo, el calor se usa en fundir: el termómetro se queda en 0 °C.',
     },
     mira: {
+      haz: ['Funde el último cubito', 'Compara los dos tramos', 'Compara con hervir', 'Pasa a kelvin y a °F'],
       pieza: 'quim-cocina',
       datos: coc([
         { tipo: 'vaso', titulo: '200 g de hielo en agua', cubitos: 3, termometro: '0 °C', colorT: 'd' },
@@ -2619,6 +2623,7 @@
       noCoincide: 'El helio pesa un poquito menos, cerca de 0,7 %: esa masa salió como luz y calor.',
     },
     mira: {
+      haz: ['Busca la masa que falta', 'Vuelve energía esa masa', 'Prueba con 1 kg de hidrógeno', 'Prueba con un balón de gas', 'Pregunta a la balanza'],
       pieza: 'quim-cocina',
       datos: coc([{ tipo: 'balanza2', titulo: 'En el Sol', izq: { nucleos: ['H', 'H', 'H', 'H'] }, der: { nucleos: ['He'] }, inclina: 'izq',
         rotulos: [{ texto: 'átomos: 4,0313 u contra 4,0026 u', desde: 1 }, { texto: 'Δm = 0,0287 u', color: 'o', desde: 2 }] }]).datos,
@@ -3127,6 +3132,7 @@
       noCoincide: 'Quedan 4, la mitad de los 8: cada vida media se lleva la mitad de lo que queda, no lo mismo.',
     },
     mira: {
+      haz: ['Deja pasar otra vida media', 'Deja pasar una tercera', 'Pásalo a masa', 'Cuenta las vidas medias', 'Cuenta lo desintegrado'],
       pieza: 'quim-vasos',
       datos: huesos6([hueso6('Tras 5730 años', 8, 1), hueso6('Tras 11 460 años', 4, 2), hueso6('Tras 17 190 años', 2, 3)]).datos,
       voz: 'Sigamos el hueso tres vidas medias.',
@@ -3324,7 +3330,7 @@
     // En orden: la paleta de elementos antes que quim-particulas (define las variables --el-*), el motor de la escena
     // antes que la unidad, y quim-particulas antes que quim-vasos (que dibuja sus especies).
     requiere: ['/nucleo/elementos.js', '/plantillas/materia-energia/motor.js', '/nucleo/kit/piezas/quim-particulas.js', '/nucleo/kit/piezas/quim-vasos.js', '/nucleo/kit/piezas/quim-cocina.js',
-      '/nucleo/materia3d.js', '/nucleo/kit/piezas/quim-materia-3d.js'],
+      '/nucleo/materia3d.js', '/nucleo/kit/piezas/quim-materia-3d.js', '/contenido/escenas/quimica/materia-y-energia.js'],
     historia: {
       texto: 'En el siglo XVIII, para entender una combustión había que decidir qué pesar: solo el sólido o también el aire. Las mediciones de Lavoisier y de otros mostraron que una muestra puede ganar masa al tomar un gas, y por eso importa dónde termina el sistema que se estudia. La relación entre masa y energía llegó mucho después, con la física del siglo XX.',
       pregunta: '¿Qué pesarías para saber si algo pierde masa al quemarse?',

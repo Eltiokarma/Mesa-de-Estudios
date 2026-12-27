@@ -13,6 +13,8 @@ const cam = Holo.camara('celular', 360, 780, 0.46);
 function revisa(es, donde) {
   assert.ok(es.cuerpos.length > 0 && Array.isArray(es.caja), donde); finitos(es, donde); const ks = es.cuerpos.map(c => c.k), dos = ks.filter((k, i) => ks.indexOf(k) !== i); assert.deepEqual(dos, [], `${donde}: claves repetidas`);
   for (const c of es.cuerpos) for (const t of [...(c.txt === undefined ? [] : [c.txt]), ...(c.partes || []).map(p => p.t)]) assert.ok(!/undefined|NaN|null/.test(String(t)), `${donde}: ${c.k} dice «${t}»`);
+  // Los objetos con nombre: sin repetir, ninguno vacío, y todos sus cuerpos están en la escena.
+  if (es.actos) { const ns = es.actos.map(x => x[0]); assert.equal(new Set(ns).size, ns.length, `${donde}: dos objetos se llaman igual (${ns})`); for (const [n, l] of es.actos) assert.ok(n && l.length && l.every(k => ks.includes(k)), `${donde}: «${n}»`); }
   const r = Holo.encuadrar(cam, es, { w: 336, techo: 88, pie: 4 }); assert.ok(r.esc > 0 && Number.isFinite(r.esc), `${donde}: no se encuadra`);
 }
 
@@ -47,4 +49,10 @@ for (const u of lista('contenido/escenas', '.js')) test(`las escenas de ${u}: ap
     if (i.juega && i.juega.controles) { const ini = Object.fromEntries(i.juega.controles.map(c => [c.id, c.inicio === undefined && c.opciones ? c.opciones[0].valor : c.inicio])); for (const c of i.juega.controles) for (const v of c.opciones ? c.opciones.map(o => o.valor) : [c.min, c.max]) { const val = Object.assign({}, ini, { [c.id]: v }); let x; try { x = i.juega.dibujo(val); } catch { continue; } if (x && x.datos) mira({ idea: i.id, momento: 'juega', valores: val, ...d(x) }, `${i.id} juega ${c.id}=${v}`); } }
   }
   assert.ok(n > 10, `${u}: solo ${n} escenas`);
+});
+
+test('cuando ya hirvió toda el agua, la olla queda vacía', () => {
+  const t = require(path.join(RAIZ, 'contenido/teoria/quimica/materia-y-energia.js')), G = require(path.join(RAIZ, 'contenido/escenas/quimica/materia-y-energia.js')), j = t.ideas.find(i => i.id === 'calor-sensible-latente').juega;
+  const agua = q => G({ unidad: 'quimica.materia-y-energia', idea: 'calor-sensible-latente', momento: 'juega', valores: { q }, estado: {}, ...j.dibujo({ q }) }, M).cuerpos.find(c => c.k === 'ob.a');
+  const alto = q => { const c = agua(q); return c ? c.p[c.p.length - 1] : 0; }; assert.ok(alto(0) > alto(320) && alto(320) > alto(500) && alto(500) > 0); assert.equal(alto(640), 0);
 });
