@@ -1774,7 +1774,9 @@
        "/plantillas/atomo-y-tabla/motor.js",
        "/nucleo/kit/piezas/quim-orbital-3d.js",
        "/nucleo/atomo3d.js",
-       "/nucleo/kit/piezas/quim-atomo-3d.js"
+       "/nucleo/kit/piezas/quim-atomo-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/estructura-atomica.js"
       ],
       "ideas": 6,
       "titulos": {

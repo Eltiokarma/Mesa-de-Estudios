@@ -664,6 +664,7 @@
     // Mira cierra el hueso de Materia y energía: del carbono-14 al nitrógeno-14 cambia un neutrón por un protón (sin
     // nombrar la radiactividad beta: decisiones del 18 nov, pregunta 13).
     mira: {
+      haz: ['Cuenta los neutrones', 'Mira cambiar el núcleo', 'Busca el elemento nuevo', 'Suma otra vez'],
       pieza: 'quim-objeto',
       datos: HUESO({ lugares: 2, flecha: { desde: 3 }, atomos: [
         { Z: 6, N: 6, titulo: 'carbono-12', rotulo: 'A = 12', lugar: 0, desde: 1, hasta: 2 },
@@ -1109,6 +1110,7 @@
       noCoincide: 'Si casi todas pasan, el átomo es casi vacío; si unas pocas rebotan, hay un núcleo diminuto y positivo.',
     },
     mira: {
+      haz: ['Mira qué explicó', 'Halla el electrón', 'Mételos en la esfera', 'Achica el núcleo', 'Pon niveles de energía', 'Mira el modelo de hoy'],
       pieza: 'quim-lamina',
       datos: { vista: 'modelos' },
       voz: 'Sigamos los modelos: cada evidencia nueva cambió el anterior.',
@@ -1511,6 +1513,7 @@
       noCoincide: 'El piso 4 tiene 16 cuartos dobles: caben 32 huéspedes.',
     },
     mira: {
+      haz: ['Abre el pasillo p', 'Abre el pasillo d', 'Mira los espines', 'Suma todo el piso', 'Busca el pasillo f'],
       pieza: 'quim-cajas',
       datos: { paleta: 'zne', ml: true, filas: [{ nombre: '3s', e: 2, cajas: 1, desde: 1 }, { nombre: '3p', e: 6, cajas: 3, desde: 2 }, { nombre: '3d', e: 10, cajas: 5, desde: 3 }] },
       voz: 'Armemos el piso 3, pasillo por pasillo.',
@@ -1948,6 +1951,7 @@
       noCoincide: 'El 5s cuesta 5 + 0 = 5 soles y el 4d, 4 + 2 = 6: va al 5s.',
     },
     mira: {
+      haz: ['Llena el 2s', 'Llena el 2p y el 3s', 'Compara 4s con 3d', 'Llena el 3d y el 4p', 'Abrévialo con el argón', 'Mira dos excepciones'],
       pieza: 'quim-hotel',
       datos: { precios: true, filas: [['1s', 1], ['2s', 2], ['2p', 3], ['3s', 3], ['3p', 4], ['4s', 4], ['3d', 5], ['4p', 5]].map(([nombre, desde]) => ({ nombre, e: SUB[nombre].cap, desde })) },
       voz: 'Llenemos el hotel del más barato al más caro.',
@@ -2337,6 +2341,7 @@
       noCoincide: 'Los dos electrones salen del 4s, el nivel más alto: queda [Ar] 3d⁶.',
     },
     mira: {
+      haz: ['Saca dos electrones', 'Saca uno más', 'Compara los dos órdenes'],
       pieza: 'quim-cajas',
       datos: { paleta: 'zne', filas: [{ nombre: '4s', e: 2, cajas: 1, sale: 2, saleDesde: 2 }, { nombre: '3d', e: 6, cajas: 5, sale: 1, saleDesde: 3 }], rotulo: 'Después de los 18 del argón' },
       voz: 'Del hierro al Fe²⁺, y después al Fe³⁺.',
@@ -2753,6 +2758,7 @@
       noCoincide: 'Va uno por caja en las cinco, y el sexto se aparea: quedan 4 solos.',
     },
     mira: {
+      haz: ['Sienta al cuarto', 'Ubica al último', 'Llena el 3d del Fe²⁺', 'Ubica al sexto', 'Acércale un imán'],
       pieza: 'quim-cajas',
       // Ronda 2 del lector en frío (otra vez): el paso 1 decía «los tres primeros» con los cuatro dibujados. Ahora el cuarto
       // entra recién en el paso 2 (quim-cajas, fila.entran).
@@ -2877,7 +2883,8 @@
     estado: 'completa',
     requiere: ['/nucleo/kit/piezas/quim-atomo.js', '/nucleo/kit/piezas/quim-cajas.js', '/nucleo/kit/piezas/quim-objeto.js', '/nucleo/kit/piezas/quim-hotel.js',
       '/nucleo/kit/piezas/quim-lamina.js', '/plantillas/atomo-y-tabla/motor.js', '/nucleo/kit/piezas/quim-orbital-3d.js',
-      '/nucleo/atomo3d.js', '/nucleo/kit/piezas/quim-atomo-3d.js'],
+      '/nucleo/atomo3d.js', '/nucleo/kit/piezas/quim-atomo-3d.js',
+      '/app/sala/holo-lab.js', '/contenido/escenas/quimica/estructura-atomica.js'],
     historia: {
       texto: 'En 1808, John Dalton explicó las proporciones de combinación con átomos de masa propia, aunque algunas de sus fórmulas estaban equivocadas. En 1911, la dispersión de partículas alfa llevó a Rutherford al núcleo, y en 1913 Bohr propuso niveles de energía. El modelo actual no es una foto: es la descripción que mejor explica las evidencias que tenemos.',
       pregunta: '¿Cómo sabes qué hay dentro de algo que no puedes ver?',
