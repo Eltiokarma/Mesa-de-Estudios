@@ -778,7 +778,7 @@
     },
     predice: {
       pieza: 'quim-particulas',
-      pregunta: `En una caja hay ${P3.N} moléculas de N₂ y ${P3.H} de H₂, que reaccionan según ${NH3.txt}. ¿Qué hay en la caja cuando la reacción termina?`,
+      pregunta: `En un frasco cerrado hay ${P3.N} moléculas de N₂ y ${P3.H} de H₂, que reaccionan según ${NH3.txt}. ¿Qué hay en el frasco cuando la reacción termina?`,
       datos: [D_BAL],
       voz: 'Arma paquetes de la ecuación, uno por uno.',
       opciones: [
@@ -804,7 +804,7 @@
         { estado: { corte: 2 }, texto: 'Cada reactivo entre su coeficiente: ¿para cuántas veces de la ecuación alcanza?', ecuacion: [{ frac: [String(P3.N), '1'] }, ` = ${P3.N}`, SEP, { frac: [String(P3.H), '3'] }, ` = ${P3.H / 3}`] },
         { estado: { corte: 3 }, texto: `El menor, ${P3.v}, manda: la ecuación ocurre ${P3.v} ${(P3.v) === 1 ? 'vez' : 'veces'} y el H₂ es el limitante.`, ecuacion: [`${P3.v} · 2 = ${P3.P} NH₃`] },
         { estado: { corte: 4 }, texto: `Del N₂ se gastan ${P3.v}, uno por vez; sobra ${P3.sN}. Es el reactivo en exceso.`, ecuacion: [`${P3.N} − ${P3.v} · 1 = ${P3.sN} N₂`] },
-        { estado: { corte: 4 }, texto: 'La ecuación no cambia. El N₂ que sobra está en la caja, pero no se escribe en la ecuación.', ecuacion: [NH3.txt] },
+        { estado: { corte: 4 }, texto: 'La ecuación no cambia. El N₂ que sobra está en el frasco, pero no se escribe en la ecuación.', ecuacion: [NH3.txt] },
       ],
     },
     regla: {
@@ -1013,7 +1013,7 @@
     },
     ejemplos: EJEMPLOS_EX,
     juega: {
-      consigna: ['El hierro y el azufre forman sulfuro de hierro: Fe + S → FeS. Elige la masa, ', m_, ', de cada uno y compara las barras.'],
+      consigna: ['El hierro y el azufre forman sulfuro de hierro: Fe + S → FeS. Elige la masa, ', m_, ', de cada uno y compara antes y después.'],
       mision: { texto: 'Haz que sobren justo 8 g de azufre.', logrado: v => Math.abs(hierro(v.fe, v.s).sobraS - 8) < 1e-9,
         bien: 'Listo: sobran 8 g de azufre, y las dos barras miden lo mismo.' },
       voz: '56 g de hierro y 32 g de azufre son 1 mol cada uno.',
@@ -1043,7 +1043,7 @@
       noCoincide: `${P4.mO} g de O₂ son ${f(P4.nO)} mol y limitan: dan ${f(P4.mA)} g de agua, y sobran ${f(P4.sobraH)} g de H₂.`,
     },
     mira: {
-      haz: ['Divide entre los coeficientes', 'Pesa el agua que se forma', 'Busca el H₂ que sobra', 'Compara las dos balanzas'],
+      haz: ['Divide entre los coeficientes', 'Pesa el agua que se forma', 'Busca el H₂ que sobra', 'Compara las balanzas'],
       pieza: 'quim-estequio',
       datos: { vista: 'balanza', filas: [{ titulo: 'Antes', tramos: [{ t: 'H₂', m: P4.mH }, { t: 'O₂', m: P4.mO }] }, { titulo: 'Después', tramos: [{ t: 'H₂O', m: P4.mA, desde: 3 }, { t: 'H₂', m: P4.sobraH, sobra: true, desde: 4 }], desde: 3 }],
         alt: `Balanza: antes, ${P4.mH} g de H₂ y ${P4.mO} g de O₂; después, ${f(P4.mA)} g de agua y ${f(P4.sobraH)} g de H₂ que sobran.` },
@@ -1271,7 +1271,7 @@
       consigna: ['100 g de caliza pura darían 56 g de CaO. Cambia la pureza y el rendimiento del horno, y mira la masa, ', m_, ', que sale.'],
       mision: { texto: 'Consigue justo 28 g de CaO.', logrado: v => Math.abs(100 * RAZ_CAL * v.p / 100 * v.e / 100 - 28) < 1e-9,
         bien: 'Listo: 28 g, la mitad de lo que daría la caliza pura.' },
-      voz: 'Mira qué parte de la barra recorta cada porcentaje.',
+      voz: 'Mira qué parte de la masa recorta cada porcentaje.',
       leyenda: [{ s: 'base', t: 'el CaO de 100 g de caliza pura' }, { s: m_, t: 'masa de CaO que sale' }, { s: 'pureza', t: 'parte de la caliza que es CaCO₃' }, { s: 'rendimiento', t: 'parte del máximo que entrega el horno' }],
       controles: [
         { id: 'p', etiqueta: 'Pureza', color: 'c-h', min: 50, max: 100, paso: 10, inicio: 80, unidad: '%', decimales: 0 },
@@ -1514,7 +1514,7 @@
       consigna: 'Elige un ácido o una base: al neutralizarse, sus H⁺ u OH⁻ se van solos, de a uno. Cuenta cuántos entrega: ese número es θ.',
       mision: { texto: 'Encuentra una sustancia cuya masa equivalente sea un tercio de su masa molar.', logrado: v => ACIDOS[v.k] && ACIDOS[v.k].th === 3,
         bien: 'Listo: entrega 3 por unidad, así que θ = 3.' },
-      voz: 'Cuenta las fichas que se van; las demás se quedan.',
+      voz: 'Cuenta los iones que se van; los demás se quedan.',
       leyenda: [{ s: 'H⁺', t: 'lo que entrega un ácido' }, { s: 'OH⁻', t: 'lo que entrega una base' }, { s: 'θ', t: 'cuántos entrega una unidad' }, { s: '+ y −', t: 'cargas; un + frente a un − se compensan' }],
       controles: [{ id: 'k', etiqueta: 'Sustancia', opciones: Object.keys(ACIDOS).map(k => ({ valor: k, texto: ACIDOS[k].texto })) },
         { id: 't', etiqueta: 'tiempo', min: 0, max: 6, paso: 0.1, inicio: 0, unidad: 's', decimales: 1, auto: { velocidad: 1 } }],

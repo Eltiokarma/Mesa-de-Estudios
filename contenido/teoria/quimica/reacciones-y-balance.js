@@ -1234,7 +1234,7 @@
     },
     ejemplos: EJEMPLOS_RED,
     juega: {
-      consigna: 'Cuatro reacciones en la recta del EO. Los saltos se dibujan solos: primero el de un átomo, después el del otro.',
+      consigna: 'Cuatro reacciones, con el EO de cada átomo. Los saltos se dibujan solos: primero el de un átomo, después el del otro.',
       mision: { texto: 'Halla la reacción en que un no metal se reduce sin que haya oxígeno.', logrado: v => v.k === 'h2',
         bien: 'Listo: el cloro baja de 0 a −1 y no hay oxígeno. Reducirse es ganar electrones.' },
       voz: 'Sube quien pierde electrones; baja quien los gana.',

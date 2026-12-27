@@ -2238,7 +2238,9 @@
        "/nucleo/kit/piezas/quim-cadena.js",
        "/nucleo/kit/piezas/recta.js",
        "/nucleo/balance3d.js",
-       "/nucleo/kit/piezas/quim-balance-3d.js"
+       "/nucleo/kit/piezas/quim-balance-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/reacciones-y-balance.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -2315,7 +2317,9 @@
        "/nucleo/kit/piezas/quim-fichas.js",
        "/nucleo/kit/piezas/quim-reaccion.js",
        "/nucleo/kit/piezas/quim-estequio.js",
-       "/nucleo/kit/piezas/quim-reactor-3d.js"
+       "/nucleo/kit/piezas/quim-reactor-3d.js",
+       "/app/sala/holo-lab.js",
+       "/contenido/escenas/quimica/estequiometria.js"
       ],
       "ideas": 6,
       "titulos": {
