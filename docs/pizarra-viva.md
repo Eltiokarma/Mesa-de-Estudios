@@ -123,4 +123,4 @@ La pizarra es la misma; la forma de dirigirla sale del carácter (docs/personaje
 
 ## Lo que falta
 
-Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Los otros siete pueden hacerlo (es la misma ficha), pero solo Tilo tiene voz grabada, y el largo del brazo está medido en él (`CUERPO`).
+Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Tilo tiene voz grabada; Bruna va con subtítulos. A los otros seis les falta su estilo en `ESTILOS`, su gesto propio para explicar y una lección de su curso.
