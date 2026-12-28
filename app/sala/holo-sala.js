@@ -130,7 +130,7 @@
   // ---------- la teoría ----------
   // extra: { unidad, idea, momento, valores, apuesta, real, paso }: dónde está el alumno y qué eligió.
   const guionDe = q => (q && root.EscenasDe && root.EscenasDe[q.unidad]) || null;
-  function escenaPropia(P, datos, estado, q) { const G = guionDe(q); if (!G || !H.taller) return null; try { const es = G(Object.assign({ pieza: P.id, datos, estado: estado || {}, bajo: !!e && !!e.cam && e.cam.vista !== 'pc' && e.cam.al < 700 }, q), H.taller) || null; return es && es.lee && !seLee(es) ? null : es; } catch (err) { if (root.console) console.error('escena', q.unidad, q.idea, err); return null; } }
+  function escenaPropia(P, datos, estado, q) { const G = guionDe(q); if (!G || !H.taller) return null; try { const es = G(Object.assign({ pieza: P.id, datos, estado: estado || {}, bajo: !!e && !!e.cam && e.cam.vista !== 'pc' && e.cam.al < 700, mide: caja => pxDe(caja, q.momento) }, q), H.taller) || null; return es && es.lee && !seLee(es) ? null : es; } catch (err) { if (root.console) console.error('escena', q.unidad, q.idea, err); return null; } }
   H.tienePropia = (P, datos, estado, q) => encendido() && !!escenaPropia(P, datos, estado, q);
   H.enTeoria = (fig, P, datos, estado, q) => {
     if (!encendido() || !fig.closest('.te-idea,.te-labo')) return false;
@@ -165,9 +165,14 @@
   }
   // Un texto pintado en su papel (es.lee: el alto de su letra en unidades de la escena) crece con la figura: el disco baja lo justo para
   // que la letra se lea.
-  const BUENA = 11.7, BAJO = [0.5, 0.56, 0.6], letraEn = (es, h, b) => H.encuadrar(H.camara('celular', e.cam.an, e.cam.al, h - b / e.cam.al), es, { w: e.cam.an - 32, techo: 96 + (es.aire || 0), pie: 4 }).px * es.lee;
+  const BUENA = 14.6, BAJO = [0.5, 0.56, 0.6, 0.64], letraEn = (es, h, b) => H.encuadrar(H.camara('celular', e.cam.an, e.cam.al, h - b / e.cam.al), es, { w: e.cam.an - 32, techo: 96 + (es.aire || 0), pie: 4 }).px * es.lee;
   // Si ni con el disco abajo la letra se lee, la figura se queda como hoja plana que corre con el texto (largar).
-  const seLee = es => !e || !e.cam || e.cam.vista === 'pc' || letraEn(es, 0.6, 0) >= 9.2;
+  const seLee = es => !e || !e.cam || e.cam.vista === 'pc' || letraEn(es, BAJO[BAJO.length - 1], 0) >= 13;
+  // Cuántos px mediría una unidad de una escena de lectura con esa caja, con el disco lo más abajo que puede: con esto elige su hoja.
+  function pxDe(caja, m) {
+    if (!e || !e.cam) return 40; const { an, al, vista } = e.cam, pc = vista === 'pc';
+    return H.encuadrar(pc ? e.cam : H.camara('celular', an, al, BAJO[BAJO.length - 1] - (LARGOS.has(m) ? 36 : 0) / al), { caja, vuelca: 0.1 }, { w: pc ? ANCHO_FIG() - 8 : an - 32, techo: 100, pie: 4 }).px;
+  }
   function renglones(a, es, b) {
     const px = h => letraEn(es, h, b); let m = a, p = px(a);
     for (const h of BAJO) { if (p >= BUENA) break; if (h <= a) continue; const z = px(h); if (z < p + 0.25) break; m = h; p = z; } if (m > a) es.hondo = m; return m;

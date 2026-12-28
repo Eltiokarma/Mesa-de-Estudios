@@ -17,7 +17,7 @@
   const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.Holo = Object.assign(root.Holo || {}, { lectura: api });
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const W = 336, U = 0.02, TAM = 13.4, LH = 16.6, NUM = 15, PAD = 10, COL = ['i', 'o', 'f'];
+  const ANCHOS = [336, 324, 312, 300, 288, 276, 264], REPISAS = [52, 38, 30, 0], META = 14.6, BASTA = 13.8, U = 0.02, TAM = 13.4, LH = 16.6, NUM = 15, PAD = 10, COL = ['i', 'o', 'f'];
   // Lo que ocupa cada letra de Archivo, en centésimas de su tamaño: con esto se parten los renglones y se ponen las tiras.
   const ANCHO = {}; for (const [w, s] of [[20, "'"], [22, 'ijl'], [28, 'ftíIÍ .,;:!/'], [34, 'r¡()-·'], [36, '"'], [40, '°'], [50, 'cksvxyzJ'], [56, 'abdeghnopquñáéóúüL0123456789?«»–_'], [58, '+=×<>'], [62, 'FTZ¿'], [66, 'ABEKPSVXYÁÉ'], [72, 'wCDHNRUÑÚ'], [78, 'GOQÓ'], [84, 'mM'], [88, '%'], [94, 'W'], [100, '—…→']]) for (const c of s) ANCHO[c] = w / 100;
   const largo = (t, tam = TAM, peso = 400) => { let w = 0; for (const c of String(t)) w += ANCHO[c] || 0.6; return w * tam * (peso > 500 ? 1.075 : 1); };
@@ -38,7 +38,7 @@
   // Devuelve los papeles y sus renglones en unidades de la hoja, de arriba hacia abajo.
   const MARCO = { mural: [9, 9, 20], puerta: [16, 12, 22], cartel: [6, 8, 27], folleto: [10, 8, 20], cuaderno: [8, 8, 31], mensaje: [14, 12, 30], simulacro: [9, 8, 18], diccionario: [16, 10, 8] };
   function hojaDe(h, x, w, y0, aire = 0) {
-    const it = [], tx = x + PAD, tw = w - 2 * PAD; let y = y0; const sube = (t, a) => { it.push({ t, x: tx, y: y + (a.lh || LH) / 2, w: tw, ...a }); y += a.lh || LH; };
+    const it = [], tx = x + PAD, tw = w - 2 * PAD; let y = y0, cabe = true; const sube = (t, a) => { it.push({ t, x: tx, y: y + (a.lh || LH) / 2, w: tw, ...a }); y += a.lh || LH; };
     const firma = [h.de ? `De: ${h.de}` : '', h.para ? `Para: ${h.para}` : ''].filter(Boolean).join(' · ');
     if (h.titulo) { const una = firma && largo(h.titulo, 14.4, 700) + largo(firma, 11.6) + 14 < tw; for (const t of partir(h.titulo, tw, 14.4, 700)) sube(t, { tipo: 'titulo', tam: 14.4, peso: 700, lh: 17.6 }); if (una) it.push({ tipo: 'firma', t: firma, x: tx + tw, y: y - 8.2, tam: 11.6, ancla: 'der' }); else for (const t of partir(firma, tw, 11.8)) sube(t, { tipo: 'firma', tam: 11.8, lh: 14.6 }); y += 3; }
     else if (firma) { for (const t of partir(firma, tw, 11.8)) sube(t, { tipo: 'firma', tam: 11.8, lh: 14.6 }); y += 2; }
@@ -47,45 +47,48 @@
       ls.forEach((r, j) => { if (r.tr !== null) it.push({ tipo: 'linea', id: s.id, x: tx + NUM, y: y + LH / 2, tam: TAM, ...r, ...(s.lema && !j ? { lema: `${s.lema}.` } : {}) }); y += LH; });
       it.push({ tipo: 'tira', id: s.id, x: tx - 3, y: top - 1, w: tw + 6, h: y - top + 1.5, n, nx: tx + 4, ny: top + LH / 2 }); y += aire && ls.length < 2 ? 12 : 3.4;
     });
-    if (h.tabla) { const b = h.tabla, n = (b.cols || []).length || 1, fil = b.filas || [], an = b.anchos || Array.from({ length: n }, (_, j) => Math.max(largo((b.cols || [])[j] || '', 12.6, 700), ...fil.map(f => largo((f.celdas || [])[j] || '', TAM))) + 14), s = an.reduce((p, v) => p + v, 0), xs = an.reduce((p, v) => p.concat(p[p.length - 1] + v * Math.max(1, tw / s)), [tx]), hf = 18.4;
+    if (h.tabla) { const b = h.tabla, n = (b.cols || []).length || 1, fil = b.filas || [], nat = Array.from({ length: n }, (_, j) => Math.max(largo((b.cols || [])[j] || '', 12.6, 700), ...fil.map(f => largo((f.celdas || [])[j] || '', TAM, j ? 400 : 600))) + 6), suma = l => l.reduce((p, v) => p + v, 0), an = b.anchos && suma(b.anchos) <= tw && nat.every((v, j) => v <= b.anchos[j]) ? b.anchos : nat, s = suma(an), xs = an.reduce((p, v) => p.concat(p[p.length - 1] + v * Math.max(1, tw / s)), [tx]), hf = 18.4;
+      // En una hoja angosta, el nombre de la fila baja a otro renglón: la letra no se achica.
+      const n0 = f => String((f.celdas || [])[0] || ''), sobra = s - tw; if (sobra > 0) { const pal = Math.max(...fil.flatMap(f => n0(f).split(' ')).map(t => largo(t, TAM, 600))) + 6; if (an[0] - sobra >= pal) { an[0] -= sobra; for (let j = 1; j < xs.length; j++) xs[j] = tx + suma(an.slice(0, j)); } else cabe = false; } const dobla = f => (sobra > 0 ? partir(n0(f), an[0] - 5, TAM, 600) : [n0(f)]);
       y += 2; if (b.titulo) for (const t of partir(b.titulo, tw, 12.8, 700)) sube(t, { tipo: 'titulo', tam: 12.8, peso: 700, lh: 16.4 });
       (b.cols || []).forEach((t, j) => it.push({ tipo: 'cabeza', t, x: xs[j] + 3, y: y + 8.6, tam: 12.6, peso: 700 })); y += 17.4; it.push({ tipo: 'raya', x: tx, w: tw, y });
-      fil.forEach((f, i) => { it.push({ tipo: 'tira', id: f.id, x: tx - 3, y: y + 1, w: tw + 6, h: hf - 2, fila: true }); (f.celdas || []).forEach((t, j) => it.push({ tipo: 'celda', id: f.id, t: String(t), x: xs[j] + 3, y: y + hf / 2, tam: TAM, peso: j ? 400 : 600 })); y += hf; if (i < fil.length - 1) it.push({ tipo: 'raya', x: tx, w: tw, y, fina: true }); });
+      fil.forEach((f, i) => { const D = dobla(f), h1 = hf + (D.length - 1) * 14.6; it.push({ tipo: 'tira', id: f.id, x: tx - 3, y: y + 1, w: tw + 6, h: h1 - 2, fila: true }); (f.celdas || []).forEach((t, j) => (j ? [String(t)] : D).forEach((u, m, U) => it.push({ tipo: 'celda', id: f.id, t: u, x: xs[j] + 3, y: y + h1 / 2 + (m - (U.length - 1) / 2) * 14.6, tam: TAM, peso: j ? 400 : 600 }))); y += h1; if (i < fil.length - 1) it.push({ tipo: 'raya', x: tx, w: tw, y, fina: true }); });
       if (b.nota) for (const t of partir(b.nota, tw, 11.8)) sube(t, { tipo: 'firma', tam: 11.8, lh: 15 }); y += 3; }
     if (h.barras) { const b = h.barras, I = b.items || [], nom = Math.max(...I.map(i => largo(i.t, 12.8, 600))) + 10, max = b.max || Math.max(1, ...I.map(i => i.v)), val = Math.max(...I.map(i => largo(`${i.v}${b.unidad || ''}`, 13.4, 700))) + 10, eje = b.eje && Number.isFinite(b.eje.min) && b.eje.min < max ? b.eje : null, min = eje ? eje.min : 0, L = tw - nom - val, hb = I.length > 3 ? 19 : 23;
-      y += 2; if (b.titulo) for (const t of partir(b.titulo, tw, 12.8, 700)) sube(t, { tipo: 'titulo', tam: 12.8, peso: 700, lh: 16.4 });
+      if (L < 84) cabe = false; y += 2; if (b.titulo) for (const t of partir(b.titulo, tw, 12.8, 700)) sube(t, { tipo: 'titulo', tam: 12.8, peso: 700, lh: 16.4 });
       I.forEach(i => { it.push({ tipo: 'barra', id: i.id, x: tx + nom, y: y + 2, h: hb - 5, w: L * Math.max(0, i.v - min) / (max - min), t: i.t, nx: tx, v: `${i.v}${b.unidad || ''}`, peso: 600 }); y += hb; });
       if (eje) { it.push({ tipo: 'eje', x: tx + nom, w: L, y: y + 1, min: `${min}${b.unidad || ''}`, max: `${max}${b.unidad || ''}`, corte: min > 0, h: I.length * hb }); y += 17; }
       if (b.nota) for (const t of partir(b.nota, tw, 11.8)) sube(t, { tipo: 'firma', tam: 11.8, lh: 15 }); y += 3; }
-    return { it, y };
+    return { it, y, cabe };   // cabe: si la tabla o las barras entran en ese ancho
   }
   // La entrada de una definición (rv-definicion): su palabra, la clase y los rasgos, cada uno en su casillero.
   function entradaDe(e, x, w, y0) { const it = [], tx = x + PAD, tw = w - 2 * PAD; let y = y0; it.push({ tipo: 'titulo', t: e.termino || '', x: tx, y: y + 9, tam: 15.4, peso: 700 }); if (e.rotulo) it.push({ tipo: 'firma', t: e.rotulo, x: tx + tw, y: y + 9, tam: 11.8, ancla: 'der' }); y += 20; for (const p of e.partes || []) { it.push({ tipo: 'pieza', id: p.id, t: p.papel || 'Rasgo', hueco: p.hueco || '?', casilla: !!p.casilla, x: tx, y, w: tw, h: 21 }); y += 24; } return { it, y: y + 1 }; }
-  function disponer(d, aire) {
-    const S = d.soporte && typeof d.soporte === 'object' ? d.soporte : d.hojas ? d : null, sop = S ? (MARCO[S.soporte] ? S.soporte : 'mural') : 'diccionario', [mx, my, cab] = MARCO[sop], pap = [], it = []; let y = cab;
+  function disponer(d, aire, W = ANCHOS[0]) {
+    const S = d.soporte && typeof d.soporte === 'object' ? d.soporte : d.hojas ? d : null, sop = S ? (MARCO[S.soporte] ? S.soporte : 'mural') : 'diccionario', [mx, my, cab] = MARCO[sop], pap = [], it = []; let y = cab, cabe = true;
     const x = sop === 'diccionario' ? 22 : mx, w = W - x - (sop === 'diccionario' ? 8 : mx);
-    if (S && sop === 'simulacro') { const top = y; y += 5; it.push({ tipo: 'titulo', t: 'Simulacro · Razonamiento verbal', x: x + PAD, y: y + 8, tam: 12.4, peso: 700 }); if (S.numero) it.push({ tipo: 'firma', t: `Pregunta ${S.numero}`, x: x + w - PAD, y: y + 8, tam: 11.8, ancla: 'der' }); y += 18; it.push({ tipo: 'raya', x: x + PAD, w: w - 2 * PAD, y }); y += 4;
-      for (const h of S.hojas) { const r = hojaDe(h, x, w, y, aire); it.push(...r.it); y = r.y + 1; } const tx = x + PAD, tw = w - 2 * PAD;
+    if (S && sop === 'simulacro') { const top = y; y += 5; const cb = 'Simulacro · Razonamiento verbal', pg = S.numero ? `Pregunta ${S.numero}` : '', una = largo(cb, 12.4, 700) + largo(pg, 11.8) + 10 < w - 2 * PAD; it.push({ tipo: 'titulo', t: cb, x: x + PAD, y: y + 8, tam: 12.4, peso: 700 }); if (pg) { if (!una) y += 14; it.push({ tipo: 'firma', t: pg, x: una ? x + w - PAD : x + PAD, y: y + 8, tam: 11.8, ancla: una ? 'der' : 'izq' }); } y += 18; it.push({ tipo: 'raya', x: x + PAD, w: w - 2 * PAD, y }); y += 4;
+      for (const h of S.hojas) { const r = hojaDe(h, x, w, y, aire); it.push(...r.it); y = r.y + 1; cabe = cabe && r.cabe; } const tx = x + PAD, tw = w - 2 * PAD;
       if (S.pregunta) { y += 1; for (const t of partir(S.pregunta, tw, TAM, 700)) { it.push({ tipo: 'pregunta', t, x: tx, y: y + LH / 2, tam: TAM, peso: 700 }); y += LH; } y += 3; }
       const A = S.alternativas || [], dos = A.length > 2 && A.every(a => largo(a.t) < tw / 2 - 26), F = dos ? Math.ceil(A.length / 2) : A.length, y1 = y; let yy = y;
       A.forEach((a, i) => { const c = dos ? Math.floor(i / F) : 0, ax = tx + c * (tw / 2 + 2), ay = dos ? y1 + (i % F) * 20 : yy, ls = partir(a.t, (dos ? tw / 2 : tw) - 24); it.push({ tipo: 'tira', id: a.id, x: ax - 3, y: ay, w: (dos ? tw / 2 - 1 : tw + 6), h: ls.length * LH + 1.5, letra: a.id, nx: ax + 7, ny: ay + 0.7 + LH / 2 }); ls.forEach((t, j) => it.push({ tipo: 'linea', id: a.id, t, x: ax + 20, y: ay + 0.7 + (j + 0.5) * LH, tam: TAM })); yy = ay + ls.length * LH + 4; y = Math.max(y, yy); });
       y += 3; pap.push({ x, y: top, w, h: y - top }); y += my; }
-    else if (S) { const H = S.hojas || []; H.forEach((h, k) => { const chica = h.chica && sop === 'mural', px = chica ? x + 34 : x, pw = chica ? w - 34 : w, top = y, r = hojaDe(h, px, pw, y + 6, aire); it.push(...r.it); y = r.y + 3; pap.push({ x: px, y: top, w: pw, h: y - top, id: h.id, k, banda: sop === 'cartel' && h.titulo ? partir(h.titulo, pw - 20, 14.4, 700).length * 17.6 + 8 : 0 }); y += k < H.length - 1 ? 9 : 0; }); y += my; }
+    else if (S) { const H = S.hojas || []; H.forEach((h, k) => { const chica = h.chica && sop === 'mural', px = chica ? x + 34 : x, pw = chica ? w - 34 : w, top = y, r = hojaDe(h, px, pw, y + 6, aire); it.push(...r.it); cabe = cabe && r.cabe; y = r.y + 3; pap.push({ x: px, y: top, w: pw, h: y - top, id: h.id, k, banda: sop === 'cartel' && h.titulo ? partir(h.titulo, pw - 20, 14.4, 700).length * 17.6 + 8 : 0 }); y += k < H.length - 1 ? 9 : 0; }); y += my; }
     const fin = y, extra = [];
     if (d.entrada) { const top = S ? y + 8 : 8, r = entradaDe(d.entrada, 22, W - 30, top + 6); it.push(...r.it); y = r.y + 4; extra.push({ x: 22, y: top, w: W - 30, h: y - top, ficha: true }); if (!S) pap.push(extra.pop()); y += 4; }
-    if (d.casos) { const top = y + 4, r = hojaDe({ tabla: { titulo: d.casos.titulo, cols: d.casos.cols, filas: d.casos.filas } }, 8, W - 16, top + 3); r.it.forEach(z => { if (z.id !== undefined) z.caso = true; }); it.push(...r.it, { tipo: 'sello', x: 8 + PAD, y: r.y + 8, tam: 13.4 }); y = r.y + 20; extra.push({ x: 8, y: top, w: W - 16, h: y - top }); }
+    if (d.casos) { const top = y + 4, r = hojaDe({ tabla: { titulo: d.casos.titulo, cols: d.casos.cols, filas: d.casos.filas } }, 8, W - 16, top + 3); cabe = cabe && r.cabe; r.it.forEach(z => { if (z.id !== undefined) z.caso = true; }); it.push(...r.it, { tipo: 'sello', x: 8 + PAD, y: r.y + 8, tam: 13.4 }); y = r.y + 20; extra.push({ x: 8, y: top, w: W - 16, h: y - top }); }
     if (S && S.frase) { const et = `${S.frase.etiqueta || 'Frase'}:`, a = largo(et, TAM, 700) + 6, ls = partir(`«${S.frase.t}»`, W - 36 - a), top = y + 7; it.push({ tipo: 'tira', id: 'frase', x: 12, y: top + 3, w: W - 24, h: ls.length * LH + 3 }, { tipo: 'linea', id: 'frase', et: true, t: et, x: 18, y: top + 4.5 + LH / 2, tam: TAM, peso: 700 }, ...ls.map((t, j) => ({ tipo: 'linea', id: 'frase', t, x: 18 + a, y: top + 4.5 + (j + 0.5) * LH, tam: TAM }))); y = top + ls.length * LH + 9; extra.push({ x: 8, y: top, w: W - 16, h: y - top, frase: true }); }
-    return { S, sop, pap, extra, it, fin, alto: y + 1, cab };
+    return { S, sop, pap, extra, it, fin, alto: y + 1, cab, cabe };
   }
 
+  const cajaDe = (W, H) => [W / 2 * U + 0.06, 0.76, H * U + 0.06];
   return Object.assign(function (M, q, o = {}) {
     const O = M.cosas, d = q.datos || {}, est = q.estado || {};
     function escena() {
       if (!d.hojas && !(d.soporte && d.soporte.hojas) && !d.entrada) return null;
-      const L = disponer(d, q.momento === 'juega' && (q.arrastres || []).length ? 22 : 0), e = est.soporte && typeof est.soporte === 'object' ? { ...est.soporte } : est, propio = est.soporte ? est : d.entrada || d.casos ? est : {}, mk = { ...(e.marcas || {}) }, en = n => new Set([...(e[n] || []), ...(propio !== e ? propio[n] || [] : [])]), ten = en('tenue'), tac = en('tachar'), tap = en('tapar'), sen = en('senal'); Object.assign(mk, propio.filas || {});
+      const { W, h0, gradas, L } = elegir(), e = est.soporte && typeof est.soporte === 'object' ? { ...est.soporte } : est, propio = est.soporte ? est : d.entrada || d.casos ? est : {}, mk = { ...(e.marcas || {}) }, en = n => new Set([...(e[n] || []), ...(propio !== e ? propio[n] || [] : [])]), ten = en('tenue'), tac = en('tachar'), tap = en('tapar'), sen = en('senal'); Object.assign(mk, propio.filas || {});
       const c = id => (COL.includes(mk[id]) ? mk[id] : null), cae = id => tac.has(id), flojo = id => ten.has(id) || cae(id);
       // ---------- los objetos de la repisa ----------
-      const cosas = lasCosas(L), hay = cosas.length > 0, alta0 = L.alto > 330, h0 = o.alto || (q.bajo || alta0 ? 38 : 52), pide = cosas.reduce((t, a) => t + M.nombra(a.cosa).w * h0 + 8, 0), gradas = !alta0 && pide > W * 1.45 && cosas.length > 3 ? 2 : 1, hc = hay ? (gradas > 1 ? h0 * 0.82 : h0) : 0, paso1 = hc + 12, base = hay ? hc + 24 + (gradas - 1) * (paso1 + 7) : 10, H = L.alto + base, F = (x, y, h = 0) => [(x - W / 2) * U, -h, (H - y) * U], hu = v => v * U;
+      const cosas = h0 ? lasCosas(L) : [], hay = cosas.length > 0, { hc, paso1, base } = repisa(hay, h0, gradas), H = L.alto + base, F = (x, y, h = 0) => [(x - W / 2) * U, -h, (H - y) * U], hu = v => v * U;
       const out = [], hojas = [], act = (n, l) => out.push([n, l.flat(3).filter(Boolean)]);
       const placa = (k, x, y, w, h, f0, f1, mat, a) => O.caja(k, (x - W / 2) * U, -f1, (H - y - h) * U, (x + w - W / 2) * U, -f0, (H - y) * U, mat, a);
       const lam = (k, x, y, w, h, f, col, a = {}) => M.lamina(k, [F(x, y, f), F(x + w, y, f), F(x + w, y + h, f), F(x, y + h, f)], col, { a: 0.3, a0: 0.3, borde: 0, sinSombra: true, atras: 1, ...a });
@@ -152,25 +155,48 @@
         // Si no caben de buen tamaño en una fila, van en dos gradas: las primeras arriba.
         const n = cosas.length, n1 = gradas > 1 ? Math.ceil(n / 2) : n;
         act('la repisa', [O.caja('rep', -W / 2 * U - 0.06, -0.76, 0, W / 2 * U + 0.06, 0.3, hu(16), 'madera', { atras: 0.02 }), gradas > 1 && O.caja('re2', -W / 2 * U - 0.06, -0.08, 0, W / 2 * U + 0.06, 0.42, hu(16 + paso1), 'madera', { atras: 0.6 })]);
-        cosas.forEach((a, i) => { const alta = gradas > 1 && i < n1, m = gradas > 1 ? (alta ? n1 : n - n1) : n, j = alta || gradas === 1 ? i : i - n1, zt = hu(16 + (alta ? paso1 : 0)), yo = alta ? 0.24 : gradas > 1 ? -0.3 : -0.16, yn = alta ? -0.1 : -0.78, baja = alta ? 10.5 : 7.5, C = M.nombra(a.cosa), F2 = cosas.slice(gradas > 1 && !alta ? n1 : 0, gradas > 1 && alta ? n1 : n).map(z => M.nombra(z.cosa).w + 0.25), tot = F2.reduce((p, v) => p + v, 0), util = Math.min(W - 12, tot * hc * 1.5), k = util / tot, x0 = F2.slice(0, j).reduce((p, v) => p + v, 0), an = hu(F2[j] * k) * 0.94, x = hu(-util / 2 + (x0 + F2[j] / 2) * k);
-          const col = c(a.de), fl = flojo(a.de) || tap.has(a.de), esc = Math.min(hu(hc) * (a.tam || 1), an / C.w); let l = O.pon(`c${i}`, [x, yo, zt + (col ? 0.05 : 0)], C.hace(esc)); if (fl) l = l.map(b => ({ ...b, op: 0.4 }));
-          act(`${a.cosa} ${i + 1}`, [...l.map(b => ({ ...b, atras: (b.atras || 0) - (alta ? 0.5 : 2) })), col && M.b(`c${i}d`, x - Math.min(an * 0.52, esc * C.w * 0.56), yo - (alta ? 0.18 : 0.42), zt, x + Math.min(an * 0.52, esc * C.w * 0.56), yo + 0.2, zt + 0.05, col, { atras: alta ? 0.1 : -1 }), a.n && M.l(`c${i}n`, [x, yn, zt - hu(baja)], [{ t: String(a.n), c: col || undefined }], { tam: 12.4, pinta: 12.4 * U, peso: 700, clavada: true, op: fl ? 0.55 : 1 })]); });
+        cosas.forEach((a, i) => { const alta = gradas > 1 && i < n1, m = gradas > 1 ? (alta ? n1 : n - n1) : n, j = alta || gradas === 1 ? i : i - n1, zt = hu(16 + (alta ? paso1 : 0)), yo = alta ? 0.24 : gradas > 1 ? -0.3 : -0.16, yn = alta ? -0.1 : -0.78, baja = alta ? 10.5 : 7.5, C = M.nombra(a.cosa), F2 = cosas.slice(gradas > 1 && !alta ? n1 : 0, gradas > 1 && alta ? n1 : n).map(z => anchoDe(z) + 0.25), tot = F2.reduce((p, v) => p + v, 0), util = Math.min(W - 12, tot * hc * 1.5), k = util / tot, x0 = F2.slice(0, j).reduce((p, v) => p + v, 0), an = hu(F2[j] * k) * 0.94, x = hu(-util / 2 + (x0 + F2[j] / 2) * k);
+          const guardado = a.guardado, col = guardado ? null : c(a.de), fl = flojo(a.de) || tap.has(a.de), esc = Math.min(hu(hc) * (a.tam || 1), an / C.w); let l = O.pon(`c${i}`, [x, yo, zt + (col ? 0.05 : 0)], (guardado ? M.nombra('sorpresa') : C).hace(guardado ? Math.min(hu(hc) * 0.8, hu(Math.min(...F2) * k) * 0.94 / M.nombra('sorpresa').w) : esc)); if (fl) l = l.map(b => ({ ...b, op: 0.4 }));
+          act(guardado ? `la caja ${i + 1}` : `${a.cosa} ${i + 1}`, [...l.map(b => ({ ...b, atras: (b.atras || 0) - (alta ? 0.5 : 2) })), col && M.b(`c${i}d`, x - Math.min(an * 0.52, esc * C.w * 0.56), yo - (alta ? 0.18 : 0.42), zt, x + Math.min(an * 0.52, esc * C.w * 0.56), yo + 0.2, zt + 0.05, col, { atras: alta ? 0.1 : -1 }), a.n && M.l(`c${i}n`, [x, yn, zt - hu(baja)], [{ t: String(a.n), c: col || undefined }], { tam: 12.4, pinta: 12.4 * U, peso: 700, clavada: true, op: fl ? 0.55 : 1 })]); });
       }
       if (hay) act('las patas', [placa('pt', W / 2 - 60, L.alto - 4, 120, base - 10, -0.2, -0.12, 'tabla', { atras: 9 })]);
 
-      const toq = (d.soporte && d.soporte.toques) || d.toques || {}, asas = losAsas(L, F); if (asas.length) act('el asa', asas);
+      const toq = (d.soporte && d.soporte.toques) || d.toques || {}, asas = losAsas(L, F, W); if (asas.length) act('el asa', asas);
       const toque = Object.keys(toq).length ? (id, v) => { const k = toq[id], t = (q.controles || []).find(z => z.id === k); if (!t) return null; const op = t.opciones ? t.opciones.map(z => (z && z.valor !== undefined ? z.valor : z)) : [t.min, t.max]; return { [k]: op[(op.indexOf(v[k]) + 1) % op.length] }; } : undefined;
-      const mira = q.momento === 'mira' || q.real; return { ...M.actos(out.filter(p => p[1].length)), vuelca: 0.1, giro: 0, aire: 4, dura: mira ? 900 : 420, toque, lee: TAM * U, caja: [W / 2 * U + 0.06, 0.76, H * U + 0.06], ancho: W / 2 * U, alto: H * U };
+      const mira = q.momento === 'mira' || q.real; return { ...M.actos(out.filter(p => p[1].length)), vuelca: 0.1, giro: 0, aire: 4, dura: mira ? 900 : 420, toque, lee: TAM * U, repisa: hay ? h0 : -h0, ancho0: W, caja: cajaDe(W, H), ancho: W / 2 * U, alto: H * U };
     }
+    // Leer es la lección: manda la letra. Se prueban hojas de distinto ancho (una más angosta da letra más grande y más renglones) y
+    // repisas de distinto alto, y queda la repisa más grande que deja la letra en su meta. Si ninguna llega, gana la letra: el objeto
+    // cede su sitio. `q.mide` dice cuántos px mide una unidad de la escena en esta pantalla (holo-sala.js). Solo mira los datos, no
+    // las marcas: la hoja no cambia de ancho mientras se juega.
+    function elegir() {
+      const aire = q.momento === 'juega' && (q.arrastres || []).length ? 22 : 0, mide = q.mide || (([w, , h]) => Math.min(164 / w, 372 / h)); let mejor = null;
+      const Ls = ANCHOS.map(W => [W, disponer(d, aire, W)]).filter(([, L], i) => !i || L.cabe), cosas = lasCosas(Ls[0][1]);
+      for (const h0 of cosas.length ? REPISAS : [0]) { let u = null; const pide = cosas.reduce((t, a) => t + M.nombra(a.cosa).w * h0 + 8, 0);
+        for (const [W, L] of Ls) for (const gradas of h0 > 40 && cosas.length > 3 && pide > W * 1.45 ? [2, 1] : [1]) { const px = Math.min(META + 1.4, mide(cajaDe(W, L.alto + repisa(h0 > 0, h0, gradas).base)) * TAM * U); if (!u || px > u.px + 0.05 && !(u.px >= META && u.gradas > gradas)) u = { W, L, h0, gradas, px }; }
+        if (!mejor || (h0 || mejor.px < BASTA) && u.px > mejor.px + 0.35) mejor = u; if (mejor.px >= META) break; }
+      return mejor;
+    }
+    function repisa(hay, h0, gradas) { const hc = hay ? (gradas > 1 ? h0 * 0.82 : h0) : 0, paso1 = hc + 12; return { hc, paso1, base: hay ? hc + 24 + (gradas - 1) * (paso1 + 7) : 10 }; }
     // Qué se para en la repisa: lo que la escena de la unidad nombra, en el orden del texto.
-    function lasCosas(L) { let C = typeof o.cosas === 'function' ? o.cosas(q, L.S || {}) : o.reglas ? segun(L) : o.cosas; if (!C) return []; if (!Array.isArray(C)) C = Object.entries(C).map(([de, cosa]) => ({ de, cosa })); return C.filter(a => a && a.cosa && M.nombra && M.nombra(a.cosa)).map(a => { const z = L.it.find(t => t.id === a.de && t.tipo === 'tira'); return { ...a, fila: !!(z && z.fila), n: a.n !== undefined ? a.n : z ? z.letra || z.n || '' : '' }; }).filter((a, i, T) => a.fila || a.n && a.n !== '–' || T.findIndex(b => b.cosa === a.cosa) === i); }   // sin número, un objeto repetido no dice nada nuevo
+    function lasCosas(L) { let C = typeof o.cosas === 'function' ? o.cosas(q, L.S || {}) : o.reglas ? segun(L) : o.cosas; if (!C) return []; if (!Array.isArray(C)) C = Object.entries(C).map(([de, cosa]) => ({ de, cosa })); return C.filter(a => a && a.cosa && M.nombra && M.nombra(a.cosa)).map(a => { const z = L.it.find(t => t.id === a.de && t.tipo === 'tira'); return { ...a, fila: !!(z && z.fila), n: a.n !== undefined ? a.n : z ? z.letra || z.n || '' : '' }; }).filter((a, i, T) => a.fila || a.n && a.n !== '–' || T.findIndex(b => b.cosa === a.cosa) === i).map((a, i) => ({ ...a, espera: espera(i), guardado: oculto(a, i) })); }   // sin número, un objeto repetido no dice nada nuevo
+    // Un objeto que daría la respuesta espera en su caja cerrada hasta que el alumno conteste (`o.guarda`, por momento): `deja` son los
+    // primeros que se ven siempre (el par base, la oración de partida) y `ve`, las marcas que en su oración dicen que ya la acertó.
+    // Con la misión cumplida, o ya revelada la predicción, se abren todas.
+    function espera(i) { const g = (o.guarda || {})[q.momento]; return !!g && i >= (g.deja || 0); }
+    const anchoDe = a => Math.max(M.nombra(a.cosa).w, a.espera ? 0.8 : 0);   // el sitio no cambia al abrirse la caja
+    function oculto(a, i) {
+      const g = (o.guarda || {})[q.momento]; if (!espera(i) || q.real || q.logrado) return false; if (!g.ve) return true;
+      const E = est.soporte && typeof est.soporte === 'object' ? est.soporte : est, mk = E.marcas || {}, S = d.soporte && d.soporte.hojas ? d.soporte : d, s = (S.hojas || []).flatMap(h => h.oraciones || []).find(z => z.id === a.de);
+      return ![a.de, ...((s && s.frags) || []).map(f => f.id)].some(id => id !== undefined && mk[id] && g.ve.includes(mk[id]));
+    }
     // Por reglas: de cada oración, fila, barra o alternativa, el primer objeto cuya regla calza con su texto. La frase calza con «Frase: …». Con una tabla de casos, la repisa es de los casos.
     function segun(L) {
       const T = [], S = L.S || {}; (S.hojas || []).forEach(h => { (d.casos ? [] : h.oraciones || []).forEach(s => T.push([s.id, s.lema ? `${s.lema}: ${s.t}` : s.t])); ((h.tabla || {}).filas || []).forEach(f => T.push([f.id, (f.celdas || [])[0]])); ((h.barras || {}).items || []).forEach(b => T.push([b.id, b.t])); }); (S.alternativas || []).forEach(a => T.push([a.id, a.t])); if (S.frase) T.push(['frase', `Frase: ${S.frase.t}`]); ((d.casos || {}).filas || []).forEach(f => T.push([f.id, (f.celdas || [])[0]]));
       return T.map(([de, t]) => { const r = o.reglas.find(z => (de !== 'frase' || /^Frase/.test(z[0].source)) && z[0].test(String(t))); return r && { de, cosa: r[1] }; }).filter(Boolean);
     }
     // Las manijas de la figura plana, puestas en el mismo renglón de esta hoja. El dedo se mueve en las medidas de la hoja plana.
-    function losAsas(L, F) {
+    function losAsas(L, F, W) {
       if (q.momento !== 'juega' || !q.arrastres || !q.valores || !L.S) return []; const P = Kit_('rv-soporte'); if (!P) return []; const A = P.disponer(L.S), pos = (I, t) => I.filter(z => z.tipo === t && z.id !== undefined), pl = [...pos(A.items, 'num'), ...pos(A.items, 'letra')], mi = pos(L.it, 'tira').filter(z => z.ny !== undefined), par = pl.map(a => { const m = mi.find(z => z.id === a.id); return m && { a: a.y - 5, b: m.ny, x: m.nx }; }).filter(Boolean); if (!par.length) return [];
       const a0 = par[0], a1 = par[par.length - 1], sy = par.length > 1 ? (a1.b - a0.b) / (a1.a - a0.a) : 0.8;
       return q.arrastres.map(r => { let p; try { p = r.donde(q.valores); } catch { return null; } if (!p) return null; const u = par.reduce((m, z) => (Math.abs(z.a - p.y) < Math.abs(m.a - p.y) ? z : m)), x = W - 17, w = F(x, u.b, 0.3), e = [[1, 0], [0, 1]].map(([dx, dy]) => F(x + dx * 1.04, u.b + dy * sy, 0.3).map((n, i) => n - w[i])); return Object.assign(M.asa(`asa-${r.id}`, w, [], (/c-([a-z])$/.exec(r.color || '') || [])[1]), { toma: r.id, en: [p.x, p.y], base: e }); }).filter(Boolean);
