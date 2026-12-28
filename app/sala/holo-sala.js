@@ -167,7 +167,7 @@
   // que la letra se lea.
   const BUENA = 14.6, BAJO = [0.5, 0.56, 0.6, 0.64], letraEn = (es, h, b) => H.encuadrar(H.camara('celular', e.cam.an, e.cam.al, h - b / e.cam.al), es, { w: e.cam.an - 32, techo: 96 + (es.aire || 0), pie: 4 }).px * es.lee;
   // Si ni con el disco abajo la letra se lee, la figura se queda como hoja plana que corre con el texto (largar).
-  const seLee = es => !e || !e.cam || e.cam.vista === 'pc' || letraEn(es, BAJO[BAJO.length - 1], 0) >= 13;
+  const seLee = es => !e || !e.cam || e.cam.vista === 'pc' || letraEn(es, BAJO[BAJO.length - 1], 0) >= 12.6;
   // Cuántos px mediría una unidad de una escena de lectura con esa caja, con el disco lo más abajo que puede: con esto elige su hoja.
   function pxDe(caja, m) {
     if (!e || !e.cam) return 40; const { an, al, vista } = e.cam, pc = vista === 'pc';
