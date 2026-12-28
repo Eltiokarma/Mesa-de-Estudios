@@ -130,7 +130,7 @@
   // ---------- la teoría ----------
   // extra: { unidad, idea, momento, valores, apuesta, real, paso }: dónde está el alumno y qué eligió.
   const guionDe = q => (q && root.EscenasDe && root.EscenasDe[q.unidad]) || null;
-  function escenaPropia(P, datos, estado, q) { const G = guionDe(q); if (!G || !H.taller) return null; try { const es = G(Object.assign({ pieza: P.id, datos, estado: estado || {}, bajo: !!e && !!e.cam && e.cam.vista !== 'pc' && e.cam.al < 700, mide: caja => pxDe(caja, q.momento) }, q), H.taller) || null; return es && es.lee && !seLee(es) ? null : es; } catch (err) { if (root.console) console.error('escena', q.unidad, q.idea, err); return null; } }
+  function escenaPropia(P, datos, estado, q) { const G = guionDe(q); if (!G || !H.taller) return null; try { const es = G(Object.assign({ pieza: P.id, datos, estado: estado || {}, bajo: !!e && !!e.cam && e.cam.vista !== 'pc' && e.cam.al < 700, mide: (caja, v) => pxDe(caja, q.momento, v) }, q), H.taller) || null; return es && es.lee && !seLee(es) ? null : es; } catch (err) { if (root.console) console.error('escena', q.unidad, q.idea, err); return null; } }
   H.tienePropia = (P, datos, estado, q) => encendido() && !!escenaPropia(P, datos, estado, q);
   H.enTeoria = (fig, P, datos, estado, q) => {
     if (!encendido() || !fig.closest('.te-idea,.te-labo')) return false;
@@ -169,9 +169,9 @@
   // Si ni con el disco abajo la letra se lee, la figura se queda como hoja plana que corre con el texto (largar).
   const seLee = es => !e || !e.cam || e.cam.vista === 'pc' || letraEn(es, BAJO[BAJO.length - 1], 0) >= 12.6;
   // Cuántos px mediría una unidad de una escena de lectura con esa caja, con el disco lo más abajo que puede: con esto elige su hoja.
-  function pxDe(caja, m) {
+  function pxDe(caja, m, vuelca = 0.1) {
     if (!e || !e.cam) return 40; const { an, al, vista } = e.cam, pc = vista === 'pc';
-    return H.encuadrar(pc ? e.cam : H.camara('celular', an, al, BAJO[BAJO.length - 1] - (LARGOS.has(m) ? 36 : 0) / al), { caja, vuelca: 0.1 }, { w: pc ? ANCHO_FIG() - 8 : an - 32, techo: 100, pie: 4 }).px;
+    return H.encuadrar(pc ? e.cam : H.camara('celular', an, al, BAJO[BAJO.length - 1] - (LARGOS.has(m) ? 36 : 0) / al), { caja, vuelca }, { w: pc ? ANCHO_FIG() - 8 : an - 32, techo: 100, pie: 4 }).px;
   }
   // Al bajar hacia los controles la figura les cede sitio, pero un texto se lee mientras se responde: su letra no baja de 12,8 px.
   function topeDe(es) {
