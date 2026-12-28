@@ -278,7 +278,7 @@
     }
     // Un texto escrito sobre una hoja acostada (`cabe`: cuánto mide su renglón en la escena) crece y se achica con la hoja.
     const renglon = (c, q) => { const r = pr([c.p[0], c.p[1] + c.cabe, c.p[2]]); return Math.min(1.35, Math.max(0.74, (q[1] - r[1]) / (c.salto || 17))); };
-    for (const c of cuerpos) if (c.t === 'letra' && op(c) > 0.01) { const q = (c.fija ? quieto : pr)(c.p); const f = c.cabe ? renglon(c, q) : 1; letras.push({ k: c.k, quieta: !!(c.dentro || c.fija || c.clavada || c.cabe), x: q[0] + (c.dx || 0), y: q[1] + (c.dy || 0) * f, tam: (c.tam || 16) * f, partes: c.partes, ancla: c.ancla, a: op(c), peso: c.peso, cabe: !!c.cabe, dentro: true, sola: !!o.orden && !c.clavada }); }
+    for (const c of cuerpos) if (c.t === 'letra' && op(c) > 0.01) { const q = (c.fija ? quieto : pr)(c.p); const f = c.cabe ? renglon(c, q) : c.pinta ? Math.abs(pr([c.p[0] + c.pinta, c.p[1], c.p[2]])[0] - q[0]) / (c.tam || 16) : 1; letras.push({ k: c.k, quieta: !!(c.dentro || c.fija || c.clavada || c.cabe || c.pinta), pinta: !!c.pinta, x: q[0] + (c.dx || 0), y: q[1] + (c.dy || 0) * f, tam: (c.tam || 16) * f, partes: c.partes, ancla: c.ancla, a: op(c), peso: c.peso, cabe: !!(c.cabe || c.pinta), dentro: true, sola: !!o.orden && !c.clavada }); }
     // Las asas: un anillo claro con dos puntas, en la dirección en que se puede jalar.
     const asas = []; for (const c of cuerpos) if (c.t === 'asa') {
       const q = pr(c.p), ejes = (c.mueve || []).map(m => { const r = pr(c.p.map((v, i) => v + m.dir[i])); return { control: m.control, dx: r[0] - q[0], dy: r[1] - q[1] }; }); asas.push({ x: q[0], y: q[1], ejes, ...(c.toma ? { toma: c.toma, en: c.en, base: c.base.map(b => { const r = pr(c.p.map((v, i) => v + b[i] * 10)); return [(r[0] - q[0]) / 10, (r[1] - q[1]) / 10]; }) } : null) }); ti = tinta(c);
@@ -331,12 +331,23 @@
       let x = l.ancla === 'izq' ? l.x : l.ancla === 'der' ? l.x - w : l.x - w / 2, y = l.y; if (l.dentro) x = Math.max(10, Math.min(W - 10 - w, x));
       if (l.sola) { const h = l.tam * 1.12, choca = v => puestas.find(r => x < r[2] + 3 && x + w > r[0] - 3 && v - h / 2 < r[3] && v + h / 2 > r[1]); if (techo && y - h / 2 < techo) y = techo + h / 2; if (choca(y)) for (let d = 2; d < 44; d += 2) { if (!choca(y - d) && (!techo || y - d - h / 2 >= techo)) { y -= d; break; } if (!choca(y + d)) { y += d; break; } } }
       if (l.a > 0.3) puestas.push([x, y - l.tam * 0.56, x + w, y + l.tam * 0.56]);
-      ctx.globalAlpha = l.a;
+      ctx.globalAlpha = l.a; if (l.pinta) { pintada(ctx, l, x, y, an, f); ctx.globalAlpha = 1; continue; }
       // Primero el halo de todas las partes y después las letras: así el halo de una no muerde la última letra de la anterior.
       const x0 = x;
       [0, 1].forEach(tinta => { x = x0; ctx.strokeStyle = papel(0.92); ctx.lineWidth = 5; l.partes.forEach((p, i) => { const b = y + (p.sub ? l.tam * 0.3 : 0); ctx.font = f(p); if (tinta) { ctx.fillStyle = rgba(COLOR[p.c || 't'] || TINTA, 1); ctx.fillText(p.t, x, b); if (p.vec) { const v = b - l.tam * 0.56, z = x + an[i] - 0.5; ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x + 1, v); ctx.lineTo(z, v); ctx.moveTo(z - 3, v - 2.4); ctx.lineTo(z, v); ctx.lineTo(z - 3, v + 2.4); ctx.stroke(); } } else ctx.strokeText(p.t, x, b); x += an[i]; }); });
       ctx.globalAlpha = 1;
     }
+  }
+  // Una letra pintada sobre un papel: va sin halo. Un trozo puede llevar su resaltador (`marca`: i continuo, o a rayas, f a puntos;
+  // con `solo: 'raya'`, solo el subrayado), su tacha y su propia fuerza (`op`).
+  const TRAZO = { i: [], o: [5.5, 3.2], f: [0.1, 4.4] };
+  function pintada(ctx, l, x, y, an, f) {
+    const h = l.tam, g = ctx.globalAlpha, k = h / 13.4; let u = x;
+    l.partes.forEach((p, i) => {
+      const w = an[i]; ctx.font = f(p); const v = p.pre ? ctx.measureText(p.t.slice(0, p.pre)).width : 0; ctx.globalAlpha = g * (p.op === undefined ? 1 : p.op);
+      if (p.marca) { const c = COLOR[p.marca]; if (p.solo !== 'raya') { ctx.fillStyle = rgba(c, 0.26); ctx.fillRect(u + v - 1.5 * k, y - h * 0.6, w - v + 3 * k, h * 1.16); } ctx.strokeStyle = rgba(c, 1); ctx.lineWidth = 2.1 * k; ctx.lineCap = p.marca === 'f' ? 'round' : 'butt'; ctx.setLineDash(TRAZO[p.marca].map(z => z * k)); ctx.beginPath(); ctx.moveTo(u + v, y + h * 0.54); ctx.lineTo(u + w, y + h * 0.54); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.fillStyle = rgba(COLOR[p.c || 't'] || TINTA, 1); ctx.fillText(p.t, u, y);
+      if (p.tacha) { ctx.globalAlpha = g; ctx.strokeStyle = rgba(TINTA, 1); ctx.lineWidth = 1.5 * k; ctx.beginPath(); ctx.moveTo(u + v - 1, y + h * 0.04); ctx.lineTo(u + w + 1, y + h * 0.04); ctx.stroke(); } u += w; });
   }
   // La sombra suave de lo que está sobre el disco.
   function sombra(ctx, cam, rx, ry, f) {
@@ -365,7 +376,7 @@
     const [w, f, h] = a.caja, v = a.vuelca || 0, cs = Math.cos(v), sn = Math.sin(v), y0 = cam.lente[1] - (sitio.pie || 6), pts = []; for (const i of [-1, 1]) for (const j of [-1, 1]) for (const k of [0, 1]) pts.push([i * w, j * f, k * h]);
     let lo = 1e-6, hi = 4 / Math.max(w, f, h, 1e-6); const cabe = e => { const al = LENTE.z + 0.004 + f * sn * e, pr = mundo(cam, 0, e, al, v); for (const p of pts) { const q = pr(p); if (Math.abs(q[0] - cam.lente[0]) > sitio.w / 2 || q[1] < sitio.techo || q[2] < 0.2) return false; } return true; };
     for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; if (cabe(m)) lo = m; else hi = m; }
-    return { esc: lo, alza: LENTE.z + 0.004 + f * sn * lo, y0, cs };
+    const al = LENTE.z + 0.004 + f * sn * lo, pr = mundo(cam, 0, lo, al, v); return { esc: lo, alza: al, y0, cs, px: Math.abs(pr([1, -f * 0.2, h / 2])[0] - pr([0, -f * 0.2, h / 2])[0]) };   // px: lo que mide en pantalla una unidad de la escena
   }
   // Los objetos de una escena tienen nombre (`actos`, holo-taller.js). `con` deja fuera los que todavía no salen: lo que no
   // pertenece a ningún objeto se ve siempre, y la escena no cambia de tamaño ni de sitio al ir apareciendo.

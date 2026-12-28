@@ -130,7 +130,7 @@
   // ---------- la teoría ----------
   // extra: { unidad, idea, momento, valores, apuesta, real, paso }: dónde está el alumno y qué eligió.
   const guionDe = q => (q && root.EscenasDe && root.EscenasDe[q.unidad]) || null;
-  function escenaPropia(P, datos, estado, q) { const G = guionDe(q); if (!G || !H.taller) return null; try { return G(Object.assign({ pieza: P.id, datos, estado: estado || {} }, q), H.taller) || null; } catch (err) { if (root.console) console.error('escena', q.unidad, q.idea, err); return null; } }
+  function escenaPropia(P, datos, estado, q) { const G = guionDe(q); if (!G || !H.taller) return null; try { const es = G(Object.assign({ pieza: P.id, datos, estado: estado || {}, bajo: !!e && !!e.cam && e.cam.vista !== 'pc' && e.cam.al < 700 }, q), H.taller) || null; return es && es.lee && !seLee(es) ? null : es; } catch (err) { if (root.console) console.error('escena', q.unidad, q.idea, err); return null; } }
   H.tienePropia = (P, datos, estado, q) => encendido() && !!escenaPropia(P, datos, estado, q);
   H.enTeoria = (fig, P, datos, estado, q) => {
     if (!encendido() || !fig.closest('.te-idea,.te-labo')) return false;
@@ -153,7 +153,8 @@
   // abajo, cuando la figura cede su sitio al texto, las letras se achican con ella desde el tamaño en que todavía cabían (es.letra0).
   const SOBRADO = 316, HONDO = [0.5, 0.56];
   function tallaDe(a, m, es, q) {
-    es.letra0 = 0; const { an, al } = e.cam, b = LARGOS.has(m) ? 36 : 0, y = a * al - b; if (!es.caja || y >= SOBRADO) return a;
+    es.letra0 = 0; const { an, al } = e.cam, b = LARGOS.has(m) ? 36 : 0, y = a * al - b; if (es.lee) return renglones(a, es, b);
+    if (!es.caja || y >= SOBRADO) return a;
     const k = `${q.unidad}.${q.idea}.${m}.${q.paso}.${q.real ? 1 : 0}.${an}x${al}.${a}`, T = e.tallas || (e.tallas = new Map()); let t = T.get(k);
     if (!t) {
       const ve = px => { const cam = H.camara('celular', an, al, px / al), r = H.encuadrar(cam, es, { w: an - 32, techo: 96 + (es.aire || 0), pie: 4 }), esc = Math.min(r.esc, es.tope || Infinity); return { esc, n: H.pisados(e.ctx, cam, es.cuerpos, { giro: es.giro || 0, vuelca: es.vuelca || 0, esc, alza: r.alza, orden: true }, an, TIPO, 88) }; };
@@ -161,6 +162,15 @@
       if (v[i].n >= v[0].n) i = 0; t = { a: op[i], esc: v[i].n > z.n ? z.esc : v[i].esc }; T.set(k, t);
     }
     es.letra0 = t.esc; if (t.a > a) es.hondo = t.a; return t.a;
+  }
+  // Un texto pintado en su papel (es.lee: el alto de su letra en unidades de la escena) crece con la figura: el disco baja lo justo para
+  // que la letra se lea.
+  const BUENA = 11.7, BAJO = [0.5, 0.56, 0.6], letraEn = (es, h, b) => H.encuadrar(H.camara('celular', e.cam.an, e.cam.al, h - b / e.cam.al), es, { w: e.cam.an - 32, techo: 96 + (es.aire || 0), pie: 4 }).px * es.lee;
+  // Si ni con el disco abajo la letra se lee, la figura se queda como hoja plana que corre con el texto (largar).
+  const seLee = es => !e || !e.cam || e.cam.vista === 'pc' || letraEn(es, 0.6, 0) >= 9.2;
+  function renglones(a, es, b) {
+    const px = h => letraEn(es, h, b); let m = a, p = px(a);
+    for (const h of BAJO) { if (p >= BUENA) break; if (h <= a) continue; const z = px(h); if (z < p + 0.25) break; m = h; p = z; } if (m > a) es.hondo = m; return m;
   }
   H.enMira = (fig, zona, P, m, i, html, q) => { const p = m.pasos[i - 1]; return H.enTeoria(fig, P, m.datos, Object.assign({}, m.base || {}, p.estado || {}), Object.assign({ paso: i - 1, busca: !!(m.busca && m.busca[i]) }, q)); };
   // ---------- una figura que no es escena: cabe en la luz o sale del proyector como una hoja ----------
