@@ -76,5 +76,7 @@
   const actos = l => ({ cuerpos: l.flatMap(a => a[1]), actos: l.filter(a => a[1].length).map(a => [a[0], a[1].map(c => c.k)]) });
   // Las cosas de la vida real (holo-objetos.js) se arman recién cuando una escena las pide.
   let cosas = null; const objetos = () => (typeof module === 'object' && module.exports ? require('./holo-objetos.js') : self.Holo.objetos);
-  return { get cosas() { return (cosas = cosas || objetos()(this)); }, num, R, l, b, linea, lamina, punto, esfera, vara, globo, flecha, giro, asa, cota, caras, poli, prisma, perfil, mover, corre, veces, apuesta, cuaderno, enBase, cede, res, cruz, pto, largo, uno, partes, actos };
+  // Un objeto por su nombre (holo-nombra.js): { hace(alto) → [cuerpos…], w: ancho entre alto }.
+  let nombres = null; const losNombres = () => (typeof module === 'object' && module.exports ? require('./holo-nombra.js') : self.Holo && self.Holo.nombres);
+  return { nombra(n) { if (!nombres) { const f = losNombres(); if (!f) return null; nombres = f(this); } return nombres(n); }, get cosas() { return (cosas = cosas || objetos()(this)); }, num, R, l, b, linea, lamina, punto, esfera, vara, globo, flecha, giro, asa, cota, caras, poli, prisma, perfil, mover, corre, veces, apuesta, cuaderno, enBase, cede, res, cruz, pto, largo, uno, partes, actos };
 });
