@@ -7,8 +7,8 @@
   if (['ahora-tu', 'resuelve', 'mundo'].includes(q.momento) || !q.datos) return null;
   // Qué objeto acompaña a cada oración, según lo que nombra.
   const COSAS = {
-    'genero-diferencia': [[/tricitaxi/, 'tricitaxi'], [/mototaxi abierto|mototaxi cerrado/, 'mototaxi'], [/^combi/, 'combi'], [/motocarga/, 'motocarga'], [/triciclo de carga/, 'triciclocarga'], [/camioneta/, 'camioneta'], [/^quena/, 'quena'], [/^zampoña/, 'zampona'], [/^charango/, 'charango'], [/^pizarra/, 'pizarra']],
-    'rasgo-necesario': [[/zambullidor/, 'zambullidor'], [/murciélago/, 'murcielago'], [/gaviota/, 'gaviota'], [/rana/, 'rana'], [/suri/, 'suri'], [/parihuana/, 'parihuana']],
+    'genero-diferencia': [[/^Desde el 1 de diciembre/, 'mototaxi'], [/tricitaxi/, 'tricitaxi'], [/mototaxi abierto|mototaxi cerrado/, 'mototaxi'], [/^combi/, 'combi'], [/motocarga/, 'motocarga'], [/triciclo de carga/, 'triciclocarga'], [/camioneta/, 'camioneta'], [/^quena/, 'quena'], [/^zampoña/, 'zampona'], [/^charango/, 'charango'], [/^pizarra/, 'pizarra']],
+    'rasgo-necesario': [[/^En esta lámina/, 'suri+gaviota+murcielago'], [/zambullidor/, 'zambullidor'], [/murciélago/, 'murcielago'], [/gaviota/, 'gaviota'], [/rana/, 'rana'], [/suri/, 'suri'], [/parihuana/, 'parihuana']],
     'definicion-a-palabra': [[/^jarra/, 'jarra'], [/^recipiente/, 'botella1'], [/^cocinar/, 'abuelaolla'], [/^olla/, 'ollabarro'], [/^sartén/, 'sarten'], [/^agricultor/, 'agricultor'], [/^ganadero/, 'ganado'], [/pastor de alpacas/, 'pastor+alpaca'], [/^ganado/, 'oveja'], [/^trabajador/, 'carpintero']],
     'definicion-defectuosa': [[/^Alpaca/, 'alpaca'], [/^Bofedal/, 'bofedal'], [/^Cóndor/, 'condor'], [/^Pescador/, 'pescador'], [/^Sequía/, 'sequia'], [/^Soltero/, 'persona']],
     'definicion-en-texto': [[/vende chuño/, 'feria'], [/chuño es una papa/, 'chuno'], [/chairo/, 'sopa'], [/muchos meses/, 'sacochuno'], [/3800/, 'cerro'], [/sienten soroche/, 'turista'], [/falta de oxígeno/, 'cansado'], [/doler la cabeza/, 'bus'], [/Camine/, 'vasoagua']],
