@@ -736,6 +736,7 @@
       coincide: 'Coincide: la 3 presenta al cuy y los Andes; las demás retoman algo de ella.',
     },
     mira: {
+      haz: ['Mira qué retoma la 2', 'Mira qué retoma la 4', 'Mira si la 3 retoma algo'],
       datos: CUY1().datos,
       voz: 'Miremos qué retoma cada oración.',
       pasos: [
@@ -1028,6 +1029,7 @@
       coincide: 'Coincide: cada hecho causa el siguiente; el corte de luz abre y la venta cierra.',
     },
     mira: {
+      haz: ['Sigue con los helados', 'Sigue con la venta', 'Lee el orden completo'],
       datos: figTx(TIENDA),
       voz: 'Miremos qué hecho causa cuál.',
       pasos: [
@@ -1320,6 +1322,7 @@
       coincide: 'Coincide: la primera oración anunció el cuadro primero, y el cuadro va primero.',
     },
     mira: {
+      haz: ['Busca la primera parte', 'Sigue el orden del anuncio', 'Mira dónde iría «los tres»'],
       datos: figTx(BICI, correcto(BICI), 'b'),
       voz: 'Miremos el orden que anuncia la primera oración.',
       pasos: [
@@ -1609,6 +1612,7 @@
       coincide: 'Coincide: «por eso» enlaza con la 2, su causa, y la 4 sigue cerrando.',
     },
     mira: {
+      haz: ['Busca la causa', 'Mira qué cierra la 4', 'Ubica la oración'],
       datos: PAPA_SECA().datos,
       voz: 'Miremos con qué oración enlaza «por eso».',
       pasos: [
@@ -1934,6 +1938,7 @@
       coincide: 'Coincide: los dos empiezan bien, pero solo uno lava los granos antes de «por último».',
     },
     mira: {
+      haz: ['Busca qué retoma «las»', 'Lee de corrido', 'Elige el orden'],
       datos: simTx(12, QUINUA),
       voz: 'Sigamos los tres pasos con la hoja.',
       pasos: [
@@ -2096,7 +2101,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/plan-de-redaccion.js'],
     // La unidad no usa letras de fórmula: las oraciones van numeradas y lo que hay que leer va en la leyenda de cada juego.
     letras: {},
     historia: HISTORIA,

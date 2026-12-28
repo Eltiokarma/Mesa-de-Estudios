@@ -518,6 +518,7 @@
     predice: prediceDe(P1, 'Otro aviso, ahora en la puerta de la biblioteca. ¿Qué se infiere de él?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1', 'c2'], 'i'), 'Coincide: ninguna oración lo dice sola; juntas, lo obligan.'),
     mira: {
+      haz: ['Lee la 2', 'Junta las dos oraciones', 'Prueba las otras opciones'],
       datos: figTx(TALLER),
       voz: 'Primero lo que dice cada oración; después, qué obligan juntas.',
       pasos: [
@@ -824,6 +825,7 @@
     predice: prediceDe(P2, 'Otro aviso, ahora en el mural de una cooperativa. ¿Qué se puede concluir de él?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1'], 'i'), 'Coincide: la regla no dice que solo los socios vendan quinua.'),
     mira: {
+      haz: ['Mira qué dice de Marta', 'Lee la regla al revés', 'Decide qué se puede decir'],
       datos: figTx(SOCIOS),
       voz: 'Lee la regla en el sentido en que está escrita.',
       pasos: [
@@ -1122,6 +1124,7 @@
     predice: prediceDe(P3, 'Otro mensaje, ahora de la tía Rosa. ¿Qué da por supuesto, aunque no lo diga?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1'], 'f'), 'Coincide: «también» no habla del tiempo, sino de otra persona.'),
     mira: {
+      haz: ['Mira la palabra «también»', 'Separa lo que sería agregar'],
       datos: figTx(INGRESO),
       voz: 'Primero lo que dice; después, la palabra que carga algo más.',
       pasos: [
@@ -1421,6 +1424,7 @@
     predice: prediceDe(P4, 'Este texto de una vecina, en el periódico mural del barrio. Leído completo, ¿qué busca?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1', 'c2', 'c3'], 'f'), 'Coincide: el cierre es una pregunta, pero lo que hace es pedir.'),
     mira: {
+      haz: ['Lee la 2', 'Mira a quién le habla la 3', 'Junta las tres'],
       datos: figTx(CALLE),
       voz: 'Una parte a la vez; después, todas juntas.',
       pasos: [
@@ -1546,7 +1550,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/inferencias.js'],
     // La unidad no usa letras de fórmula: las oraciones van numeradas y lo que hay que leer va en la leyenda de cada juego.
     letras: {},
     historia: HISTORIA,

@@ -558,6 +558,7 @@
     predice: prediceDe(I1, P1, 'Este folleto se reparte en la feria de Mañazo. ¿Se puede hacer chuño en el pueblo del caso nuevo?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'i', c2: 'o', frase: 'f' }, fondo: true }, 'Coincide: una condición se cumple y de la otra no hay dato.'),
     mira: {
+      haz: ['Revisa la otra condición', 'Junta las dos condiciones', 'Mira si importa el lugar'],
       datos: figTx(CHUNO, 's', casoDe(I1, P1)),
       voz: 'Una condición a la vez, contra el caso nuevo.',
       pasos: [
@@ -899,6 +900,7 @@
     predice: prediceDe(I2, P2, 'Este cartel está en la entrada de un puente colgante. Hoy el puente está abierto. ¿Qué se puede decir del río?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'i', frase: 'f' }, fondo: true }, 'Coincide: con el río crecido, el puente estaría cerrado.'),
     mira: {
+      haz: ['Mira qué dice el caso', 'Ve del resultado al río', 'Prueba al revés'],
       datos: figTx(PUENTE, 's', casoDe(I2, P2)),
       voz: 'Primero la regla; después, el caso.',
       pasos: [
@@ -1238,6 +1240,7 @@
     predice: prediceDe(I3, P3, 'Doña Rosa anotó esto en su cuaderno. Imagina que el pasaje no subió. ¿Qué se puede decir de los compradores?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'o', c2: 'i', c3: 'i', frase: 'f' }, fondo: true }, 'Coincide: sale una razón, pero queda la otra.'),
     mira: {
+      haz: ['Revisa la lluvia', 'Revisa los compradores', 'Quita también la lluvia'],
       datos: figTx(DOMINGOS, 's', casoDe(I3, P3)),
       voz: 'Una oración a la vez: ¿el cambio la toca?',
       pasos: [
@@ -1572,6 +1575,7 @@
     predice: prediceDe(I4, P4, 'Este profesor escribió en el periódico mural. Para el curso nuevo de Robótica, ¿qué pediría?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'i', c2: 'i', c3: 'f', frase: 'f' }, fondo: true }, 'Coincide: su razón viaja entera, con su límite.'),
     mira: {
+      haz: ['Busca el límite', 'Junta las dos en un principio', 'Llévalo a Robótica'],
       datos: figTx(TAREAS, 's', casoDe(I4, P4)),
       voz: 'Primero su razón; después, el caso nuevo.',
       pasos: [
@@ -1713,7 +1717,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/extrapolacion.js'],
     // La unidad no usa letras de fórmula: las oraciones van numeradas y lo que hay que leer va en la leyenda de cada juego.
     letras: {},
     historia: HISTORIA,

@@ -540,6 +540,7 @@
     predice: prediceDe(I1, P1, 'Los guardaparques pegaron este mural. Según el mural, ¿qué ya se sabe?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'i', c2: 'o' }, fondo: true }, 'Coincide: la 1 cuenta lo contado; la 2 es lo que creen, y la 3 dice que falta comprobarlo.'),
     mira: {
+      haz: ['Mira la palabra «creemos»', 'Mira qué hace la 3', 'Separa lo que ya se sabe'],
       datos: figTx(VICUNAS),
       voz: 'Una oración a la vez: ¿se vio, o se cree?',
       pasos: [
@@ -858,6 +859,7 @@
     predice: prediceDe(I2, P2, 'El club de ciencias anotó esto en su cuaderno. ¿Qué permite concluir el estudio?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'o', c2: 'i' }, fondo: true }, 'Coincide: se sabe lo medido; como cada uno eligió su grupo, la causa queda abierta.'),
     mira: {
+      haz: ['Mira qué se midió', 'Busca otra diferencia', 'Decide qué se puede decir'],
       datos: figTx(MUSICA),
       voz: 'Primero, cómo se armaron los grupos.',
       pasos: [
@@ -1192,6 +1194,7 @@
     predice: prediceDe(I3, P3, 'Elena escribió esto en su cuaderno de Filosofía. ¿Qué diría Elena del caso?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'o', c2: 'i', frase: 'f' }, fondo: true }, 'Coincide: Elena llama trabajo a lo que cuida a otros, y cocinar para la familia lo cumple.'),
     mira: {
+      haz: ['Busca el sentido de Elena', 'Lleva el sentido al caso', 'Decide si la abuela trabaja'],
       datos: figTx(TRABAJO, 's', { etiqueta: 'Caso', t: 'Una abuela cocina cada día para su familia, sin cobrar.' }),
       voz: 'Primero, el uso de todos los días; después, el sentido de Elena.',
       pasos: [
@@ -1502,6 +1505,7 @@
     predice: prediceDe(I4, P4, 'Rubén escribió esto en su cuaderno. ¿Qué muestra el caso?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'i', frase: 'o' }, fondo: true }, 'Coincide: el hongo crece sin luz, pero no es una planta; la afirmación no habla de él.'),
     mira: {
+      haz: ['Mira si el hongo es planta', 'Piensa qué caso haría falta', 'Decide sobre la afirmación'],
       datos: figTx(PLANTAS, 's', { etiqueta: 'Caso', t: 'En una cueva oscura crece un hongo, que no es una planta.' }),
       voz: 'Primero, de quiénes habla la afirmación.',
       pasos: [
@@ -1673,7 +1677,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/textos-filosoficos-y-cientificos.js'],
     // La unidad no usa letras de fórmula: las oraciones van numeradas y lo que hay que leer va en la leyenda de cada juego.
     letras: {},
     historia: HISTORIA,

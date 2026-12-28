@@ -459,6 +459,7 @@
       coincide: 'Coincide: una explicación confusa no se entiende; es lo contrario de «clara» al hablar de entender.',
     },
     mira: {
+      haz: ['Prueba con «nublada»', 'Prueba con «sencilla»', 'Prueba con «corta»', 'Prueba con «confusa»'],
       datos: PROB1,
       voz: 'Volvamos a la nota, palabra por palabra.',
       pasos: [
@@ -855,6 +856,7 @@
       coincide: 'Coincide: «delgado» describe el poco peso sin juzgarlo, como escribe una enfermera.',
     },
     mira: {
+      haz: ['Prueba con «esbelto»', 'Prueba con «esquelético»', 'Prueba con «débil»', 'Prueba con «delgado»'],
       datos: PROB2,
       voz: 'Volvamos al mensaje, palabra por palabra.',
       pasos: [
@@ -1238,6 +1240,7 @@
       coincide: 'Coincide: «con cuidado antes de aprobarlo» pide revisar a fondo: examinar.',
     },
     mira: {
+      haz: ['Prueba con «vio»', 'Prueba con «aprobó»', 'Prueba con «imprimió»', 'Prueba con «examinó»'],
       datos: PROB3,
       voz: 'Volvamos al mensaje: cada verbo, con toda la oración.',
       pasos: [
@@ -1617,6 +1620,7 @@
       coincide: 'Coincide: «un balde de agua fría» es una frase hecha para una noticia que desanima de golpe.',
     },
     mira: {
+      haz: ['Prueba con el baño', 'Prueba con la broma', 'Prueba con la sorpresa', 'Prueba con la noticia'],
       datos: PROB4,
       voz: 'Volvamos a la frase: primero, de qué habla.',
       pasos: [
@@ -2000,6 +2004,7 @@
       coincide: 'Coincide: «en cambio» opone a los dos hermanos; si uno casi no habla, Teo conversa mucho.',
     },
     mira: {
+      haz: ['Prueba «casi no habla»', 'Prueba «medio loco»', 'Prueba «muy amable»', 'Prueba «conversa mucho»'],
       datos: PROB5,
       voz: 'Volvamos al mensaje: primero, la pista.',
       pasos: [
@@ -2103,7 +2108,7 @@
     version: '0.3.2',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/sentido-contextual.js'],
     // La unidad no usa letras de fórmula: lo que hay que leer en la figura va en la leyenda de cada juego.
     letras: {},
     historia: {

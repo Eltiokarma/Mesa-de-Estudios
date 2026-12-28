@@ -403,6 +403,7 @@
       coincide: 'Coincide: la tejedora trabaja con el telar como herramienta, como el pescador con la red.',
     },
     mira: {
+      haz: ['Prueba con trucha y lago', 'Prueba con costurera y vestido', 'Prueba con cliente y mesa', 'Prueba con tejedora y telar'],
       datos: HOJA_PESCA,
       voz: 'Volvamos a la hoja, par por par.',
       pasos: [
@@ -820,6 +821,7 @@
       coincide: 'Coincide: muchas abejas iguales forman el enjambre, como muchos árboles forman el bosque.',
     },
     mira: {
+      haz: ['Prueba con hoja y rama', 'Prueba con leña y fogata', 'Prueba con abeja y enjambre'],
       datos: HOJA_BOSQUE,
       voz: 'Volvamos a la hoja, par por par.',
       pasos: [
@@ -1173,6 +1175,7 @@
       coincide: 'Coincide: el barro es efecto de la lluvia, como el humo es efecto del fuego: primero el efecto.',
     },
     mira: {
+      haz: ['Prueba con noche y día', 'Prueba con leña y chimenea', 'Prueba con lluvia y barro', 'Dale la vuelta al par'],
       datos: HOJA_HUMO,
       voz: 'Volvamos a la hoja, par por par.',
       pasos: [
@@ -1525,6 +1528,7 @@
       coincide: 'Coincide: la llovizna y el aguacero son lluvia, una con más fuerza, como tibio y caliente.',
     },
     mira: {
+      haz: ['Prueba si son opuestos', 'Prueba con el termómetro', 'Ordena aguacero y llovizna', 'Dale la vuelta al par'],
       datos: HOJA_TIBIO,
       voz: 'Volvamos a la hoja, par por par.',
       pasos: [
@@ -1901,6 +1905,7 @@
       coincide: 'Coincide: el pescador es el que pesca, como el cantante es el que canta: persona y acción.',
     },
     mira: {
+      haz: ['Prueba con correr y corredor', 'Prueba con la guitarra', 'Prueba con bailarín y baile', 'Prueba con el pescador'],
       datos: { soporte: HOJA_CANTA },
       voz: 'Volvamos a la hoja, par por par.',
       pasos: [
@@ -1998,7 +2003,7 @@
     version: '0.3.2',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-texto.js', '/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-definicion.js'],
+    requiere: ['/nucleo/kit/piezas/rv-texto.js', '/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-definicion.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/analogias.js'],
     historia: {
       texto: 'En la Poética, Aristóteles explicó una clase de metáfora con cuatro términos: la vejez es a la vida lo que la tarde es al día, y por eso se dice «la tarde de la vida». No buscaba armar exámenes, sino entender las metáforas. Su idea obliga a mirar la relación y su orden, no el parecido entre las palabras.',
       pregunta: '¿En qué se parecen la vejez y la tarde?',

@@ -561,6 +561,7 @@
     predice: prediceDe(P1, 'Este cartel está en el terminal de Juliaca. Es domingo y llegas a las 5:30 de la mañana. ¿Cuál es el primer bus que puedes tomar?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { cf1: 'o', cf2: 'f' }, fondo: true }, 'Coincide: la nota al pie saca al bus de las 6:00 los domingos.'),
     mira: {
+      haz: ['Lee la nota al pie', 'Pasa a la fila que sigue'],
       datos: figDoc(BUSES),
       voz: 'El asterisco manda a leer abajo.',
       pasos: [
@@ -894,6 +895,7 @@
     predice: prediceDe(P2, 'La tutoría pegó este gráfico en el mural de 5.º. Mira su título, sus barras y su nota. ¿Qué muestra?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { cb1: 'f' }, fondo: true }, 'Coincide: las barras miden la parte de cada sección, no la cantidad de alumnos.'),
     mira: {
+      haz: ['Compara las dos barras', 'Usa la nota con 5.º A', 'Usa la nota con 5.º B'],
       datos: figDoc(APROB),
       voz: 'El signo % cambia lo que mide la barra.',
       pasos: [
@@ -1267,6 +1269,7 @@
     predice: prediceDe(P3, 'La municipalidad repartió este folleto. Según el gráfico, ¿qué se puede afirmar?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { cb1: 'f', cb2: 'f', cb3: 'f', c2: 'o' }, fondo: true }, 'Coincide: la pregunta pedía el gráfico, y los cuentacuentos están en el párrafo.'),
     mira: {
+      haz: ['Mira qué trae el gráfico', 'Lee «según el gráfico»', 'Compara las tres barras'],
       datos: figDoc(FOLLETO),
       voz: 'Cada parte trae una clase de dato.',
       pasos: [
@@ -1619,6 +1622,7 @@
     predice: prediceDe(P4, 'La directiva de la cooperativa pegó este mural. ¿Qué conclusión se sostiene con sus datos?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { cb1: 'f', cb2: 'f', c1: 'o', c2: 'o' }, fondo: true }, 'Coincide: lo medido es la cosecha de los dos años; la causa nadie la midió.'),
     mira: {
+      haz: ['Lee la 1', 'Lee la 2', 'Mira hasta dónde llega'],
       datos: figDoc(RIEGO),
       voz: 'Juntos no quiere decir que uno cause lo otro.',
       pasos: [
@@ -1841,7 +1845,7 @@
     version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-barras.js', '/nucleo/mapa3d.js', '/nucleo/kit/piezas/rv-mapa-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-barras.js', '/nucleo/mapa3d.js', '/nucleo/kit/piezas/rv-mapa-3d.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/textos-discontinuos.js'],
     // La unidad no usa letras de fórmula: las filas, las barras y las oraciones se nombran con palabras, y los signos
     // «*» y «%» se dicen en la idea que los estrena (nota al pie y porcentaje, en el glosario).
     letras: {},

@@ -443,6 +443,7 @@
       coincide: 'Coincide: «hasta marzo» y «desde abril» son dos tiempos; el horario cambió, no chocó.',
     },
     mira: {
+      haz: ['Mira de cuándo habla cada una', 'Ponlas en el mismo mes', 'Decide si hay choque'],
       datos: AVISO1().datos,
       voz: 'Miremos qué dice cada oración, y de cuándo.',
       pasos: [
@@ -813,6 +814,7 @@
       coincide: 'Coincide: «esto» anuncia lo que viene, y aquí recoge el pedido entero.',
     },
     mira: {
+      haz: ['Mira después de los dos puntos', 'Ponle nombre a cada caso', 'Decide qué es «esto»'],
       datos: COMUNICADO2().datos,
       voz: 'Busquemos qué se pidió: antes y después de «esto».',
       pasos: [
@@ -1182,6 +1184,7 @@
       coincide: 'Coincide: se calló el verbo «vende», que ya se había dicho.',
     },
     mira: {
+      haz: ['Mira la coma de «mi mamá»', 'Recupera lo callado', 'Decide si es una falta'],
       datos: FERIA3(true).datos,
       voz: 'Leamos la oración entera y busquemos lo que falta.',
       pasos: [
@@ -1562,6 +1565,7 @@
       coincide: 'Coincide: las tres vuelven a la quinua, el tema del inicio; el hilo sigue.',
     },
     mira: {
+      haz: ['Busca de quién habla la 2', 'Busca de quién son los granos', 'Vuelve al tema del inicio'],
       datos: QUINUA4().datos,
       voz: 'Miremos de qué parte cada oración del folleto.',
       pasos: [
@@ -1927,6 +1931,7 @@
       coincide: 'Coincide: «sin embargo» pide algo esperado, y una creencia lo da sin chocar.',
     },
     mira: {
+      haz: ['Mira qué pasó en la 3', 'Prueba decirlo como hecho', 'Prueba decirlo como creencia'],
       datos: DONA5(BUENA5).datos,
       voz: 'Leamos lo que pide la oración 3.',
       pasos: [
@@ -2103,7 +2108,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/cohesion-y-coherencia.js'],
     // La unidad no usa letras de fórmula: lo que hay que leer en la figura va en la leyenda de cada juego.
     letras: {},
     historia: HISTORIA,

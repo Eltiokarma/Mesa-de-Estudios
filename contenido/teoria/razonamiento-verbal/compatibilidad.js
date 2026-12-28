@@ -533,6 +533,7 @@
     juega: JUEGO_1,
     predice: PREDICE_1,
     mira: {
+      haz: ['Lee la 2 y la 3', 'Decide qué dice el aviso', 'Compara con otras dos frases'],
       datos: figTx(BICIS, 's', AF_BICIS),
       voz: 'Oración por oración: ¿alguna habla de lo que dice la afirmación?',
       pasos: [
@@ -840,6 +841,7 @@
     predice: prediceDe(P2, 'Otro informe de la feria, con los datos más separados. ¿Qué afirmación es incompatible con él?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1', 'c3', 'c4'], 'o'), 'Coincide: ninguna oración la niega sola; la 4, la 3 y la 1 juntas, sí.'),
     mira: {
+      haz: ['Une la 4 con la 3', 'Une con la 1', 'Compara con la afirmación'],
       datos: figTx(FERIA2, 's', AF_COL),
       voz: 'Sigue la cadena desde Colibrí, eslabón por eslabón.',
       pasos: [
@@ -1143,6 +1145,7 @@
     predice: prediceDe(P3, 'El folleto de agosto trae una negación que el juego no tenía. ¿Qué afirmación es compatible con él, es decir, cuál respalda el folleto?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1'], 'i'), 'Coincide: «no todos» asegura que al menos uno no; de los demás no dice nada.'),
     mira: {
+      haz: ['Saca lo que sí se sabe', 'Pregunta cuántos no piden', 'Prueba con «todos»'],
       datos: figTx(AGOSTO, 's', AF_AGO),
       voz: 'Primero, qué niega «no todos». Después, qué deja abierto.',
       pasos: [
@@ -1448,6 +1451,7 @@
     predice: prediceDe(P4, 'Este texto no escribe su idea principal en ninguna oración. ¿Qué afirmación es incompatible con ella?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1', 'c2', 'c3'], 'o'), 'Coincide: niega lo que las tres oraciones sostienen juntas, no un dato suelto.'),
     mira: {
+      haz: ['Mira qué admite la 1', 'Junta las tres en una idea', 'Compara con la afirmación'],
       datos: figTx(BICI, 's', AF_BICI),
       voz: 'Primero, qué sostiene el texto entero. Después, la afirmación.',
       pasos: [
@@ -1572,7 +1576,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/compatibilidad.js'],
     // La unidad no usa letras de fórmula: las oraciones van numeradas.
     letras: {},
     historia: HISTORIA,

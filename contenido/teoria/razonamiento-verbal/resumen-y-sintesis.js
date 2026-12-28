@@ -545,6 +545,7 @@
     predice: prediceDe(P1, 'Otro aviso, ahora en la puerta del comedor. ¿Qué resumen conserva lo esencial?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1', 'c2'], 'i', { tachar: ['c3'] }), 'Coincide: el menú sobra, pero sin lo del martes alguien se queda sin almorzar.'),
     mira: {
+      haz: ['Quita la 1', 'Quita la 2', 'Escribe el resumen'],
       datos: figTx(COMEDOR),
       voz: 'Una oración a la vez: ¿sin ella, el aviso dice lo mismo?',
       pasos: [
@@ -861,6 +862,7 @@
     predice: prediceDe(P2, 'Un folleto de la feria habla de las papas nativas. ¿Qué resumen es fiel al texto?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c2', 'c3'], 'i'), 'Coincide: «no todas» más «la amarga sí» da «algunas».'),
     mira: {
+      haz: ['Lee la 3', 'Prueba «todas» y «ninguna»', 'Escribe el resumen fiel'],
       datos: figTx(PAPAS),
       voz: 'Mira cuántas papas cubre cada oración.',
       pasos: [
@@ -1185,6 +1187,7 @@
     predice: prediceDe(P3, 'En el periódico mural salió esta noticia. ¿Qué versión dice lo mismo con otras palabras?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1'], 'i'), 'Coincide: cambia las palabras y el orden, pero el club del colegio sigue ganando.'),
     mira: {
+      haz: ['Pregunta quién gana en esta', 'Mira la que casi copia', 'Haz las mismas preguntas'],
       datos: figTx(AJEDREZ, 's', { etiqueta: 'Versión', t: P3.fiel }),
       voz: 'Hazle las mismas preguntas al original y a la versión.',
       pasos: [
@@ -1502,6 +1505,7 @@
     predice: prediceDe(P4, 'Otra nota del periódico mural. ¿Qué resumen une bien las ideas?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1', 'c2'], 'i'), 'Coincide: el texto da un orden, marzo y después abril, y ningún «porque».'),
     mira: {
+      haz: ['Busca si dice «porque»', 'Prueba dos resúmenes', 'Escribe el resumen fiel'],
       datos: figTx(AULAS),
       voz: 'Busca la palabra que une las dos oraciones.',
       pasos: [
@@ -1840,6 +1844,7 @@
     predice: prediceDe(P5, 'Dos fuentes en el periódico mural hablan de caminar al colegio. ¿Qué síntesis es fiel a los dos?', 'Elige antes de ver: después lo comprobamos.',
       marcar(['c1', 'cb1'], 'i'), 'Coincide: los dos recomiendan caminar, cada uno por su razón.'),
     mira: {
+      haz: ['Lee al municipio escolar', 'Mira si discrepan', 'Escribe la síntesis'],
       datos: figTx(CAMINAR),
       voz: 'Primero lo que dice cada uno; después, si coinciden.',
       pasos: [
@@ -1989,7 +1994,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/resumen-y-sintesis.js'],
     // La unidad no usa letras de fórmula: las oraciones van numeradas y lo que hay que leer va en la leyenda de cada juego.
     letras: {},
     historia: HISTORIA,

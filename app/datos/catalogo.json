@@ -9919,7 +9919,10 @@
       "requiere": [
        "/nucleo/kit/piezas/rv-texto.js",
        "/nucleo/kit/piezas/rv-soporte.js",
-       "/nucleo/kit/piezas/rv-definicion.js"
+       "/nucleo/kit/piezas/rv-definicion.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/definiciones.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -9977,7 +9980,10 @@
       "requiere": [
        "/nucleo/kit/piezas/rv-texto.js",
        "/nucleo/kit/piezas/rv-soporte.js",
-       "/nucleo/kit/piezas/rv-definicion.js"
+       "/nucleo/kit/piezas/rv-definicion.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/analogias.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -10039,7 +10045,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/sentido-contextual.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/sentido-contextual.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -10088,7 +10097,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/conectores.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/conectores.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -10140,7 +10152,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/eliminacion-de-oraciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/eliminacion-de-oraciones.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -10191,7 +10206,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/plan-de-redaccion.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/plan-de-redaccion.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -10250,7 +10268,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/cohesion-y-coherencia.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/cohesion-y-coherencia.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -10308,7 +10329,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/tipologia-textual.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/tipologia-textual.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -10424,7 +10448,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/resumen-y-sintesis.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/resumen-y-sintesis.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -10485,7 +10512,10 @@
        "/nucleo/kit/piezas/rv-soporte.js",
        "/nucleo/kit/piezas/rv-barras.js",
        "/nucleo/mapa3d.js",
-       "/nucleo/kit/piezas/rv-mapa-3d.js"
+       "/nucleo/kit/piezas/rv-mapa-3d.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/textos-discontinuos.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -10540,7 +10570,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/inferencias.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/inferencias.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -10593,7 +10626,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/compatibilidad.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/compatibilidad.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -10646,7 +10682,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/extrapolacion.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/extrapolacion.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -10705,7 +10744,10 @@
       "archivo": "/contenido/teoria/razonamiento-verbal/textos-argumentativos-y-dialecticos.js",
       "requiere": [
        "/nucleo/kit/piezas/rv-soporte.js",
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-texto.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/textos-argumentativos-y-dialecticos.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -10759,7 +10801,10 @@
       "archivo": "/contenido/teoria/razonamiento-verbal/texto-y-contexto.js",
       "requiere": [
        "/nucleo/kit/piezas/rv-soporte.js",
-       "/nucleo/kit/piezas/rv-texto.js"
+       "/nucleo/kit/piezas/rv-texto.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/texto-y-contexto.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -10806,7 +10851,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/textos-filosoficos-y-cientificos.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/textos-filosoficos-y-cientificos.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -10859,7 +10907,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-verbal/lectura-en-ingles.js",
       "requiere": [
-       "/nucleo/kit/piezas/rv-soporte.js"
+       "/nucleo/kit/piezas/rv-soporte.js",
+       "/app/sala/holo-nombra.js",
+       "/app/sala/holo-lectura.js",
+       "/contenido/escenas/razonamiento-verbal/lectura-en-ingles.js"
       ],
       "ideas": 5,
       "titulos": {

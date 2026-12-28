@@ -509,6 +509,7 @@
     predice: prediceDe(P1, 'Este mensaje llegó a un chat del colegio. ¿A quién le pide algo?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'f', c2: 'o' }, fondo: true }, 'Coincide: el chat es de cuatro alumnos, uno por aula, y a ellos les pide recoger las fichas; los compañeros solo las recibirán.'),
     mira: {
+      haz: ['Busca quién lo lee', 'Mira a los compañeros'],
       datos: figDoc(AVISO_1),
       voz: 'Mira dónde se publica y a quién se le pide.',
       pasos: [
@@ -814,6 +815,7 @@
     predice: prediceDe(P2, `Luis te reenvía este mensaje el ${F(16, 4)}. ¿Qué día recoge Rosa su mochila?`, 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'i', c2: 'o' }, fondo: true }, `Coincide: «mañana» se cuenta desde el día en que Rosa escribió, el ${F(14, 4)}.`),
     mira: {
+      haz: ['Busca cuándo lo escribió Rosa', 'Compara con el reenvío'],
       datos: figDoc(ROSA),
       voz: 'Se cuenta desde quien escribió.',
       pasos: [
@@ -1123,6 +1125,7 @@
     predice: prediceDe(P3, 'Esta nota está en la agenda de Joaquín. No dice el nombre de quien la recibirá. ¿A quién se dirige?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c3: 'f', c2: 'o' }, fondo: true }, 'Coincide: el usted marca distancia, y las tareas que dejó en clase las da quien le enseña.'),
     mira: {
+      haz: ['Mira qué pide', 'Mira cómo nombra a Joaquín'],
       datos: figDoc(NOTA_3),
       voz: 'Sin nombre, el trato y el pedido dicen a quién.',
       pasos: [
@@ -1410,6 +1413,7 @@
     predice: prediceDe(P4, 'Lee la situación y la frase del cliente. ¿Qué hace el cliente con esa pregunta?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'i', c3: 'f' }, fondo: true }, 'Coincide: con las papas sin sal, la pregunta es un pedido; el cliente quiere el salero.'),
     mira: {
+      haz: ['Mira la situación', 'Decide qué hace la frase'],
       datos: figDoc(SAL),
       voz: 'La situación dice qué hace la pregunta.',
       pasos: [
@@ -1665,7 +1669,7 @@
     calidad: 2,
     estado: 'completa',
     // rv-soporte: los mensajes de las ideas; rv-texto: las tres mesas del laboratorio, que no cambian en la etapa 18.
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-texto.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-texto.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/texto-y-contexto.js'],
     // La unidad no usa letras de fórmula: los papeles, las fechas y las acciones se nombran con palabras.
     letras: {},
     historia: HISTORIA,

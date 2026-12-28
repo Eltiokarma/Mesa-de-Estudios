@@ -523,6 +523,7 @@
       coincide: 'Coincide: la clase deja fuera a la camioneta; «con motor», al triciclo de carga, y «que lleva carga», a los mototaxis.',
     },
     mira: {
+      haz: ['Usa la clase cercana', 'Prueba «lleva pasajeros»', 'Prueba «lleva carga»', 'Haz la prueba final'],
       datos: FIG_CARGA,
       pasos: [
         { estado: estCarga('clase', { nuevo: ['g', ...cuelanCarga('clase').map(v => v.id)] }), texto: 'Con «vehículo» también entra la camioneta: no es la clase más cercana.',
@@ -965,6 +966,7 @@
       coincide: 'Coincide: poner huevos está en las cuatro aves, pero también en la rana. Está en todas y no basta.',
     },
     mira: {
+      haz: ['Prueba con los huevos', 'Prueba con las plumas', 'Haz la prueba final'],
       datos: FIG_HUEVOS,
       pasos: [
         { estado: estAve('vuela', { nuevo: ['r', ...medirAve('vuela').faltan.map(a => a.id)] }), texto: 'Volar no es de todas: quedan fuera dos aves, y se cuela el murciélago.',
@@ -1348,6 +1350,7 @@
       coincide: 'Coincide: cumple la clase, «persona», y el rasgo entero, sin agregar nada.',
     },
     mira: {
+      haz: ['Prueba con «trabajador»', 'Prueba con «agricultor»', 'Prueba con «pastor de alpacas»', 'Mira la que queda'],
       datos: HOJA_GANADO,
       pasos: [
         { estado: estGanado(['E'], { nuevo: ['E'] }), texto: 'La definición empieza con «persona»: «ganado» nombra animales. Fuera.', ecuacion: [mala('E'), ': ', prop('otra clase')] },
@@ -1719,6 +1722,7 @@
       coincide: 'Coincide: «no trabaja en la chacra» deja entrar al profesor y al chofer. Negar no separa.',
     },
     mira: {
+      haz: ['Mira quién más entraría', 'Escribe lo que sí hace', 'Prueba con «soltero»'],
       datos: PESCADOR3,
       pasos: [
         { estado: { marcas: { h1: 'o' }, nuevo: ['h1'] }, texto: 'Tiene clase, «persona», pero su rasgo solo dice lo que no hace.', ecuacion: [prop('negativa'), ': no dice qué hace'] },
@@ -2138,6 +2142,7 @@
       coincide: 'Coincide: la oración 2 da la clase, «papa seca», y cómo se obtiene. La venta, lo que dura y el chairo no dicen qué es.',
     },
     mira: {
+      haz: ['Prueba con la 3', 'Prueba con la 4', 'Prueba con la 2', 'Dilo con otras palabras'],
       datos: CHUNO,
       pasos: [
         { estado: { marcas: { p1: 'o' }, nuevo: ['p1'] }, texto: 'La oración 1 dice dónde y cuándo se vende el chuño: es un dato.', ecuacion: [prop('dato'), ': no dice qué es'] },
@@ -2317,7 +2322,7 @@
     // Pasó el lector en frío y el auditor (19 nov): calidad 2, y el validador común lo exige.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-texto.js', '/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-definicion.js'],
+    requiere: ['/nucleo/kit/piezas/rv-texto.js', '/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-definicion.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/definiciones.js'],
     historia: {
       texto: 'En los Tópicos, en la Grecia del siglo IV a. C., Aristóteles estudió cómo discutir una definición y encontrar sus defectos: podía quedar demasiado amplia, demasiado estrecha o poco clara. Relacionó la clase con las diferencias que separan una especie de otra. Enumerar cualidades llamativas no basta para delimitar un concepto.',
       pregunta: '¿Cómo sabrías si una definición se queda corta?',

@@ -552,6 +552,7 @@
       coincide: 'Coincide: la 3 dice «alpaca», pero habla de dónde vive, no de la esquila.',
     },
     mira: {
+      haz: ['Revisa la 2 y la 4', 'Revisa la 3'],
       datos: figTx(ESQUILA, 'c'),
       voz: 'Primero el aspecto; después, cada oración.',
       pasos: [
@@ -853,6 +854,7 @@
       coincide: 'Coincide: abrigar más es proteger mejor del frío, y la 2 dice además que es suave.',
     },
     mira: {
+      haz: ['Mira qué agrega la 4', 'Compara la 2 con la 3'],
       datos: figTx(FIBRA, 'c'),
       voz: 'Compara lo que dice cada una.',
       pasos: [
@@ -1153,6 +1155,7 @@
       coincide: 'Coincide: si se terminó el 2 de mayo, a fines de mayo no podía estar a medio hacer.',
     },
     mira: {
+      haz: ['Revisa la 2 y la 5', 'Compara la 4 con la 1'],
       datos: figTx(PUENTE, 'c'),
       voz: 'Busca lo que se afirma y lo que lo niega.',
       pasos: [
@@ -1457,6 +1460,7 @@
       coincide: 'Coincide: la 1 ya dice que hay plantas que soportan el frío de la noche, y dice más.',
     },
     mira: {
+      haz: ['Tapa la 4', 'Decide cuál sobra'],
       datos: figTx(HELADAS, 'c'),
       voz: 'Tapa y relee, una por una.',
       pasos: [
@@ -1784,6 +1788,7 @@
       coincide: 'Coincide: la 4 repite «paneles solares», pero habla de dónde se venden, no de los de la escuela.',
     },
     mira: {
+      haz: ['Revisa la 3 y la 5', 'Revisa la 4'],
       datos: figTx(PANELES, 'c'),
       voz: 'Tres preguntas a cada oración.',
       pasos: [
@@ -1934,7 +1939,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/eliminacion-de-oraciones.js'],
     // La unidad no usa letras de fórmula: las oraciones van numeradas y lo que hay que leer va en la leyenda de cada juego.
     letras: {},
     historia: HISTORIA,

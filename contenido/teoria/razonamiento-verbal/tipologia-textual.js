@@ -485,6 +485,7 @@
       coincide: 'Coincide: en su lugar, una palabra basta para decir qué pasa y qué hacer.',
     },
     mira: {
+      haz: ['Busca para qué se escribió', 'Mira dónde está pegado', 'Prueba con «OCUPADO»'],
       datos: figTx(AV_A),
       voz: 'Primero el todo; después el para qué y el dónde.',
       pasos: [
@@ -866,6 +867,7 @@
       coincide: 'Coincide: el texto habla de una persona, pero no cuenta nada que le pase; muestra cómo es.',
     },
     mira: {
+      haz: ['Mira qué hacen la 1 y la 2', 'Mira qué hacen la 3 y la 4', 'Decide el tipo'],
       datos: figTx(ABUELA, 'c'),
       voz: 'Primero el tema; después, qué hace cada oración.',
       pasos: [
@@ -1245,6 +1247,7 @@
       coincide: 'Coincide: el folleto da causas y cifras, pero nadie propone ni valora nada.',
     },
     mira: {
+      haz: ['Mira el «por eso»', 'Mira la cifra de la 4', 'Busca un «debería»'],
       datos: figTx(PAMPA, 'c'),
       voz: 'Oración por oración: ¿alguien propone, pide o valora?',
       pasos: [
@@ -1543,6 +1546,7 @@
       coincide: 'Coincide: la historia empieza y termina; las dos descripciones la detienen un momento.',
     },
     mira: {
+      haz: ['Mira qué hacen la 2 y la 3', 'Mira qué hace la 4', 'Decide cuál domina'],
       datos: figTx(SONIA, 'c'),
       voz: 'Primero la historia; después, lo que la detiene.',
       pasos: [
@@ -1904,6 +1908,7 @@
       coincide: 'Coincide: la pregunta empieza con «por qué», pero la 2 trae la respuesta escrita.',
     },
     mira: {
+      haz: ['Mira si está escrita', 'Junta la 1 con la 3', 'Prueba la otra pregunta'],
       datos: figTx(HORARIO, 'c'),
       voz: 'Para cada pregunta, busca dónde está su respuesta.',
       pasos: [
@@ -2073,7 +2078,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/tipologia-textual.js'],
     // La unidad no usa letras de fórmula: las oraciones van numeradas y lo que hay que leer va en la leyenda de cada juego.
     letras: {},
     historia: HISTORIA,

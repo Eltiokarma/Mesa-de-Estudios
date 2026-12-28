@@ -549,6 +549,7 @@
     predice: prediceDe(P1, 'Lucía escribió esto en el chat de su salón. ¿Qué quiere decir «embarrassed» en su mensaje?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1w: 'f', c2p: 'i' }, fondo: true }, 'Coincide: caerse con todos mirando da vergüenza. «Embarrassed» es avergonzada.'),
     mira: {
+      haz: ['Busca la pista en la 2', 'Prueba qué palabra encaja'],
       datos: figDoc(VERGUENZA),
       voz: 'Primero el parecido; después, la prueba.',
       pasos: [
@@ -821,6 +822,7 @@
     predice: prediceDe(P2, 'Wilber escribió esto en el chat de los nietos. ¿Qué dice su mensaje?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1w: 'f', c2p: 'i' }, fondo: true }, 'Coincide: «used to sell» es lo que hacía antes. Hoy la abuela ya no vende pan.'),
     mira: {
+      haz: ['Mira el tiempo de la 2', 'Junta las dos oraciones'],
       datos: figDoc(ABUELA),
       voz: 'La palabra corta va pegada a su verbo.',
       pasos: [
@@ -1151,6 +1153,7 @@
     predice: prediceDe(P3, 'La coordinadora escribió esto en el chat del club. What is the main purpose of the message?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'f', c3: 'i' }, fondo: true }, 'Coincide: todo el mensaje sirve para avisar del lugar nuevo de la reunión.'),
     mira: {
+      haz: ['Mira qué hace la 2', 'Mira qué hace la 3'],
       datos: figDoc(CLUBLEC),
       voz: '¿Qué quiere lograr quien escribe?',
       pasos: [
@@ -1459,6 +1462,7 @@
     predice: prediceDe(P4, 'Este cartel está en la puerta del museo. Which statement is false, according to the sign?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'o' }, fondo: true }, 'Coincide: el cartel abre de martes a domingo. El lunes está cerrado, y eso choca con el statement.'),
     mira: {
+      haz: ['Lee la 2', 'Busca el café'],
       datos: figDoc(MUSEO),
       voz: 'False es chocar con una oración.',
       pasos: [
@@ -1761,6 +1765,7 @@
     predice: prediceDe(P5, 'Esta nota está pegada en la puerta del refrigerador. What can be inferred from the note?', 'Elige antes de ver: después lo comprobamos.',
       { marcas: { c1: 'i', c3: 'i' }, fondo: true }, 'Coincide: deja el almuerzo listo y llega a las siete. A la hora del almuerzo no está en casa.'),
     mira: {
+      haz: ['Lee la 3', 'Junta la 1 con la 3'],
       datos: figDoc(NOTA),
       voz: 'Junta dos oraciones; no agregues causas.',
       pasos: [
@@ -1916,7 +1921,7 @@
     calidad: 2,
     estado: 'completa',
     letras: {},
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/lectura-en-ingles.js'],
     historia: {
       texto: 'En 2001, el Consejo de Europa publicó el Marco común europeo de referencia para las lenguas. Describe lo que una persona puede hacer con un idioma, no solo qué gramática sabe, y después se amplió con descriptores nuevos. Entender la idea de un aviso y ubicar un dato son tareas distintas.',
       pregunta: '¿Entender cada palabra es entender el texto?',

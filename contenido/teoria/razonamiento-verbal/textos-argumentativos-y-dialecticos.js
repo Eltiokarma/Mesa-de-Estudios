@@ -646,6 +646,7 @@
     predice: prediceDe(P1, 'Esta nota está pegada en la puerta de la biblioteca. ¿Qué defienden los delegados?', 'Elige antes de ver: después lo comprobamos.',
       marcar({ s1: 'i', s2: 'i', s3: 'i', s4: 'f' }), 'Coincide: las tres primeras dicen por qué; la última es lo que piden.'),
     mira: {
+      haz: ['Pregunta «¿por qué?» a la 4', 'Revisa la 4'],
       datos: figDoc(NOTA),
       voz: 'La primera oración no siempre manda.',
       pasos: [
@@ -1044,6 +1045,7 @@
     predice: prediceDe(P2, 'Este artículo está en el periódico mural. ¿Qué piensa el autor sobre el precio del uniforme?', 'Elige antes de ver: después lo comprobamos.',
       marcar({ s1: 'o', s2: 'i', s3: 'f', s4: 'f' }), 'Coincide: el autor acepta que es caro para algunas familias, y aun así lo defiende.'),
     mira: {
+      haz: ['Mira qué concede la 2', 'Mira qué responde la 3'],
       datos: figDoc(UNIF),
       voz: 'Aceptar un punto no es cambiar de postura.',
       pasos: [
@@ -1391,6 +1393,7 @@
     predice: prediceDe(P3, 'Una profesora y el director escriben en el boletín del colegio. ¿Qué cuestión discuten?', 'Elige antes de ver: después lo comprobamos.',
       marcar({ a1: 'i', b1: 'i', a3: 'o', b2: 'o' }), 'Coincide: los dos quieren más verduras; discuten si el huerto es el camino.'),
     mira: {
+      haz: ['Mira dónde se separan', 'Escribe la cuestión'],
       datos: figDoc(HUERTO, FRASE_3),
       voz: 'Coincidir en algo no cierra la discusión.',
       pasos: [
@@ -1754,6 +1757,7 @@
     predice: prediceDe(P4, 'La asociación de padres publicó este boletín. ¿Qué hace el boletín con el debate de los sábados?', 'Elige antes de ver: después lo comprobamos.',
       marcar({ s1: 'o', s2: 'o', s3: 'i', s4: 'f' }), 'Coincide: el boletín deja a la vista las dos razones y no decide. También es un buen cierre.'),
     mira: {
+      haz: ['Busca lo que comparten', 'Mira cómo cierra la 4'],
       datos: figDoc(SAB),
       voz: 'No todo debate termina en acuerdo.',
       pasos: [
@@ -1949,7 +1953,7 @@
     calidad: 2,
     estado: 'completa',
     // rv-soporte, para las ideas; rv-texto, para las tres mesas del laboratorio, que no cambian en la etapa 18.
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-texto.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/nucleo/kit/piezas/rv-texto.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/textos-argumentativos-y-dialecticos.js'],
     // La unidad no usa letras de fórmula: A y B nombran textos, y se dicen en cada enunciado («los textos A y B»).
     letras: {},
     historia: {

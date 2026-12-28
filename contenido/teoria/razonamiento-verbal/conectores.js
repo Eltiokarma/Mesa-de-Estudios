@@ -561,6 +561,7 @@
       coincide: 'Coincide: tras practicar todos los días se espera bailar bien; «sin embargo» anuncia lo contrario.',
     },
     mira: {
+      haz: ['Prueba «sin equivocarse»', 'Prueba con la quena', 'Prueba «ensayó cada día»', 'Prueba «se equivocó»'],
       datos: PROB1,
       voz: 'Volvamos a la nota: primero, lo que hace esperar.',
       pasos: [
@@ -942,6 +943,7 @@
       coincide: 'Coincide: la falta de luz es la razón; «porque» va delante de ella, y la oración dice lo mismo.',
     },
     mira: {
+      haz: ['Prueba el primer «porque»', 'Prueba con «pero»', 'Prueba con «además»', 'Prueba el otro «porque»'],
       datos: PROB2,
       voz: 'Volvamos al comunicado: primero, cuál es la razón.',
       pasos: [
@@ -1314,6 +1316,7 @@
       coincide: 'Coincide: la última oración junta lo que el folleto ya dijo: es un cierre.',
     },
     mira: {
+      haz: ['Prueba con «por ejemplo»', 'Prueba con «sin embargo»', 'Prueba con «por eso»', 'Prueba con «en resumen»'],
       datos: PROB3,
       voz: 'Volvamos al final del folleto: ¿qué hace esa oración?',
       pasos: [
@@ -1696,6 +1699,7 @@
       coincide: 'Coincide: la fiebre es el obstáculo, y «aunque» va delante de él.',
     },
     mira: {
+      haz: ['Prueba el primer «aunque»', 'Prueba con «como»', 'Prueba con «y además»', 'Prueba el otro «aunque»'],
       datos: PROB4,
       voz: 'Volvamos a la noticia: ¿cuál es el obstáculo?',
       pasos: [
@@ -2080,6 +2084,7 @@
       coincide: 'Coincide: cada espacio pide lo suyo (contraste, adición y causa), y solo esa alternativa cumple en los tres.',
     },
     mira: {
+      haz: ['Prueba «por eso» en el 3', 'Pasa al espacio 1', 'Pasa al espacio 2', 'Lee la que queda'],
       datos: MIRA5,
       voz: 'Volvamos a la hoja: un espacio a la vez.',
       pasos: [
@@ -2216,7 +2221,7 @@
     version: '0.3.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rv-soporte.js'],
+    requiere: ['/nucleo/kit/piezas/rv-soporte.js', '/app/sala/holo-nombra.js', '/app/sala/holo-lectura.js', '/contenido/escenas/razonamiento-verbal/conectores.js'],
     // La unidad no usa letras de fórmula: lo que hay que leer en la figura va en la leyenda de cada juego.
     letras: {},
     historia: HISTORIA,
