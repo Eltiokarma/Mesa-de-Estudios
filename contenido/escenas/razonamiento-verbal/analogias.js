@@ -13,5 +13,13 @@
     'sinonimo-antonimo': [[/^TIBIO/, 'tibia+caliente'], [/cansado/, 'alegre+cansado'], [/contento/, 'alegre+contento'], [/risueño/, 'alegre+risueno'], [/triste/, 'alegre+triste'], [/^aguacero/, 'lluvia+lluviapoca'], [/^llovizna/, 'lluviapoca+lluvia'], [/termómetro/, 'fiebre+enfermera'], [/pobre/, 'monedauna+monedas']],
     'puente-justa': [[/^CANTANTE/, 'cantante+nota'], [/^MINERO/, 'minero+mina'], [/^profesor/, 'profesora+colegio'], [/^enfermo/, 'cama+hospital'], [/^chofer/, 'persona+combi'], [/^cocinero/, 'abuelaolla'], [/^hospital/, 'hospital+enfermera'], [/guitarrista/, 'persona+guitarra'], [/pescador/, 'pescador'], [/bailarín/, 'bailarin'], [/correr/, 'corre']],
   };
-  return va()(M, q, { reglas: COSAS[q.idea] }).escena();
+  // Lo que daría la respuesta: espera en su caja cerrada hasta que el alumno conteste.
+  const GUARDA = {
+    'relacion-no-tema': { juega: { deja: 1 }, predice: { deja: 1 } },
+    'parte-o-clase': { juega: { ve: 'i' }, predice: { deja: 1 } },
+    'clase-y-causa': { juega: { deja: 1, ve: 'i' }, predice: { deja: 1 } },
+    'sinonimo-antonimo': { juega: { ve: 'i' }, predice: { deja: 1 } },
+    'puente-justa': { juega: {}, predice: { deja: 1 } },
+  };
+  return va()(M, q, { reglas: COSAS[q.idea], guarda: GUARDA[q.idea] }).escena();
 });

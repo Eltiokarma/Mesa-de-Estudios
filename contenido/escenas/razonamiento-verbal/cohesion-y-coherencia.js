@@ -13,5 +13,9 @@
     'conocido-y-nuevo': [[/red de caminos|esos caminos corrían/, 'caminoinca'], [/chasquis llevaban|vivían en casitas/, 'chasqui'], [/mensajes viajaban|Esos mensajes/, 'cusco'], [/puentes de soga|Esos puentes/, 'puentesoga'], [/gobernaban/, 'cusco'], [/llamas/, 'llamacarga'], [/quinua crece/, 'panoja'], [/Aguanta heladas/, 'helada'], [/granos se comen/, 'sopa']],
     'incluir': [[/camión/, 'camion'], [/cajas de libros|recibió libros donados|libros donados/, 'cajalibros'], [/abrió las cajas/, 'alumnos'], [/páginas sueltas|necesitaba arreglo|todos estaban rotos/, 'libroroto'], [/estantes/, 'estante'], [/cuadernos de Matemática/, 'cuaderno'], [/equipo de la biblioteca/, 'alumnos']],
   };
-  return va()(M, q, { reglas: COSAS[q.idea] }).escena();
+  // Lo que daría la respuesta: espera en su caja cerrada hasta que el alumno conteste.
+  const GUARDA = {
+    'referente': { juega: { deja: 1, ve: 'f' } },
+  };
+  return va()(M, q, { reglas: COSAS[q.idea], guarda: GUARDA[q.idea] }).escena();
 });

@@ -120,6 +120,18 @@ test('en el transformador, el doble de vueltas se ve como el doble de aros', () 
   for (const [np, ns] of [[200, 400], [100, 800], [400, 100], [300, 300]]) { const [p, s] = aros(np, ns); assert.ok(p > 0 && s > 0); assert.equal(p * ns, s * np, `${np} y ${ns}`); }
 });
 
+test('Razonamiento verbal: la letra manda y el objeto no da la respuesta antes de tiempo', () => {
+  const dir = path.join(__dirname, '../../contenido/teoria/razonamiento-verbal'), T = require('../../nucleo/teoria.js'); holo = require('./holo.js'), taller = require('./holo-taller.js'); global.Kit = global.Kit || require('../../nucleo/kit/kit.js');
+  const [an, al] = [360, 780], cam = b => holo.camara('celular', an, al, 0.64 - b / al), hueco = { w: an - 32, techo: 100, pie: 4 }; let n = 0, chicas = 0;
+  const pone = (u, idea, momento, d, q) => require(`../../contenido/escenas/razonamiento-verbal/${u}.js`)({ unidad: `razonamiento-verbal.${u}`, idea: idea.id, momento, datos: d.datos, estado: d.estado || {}, pieza: d.pieza || idea.pieza, mide: caja => holo.encuadrar(cam(momento === 'predice' ? 36 : 0), { caja, vuelca: 0.1 }, hueco).px, ...q }, taller);
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js') && !f.includes('test'))) { const u = f.slice(0, -3); if (u === 'tema-e-idea-principal') continue; for (const idea of require(path.join(dir, f)).ideas) for (const m of ['juega', 'predice']) {
+    const d = m === 'juega' ? idea.juega.dibujo(T.inicio(idea.juega)) : idea.predice.dibujo, es = pone(u, idea, m, d); n++; const px = holo.encuadrar(cam(m === 'predice' ? 36 : 0), es, hueco).px * es.lee; assert.ok(px > 12, `${u}/${idea.id}/${m}: ${px.toFixed(1)} px`); if (px < 13.4) chicas++; } }
+  assert.ok(n > 120 && chicas < 8, `${chicas} de ${n} figuras con la letra chica`);
+  const ref = require(path.join(dir, 'cohesion-y-coherencia.js')).ideas.find(i => i.id === 'referente'), act = (v, q) => { const vals = { ...T.inicio(ref.juega), ...v }; return pone('cohesion-y-coherencia', ref, 'juega', ref.juega.dibujo(vals), q).actos.map(a => a[0]).filter(a => /\d$/.test(a) && !a.startsWith('la oración')).join(', '); };
+  assert.equal(act({}), 'horno+canasta 1, la caja 2, la caja 3, la caja 4'); assert.equal(act({ lo: 1 }), 'horno+canasta 1, pan 2, la caja 3, la caja 4');
+  assert.equal(act({ lo: 2 }), 'horno+canasta 1, la caja 2, la caja 3, la caja 4', 'si se equivoca, sigue cerrada'); assert.equal(act({}, { logrado: true }), 'horno+canasta 1, pan 2, casa 3, abuela 4');
+});
+
 test('cada archivo del salón y del holograma se puede leer: un nombre repetido lo apagaría entero en el navegador', () => {
   const vm = require('node:vm');
   for (const f of fs.readdirSync(__dirname).filter(f => f.endsWith('.js') && !f.endsWith('.test.js'))) { const s = fs.readFileSync(path.join(__dirname, f), 'utf8'); if (/^\s*(import|export)\b/m.test(s)) continue; assert.doesNotThrow(() => new vm.Script(s, { filename: f }), f); }

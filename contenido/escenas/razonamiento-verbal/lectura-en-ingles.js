@@ -13,5 +13,9 @@
     'stated-or-not': [[/Juliaca with/, 'abuela'], [/walk to school/, 'alumno'], [/medicine/, 'estetoscopio'], [/Open from/, 'museo'], [/Entrance/, 'carne']],
     'infer': [[/left at/, 'bus+reloj:8:00'], [/at 8:15/, 'reloj:8:15'], [/never waits/, 'nina'], [/fridge/, 'refrigeradora'], [/Heat it/, 'microondas'], [/home at seven/, 'reloj:7:00']],
   };
-  return va()(M, q, { reglas: COSAS[q.idea] }).escena();
+  // Lo que daría la respuesta: espera en su caja cerrada hasta que el alumno conteste.
+  const GUARDA = {
+    'palabras-que-enganan': { juega: {} },
+  };
+  return va()(M, q, { reglas: COSAS[q.idea], guarda: GUARDA[q.idea] }).escena();
 });

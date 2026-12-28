@@ -12,5 +12,10 @@
     'implicito': [[/Kevin/, 'corre'], [/7 y 45/, 'reloj:7:45'], [/universidad/, 'birrete']],
     'intencion-global': [[/basura/, 'basura'], [/niños ya no/, 'pelota'], [/escobas/, 'escobas'], [/me caí/, 'persona'], [/poste/, 'poste'], [/alcalde/, 'municipio']],
   };
-  return va()(M, q, { reglas: COSAS[q.idea] }).escena();
+  // Lo que daría la respuesta: espera en su caja cerrada hasta que el alumno conteste.
+  const GUARDA = {
+    'necesaria-probable': { juega: {} },
+    'intencion-global': { juega: {}, predice: {} },
+  };
+  return va()(M, q, { reglas: COSAS[q.idea], guarda: GUARDA[q.idea] }).escena();
 });

@@ -13,5 +13,13 @@
     'tapar-y-releer': [[/presta libros por/, 'libros'], [/siete días/, 'calendario:plazo 7'], [/DNI/, 'dni'], [/diccionarios no|diez diccionarios/, 'diccionario'], [/resisten las heladas/, 'helada'], [/soportan el frío/, 'luna'], [/papa amarga/, 'papahelada'], [/se siembra/, 'cerro']],
     'sin-criterio': [[/instaló paneles/, 'panel'], [/no tenía luz/, 'focoapagado'], [/Ahora tiene luz/, 'foco'], [/computadoras/, 'computadora'], [/se venden en tiendas/, 'tienda'], [/feria de ciencias/, 'calendario:set 20'], [/experimento con materiales|que se iban a botar/, 'botellas'], [/horno con cajas/, 'hornocaja'], [/jurado/, 'jurado']],
   };
-  return va()(M, q, { reglas: COSAS[q.idea] }).escena();
+  // Lo que daría la respuesta: espera en su caja cerrada hasta que el alumno conteste.
+  const GUARDA = {
+    'impertinencia': { juega: {}, predice: {} },
+    'redundancia': { juega: {}, predice: {} },
+    'incompatibilidad': { juega: {}, predice: {} },
+    'tapar-y-releer': { juega: {}, predice: {} },
+    'sin-criterio': { juega: {}, predice: {} },
+  };
+  return va()(M, q, { reglas: COSAS[q.idea], guarda: GUARDA[q.idea] }).escena();
 });

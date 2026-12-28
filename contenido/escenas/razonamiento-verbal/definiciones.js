@@ -13,5 +13,9 @@
     'definicion-defectuosa': [[/^Alpaca/, 'alpaca'], [/^Bofedal/, 'bofedal'], [/^Cóndor/, 'condor'], [/^Pescador/, 'pescador'], [/^Sequía/, 'sequia'], [/^Soltero/, 'persona']],
     'definicion-en-texto': [[/vende chuño/, 'feria'], [/chuño es una papa/, 'chuno'], [/chairo/, 'sopa'], [/muchos meses/, 'sacochuno'], [/3800/, 'cerro'], [/sienten soroche/, 'turista'], [/falta de oxígeno/, 'cansado'], [/doler la cabeza/, 'bus'], [/Camine/, 'vasoagua']],
   };
-  return va()(M, q, { reglas: COSAS[q.idea] }).escena();
+  // Lo que daría la respuesta: espera en su caja cerrada hasta que el alumno conteste.
+  const GUARDA = {
+    'definicion-a-palabra': { juega: {}, predice: {} },
+  };
+  return va()(M, q, { reglas: COSAS[q.idea], guarda: GUARDA[q.idea] }).escena();
 });

@@ -13,5 +13,10 @@
     'sentido-figurado': [[/helada de junio/, 'helada'], [/granizo/, 'granizo+calamina'], [/precio de la papa/, 'sacopapa'], [/municipalidad/, 'municipio'], [/pasaje/, 'bus'], [/baño/, 'baldefrio']],
     'inferir-significado': [[/jarabe/, 'jarabe'], [/un niño lo/, 'nino'], [/frasco azul/, 'frascoazul'], [/lunes por/, 'calendario:lunes'], [/Teo/, 'amigos'], [/fiesta/, 'fiesta']],
   };
-  return va()(M, q, { reglas: COSAS[q.idea] }).escena();
+  // Lo que daría la respuesta: espera en su caja cerrada hasta que el alumno conteste.
+  const GUARDA = {
+    'acepcion': { juega: { ve: 'f' } },
+    'sentido-figurado': { juega: { ve: 'f' } },
+  };
+  return va()(M, q, { reglas: COSAS[q.idea], guarda: GUARDA[q.idea] }).escena();
 });

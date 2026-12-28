@@ -1588,10 +1588,11 @@
         valores: ctr.some(c => !c.opciones) || !ctr.length, opciones: ctr.some(c => c.opciones) });
       // La misión se comprueba al tocar y también en los cuadros de la animación (misiones que piden esperar: «espera media
       // vuelta», un contador que llega solo). Se marca una sola vez: `misionHecha` corta la segunda.
+      // La escena la pregunta también: hay objetos que recién se descubren cuando el alumno ya respondió.
+      const cumplida = () => { if (!mis) return false; if (misionHecha()) return true; try { return mis.logrado(Object.assign({}, vals)) === true; } catch { return false; } };
       const comprobarMision = () => {
         if (!mis || misionHecha()) return;   // el validador asegura que no está cumplida al abrir
-        let ok = false; try { ok = mis.logrado(Object.assign({}, vals)) === true; } catch { ok = false; }
-        if (!ok) return;
+        if (!cumplida()) return;
         const m = misEl, b = m.querySelector('.te-mision-bien');
         m.classList.add('lograda');
         if (mis.bien) { b.innerHTML = E.html(mis.bien); b.hidden = false; }
@@ -1604,7 +1605,7 @@
         T.acotar(ctr, vals);      // un control con tope (su máximo depende de otro) nunca lo pasa
         const P = Kit.piezas[j.pieza || o.piezaPorDefecto], dib = j.dibujo(vals);
         // Pieza viva (montar, como quim-molecula-3d): se monta una vez y después solo se actualiza; las demás, SVG.
-        const enSitio = o.sitio && Object.assign({ valores: Object.assign({}, vals), mano: arr.length > 0, arrastres: arr, controles: ctr }, o.sitio);
+        const enSitio = o.sitio && Object.assign({ valores: Object.assign({}, vals), mano: arr.length > 0, arrastres: arr, controles: ctr, logrado: cumplida() }, o.sitio);
         if (P.montar && !(enSitio && window.Holo && Holo.tienePropia && Holo.tienePropia(P, dib.datos, dib.estado, enSitio))) {
           if (!f._vivo || f._vivo.P !== P) { soltarVivos(f); f._vivo = { P, c: P.montar(f) }; vivos.add(f); }
           f._vivo.c.actualizar(dib.datos, dib.estado || {});

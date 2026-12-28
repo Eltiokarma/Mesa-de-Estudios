@@ -8,9 +8,13 @@
   // Qué objeto acompaña a cada oración, según lo que nombra.
   const COSAS = {
     'emisor-destinatario': [[/Les reenvío/, 'celular'], [/Estimados padres/, 'mama'], [/viernes 12/, 'calendario:viernes 12'], [/plan de seguridad/, 'persona'], [/Los espero/, 'profesora'], [/fichas del paseo/, 'ficha'], [/Repártanlas/, 'alumnos']],
-    'deicticos': [[/no atendemos/, 'puertacerrada'], [/Volvemos/, 'reloj:8:00'], [/local de la junta/, 'casa'], [/9 de junio/, 'calendario:jun 9'], [/Te reenvío/, 'calendario:mayo 16'], [/Mañana recojo/, 'mochila']],
+    'deicticos': [[/no atendemos/, 'puertacerrada'], [/Volvemos/, 'reloj:8:00'], [/local de la junta/, 'casa'], [/9 de junio/, 'calendario:jun 9'], [/Te reenvío/, 'calendario:mayo 14'], [/Mañana recojo/, 'mochila']],
     'registro': [[/dire!|directora:/, 'sobre'], [/permiso/, 'reloj:11:00'], [/dentista/, 'muela'], [/Buenos días/, 'sol'], [/fiebre/, 'fiebre'], [/tareas/, 'cuaderno'], [/Mateo/, 'alumno'], [/Carmen/, 'mama']],
     'misma-frase': [[/mamá entra/, 'mama+cama'], [/son las diez/, 'reloj:10:00'], [/música/, 'parlante'], [/amigo le/, 'amigos'], [/guardián/, 'parque'], [/papas fritas/, 'papasfritas'], [/llama al mozo/, 'manoalzada'], [/tiene sal/, 'sal']],
   };
-  return va()(M, q, { reglas: COSAS[q.idea] }).escena();
+  // Lo que daría la respuesta: espera en su caja cerrada hasta que el alumno conteste.
+  const GUARDA = {
+    'emisor-destinatario': { juega: {}, predice: {} },
+  };
+  return va()(M, q, { reglas: COSAS[q.idea], guarda: GUARDA[q.idea] }).escena();
 });
