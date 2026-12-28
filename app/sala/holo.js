@@ -278,13 +278,14 @@
     }
     // Un texto escrito sobre una hoja acostada (`cabe`: cuánto mide su renglón en la escena) crece y se achica con la hoja.
     const renglon = (c, q) => { const r = pr([c.p[0], c.p[1] + c.cabe, c.p[2]]); return Math.min(1.35, Math.max(0.74, (q[1] - r[1]) / (c.salto || 17))); };
-    for (const c of cuerpos) if (c.t === 'letra' && op(c) > 0.01) { const q = (c.fija ? quieto : pr)(c.p); const f = c.cabe ? renglon(c, q) : 1; letras.push({ k: c.k, quieta: !!(c.dentro || c.fija || c.clavada || c.cabe), x: q[0] + (c.dx || 0), y: q[1] + (c.dy || 0) * f, tam: (c.tam || 16) * f, partes: c.partes, ancla: c.ancla, a: op(c), peso: c.peso, dentro: true, sola: !!o.orden && !c.clavada }); }
+    for (const c of cuerpos) if (c.t === 'letra' && op(c) > 0.01) { const q = (c.fija ? quieto : pr)(c.p); const f = c.cabe ? renglon(c, q) : 1; letras.push({ k: c.k, quieta: !!(c.dentro || c.fija || c.clavada || c.cabe), x: q[0] + (c.dx || 0), y: q[1] + (c.dy || 0) * f, tam: (c.tam || 16) * f, partes: c.partes, ancla: c.ancla, a: op(c), peso: c.peso, cabe: !!c.cabe, dentro: true, sola: !!o.orden && !c.clavada }); }
     // Las asas: un anillo claro con dos puntas, en la dirección en que se puede jalar.
     const asas = []; for (const c of cuerpos) if (c.t === 'asa') {
       const q = pr(c.p), ejes = (c.mueve || []).map(m => { const r = pr(c.p.map((v, i) => v + m.dir[i])); return { control: m.control, dx: r[0] - q[0], dy: r[1] - q[1] }; }); asas.push({ x: q[0], y: q[1], ejes, ...(c.toma ? { toma: c.toma, en: c.en, base: c.base.map(b => { const r = pr(c.p.map((v, i) => v + b[i] * 10)); return [(r[0] - q[0]) / 10, (r[1] - q[1]) / 10]; }) } : null) }); ti = tinta(c);
       ctx.beginPath(); ctx.arc(q[0], q[1], 11, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill(); ctx.strokeStyle = rgba(ti, 1); ctx.lineWidth = 2.6; ctx.stroke(); ctx.beginPath(); ctx.arc(q[0], q[1], 3.4, 0, 7); ctx.fillStyle = ctx.strokeStyle; ctx.fill();
       for (const m of ejes) for (const s of [1, -1]) { const w = Math.atan2(m.dy * s, m.dx * s), x = q[0] + Math.cos(w) * 21, y = q[1] + Math.sin(w) * 21; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 7 * Math.cos(w - 0.6), y - 7 * Math.sin(w - 0.6)); ctx.moveTo(x, y); ctx.lineTo(x - 7 * Math.cos(w + 0.6), y - 7 * Math.sin(w + 0.6)); ctx.lineCap = 'round'; ctx.lineWidth = 2.6; ctx.stroke(); }
     }
+    if (o.letra && o.letra !== 1) for (const l of letras) if (!l.cabe) l.tam *= o.letra;
     return { toques, letras, asas, W, H, orden: orden.map(x => x.c.k) };
   }
   // Dónde caben las letras. Antes de pintar una escena se mira dónde cae cada letra y cada línea; la letra que pisa a otra, o a la
@@ -311,6 +312,13 @@
       let mejor = [0, 0], m = costo(0, 0); if (m > 0) for (let dy = -30; dy <= 30; dy += 3) for (let dx = -64; dx <= 64; dx += 8) { if (Math.abs(dx) * 0.7 + Math.abs(dy) >= m) continue; const c = costo(dx, dy); if (c < m) { m = c; mejor = [dx, dy]; } }
       l.ya = true; l.x0 += mejor[0]; l.y += mejor[1]; puestas.push(caja(l)); if (mejor[0] || mejor[1]) sale[l.k] = mejor; }
     return sale;
+  }
+  // Cuántas parejas de letras se pisan todavía, ya acomodadas. Con esto la sala sabe si a la escena le falta alto (holo-sala.js, tallaDe).
+  function pisados(ctx, cam, cuerpos, o, W, fuente, techo) {
+    const letras = mover(pintar(MUDO, cam, cuerpos, o).letras, null, acomodar(ctx, cam, cuerpos, o, W, fuente, techo), 1).filter(l => l.a > 0.3 && l.partes.some(p => String(p.t).trim())), h = l => l.tam * 0.36; let n = 0;
+    for (const l of letras) { l.w = l.partes.reduce((a, p) => { ctx.font = `${p.peso || l.peso || 700} ${(p.sub ? l.tam * 0.64 : l.tam).toFixed(1)}px ${fuente}`; return a + ctx.measureText(p.t).width; }, 0); l.x0 = l.ancla === 'izq' ? l.x : l.ancla === 'der' ? l.x - l.w : l.x - l.w / 2; }
+    for (let i = 0; i < letras.length; i++) for (let j = i + 1; j < letras.length; j++) { const a = letras[i], b = letras[j]; if (Math.min(a.x0 + a.w, b.x0 + b.w) - Math.max(a.x0, b.x0) > 1 && Math.min(a.y + h(a), b.y + h(b)) - Math.max(a.y - h(a), b.y - h(b)) > 1) n++; }
+    return n;
   }
   // Suma lo que se corrió cada letra; de una escena a la siguiente pasa de un sitio al otro sin saltar (u de 0 a 1).
   const mover = (letras, a, b, u) => { for (const l of letras) { const v = (a && a[l.k]) || [0, 0], w = (b && b[l.k]) || (a && a[l.k] && !b ? v : [0, 0]); l.x += v[0] + (w[0] - v[0]) * u; l.y += v[1] + (w[1] - v[1]) * u; } return letras; };
@@ -368,5 +376,5 @@
   // Lo que cambia sin parar (un ángulo que gira solo, un control bajo el dedo) no se anima: se sigue. Con una transición
   // por cuadro, cada una empezaría de cero antes de avanzar y el dibujo se quedaría quieto mientras los números corren.
   const seguido = (u, t) => { u.racha = t - (u.antes === undefined ? -Infinity : u.antes) < 260 ? (u.racha || 0) + 1 : 0; u.antes = t; return u.racha >= 2; };
-  return { CAMARAS, LENTE, COLOR, PIEL, MATERIAL, ELEMENTO, camara, entre, con, seguido, pintar, acomodar, mover, escribir, haz, sombra, encuadrar, apilar, tocado, suave, casco, clon };
+  return { CAMARAS, LENTE, COLOR, PIEL, MATERIAL, ELEMENTO, camara, entre, con, seguido, pintar, acomodar, pisados, mover, escribir, haz, sombra, encuadrar, apilar, tocado, suave, casco, clon };
 });

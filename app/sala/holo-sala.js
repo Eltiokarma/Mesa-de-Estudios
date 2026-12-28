@@ -40,7 +40,7 @@
   function medir() {
     if (!e) return;
     const an = root.innerWidth, al = root.innerHeight, pc = root.matchMedia(ANCHA).matches && an / al > 1.15, vista = pc ? 'pc' : 'celular';
-    e.cam = H.camara(vista, an, al, pc ? 0.72 : (e.altura || 0.405) - (e.sube || 0) / al);
+    e.cam = H.camara(vista, an, al, pc ? 0.72 : (e.altura || (e.a && e.a.hondo) || 0.405) - (e.sube || 0) / al);
     const [lx, ly] = e.cam.lente, dpr = Math.min(2, root.devicePixelRatio || 1);
     if (e.dpr !== dpr || e.w !== an || e.h !== al) { e.dpr = dpr; e.w = an; e.h = al; e.lz.width = Math.round(an * dpr); e.lz.height = Math.round(al * dpr); }
     e.base.style.cssText = `width:${e.cam.img[0]}px;height:${e.cam.img[1]}px;transform:translate(${e.cam.ox}px,${e.cam.oy}px)`;
@@ -80,7 +80,7 @@
       const esc = e.a ? escala(e.a) : 1, alto = (e.a ? e.a.alto : e.altoFig || 0.25) * esc, luz = H.suave(en / 0.5);
       if (e.a) H.sombra(c, e.cam, e.a.ancho * esc, (e.a.caja ? e.a.caja[1] + 0.2 * e.a.ancho : e.a.ancho) * esc, luz); H.haz(c, e.cam, alto + 0.03, (e.a ? e.a.ancho : 0.15) * esc, luz);
       if (e.a) {
-        const v0 = e.vu === undefined ? e.a.vuelca || 0 : e.vu, lista = H.entre(e.de, e.a.cuerpos, pasa(e.a, k), modoDe(e.a)), vu = v0 + ((e.a.vuelca || 0) - v0) * (quieto() ? 1 : H.suave(k)), o = { giro: (e.a.giro || 0) + e.giro, vuelca: vu + (e.alzado || 0), esc, alza: e.a.caja ? e.alza : H.LENTE.z + 0.022, orden: !!e.a.caja };
+        const v0 = e.vu === undefined ? e.a.vuelca || 0 : e.vu, lista = H.entre(e.de, e.a.cuerpos, pasa(e.a, k), modoDe(e.a)), vu = v0 + ((e.a.vuelca || 0) - v0) * (quieto() ? 1 : H.suave(k)), o = { giro: (e.a.giro || 0) + e.giro, vuelca: vu + (e.alzado || 0), esc, alza: e.a.caja ? e.alza : H.LENTE.z + 0.022, orden: !!e.a.caja, letra: letraDe(e.a, esc) };
         const ancho = e.cam.vista === 'pc' ? e.cam.lente[0] * 2 : an, sitio = sitioDe(e.a, esc, ancho);
         // Se prende de abajo hacia arriba, desde la lente.
         const top = y0 + 60 - (y0 + 60 - 40) * H.suave((en - 0.2) / 0.8);
@@ -98,7 +98,7 @@
   function sitioDe(a, esc, ancho) {
     const v = `${e.cam.an}x${e.cam.al}·${e.cam.lente[1].toFixed(0)}·${e.fuentes ? 1 : 0}`; if (a._sitio && a._sitio.v === v) return a._sitio.s;
     if (e.ultimo && e.ultimo !== a) e.sitioDe = e.ultimo._sitio && e.ultimo._sitio.s; e.ultimo = a;
-    a._sitio = { v, s: a.caja ? H.acomodar(e.ctx, e.cam, a.cuerpos, { giro: a.giro || 0, vuelca: a.vuelca || 0, esc, alza: e.alza, orden: true }, ancho, TIPO, 88) : {} }; return a._sitio.s;
+    a._sitio = { v, s: a.caja ? H.acomodar(e.ctx, e.cam, a.cuerpos, { giro: a.giro || 0, vuelca: a.vuelca || 0, esc, alza: e.alza, orden: true, letra: letraDe(a, esc) }, ancho, TIPO, 88) : {} }; return a._sitio.s;
   }
   // ---------- quién sale a la mesa y cuándo ----------
   // Un personaje puede dirigir los objetos de la escena que está puesta (docs/holograma.md, «Objetos con señal»):
@@ -117,6 +117,7 @@
     e.de = medio && medio.map(H.clon); if (!e.modo) e.p0 = t; e.modo = 'escena'; e.t0 = t;
     e.a = Object.assign({}, escena); if (H.seguido(e, t)) { e.de = escena.cuerpos; e.vu = undefined; e.t0 = -Infinity; e.fin = null; if (fin) fin(); } pedir();
   }
+  const letraDe = (a, esc) => (a.letra0 && esc < a.letra0 && e.cam.vista !== 'pc' ? esc / a.letra0 : 1);
   // La escena se agranda hasta llenar el sitio que tiene, sin pasarse.
   function escala(a) {
     if (a.caja) { const r = H.encuadrar(e.cam, a, { w: ANCHO_FIG() - 8, techo: 96 + (a.aire || 0), pie: 4 }); e.alza = r.alza; const v = Math.min(r.esc, a.tope || Infinity); return v; }
@@ -138,7 +139,7 @@
     fig._propia = !!propia; fig.style.touchAction = propia ? 'none' : ''; if (!bien) { solo(); fig._toque = null; return false; }
     fig.innerHTML = P.dibujar(datos, estado || {}); fig._svg = fig.firstElementChild; const es = propia || E.cuerpos(datos, estado || {}, P); fig._toque = propia ? es.toque : E.toque; fig._dice = propia ? es.dice : E.dice; fig._asa = (es.cuerpos || []).some(b => b.t === 'asa'); fig._q = q;
     if (caja) caja.classList.toggle('ya-dice', !!es.dicho || (!propia && !!es.dice)); cont.classList.toggle('h-ya-dice', !!es.dicho || (!propia && !!es.dice));
-    if (propia) altoDe(q.busca ? 'busca' : q.momento); if (cont._mueve) cont._mueve();
+    if (propia) altoDe(q.busca ? 'busca' : q.momento, es, q); if (cont._mueve) cont._mueve();
     // Primero se mira y después se lee: mientras los cuerpos viajan, el texto del paso espera (nunca con movimiento reducido).
     if (es.dura > DURA && !quieto()) { cont.classList.add('h-mueve'); const ya = () => { clearTimeout(tope); cont.classList.remove('h-mueve'); cont._mueve = null; }, tope = setTimeout(ya, es.dura + 400); cont._mueve = ya; poner(es, ya); } else poner(es);
     agarrar(fig); return true;
@@ -146,7 +147,21 @@
   // Un cuento (holo-cuento.js) pone sus propias escenas: aquí se pintan y se dejan girar.
   H.enCuento = (fig, es, chica) => { if (!encendido() || !e) return; fig._propia = true; fig._toque = null; fig.style.touchAction = 'none'; const h = es.leer ? 0.46 : chica ? 0.36 : root.innerHeight < 700 ? 0.4 : 0.46; if (e.cam && e.cam.vista !== 'pc' && e.altura !== h) { e.altura = h; medir(); } poner(es); agarrar(fig); };
   // Con escena propia, la figura gana sitio en los momentos en que se mira y se mueve.
-  function altoDe(m) { if (!e.cam || e.cam.vista === 'pc') return; const a = m === 'busca' ? 0.36 : m === 'mira' ? 0.47 : m === 'juega' ? 0.45 : 0.405; if (e.altura !== a) { e.altura = a; medir(); } }
+  function altoDe(m, es, q) { if (!e.cam || e.cam.vista === 'pc') return; const a = tallaDe(m === 'busca' ? 0.36 : m === 'mira' ? 0.47 : m === 'juega' ? 0.45 : 0.405, m, es, q); if (e.altura !== a) { e.altura = a; medir(); } }
+  // Las letras no se achican con la figura: en una pantalla baja, una escena con muchos rótulos los amontonaría. Si los rótulos se
+  // pisan más que en un celular de 780 px, el disco baja hasta donde dejen de pisarse (56 % de la pantalla como mucho). Y al leer hacia
+  // abajo, cuando la figura cede su sitio al texto, las letras se achican con ella desde el tamaño en que todavía cabían (es.letra0).
+  const SOBRADO = 316, HONDO = [0.5, 0.56];
+  function tallaDe(a, m, es, q) {
+    es.letra0 = 0; const { an, al } = e.cam, b = LARGOS.has(m) ? 36 : 0, y = a * al - b; if (!es.caja || y >= SOBRADO) return a;
+    const k = `${q.unidad}.${q.idea}.${m}.${q.paso}.${q.real ? 1 : 0}.${an}x${al}.${a}`, T = e.tallas || (e.tallas = new Map()); let t = T.get(k);
+    if (!t) {
+      const ve = px => { const cam = H.camara('celular', an, al, px / al), r = H.encuadrar(cam, es, { w: an - 32, techo: 96 + (es.aire || 0), pie: 4 }), esc = Math.min(r.esc, es.tope || Infinity); return { esc, n: H.pisados(e.ctx, cam, es.cuerpos, { giro: es.giro || 0, vuelca: es.vuelca || 0, esc, alza: r.alza, orden: true }, an, TIPO, 88) }; };
+      const z = ve(SOBRADO), op = [a, ...HONDO.filter(h => h > a)], v = [ve(y)]; let i = 0; while (v[i].n > z.n && i < op.length - 1) { i++; v.push(ve(op[i] * al - b)); }
+      if (v[i].n >= v[0].n) i = 0; t = { a: op[i], esc: v[i].n > z.n ? z.esc : v[i].esc }; T.set(k, t);
+    }
+    es.letra0 = t.esc; if (t.a > a) es.hondo = t.a; return t.a;
+  }
   H.enMira = (fig, zona, P, m, i, html, q) => { const p = m.pasos[i - 1]; return H.enTeoria(fig, P, m.datos, Object.assign({}, m.base || {}, p.estado || {}), Object.assign({ paso: i - 1, busca: !!(m.busca && m.busca[i]) }, q)); };
   // ---------- una figura que no es escena: cabe en la luz o sale del proyector como una hoja ----------
   // Una figura alta baja el disco para tener más aire (hasta la mitad de la pantalla). Si ni así su letra llegaría a leerse
