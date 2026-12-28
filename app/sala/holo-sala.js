@@ -173,6 +173,10 @@
     if (!e || !e.cam) return 40; const { an, al, vista } = e.cam, pc = vista === 'pc';
     return H.encuadrar(pc ? e.cam : H.camara('celular', an, al, BAJO[BAJO.length - 1] - (LARGOS.has(m) ? 36 : 0) / al), { caja, vuelca: 0.1 }, { w: pc ? ANCHO_FIG() - 8 : an - 32, techo: 100, pie: 4 }).px;
   }
+  // Al bajar hacia los controles la figura les cede sitio, pero un texto se lee mientras se responde: su letra no baja de 12,8 px.
+  function topeDe(es) {
+    if (!es || !es.lee) return 84; if (es.tope84) return es.tope84; const h = e.altura || es.hondo || 0.405; let v = 84; while (v > 40 && letraEn(es, h, v) < 12.8) v -= 4; return (es.tope84 = v);
+  }
   function renglones(a, es, b) {
     const px = h => letraEn(es, h, b); let m = a, p = px(a);
     for (const h of BAJO) { if (p >= BUENA) break; if (h <= a) continue; const z = px(h); if (z < p + 0.25) break; m = h; p = z; } if (m > a) es.hondo = m; return m;
@@ -362,7 +366,7 @@
   // Al leer hacia abajo, la mirada baja a la mesa: la figura sube un poco y el texto gana sitio.
   // En los momentos de leer y responder ya empieza arriba.
   const LARGOS = new Set(['predice', 'regla', 'mundo', 'resuelve', 'ahora-tu']); let base = 0;
-  function subir(y) { if (!e || !e.cam) return; const v = e.cam.vista === 'celular' && !e.larga ? Math.min(84, Math.max(base, y)) : 0; if (v !== (e.sube || 0)) { e.sube = v; medir(); } }
+  function subir(y) { if (!e || !e.cam) return; const v = e.cam.vista === 'celular' && !e.larga ? Math.min(topeDe(e.a), Math.max(base, y)) : 0; if (v !== (e.sube || 0)) { e.sube = v; medir(); } }
   // Un control de pocos pasos va en una sola fila (− valor +); si la figura se toca, se dice qué se toca, y si no tiene círculo
   // que jalar, no se le pide.
   function mandos(raizIdea) {
