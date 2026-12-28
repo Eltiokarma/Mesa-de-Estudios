@@ -254,6 +254,7 @@
       noCoincide: 'Revisemos: el martes se usó un cuarto de lo que quedaba, no del agua del inicio.',
     },
     mira: {
+      haz: ['Sube al martes', 'Sube al lunes', 'Escríbelo con letras'],
       pieza: PZ,
       datos: { escena: 'tanque', meta: 'Del final al inicio', flechas: true,
         capas: [{ f: 0.5, papel: 'dato' }, { f: 1 / 6, usada: true, t: 'Martes: deja 3/4', desde: 1 }, { f: 1 / 3, usada: true, t: 'Lunes: deja 2/3', desde: 2 }],
@@ -628,6 +629,7 @@
       noCoincide: 'Revisemos: las personas son las mismas; se cuentan con cada reparto y se igualan.',
     },
     mira: {
+      haz: ['Sienta de 6 en 6', 'Iguala las dos cuentas', 'Comprueba con 9 mesas'],
       pieza: PZ,
       datos: { escena: 'bancas', meta: 'Las mismas personas', filas: [
         { rotulo: '5 por mesa: 3 de pie', bancas: 9, por: 5, sentados: 45, pie: 3 },
@@ -955,6 +957,7 @@
       noCoincide: 'Revisemos: la frase habla de un mismo momento, y en él la prima tiene los 20 de Carlos.',
     },
     mira: {
+      haz: ['Mide cuánto pasa', 'Réstale lo mismo a la prima', 'Compara las diferencias'],
       pieza: PZ,
       datos: { escena: 'edades', columnas: ['Hoy', { t: 'Cuando ella tenga 20', papel: 'tiempo' }], personas: [
         { nombre: 'Carlos', celdas: ['20', { t: '34', desde: 0 }] }, { nombre: 'Prima', alto: 0.8, celdas: [{ t: '6', papel: 'seguro', desde: 2 }, { t: '20', desde: 0 }] }],
@@ -1318,6 +1321,7 @@
       noCoincide: 'Revisemos: lo que se suma es lo que llena cada llave en una hora.',
     },
     mira: {
+      haz: ['Suma otra hora', 'Llena el tanque', 'Compara con la llave rápida'],
       pieza: PZ,
       datos: { escena: 'tanque', llaves: ['A', 'B'], meta: 'Hora por hora', flechas: true, capas: capasHoras(4, 12, 3, { paso: true, sinRotulo: true }),
         marcas: [{ f: 1 / 3, t: 'Hora 1: 1/3', papel: 'dato' }, { f: 2 / 3, t: 'Hora 2: 2/3', desde: 1 }, { f: 1, t: 'Hora 3: lleno', papel: 'seguro', desde: 2 }] },
@@ -1680,6 +1684,7 @@
       noCoincide: 'Revisemos: se escribe el tiempo de cada viaje con la misma distancia.',
     },
     mira: {
+      haz: ['Mira el viaje rápido', 'Resta los dos tiempos', 'Comprueba con 150 km'],
       pieza: PZ,
       datos: { escena: 'ruta', origen: 'Salida', destino: 'Llegada', D: { t: 'x km' }, viajes: [
         { rotulo: { t: 'A 50 km/h: x/50 horas', papel: 'dato' }, horas: 3, papel: 'dato' },
@@ -2013,6 +2018,7 @@
       noCoincide: 'Revisemos: el gasto se escribe con la compra real y con la imaginada.',
     },
     mira: {
+      haz: ['Imagina la otra compra', 'Ordena la ecuación', 'Elige la que sirve'],
       pieza: PZ,
       datos: { escena: 'estante', meta: 'Con S/ 60, dos compras', repisas: [
         { rotulo: { t: 'Real: x lapiceros', papel: 'factor' }, n: '?', papel: 'factor' }, { rotulo: 'Imaginada: x + 10, a S/ 1 menos', n: '?' }],
@@ -2263,7 +2269,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-enunciado.js'],
+    requiere: ['/nucleo/kit/piezas/rm-enunciado.js', '/app/sala/holo-plano.js', '/app/sala/holo-patio.js', '/app/sala/holo-fichero.js', '/contenido/escenas/razonamiento-matematico/planteo-de-ecuaciones.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       x: 'la cantidad que se busca; cada ejercicio dice cuál es',

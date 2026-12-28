@@ -262,5 +262,5 @@
     if (q.pieza === 'rm-movimientos') return movimientos(q);
     return {};
   }
-  return { de };
+  return { de, COSA, persona };
 });

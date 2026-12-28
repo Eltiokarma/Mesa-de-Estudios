@@ -316,6 +316,7 @@
       noCoincide: `Revisemos: en los ${QP.length} órdenes que quedan, Ciro tiene a Ana de un lado y a Beto del otro.`,
     },
     mira: {
+      haz: ['Pasa a Ana a la derecha', 'Cuenta los que quedan', 'Mira dónde va Ana', 'Mira dónde va Dina'],
       pieza: OR,
       datos: bancaP({ mira: true }),
       voz: 'Prueba los dos lados de Ciro y mira qué se repite.',
@@ -847,6 +848,7 @@
       noCoincide: 'Revisemos: Eva en el 1 y Fito en el 4, o Eva en el 2 y Fito en el 5. En los dos casos, dos pisos en medio.',
     },
     mira: {
+      haz: ['Sube a Eva al piso 2', 'Mira los pisos de en medio', 'Compara los dos casos', 'Cuenta saltos y pisos'],
       pieza: OR,
       datos: { escena: 'edificio', pisos: P2_PISOS, edificios: P2_CASOS.map((o, k) => edP2(o, k + 1, k + 1)) },
       voz: 'Prueba cada lugar del bloque y cuenta lo de en medio.',
@@ -1357,6 +1359,7 @@
       noCoincide: 'Revisemos: la pista solo descarta que Eva sea más alta. Quedan dos casos: más baja, o de la misma talla.',
     },
     mira: {
+      haz: ['Prueba que midan lo mismo', 'Descarta el otro caso', 'Di qué es seguro', 'Mira qué falta saber'],
       pieza: OR,
       datos: tallaP({ mira: true }),
       voz: 'Mira los dos casos que la pista deja en pie.',
@@ -1773,6 +1776,7 @@
       noCoincide: `Revisemos un caso: ${EP.Ana} + ${EP.Beto} = ${EP.Ciro} + ${EP.Dina}. Ana le gana 2 a Ciro, y Dina le gana 2 a Beto.`,
     },
     mira: {
+      haz: ['Ponles edades', 'Compara a Ana con Ciro', 'Busca la franja abajo', 'Prueba con otras edades'],
       pieza: OR,
       datos: barrasP({ mira: true }),
       voz: 'Compara las barras; después, la franja.',
@@ -2178,6 +2182,7 @@
       noCoincide: 'Revisemos: mira la cuchara de Dina. Ella te mira de frente, así que su derecha queda a la izquierda del dibujo.',
     },
     mira: {
+      haz: ['Siéntate como Dina', 'Mira su cuchara', 'Compara las dos flechas', 'Sienta a Eva'],
       pieza: OR,
       datos: mesaP({ mira: true }),
       voz: 'Sigue la flecha de cada uno: contra el reloj.',
@@ -2582,6 +2587,7 @@
       noCoincide: `Revisemos: desde la 1, al cruzar la mesa se llega a la ${P6_FRENTE}, en el lado de arriba. La 5 queda en diagonal.`,
     },
     mira: {
+      haz: ['Mira la silla 8', 'Mira la silla 5', 'Cruza la mesa', 'Compara con la redonda'],
       pieza: OR,
       datos: { escena: 'mesa', forma: 'cuadrada', porLado: 2, numeros: numeros(8), sentados: [{ s: 0, t: 'Ana', ref: true }],
         marcas: [{ s: 1, desde: 1 }, { s: 7, desde: 2 }, { s: 4, desde: 3 }, { s: frQ(0, 2), seguro: true, desde: 4 }], frente: [{ de: 0, a: frQ(0, 2), desde: 4 }] },
@@ -3073,7 +3079,7 @@
     // Pasó el lector en frío y el auditor (19 nov): calidad 2, y el validador común lo exige.
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-orden.js', '/nucleo/kit/piezas/rm-tablero.js', '/nucleo/orden3d.js', '/nucleo/kit/piezas/rm-orden-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-orden.js', '/nucleo/kit/piezas/rm-tablero.js', '/nucleo/orden3d.js', '/nucleo/kit/piezas/rm-orden-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-patio.js', '/app/sala/holo-fichero.js', '/contenido/escenas/razonamiento-matematico/ordenamiento-de-informacion.js'],
     // La tabla de letras de la unidad (molde §0.4): aquí casi no hay letras de fórmula; las personas van por su nombre.
     letras: {},
     // Glosario (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso, de 2 a 4 por idea con su `simple`.

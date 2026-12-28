@@ -237,6 +237,7 @@
       noCoincide: 'Revisemos: cada grupo tendría que sumar la mitad del total.',
     },
     mira: {
+      haz: ['Arma los dos grupos', 'Prueba con números pares', 'Suma solo pares'],
       pieza: PZ,
       datos: { escena: 'bandeja', conResultado: true,
         filas: [{ rotulo: 'Grupo 1', cartas: cartas([7, 6, 1]), resultado: { t: '14', desde: 1 } }, { rotulo: 'Grupo 2', cartas: cartas([5, 4, 3, 2]), resultado: { t: '14', desde: 1 } }],
@@ -654,6 +655,7 @@
       noCoincide: 'Revisemos: cada esquina está en dos lados.',
     },
     mira: {
+      haz: ['Suma los tres lados', 'Junta tarjetas y esquinas', 'Reparte entre los tres lados', 'Compara con la cruz'],
       pieza: PZ,
       datos: Object.assign(marco(3, comp(P2.v), cartas(P2.m), P2.v.map(() => ({ t: f0(P2.S), desde: 3 }))).datos,
         { nota: [{ t: 'Del 1 al 6: total 21', papel: 'total' }, { t: 'Esquinas: 1 + 3 + 5 = 9', desde: 1 }] }),
@@ -1028,6 +1030,7 @@
       noCoincide: 'Revisemos: la cuenta con las mayores da una cota, y falta armarla.',
     },
     mira: {
+      haz: ['Pon las cuatro más grandes', 'Prueba el entero de abajo', 'Busca esquinas que sumen 24'],
       pieza: PZ,
       datos: Object.assign(marco(4, A_P3.v.map(q => ({ t: f0(q), papel: 'compartida', desde: 3 })), A_P3.m.map(q => ({ t: f0(q), desde: 3 })), A_P3.v.map(() => ({ t: '15', desde: 3 }))).datos,
         { nota: [{ t: 'Del 1 al 8: total 36', papel: 'total' }, { t: '5 + 6 + 7 + 8 = 26 → 15,5', desde: 1 }] }),
@@ -1347,6 +1350,7 @@
       noCoincide: 'Revisemos: por el centro pasan cuatro líneas.',
     },
     mira: {
+      haz: ['Suma las líneas del centro', 'Descuenta las nueve casillas', 'Suma dos casillas opuestas'],
       pieza: PZ,
       datos: { escena: 'tablero', celdas: LS.map((f, i) => f.map((q, k) => (i === 1 && k === 1 ? { t: '5', papel: 'compartida' } : { t: f0(q) }))),
         lineas: [{ tipo: 'fila', k: 1, papel: 'compartida', desde: 1 }, { tipo: 'columna', k: 1, papel: 'compartida', desde: 1 }, { tipo: 'diagonal', papel: 'compartida', desde: 1 }, { tipo: 'contra', papel: 'compartida', desde: 1 }],
@@ -1689,6 +1693,7 @@
       noCoincide: 'Revisemos: aquí las líneas multiplican.',
     },
     mira: {
+      haz: ['Multiplica las del centro', 'Quita lo que ya estaba', 'Multiplica dos opuestas'],
       pieza: PZ,
       datos: { escena: 'tablero', celdas: M6.map((f, i) => f.map((q, k) => (i === 1 && k === 1 ? { t: '6', papel: 'compartida' } : { t: f0(q) }))),
         lineas: [{ tipo: 'fila', k: 1, papel: 'compartida', desde: 1 }, { tipo: 'columna', k: 1, papel: 'compartida', desde: 1 }, { tipo: 'diagonal', papel: 'compartida', desde: 1 }, { tipo: 'contra', papel: 'compartida', desde: 1 }],
@@ -2021,6 +2026,7 @@
       noCoincide: 'Revisemos: sube fila por fila.',
     },
     mira: {
+      haz: ['Suma fila por fila', 'Sigue los caminos', 'Cuenta cada adobe'],
       pieza: PZ,
       datos: Object.assign(muro(subir(P6).map((f, i) => f.map(q => ({ t: f0(q), desde: i === 3 ? 0 : 1 })))).datos, { pesos: pesos(4).map(w => ({ t: `× ${f0(w)}`, papel: 'compartida', desde: 2 })) }),
       voz: 'Cada adobe de abajo, tantas veces como caminos.',
@@ -2366,7 +2372,7 @@
     version: '0.4.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-casillas.js', '/nucleo/arreglos3d.js', '/nucleo/kit/piezas/rm-arreglo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-casillas.js', '/nucleo/arreglos3d.js', '/nucleo/kit/piezas/rm-arreglo-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-patio.js', '/app/sala/holo-fichero.js', '/contenido/escenas/razonamiento-matematico/arreglos-numericos.js'],
     letras: { T: 'el total de todos los números del reto', S: 'la suma común de cada línea', V: 'la suma de las esquinas (V de vértices)', c: 'el número de la casilla compartida o del centro', n: 'el orden del cuadrado: casillas por fila', a: 'una de dos casillas opuestas', b: 'la otra de dos casillas opuestas', P: 'el producto común de cada línea', x: 'el número de la casilla que se busca' },
     glosario: GLOSARIO,
     laboratorio: [mesaSolidos, mesaReparto, mesaTri, mesaMagico],

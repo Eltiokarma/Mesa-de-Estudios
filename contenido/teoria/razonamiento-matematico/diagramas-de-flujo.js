@@ -426,6 +426,7 @@
       noCoincide: 'Revisemos qué valor tiene la pizarra cuando llega cada caja.',
     },
     mira: {
+      haz: ['Duplica el valor', 'Súmale 3', 'Compara con el otro orden'],
       pieza: PZ,
       datos: diag(P1, { extra: { activo: [0, 1, 2, 2], objeto: [{ tipo: 'pizarra', dentro: 'x = 4', t: 'vasos por preparar' }, { tipo: 'pizarra', dentro: 'x = 8', t: 'vasos por preparar' }, { tipo: 'pizarra', dentro: 'x = 11', papelDentro: 'seguro', t: 'vasos por preparar' }],
         tabla: tablaX([4, 8, 11], { fin: true, pasoAPaso: true }) } }),
@@ -661,6 +662,7 @@
       noCoincide: 'Revisemos con qué valor se llega al rombo y qué pregunta exactamente.',
     },
     mira: {
+      haz: ['Pregunta en el rombo', 'Compara 4 con 4', 'Sigue la flecha «no»'],
       pieza: PZ,
       datos: Object.assign(dibujoAgencia(3, { plano: true }).datos, { activo: [1, 2, 2, 4], apagados: [[], [], [], [3]] }),
       voz: 'Primero la caja; después, la pregunta.',
@@ -894,6 +896,7 @@
       noCoincide: 'Revisemos por dónde pasa primero el recorrido: por el rombo o por la caja.',
     },
     mira: {
+      haz: ['Pregunta si 20 < 20', 'Sal del bucle', 'Prueba con un sol menos'],
       pieza: PZ,
       datos: Object.assign(dibujoJ3(20, { sinFinal: true, vacia: true }).datos, { activo: [1, 1, 3, 3], apagados: [[], [], [2], [2]], nota: [{ t: '0 vueltas: x sigue en 20', papel: 'seguro', desde: 2 }] }),
       voz: 'El rombo va antes que el cuerpo.',
@@ -1119,6 +1122,7 @@
       noCoincide: 'Revisemos qué valores se muestran y qué pide la pregunta: contarlos o sumarlos.',
     },
     mira: {
+      haz: ['Pregunta con x = 32', 'Cuenta los mostrados', 'Suma los mostrados'],
       pieza: PZ,
       datos: diag(P4, { extra: { tabla: tablaMuestra(correr(P4), { desde: () => 0 }), activo: [2, 1, 4, 4], notas: 1, nota: [{ t: '1 + 2 + 4 + 8 + 16 = 31', papel: 'seguro', desde: 3 }] } }),
       voz: 'Primero la lista de lo mostrado; después, la pregunta.',
@@ -1414,6 +1418,7 @@
       noCoincide: 'Revisemos qué cuenta va primero y en qué lugar entra su resultado.',
     },
     mira: {
+      haz: ['Lleva el 4 a la otra máquina', 'Prueba al revés'],
       pieza: PZ,
       datos: { escena: 'maquina', meta: `Ficha: ${J5.t}`, maquinas: [{ a: { t: '1', papel: 'dato' }, b: { t: '2', papel: 'factor' }, sale: { t: '4', desde: 0 }, rot: '1 ∗ 2' },
         { a: { t: '3', papel: 'dato' }, b: { t: '4', papel: 'factor', desde: 1 }, sale: { t: '10', papel: 'seguro', desde: 1 }, rot: '3 ∗ (1 ∗ 2)' }], enlace: 'b' },
@@ -1671,6 +1676,7 @@
       noCoincide: 'Revisemos una fila entera y una columna entera, no una sola casilla.',
     },
     mira: {
+      haz: ['Mira la columna del 3', 'Nombra el elemento neutro', 'Prueba con el 1'],
       pieza: PZ,
       datos: Object.assign(figT(T6).datos, { marcas: [{ fila: 2, desde: 0 }, { col: 2, desde: 1 }, { celda: [2, 2], papel: 'seguro', desde: 2 }, { celda: [0, 1], desde: 3 }] }),
       voz: 'Una fila entera y una columna entera.',
@@ -1851,7 +1857,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-flujo.js'],
+    requiere: ['/nucleo/kit/piezas/rm-flujo.js', '/app/sala/holo-plano.js', '/app/sala/holo-patio.js', '/app/sala/holo-fichero.js', '/contenido/escenas/razonamiento-matematico/diagramas-de-flujo.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       x: 'el valor que guarda el registro principal de un diagrama',

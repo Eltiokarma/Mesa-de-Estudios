@@ -8850,7 +8850,11 @@
        "/nucleo/kit/piezas/rm-orden.js",
        "/nucleo/kit/piezas/rm-tablero.js",
        "/nucleo/orden3d.js",
-       "/nucleo/kit/piezas/rm-orden-3d.js"
+       "/nucleo/kit/piezas/rm-orden-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-patio.js",
+       "/app/sala/holo-fichero.js",
+       "/contenido/escenas/razonamiento-matematico/ordenamiento-de-informacion.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9009,7 +9013,11 @@
       "requiere": [
        "/nucleo/kit/piezas/rm-casillas.js",
        "/nucleo/arreglos3d.js",
-       "/nucleo/kit/piezas/rm-arreglo-3d.js"
+       "/nucleo/kit/piezas/rm-arreglo-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-patio.js",
+       "/app/sala/holo-fichero.js",
+       "/contenido/escenas/razonamiento-matematico/arreglos-numericos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9539,7 +9547,11 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/planteo-de-ecuaciones.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-enunciado.js"
+       "/nucleo/kit/piezas/rm-enunciado.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-patio.js",
+       "/app/sala/holo-fichero.js",
+       "/contenido/escenas/razonamiento-matematico/planteo-de-ecuaciones.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9783,7 +9795,11 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/diagramas-de-flujo.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-flujo.js"
+       "/nucleo/kit/piezas/rm-flujo.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-patio.js",
+       "/app/sala/holo-fichero.js",
+       "/contenido/escenas/razonamiento-matematico/diagramas-de-flujo.js"
       ],
       "ideas": 6,
       "titulos": {
