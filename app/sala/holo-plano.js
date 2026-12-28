@@ -12,6 +12,7 @@
  *   o.hoja: el material de la hoja cuadriculada (papel, corcho…): la cuadrícula se imprime en ella, y los ejes encima
  *   o.asa: (arrastre, punto) → [dx, dy], para sacar un asa de encima de lo que nombra: se jala igual, solo se ve corrida
  *   o.mueve: (texto, dice, trazos) → [dx, dy], para correr un rótulo que en 3D quedaría debajo de un asa o de un objeto
+ *   o.acomoda: (trazos, pieza), antes de medir: para una figura muy alta, corre o cambia los trazos de sitio (y puede fijar o.marco)
  *   o.letra: (texto, dice) → lo que cambia de ese rótulo (tam; clavada: que no lo muevan a buscar otro sitio; p: su punto en el espacio)
  *   T: { L, grupo, F, U, placa, cinta, punto, … }: los trazos de ese objeto y las herramientas para reemplazarlos
  */
@@ -68,7 +69,7 @@
 
   function plano(M, q, o = {}) {
     const O = M.cosas, Kit = typeof module === 'object' && module.exports ? require('../../nucleo/kit/kit.js') : root.Kit, P = Kit && Kit.piezas && Kit.piezas[q.pieza]; if (!P) return { escena: () => null };
-    const { L, vb } = leer(P.dibujar(q.datos, q.estado || {})); if (o.mueve) for (const p of L) if (p.t === 'texto') { const d = o.mueve(p, p.partes.map(z => z.t).join(''), L); if (d) { p.x += d[0]; p.y += d[1]; } }
+    const { L, vb } = leer(P.dibujar(q.datos, q.estado || {})); if (o.acomoda) o.acomoda(L, P); if (o.mueve) for (const p of L) if (p.t === 'texto') { const d = o.mueve(p, p.partes.map(z => z.t).join(''), L); if (d) { p.x += d[0]; p.y += d[1]; } }
     const pie = !!o.pie, J = q.momento === 'juega', mira = q.momento === 'mira';
     // Lo que ocupa la figura de verdad: el fondo pintado (un rectángulo casi de borde a borde) no cuenta.
     const tela = p => p.t === 'trazo' && p.L.length === 1 && p.L[0].rect && p.ro <= 0.12 && p.L[0].pts[1][0] - p.L[0].pts[0][0] > 200 && !p.raya;

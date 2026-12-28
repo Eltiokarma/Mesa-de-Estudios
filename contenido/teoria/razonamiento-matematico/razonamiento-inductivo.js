@@ -218,6 +218,7 @@
       noCoincide: 'Revisemos: cada cuadrado nuevo comparte un lado con el anterior.',
     },
     mira: {
+      haz: ['Agrega otro cuadrado', 'Cuenta los pasos', 'Escríbelo para n'],
       pieza: PZ,
       datos: { escena: 'fosforos', alto: 1, unidad: 36, notas: 1, figuras: [{ titulo: 'Figura 4', palitos: FORMAS.cuadrado.palitos(4).map((p, i) => p.concat([i < 4 ? 0 : 1])) }],
         nota: [{ t: '4 + 3 × 3 = 13 fósforos', desde: 2 }] },
@@ -516,6 +517,7 @@
       noCoincide: 'Revisemos: «se duplica» valió cinco veces, pero nadie explicó por qué.',
     },
     mira: {
+      haz: ['Anuncia el caso 6', 'Cuenta los pedazos', 'Decide si se cae'],
       pieza: PZ,
       datos: { escena: 'torta', velitas: K_P2, titulo: 'Torta con 6 velitas', notas: 1, nota: [{ t: '31 pedazos: falla «se duplica»', papel: 'agrega', desde: 2 }] },
       voz: 'Un caso que no cumple basta para descartar.',
@@ -830,6 +832,7 @@
       noCoincide: 'Revisemos: escribe cada figura como filas por columnas.',
     },
     mira: {
+      haz: ['Mira filas y columnas', 'Compara filas con columnas', 'Arma la figura 10'],
       pieza: PZ,
       datos: Object.assign(figRect('rect1', [1, 2, 3, 4], { marcas: true }).datos, { notas: 2, nota: [{ t: 'Agrega 4, 6, 8: no siempre lo mismo', desde: 0 }, { t: '1 × 2, 2 × 3, 3 × 4, 4 × 5', papel: 'dato', desde: 1 }] }),
       voz: 'Cada figura con su número de lugar.',
@@ -1134,6 +1137,7 @@
       noCoincide: 'Revisemos: escribe 1, 8, 27 como un número multiplicado por sí mismo.',
     },
     mira: {
+      haz: ['Busca el cubo', 'Prueba con la fila 5', 'Mira la lata del medio'],
       pieza: PZ,
       datos: Object.assign(piramide('impares', 5).datos, { resaltar: [{ fila: 4, papel: 'agrega', desde: 2 }], notas: 1, nota: [{ t: 'Fila 5: el del medio es 25 = 5 × 5', desde: 3 }] }),
       voz: 'Cada suma con su número de fila; después, una fila de prueba.',
@@ -1434,6 +1438,7 @@
       noCoincide: 'Revisemos: escribe cada suma de cifras junto a su número de nueves.',
     },
     mira: {
+      haz: ['Prueba con 4 nueves', 'Busca el porqué', 'Llévalo a 25 nueves'],
       pieza: PZ,
       datos: calc(9, 4, { cinta: cinta(9, [1, 2, 3, 4], { suma: true, desde: [0, 0, 0, 1] }), lineas: 4, notas: 1, nota: [{ t: 'n − 1 nueves, un 8, n − 1 ceros y un 1', papel: 'agrega', desde: 2 }] }).datos,
       voz: 'Primero los casos; después, el porqué.',
@@ -1753,6 +1758,7 @@
       noCoincide: 'Revisemos: divide 50 entre 4 y mira lo que sobra.',
     },
     mira: {
+      haz: ['Marca el final del ciclo', 'Divide 50 entre 4', 'Cuenta las que sobran'],
       pieza: PZ,
       datos: figPul(CIC1, 12, { marcas: [3, 7, 11].map(i => ({ i, papel: 'agrega', desde: 1 })).concat([{ i: 1, papel: 'seguro', desde: 3 }]), notas: 1, nota: [{ t: '50 = 4 × 12 + 2', desde: 2 }] }).datos,
       voz: 'Lo que sobra al dividir dice cuál toca.',
@@ -2188,7 +2194,7 @@
     version: '0.5.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-patrones.js', '/plantillas/cubitos-pintados/motor.js', '/nucleo/patrones3d.js', '/nucleo/kit/piezas/rm-patrones-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-patrones.js', '/plantillas/cubitos-pintados/motor.js', '/nucleo/patrones3d.js', '/nucleo/kit/piezas/rm-patrones-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-fichero.js', '/app/sala/holo-aniversario.js', '/contenido/escenas/razonamiento-matematico/razonamiento-inductivo.js'],
     letras: { n: 'el número de la figura, de la fila o del caso' },
     glosario: GLOSARIO,
     laboratorio: [mesaPatrones, mesaFosforos, mesaTorta, mesaLatas, mesaPulsera],

@@ -292,6 +292,7 @@
       noCoincide: 'Revisemos qué total contiene a la casilla que falta.',
     },
     mira: {
+      haz: ['Saca el total de panes', 'Réstale la mañana', 'Comprueba por la columna'],
       pieza: PZ,
       datos: Object.assign(tablaP1(true), { titulo: 'Quiosco: ventas del martes' }),
       voz: 'Primero, el total que falta.',
@@ -558,6 +559,7 @@
       noCoincide: 'Revisemos qué dice la escala, no cuánto mide el dibujo.',
     },
     mira: {
+      haz: ['Lee cada barra en la escala', 'Divide los valores', 'Compara lo que se ve'],
       pieza: PZ,
       datos: barrasP2([{ t: 'El eje empieza en 40', hasta: 0 }, { t: 'Quinua: 60 kg · cañihua: 50 kg', desde: 1, hasta: 1 }, { t: '60 ÷ 50 = 1,2 veces', papel: 'seguro', desde: 2 }]),
       voz: 'Primero, dónde empieza el eje.',
@@ -829,6 +831,7 @@
       noCoincide: 'Revisemos de cuántos alumnos es cada porcentaje.',
     },
     mira: {
+      haz: ['Pasa cada uno a alumnos', 'Junta las dos aulas', 'Divide parte entre base'],
       pieza: PZ,
       datos: tablaP3(true),
       voz: 'Cada porcentaje, con su base.',
@@ -1031,6 +1034,7 @@
       noCoincide: 'Revisemos cuántos puntos reparte un partido con ganador y cuántos un empate.',
     },
     mira: {
+      haz: ['Cuenta los partidos', 'Mira qué reparte un empate', 'Resta del máximo'],
       pieza: PZ,
       datos: pizP4([{ t: 'Suma de puntos: 16', hasta: 0 }, { t: '6 partidos', desde: 1, hasta: 1 }, { t: 'Máximo: 18 puntos', desde: 2, hasta: 2 }, { t: '18 − 16 = 2 empates', papel: 'seguro', desde: 3 }]),
       voz: 'Primero, cuántos partidos hubo.',
@@ -1232,6 +1236,7 @@
       noCoincide: 'Revisemos qué goles de cada equipo fueron contra Pumas.',
     },
     mira: {
+      haz: ['Mira los goles en contra', 'Sigue con Vicuñas', 'Arma el último partido'],
       pieza: PZ,
       datos: piz5(TRIOS5[0], gfgc(tabla5(G_P5)), [{ t: 'Pumas 3 – Vicuñas 1', hasta: 0 }, { t: 'Pumas 2 – Cóndores 0', desde: 1, hasta: 2 }, { t: 'Vicuñas 1 – Cóndores 1', papel: 'seguro', desde: 3 }], 'Otro triangular'),
       voz: 'Empieza por el equipo del marcador conocido.',
@@ -1488,6 +1493,7 @@
       noCoincide: 'Revisemos qué responde cada caso que cumple el dato I.',
     },
     mira: {
+      haz: ['Prueba un par de precios', 'Prueba otro par', 'Compara las dos compras'],
       pieza: PZ,
       datos: tarjP6(true),
       voz: 'Caso por caso: ¿cambia la respuesta?',
@@ -1659,7 +1665,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-datos.js', '/nucleo/graficos3d.js', '/nucleo/kit/piezas/rm-grafico-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-datos.js', '/nucleo/graficos3d.js', '/nucleo/kit/piezas/rm-grafico-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-fichero.js', '/app/sala/holo-aniversario.js', '/contenido/escenas/razonamiento-matematico/tablas-graficos-y-suficiencia.js'],
     // Tabla de letras (molde §0.4): cada letra o sigla con un solo significado en la unidad.
     letras: {
       n: 'el número de equipos de un torneo',

@@ -315,6 +315,7 @@
       noCoincide: 'Revisemos: un veraz diría «digo la verdad», y un mentiroso, para mentir, también.',
     },
     mira: {
+      haz: ['Prueba con MIENTE', 'Cuenta las que quedan', 'Prueba con «Yo miento»', 'Mira cuáles chocan'],
       pieza: VZ,
       datos: { escena: 'tarjetas', habla: hablaKK(['Ciro'], FP1).concat(hablaKK(['Dina'], FM1).map(h => Object.assign(h, { desde: 4 }))), casos: casosP1(true, 1) },
       voz: 'Una tarjeta, después la otra; mira qué queda en pie.',
@@ -724,6 +725,7 @@
       noCoincide: 'Revisemos: «todos aprobaron» ya es falsa si falla uno solo, y también si fallan todos.',
     },
     mira: {
+      haz: ['Prueba con dos o tres', 'Prueba con los cuatro', 'Busca qué se repite'],
       pieza: VZ,
       datos: {
         casos: { columnas: ['Aprobaron', '«Todos»', '«Ninguno»'],
@@ -1092,6 +1094,7 @@
       noCoincide: 'Revisemos: si la frase de Eva es falsa, «Eva miente» es cierta; si es cierta, es falsa. Una de las dos miente.',
     },
     mira: {
+      haz: ['Busca la frase falsa', 'Mira a los otros dos', 'Escucha a Hugo', 'Comprueba con Fito'],
       pieza: VZ,
       datos: { habla: hablaC(FP3, 'fue').map(h => (h.quien === SOLP3[0] ? Object.assign(h, { anillo: { papel: 'seguro', desde: 4 } }) : h))
         .map(h => Object.assign(h, { valores: [{ t: vf(valorC(FP3, FP3.find(x => x.de === h.quien), SOLP3[0])), papel: 'sale', desde: 5 }] })),
@@ -1254,6 +1257,7 @@
       noCoincide: `Revisemos: Hugo miente, así que lo contrario de «No está en la de Gaby» es cierto.`,
     },
     mira: {
+      haz: ['Busca a los que mienten', 'Voltea la frase de Hugo', 'Comprueba las cuatro'],
       pieza: VZ,
       datos: { escena: 'mochilas', seguro: `Está en la de ${SOLP4[0]}`, seguroDesde: 3, objetos: SP4.map(t => (t === SOLP4[0] ? { t, pelota: 'seguro', desde: 3 } : { t })),
         habla: hablaC(FP4, 'mochila').map(h => Object.assign(h, { valores: [{ t: vf(valorC(FP4, FP4.find(x => x.de === h.quien), SOLP4[0])), papel: 'sale', desde: 4 }] })),
@@ -1770,6 +1774,7 @@
       noCoincide: 'Revisemos: si llegó primera o cuarta, las dos frases son falsas, y Dina dijo una verdad.',
     },
     mira: {
+      haz: ['Descarta esos puestos', 'Prueba las dos ciertas', 'Mira qué puestos quedan'],
       pieza: VZ,
       datos: { habla: hablaP([FP5]), casos: { columnas: ['Si llegó', 'Frase 1', 'Frase 2', 'Encaja'], filas: [1, 4, 2, 3].map((k, i) => filaP5(k, i < 2 ? 1 : 3)) } },
       voz: 'Una verdad y una mentira: ni dos ciertas ni dos falsas.',
@@ -2128,6 +2133,7 @@
       noCoincide: 'Revisemos: los tres dicen lo mismo, así que tienen la misma tarjeta. Con los tres veraces, la frase sería falsa.',
     },
     mira: {
+      haz: ['Prueba con uno', 'Prueba con los tres', 'Compara sus tarjetas'],
       pieza: VZ,
       datos: { escena: 'tarjetas', habla: hablaKK(GP6, FP6), casos: { columnas: COL6, filas: [0, 1, 2, 3].map((k, i) => filaP6(k, i < 3 ? 1 : 3)) } },
       voz: 'Una cuenta por renglón.',
@@ -2491,7 +2497,7 @@
     version: '0.3.1',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-veraz.js'],
+    requiere: ['/nucleo/kit/piezas/rm-veraz.js', '/app/sala/holo-plano.js', '/app/sala/holo-fichero.js', '/app/sala/holo-aniversario.js', '/contenido/escenas/razonamiento-matematico/verdades-y-mentiras.js'],
     letras: {},
     // Glosario (docs/teoria.md, 4d): las palabras que esta unidad estrena en el curso, de 2 a 4 por idea con su `simple`.
     glosario: [

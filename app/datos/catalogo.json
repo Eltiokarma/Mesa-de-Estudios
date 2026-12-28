@@ -8730,7 +8730,11 @@
        "/nucleo/kit/piezas/rm-objeto.js",
        "/nucleo/kit/piezas/rm-aros.js",
        "/nucleo/kit/piezas/rm-casos.js",
-       "/nucleo/kit/piezas/rm-familia.js"
+       "/nucleo/kit/piezas/rm-familia.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-fichero.js",
+       "/app/sala/holo-aniversario.js",
+       "/contenido/escenas/razonamiento-matematico/razonamiento-deductivo.js"
       ],
       "ideas": 5,
       "titulos": {
@@ -8907,7 +8911,11 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/verdades-y-mentiras.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-veraz.js"
+       "/nucleo/kit/piezas/rm-veraz.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-fichero.js",
+       "/app/sala/holo-aniversario.js",
+       "/contenido/escenas/razonamiento-matematico/verdades-y-mentiras.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9073,7 +9081,11 @@
        "/nucleo/kit/piezas/rm-patrones.js",
        "/plantillas/cubitos-pintados/motor.js",
        "/nucleo/patrones3d.js",
-       "/nucleo/kit/piezas/rm-patrones-3d.js"
+       "/nucleo/kit/piezas/rm-patrones-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-fichero.js",
+       "/app/sala/holo-aniversario.js",
+       "/contenido/escenas/razonamiento-matematico/razonamiento-inductivo.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9095,7 +9107,7 @@
         "lo-que-se-repite": "k"
        }
       },
-      "terminos": 51
+      "terminos": 52
      },
      "apertura": "/contenido/aperturas/razonamiento-matematico/razonamiento-inductivo.js"
     },
@@ -9742,7 +9754,11 @@
       "requiere": [
        "/nucleo/kit/piezas/rm-datos.js",
        "/nucleo/graficos3d.js",
-       "/nucleo/kit/piezas/rm-grafico-3d.js"
+       "/nucleo/kit/piezas/rm-grafico-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-fichero.js",
+       "/app/sala/holo-aniversario.js",
+       "/contenido/escenas/razonamiento-matematico/tablas-graficos-y-suficiencia.js"
       ],
       "ideas": 6,
       "titulos": {

@@ -289,6 +289,7 @@
       noCoincide: `Revisemos: en los ${QP.length} repartos que quedan, el ${D3[SP[1]]} es de ${P3[SP[0]]}.`,
     },
     mira: {
+      haz: ['Tacha los que lo prohíben', 'Mira de quién es el ajedrez', 'Completa la fila de Ciro', 'Mira a Ana y a Beto'],
       pieza: OB,
       datos: MIRA_P,
       voz: 'Primero tachan las pistas; después se mira qué coincide.',
@@ -928,6 +929,7 @@
       noCoincide: `Revisemos: Ana vive en ${ciudadDe(PP2, 0)}, y el cuadro de abajo dice que en ${ciudadDe(PP2, 0)} se toca ${ANA_P}.`,
     },
     mira: {
+      haz: ['Cruza ciudad e instrumento', 'Junta las dos pistas', 'Usa la pista 3', 'Usa la pista 4'],
       pieza: OB,
       datos: MIRA2,
       voz: 'Cada pista va a su cuadro; después, lo sabido pasa a las personas.',
@@ -1323,6 +1325,7 @@
       noCoincide: 'Revisemos: «ningún» deja la diablada fuera de la banda, y con ella, lejos de todo quenista.',
     },
     mira: {
+      haz: ['Cruza la diablada con ellos', 'Aléjala de los quenistas', 'Compara los dos dibujos'],
       pieza: AR,
       datos: venn(MIRA3_()),
       voz: 'Los aros vistos desde arriba forman un diagrama de Venn.',
@@ -1600,6 +1603,7 @@
       noCoincide: 'Revisemos: la regla tacha «llueve y seca», y el dato tacha los casos con pista mojada. Queda «no llueve».',
     },
     mira: {
+      haz: ['Usa el dato «seca»', 'Mira qué caso queda', 'Prueba con «mojada»'],
       pieza: CA,
       datos: MIRA4,
       voz: 'Primero tacha la regla; después, el dato.',
@@ -1869,6 +1873,7 @@
       noCoincide: 'Revisemos: Raúl, Pedro y Luis ya son dos padres y dos hijos. Pedro tiene los dos papeles.',
     },
     mira: {
+      haz: ['Sube a su papá', 'Busca al hermano', 'Baja a su hijo', 'Mira los papeles de Pedro'],
       pieza: FA,
       datos: MIRA5,
       voz: 'La frase se lee al revés: desde «mi».',
@@ -2844,7 +2849,7 @@
           'Hermanos y primos están en la misma generación.',
           'Subir una línea es pasar a la generación de arriba.'], ver: ['árbol genealógico'] },
     ],
-    requiere: ['/nucleo/kit/piezas/rm-objeto.js', '/nucleo/kit/piezas/rm-aros.js', '/nucleo/kit/piezas/rm-casos.js', '/nucleo/kit/piezas/rm-familia.js'],
+    requiere: ['/nucleo/kit/piezas/rm-objeto.js', '/nucleo/kit/piezas/rm-aros.js', '/nucleo/kit/piezas/rm-casos.js', '/nucleo/kit/piezas/rm-familia.js', '/app/sala/holo-plano.js', '/app/sala/holo-fichero.js', '/app/sala/holo-aniversario.js', '/contenido/escenas/razonamiento-matematico/razonamiento-deductivo.js'],
     historia: {
       texto: 'En el siglo IV a. C., Aristóteles estudió qué conclusiones se siguen necesariamente de unas premisas. Separó dos cosas: que las premisas sean verdaderas y que el paso hacia la conclusión sea válido. Los acertijos de familias y repartos de hoy son otra aplicación de esa misma pregunta.',
       pregunta: '¿Cuándo una conclusión no puede fallar?',

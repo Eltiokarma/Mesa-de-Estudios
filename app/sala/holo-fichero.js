@@ -100,7 +100,7 @@
       return null;
     };
     const clava = p => cartas.some(b => p.x > b[0] - 1 && p.x < b[2] + 1 && p.y > b[1] && p.y < b[3] + 3);
-    return { pie: true, vuelca: 0.1, h: 0.12, fondo: 0.6, objetos, antes, suelto, mueve: (p, z) => (z === 'no' && p.obj === '' ? [-7, -1] : d.tabla && d.objeto && p.x === 260 && p.obj === '' && p.peso === 700 && p.y > 80 && p.y < 126 ? [0, -3.6] : null), nombres: { tabla: 'la tabla' }, letra: (p, z) => (clava(p) && d.escena === 'flujo' ? { clavada: true, ...((d.nodos || []).length > 5 ? { tam: z.length > 14 ? 10.6 : 12 } : null) } : d.escena === 'tabla' || clava(p) || z === '∗' ? { clavada: true } : p.obj === '' && p.x === 260 && p.peso === 700 && z.length > 11 ? { tam: 12.4 } : p.obj === '' && d.escena === 'flujo' && p.x > 200 && p.tam === 14 && d.tabla ? { clavada: true } : null) };
+    return { pie: true, vuelca: 0.1, h: 0.12, fondo: 0.6, objetos, antes, suelto, mueve: (p, z) => (z === 'no' && p.obj === '' ? [-7, -1] : d.tabla && d.objeto && p.x === 260 && p.obj === '' && p.peso === 700 && p.y > 80 && p.y < 126 ? [z.length > 11 ? 4 : 0, -3.6] : null), nombres: { tabla: 'la tabla' }, letra: (p, z) => (clava(p) && d.escena === 'flujo' ? { clavada: true, ...((d.nodos || []).length > 5 ? { tam: z.length > 14 ? 10.6 : 12 } : null) } : d.escena === 'tabla' || clava(p) || z === '∗' ? { clavada: true } : p.obj === '' && p.x === 260 && p.peso === 700 && z.length > 11 ? { tam: 12.4 } : p.obj === '' && d.escena === 'flujo' && p.x > 200 && p.tam === 14 && d.tabla ? { clavada: true } : null) };
   };
 
   // ---------- ordenamiento ----------
@@ -243,5 +243,5 @@
     if (q.pieza === 'rm-enunciado') return enunciado(q, patio);
     return {};
   }
-  return { de };
+  return { util: { tinta, color, cuadro, caja, puntas, uno, rect, bordes, recta, cerrado, ancho, alto, medio, mete, parada, echada, junta, disco, aro, borde, marco, redondo, tarjeta }, de };
 });
