@@ -246,6 +246,7 @@
       noCoincide: 'Revisemos: primero, cuántas bolsas enteras caben en un viaje sin pasar de 100 kg.',
     },
     mira: {
+      haz: ['Prueba con 4 viajes', 'Agrega un viaje más', 'Compara con dividir el peso'],
       pieza: PZ,
       datos: { escena: 'viajes', meta: 'Montacargas: hasta 100 kg por viaje', vehiculo: 'montacargas', cosa: 'bolsa', lugares: 2,
         filas: [{ lleva: 2, rotulo: '85 kg' }, { lleva: 2, desde: 1, rotulo: '85 kg' }, { lleva: 2, desde: 1, rotulo: '85 kg' }, { lleva: 2, desde: 1, rotulo: '85 kg' }, { lleva: 1, desde: 2, rotulo: '42,5 kg', papel: 'seguro' }],
@@ -600,6 +601,7 @@
       noCoincide: 'Revisemos: para que la ganadora tenga poco, las otras tienen que tener lo más que se pueda.',
     },
     mira: {
+      haz: ['Prueba con 13 votos', 'Dale 14 a la ganadora', 'Dale lo más a una lista'],
       pieza: PZ,
       datos: { escena: 'votos', meta: 'Votos válidos: 50', listas: [
         { nombre: 'Lista A', votos: ['?', 13, 14, 14] }, { nombre: 'Lista B', votos: ['?', 13, 12, 12] }, { nombre: 'Lista C', votos: ['?', 12, 12, 12] }, { nombre: 'Lista D', votos: ['?', 12, 12, 12] }] },
@@ -941,6 +943,7 @@
       noCoincide: 'Revisemos: con la pared, lo que suma 24 es el frente más los dos costados.',
     },
     mira: {
+      haz: ['Alarga el frente a 16 m', 'Reparte la malla en dos', 'Mide el huerto más grande'],
       pieza: PZ,
       datos: { escena: 'cerco', meta: 'Malla: 24 m en tres lados', pared: true, cuadricula: true, x: [8, 16, 12, 12], y: [8, 4, 6, 6],
         rotX: ['x = 8 m', 'x = 16 m', 'x = 12 m', 'x = 12 m'], rotY: ['y = 8 m', 'y = 4 m', 'y = 6 m', 'y = 6 m'],
@@ -1282,6 +1285,7 @@
       noCoincide: 'Revisemos: subir el precio cobra más por menú, pero vende menos menús.',
     },
     mira: {
+      haz: ['Busca dónde no queda nada', 'Ve al medio', 'Pon el precio'],
       pieza: PZ,
       datos: { escena: 'ventas', meta: 'Cada S/ 1 más: 4 menús menos', puesto: 'Pensión', pMax: 20, qMax: 100, p: [8, 8, 13, 14], q: [80, 80, 60, 56],
         precio: [{ t: 'S/ 8', papel: 'dato' }, { t: 'S/ 8', papel: 'dato' }, { t: 'S/ 13', papel: 'dato' }, { t: 'S/ 14', papel: 'seguro' }],
@@ -1608,6 +1612,7 @@
       noCoincide: 'Revisemos: cada ficha tapa una casilla oscura y una clara.',
     },
     mira: {
+      haz: ['Tapa las dos esquinas', 'Cuenta las oscuras', 'Acomoda las fichas'],
       pieza: PZ,
       datos: { escena: 'tablero', filas: 8, columnas: 8, tapadas: [[0, 0], [7, 7]], fichas: T8.fichas, papelFichas: 'seguro', desdeFichas: 3 },
       voz: 'Cada ficha, una oscura y una clara.',
@@ -1938,6 +1943,7 @@
       noCoincide: 'Revisemos con el reflejo de B: el camino más corto es una recta.',
     },
     mira: {
+      haz: ['Refleja B en el río', 'Traza la recta', 'Mide el camino', 'Mira con dos rectas'],
       pieza: PZ,
       datos: { escena: 'rio', a: 20, b: 60, d: 80, x: 20, reflejo: 1, rotA: { t: 'a = 20 m', papel: 'dato' }, rotB: { t: 'b = 60 m', papel: 'factor' }, rotD: 'd = 80 m' },
       voz: 'El reflejo vuelve recto el camino.',
@@ -2245,7 +2251,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-optimo.js', '/nucleo/caminos3d.js', '/nucleo/kit/piezas/rm-despliegue-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-optimo.js', '/nucleo/caminos3d.js', '/nucleo/kit/piezas/rm-despliegue-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-patio.js', '/contenido/escenas/razonamiento-matematico/maximos-y-minimos.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       N: 'lo que hay que llevar',

@@ -268,6 +268,7 @@
       noCoincide: 'Revisemos cuánto dura la jornada y desde qué hora se cuenta.',
     },
     mira: {
+      haz: ['Parte la jornada en tres', 'Junta las otras dos partes', 'Cuenta desde las 7:00'],
       pieza: PZ,
       datos: { escena: 'dia', desde: 7, hasta: 13, t: [null, 11, 11, 11], rotHora: [null, null, null, { t: '11:00', papel: 'seguro' }], rotTotal: 'J = 6 h',
         rotPaso: [null, 'P: 2 partes', { t: 'P = 4 h', papel: 'dato' }], rotFalta: [null, 'F: 1 parte', { t: 'F = 2 h', papel: 'factor' }] },
@@ -574,6 +575,7 @@
       noCoincide: 'Revisemos cuánto avanzó el horario en 20 minutos.',
     },
     mira: {
+      haz: ['Mueve el horario', 'Mide el ángulo'],
       pieza: PZ,
       datos: { escena: 'reloj', relojes: [[{ h: 8, m: 20, rotulo: '8:20', fantasmaH: 8 }], [{ h: 8, m: 20, rotulo: '8:20', fantasmaH: 8 }], [{ h: 8, m: 20, rotulo: '8:20', arco: { t: '130°', papel: 'seguro' } }]] },
       voz: 'Primero el minutero; después, el horario.',
@@ -841,6 +843,7 @@
       noCoincide: 'Revisemos cuánto le gana el minutero al horario cada minuto.',
     },
     mira: {
+      haz: ['Lleva el minutero al 1', 'Alcanza al horario'],
       pieza: PZ,
       datos: { escena: 'reloj', relojes: [[{ h: 1, m: 0, rotulo: '1:00: el horario le lleva 30°', arco: { t: '', papel: 'angulo' } }], [{ h: 1, m: 5, rotulo: '1:05: le lleva 2,5°', arco: { t: '', papel: 'angulo' } }], [{ h: 1, m: 60 / 11, rotulo: '1:05 y 5/11' }]] },
       voz: 'Mira lo que le gana el minutero al horario.',
@@ -1114,6 +1117,7 @@
       noCoincide: 'Revisemos cuánto se adelanta por día y cuánto necesita.',
     },
     mira: {
+      haz: ['Deja pasar un día', 'Completa las 12 horas'],
       pieza: PZ,
       datos: { escena: 'reloj', relojes: [[{ h: 8, m: 0, tinta: true, rotulo: 'hoy', celular: { t: '8:00' } }], [{ h: 8, m: 48, tinta: true, rotulo: 'un día después', celular: { t: '8:00' } }], [{ h: 8, m: 0, tinta: true, rotulo: '15 días después', celular: { t: '8:00' } }]] },
       voz: 'Primero, el adelanto de un día.',
@@ -1395,6 +1399,7 @@
       noCoincide: 'Revisemos qué pasa con las semanas completas y con los días que sobran.',
     },
     mira: {
+      haz: ['Quita las semanas completas', 'Avanza los 2 días'],
       pieza: PZ,
       datos: { escena: 'semana', inicio: 0, hoy: 'hoy', fin: [null, null, 2], finRotulo: [null, null, 'en 100 días'], salto: [null, null, { t: '+2', papel: 'factor' }], cuenta: ['100 = 7 × 14 + 2', '14 semanas: otra vez lunes', { t: 'lunes + 2 = miércoles', papel: 'seguro' }] },
       voz: 'Primero, las semanas completas.',
@@ -1664,6 +1669,7 @@
       noCoincide: 'Revisemos si el 29 de febrero cae entre las dos fechas.',
     },
     mira: {
+      haz: ['Busca el 29 de febrero', 'Avanza un día'],
       pieza: PZ,
       datos: { escena: 'anios', fecha: '10 de enero', filas: [[{ anio: 2027, dia: 'domingo', papel: 'dato' }, { anio: 2028, pregunta: true }], [{ anio: 2027, dia: 'domingo', papel: 'dato' }, { anio: 2028, pregunta: true, salto: '+1' }], [{ anio: 2027, dia: 'domingo', papel: 'dato' }, { anio: 2028, dia: 'lunes', salto: '+1', papel: 'seguro' }]] },
       voz: 'Primero, dónde cae el 29 de febrero.',
@@ -1977,7 +1983,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-cronos.js', '/plantillas/relojes-calendarios/motor.js', '/nucleo/kit/piezas/rm-reloj-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-cronos.js', '/plantillas/relojes-calendarios/motor.js', '/nucleo/kit/piezas/rm-reloj-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-patio.js', '/contenido/escenas/razonamiento-matematico/cronometria-y-calendarios.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       P: 'las horas que pasaron desde el inicio del tramo',

@@ -393,6 +393,7 @@
       noCoincide: 'Revisemos cuánto avanzó la esquina A y apliquémoslo a la punta.',
     },
     mira: {
+      haz: ['Lleva la punta B', 'Compara las dos flechas', 'Mide la escuadra movida'],
       pieza: PZ,
       datos: Object.assign({}, figP1(true).datos, {
         figuras: [tri(ESC, 'i', NOM_ESC), tri(M.trasladar(ESC, 3, 4), 'o', ['A′', '', '', '', '', 'B′'], { marca: 0, desde: 2 })],
@@ -630,6 +631,7 @@
       noCoincide: 'Revisemos qué le pasa a cada coordenada en un cuarto de vuelta.',
     },
     mira: {
+      haz: ['Gira la escuadrita', 'Lee dónde quedó', 'Compara OA con OA′'],
       pieza: PZ,
       datos: Object.assign({}, figP2(true).datos, {
         figuras: [tri([[0, 0], [4, 0], [4, 1]], 'i', null, { abierta: true, relleno: 0 }), tri([[0, 0], [0, 4], [-1, 4]], 'o', null, { abierta: true, relleno: 0, desde: 1 })],
@@ -849,6 +851,7 @@
       noCoincide: 'Revisemos a qué distancia del espejo está A.',
     },
     mira: {
+      haz: ['Cruza el espejo', 'Lee la altura', 'Haz la cuenta de la x'],
       pieza: PZ,
       datos: Object.assign({}, figP3(true).datos, {
         puntos: [{ x: 5, y: 2, t: 'A(5; 2)', color: 'i', lado: [1, 1] }, { x: 1, y: 2, t: 'A′(1; 2)', color: 'o', lado: [-1, 1], desde: 2 }],
@@ -1086,6 +1089,7 @@
       noCoincide: 'Revisemos cuántas fotos caben en cada dirección.',
     },
     mira: {
+      haz: ['Estira los dos lados', 'Llena la copia con fotos', 'Compara las áreas'],
       pieza: PZ,
       datos: Object.assign({}, figP4(true).datos, { ventana: [-3, 15.4, -1.2, 9.8],
         // La foto de 3 × 2 se ve desde el primer paso; las otras quince llegan en el tercero.
@@ -1314,6 +1318,7 @@
       noCoincide: 'Revisemos qué hace el centro en los lados y qué hace en las esquinas.',
     },
     mira: {
+      haz: ['Dobla en la esquina', 'Junta los cuatro cuartos', 'Suma todo el camino'],
       pieza: PZ,
       datos: (() => { const cr = caminoRect(0, 0, 6, 6, 1); return Object.assign({}, figP5(true).datos, { lineas: cr.lineas.map(l => Object.assign({}, l, { discontinua: false })), arcos: cr.arcos.map(a => Object.assign({}, a, { discontinua: false, grueso: true, desde: 1 })),
         ruedas: [{ x: 3, y: -1, r: 1, color: 'i', marca: 90 }, { x: 7, y: 0, r: 1, color: 'i', marca: 0, desde: 1 }] }); })(),
@@ -1530,6 +1535,7 @@
       noCoincide: 'Revisemos a qué distancia de O está la esquina y qué parte de la vuelta da.',
     },
     mira: {
+      haz: ['Tumba la caja', 'Sigue la esquina', 'Mide el arco'],
       pieza: PZ,
       datos: Object.assign({}, figP6(true).datos, {
         figuras: [tri(B6, 'i', null, { relleno: 0.12, marca: 3 }), tri(M.girar(B6, -90, O6), 'o', null, { relleno: 0.15, marca: 3, desde: 1 })],
@@ -2008,7 +2014,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-movimientos.js', '/nucleo/kit/piezas/rm-plano.js', '/nucleo/transformaciones3d.js', '/nucleo/kit/piezas/rm-fichas-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-movimientos.js', '/nucleo/kit/piezas/rm-plano.js', '/nucleo/transformaciones3d.js', '/nucleo/kit/piezas/rm-fichas-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-patio.js', '/contenido/escenas/razonamiento-matematico/transformaciones-de-figuras.js'],
     // Las letras de la unidad (docs/teoria.md §5): una magnitud por letra, siempre con el mismo color.
     letras: {
       x: 'la coordenada horizontal de un punto (su abscisa)',

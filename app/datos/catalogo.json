@@ -8789,7 +8789,10 @@
        "/nucleo/kit/piezas/rm-trazos.js",
        "/nucleo/kit/piezas/rm-plano.js",
        "/nucleo/trazos3d.js",
-       "/nucleo/kit/piezas/rm-trazo-3d.js"
+       "/nucleo/kit/piezas/rm-trazo-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-patio.js",
+       "/contenido/escenas/razonamiento-matematico/trazos-y-perimetros.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9183,7 +9186,10 @@
       "requiere": [
        "/nucleo/kit/piezas/rm-cronos.js",
        "/plantillas/relojes-calendarios/motor.js",
-       "/nucleo/kit/piezas/rm-reloj-3d.js"
+       "/nucleo/kit/piezas/rm-reloj-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-patio.js",
+       "/contenido/escenas/razonamiento-matematico/cronometria-y-calendarios.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9294,7 +9300,10 @@
      "teoria": {
       "archivo": "/contenido/teoria/razonamiento-matematico/frecuencia-de-sucesos.js",
       "requiere": [
-       "/nucleo/kit/piezas/rm-sucesos.js"
+       "/nucleo/kit/piezas/rm-sucesos.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-patio.js",
+       "/contenido/escenas/razonamiento-matematico/frecuencia-de-sucesos.js"
       ],
       "ideas": 4,
       "titulos": {
@@ -9409,7 +9418,10 @@
       "requiere": [
        "/nucleo/kit/piezas/rm-optimo.js",
        "/nucleo/caminos3d.js",
-       "/nucleo/kit/piezas/rm-despliegue-3d.js"
+       "/nucleo/kit/piezas/rm-despliegue-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-patio.js",
+       "/contenido/escenas/razonamiento-matematico/maximos-y-minimos.js"
       ],
       "ideas": 6,
       "titulos": {
@@ -9592,7 +9604,10 @@
        "/nucleo/kit/piezas/rm-movimientos.js",
        "/nucleo/kit/piezas/rm-plano.js",
        "/nucleo/transformaciones3d.js",
-       "/nucleo/kit/piezas/rm-fichas-3d.js"
+       "/nucleo/kit/piezas/rm-fichas-3d.js",
+       "/app/sala/holo-plano.js",
+       "/app/sala/holo-patio.js",
+       "/contenido/escenas/razonamiento-matematico/transformaciones-de-figuras.js"
       ],
       "ideas": 6,
       "titulos": {

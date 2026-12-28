@@ -382,6 +382,7 @@
       noCoincide: 'Revisemos cuántas varillas llegan a cada vértice.',
     },
     mira: {
+      haz: ['Cuenta en cada soldadura', 'Sigue la brocha', 'Empieza en un impar'],
       pieza: PZ,
       datos: figRed(CORRAL, { objeto: 'reja', pared: false, nums: 1 }).datos,
       voz: 'Cada paso por un vértice gasta dos varillas.',
@@ -709,6 +710,7 @@
       noCoincide: 'Revisemos cuántos impares pueden quedar si el trazo vuelve a su inicio.',
     },
     mira: {
+      haz: ['Marca los impares', 'Une los impares', 'Suma el recorrido'],
       pieza: PZ,
       datos: figRed(VENT, { objeto: 'hoja', largos: 'cm', nums: 1, rep: M_CERRADO.rep, repDesde: 3 }).datos,
       voz: 'Cada impar necesita pareja.',
@@ -921,6 +923,7 @@
       noCoincide: 'Revisemos qué vértices deben quedar impares.',
     },
     mira: {
+      haz: ['Marca los impares', 'Repite el tramo a C', 'Recorre el alambre'],
       pieza: PZ,
       datos: Object.assign(figRed(TE, { objeto: 'alambre', largos: 'cm', nums: 1, rep: [['O', 'C']], repDesde: 3, hormiga: 'A' }).datos),
       voz: 'El inicio y el final deben quedar impares.',
@@ -1186,6 +1189,7 @@
       noCoincide: 'Revisemos qué lados quedan adentro del bloque.',
     },
     mira: {
+      haz: ['Marca los lados comunes', 'Réstalos dos veces', 'Recorre el borde de afuera'],
       pieza: PZ,
       datos: figPiezas(BLOQUE, { objeto: 'mural', cotas: cotasT(BLOQUE), comun: 1, borde: 3 }).datos,
       voz: 'Cada lado común se resta dos veces.',
@@ -1393,6 +1397,7 @@
       noCoincide: 'Revisemos qué tramos llegan al borde y cuáles no.',
     },
     mira: {
+      haz: ['Corre los escalones', 'Suma las dos paredes', 'Rodea la huerta'],
       pieza: PZ,
       datos: figPol(HUERTA_E, { objeto: 'huerta', u: 'm', corridos: 1, borde: 3, extra: [[[3, 0], [3, 2], '2 m', 'h', 1]] }).datos,
       voz: 'Las paredes del entrante no llegan al borde.',
@@ -1634,6 +1639,7 @@
       noCoincide: 'Revisemos cuánto mide cada arco de abajo.',
     },
     mira: {
+      haz: ['Reparte los 16 cm', 'Suma los diámetros'],
       pieza: PZ,
       datos: figArcos(16, [16], [4, 4, 4, 4]).datos,
       voz: 'Los diámetros chicos suman el grande.',
@@ -2059,7 +2065,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-trazos.js', '/nucleo/kit/piezas/rm-plano.js', '/nucleo/trazos3d.js', '/nucleo/kit/piezas/rm-trazo-3d.js'],
+    requiere: ['/nucleo/kit/piezas/rm-trazos.js', '/nucleo/kit/piezas/rm-plano.js', '/nucleo/trazos3d.js', '/nucleo/kit/piezas/rm-trazo-3d.js', '/app/sala/holo-plano.js', '/app/sala/holo-patio.js', '/contenido/escenas/razonamiento-matematico/trazos-y-perimetros.js'],
     // Las letras de la unidad (docs/teoria.md §5): una magnitud por letra, siempre con el mismo color.
     letras: {
       T: 'el recorrido: lo que avanza el lápiz en total',

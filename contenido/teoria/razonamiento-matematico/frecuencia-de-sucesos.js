@@ -294,6 +294,7 @@
       noCoincide: 'Revisemos qué es lo que dura: los toques o los tramos entre ellos.',
     },
     mira: {
+      haz: ['Reparte los 6 segundos', 'Cuenta los intervalos de 8', 'Suma los 7 intervalos'],
       pieza: PZ,
       datos: { max: 7, filas: [
         tandas({ total: '6 s', arcos: true }, { total: '?' }),
@@ -625,6 +626,7 @@
       noCoincide: 'Revisemos cuántas tomas hay, empezando por la de la hora 0.',
     },
     mira: {
+      haz: ['Reparte las 72 horas', 'Cuenta la toma de la hora 0', 'Pon 2 pastillas por toma'],
       pieza: PZ,
       datos: { filas: [
         tira72({ total: '3 días' }),
@@ -942,6 +944,7 @@
       noCoincide: 'Revisemos cada cuántos minutos suenan juntos, y cuántas veces cabe eso en dos horas.',
     },
     mira: {
+      haz: ['Busca el primer minuto común', 'Reparte los 120 minutos', 'Cuenta la de las 9:00'],
       pieza: PZ,
       datos: { max: 48, filas: [alt68(), alt68({ resalta: [0, 24, 48] }), alt68({ resalta: [0, 24, 48] }), alt68({ resalta: [0, 24, 48] })],
         nota: [{ t: '120 ÷ 24 = 5 intervalos', desde: 2 }, { t: '5 + 1 = 6 veces', papel: 'seguro', desde: 3 }] },
@@ -1251,6 +1254,7 @@
       noCoincide: 'Revisemos cuántos minutos pasaron y cuántas vueltas completas caben.',
     },
     mira: {
+      haz: ['Cuenta los minutos', 'Quita las vueltas completas', 'Mira qué suena'],
       pieza: PZ,
       datos: radioFig({ vueltas: 1, sigue: true, T: [null, null, 8, 8], rotT: ['C = 18 min', 'T = 134 min', { t: 'r = 8 min', papel: 'factor' }, { t: 'música', papel: 'seguro' }] }),
       voz: 'Primero, lo que dura una vuelta.',
@@ -1445,7 +1449,7 @@
     version: '0.3.0',
     calidad: 2,
     estado: 'completa',
-    requiere: ['/nucleo/kit/piezas/rm-sucesos.js'],
+    requiere: ['/nucleo/kit/piezas/rm-sucesos.js', '/app/sala/holo-plano.js', '/app/sala/holo-patio.js', '/contenido/escenas/razonamiento-matematico/frecuencia-de-sucesos.js'],
     // Tabla de letras (molde §0.4): cada letra con un solo significado en la unidad.
     letras: {
       N: 'el número de sucesos (toques, tomas, salidas)',
