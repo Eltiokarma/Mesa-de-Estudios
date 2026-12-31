@@ -4,6 +4,7 @@
  *   node correr.js <ancho> <alto> <salida> <vista> [<vista>…]       → <salida>0.png, <salida>1.png… y, por vista, triángulos y llamadas
  *   foto:fisica es el fondo del holograma tal como lo pide app/sala/holo-sala.js cuando no hay aula (fotos.sh)
  *   vista: mesa · alto · pizarra · curso:fisica · rama:fisica:2 · holo:fisica · libre:x,z,giro
+ *   GENTE=1  con los ocho compañeros
  *   CAPA=<carpeta>  usa primero lo horneado que haya ahí, para mirar antes de copiarlo a app/   ·   ARRIBA, ABAJO: px que tapan la cabecera y la consola
  *
  * Pide jsdom, @napi-rs/canvas y gl (10.0.0-rc.3, que trae SwiftShader) en NODE_PATH. No van en el proyecto. No mide fluidez: pinta el procesador.
@@ -30,7 +31,7 @@ d.createElementNS = (n, t) => (t === 'canvas' ? d.createElement(t) : w.Document.
 const correr = f => w.eval(fs.readFileSync(path.join(RAIZ, 'app', f), 'utf8'));
 correr('vendor/three/three-mesa.min.js'); w.eval('window.TRES = typeof THREE !== "undefined" ? THREE : window.THREE');
 let pinta = null; const Real = w.TRES.WebGLRenderer; w.THREE = Object.assign(Object.create(null), w.TRES, { WebGLRenderer: function (o) { pinta = new Real(o); return pinta; } });
-correr('sala/holo.js'); correr('sala/aula-modulo.js'); correr('sala/aula.js');
+correr('sala/holo.js'); correr('sala/aula-modulo.js'); if (process.env.GENTE) { correr('../nucleo/personaje.js'); correr('sala/aula-personajes.js'); } correr('sala/aula.js');
 const cat = JSON.parse(fs.readFileSync(path.join(RAIZ, 'app/datos/catalogo.json'), 'utf8')), cursos = cat.cursos.map(c => ({ id: c.id, nombre: c.nombre, unidades: c.unidades.map(u => ({ id: u.id, nombre: u.nombre, rama: c.ramas.findIndex(r => r.unidades.includes(u.id)) })) }));
 // La pizarra la escribe la app: se corre su propia función, con un avance inventado.
 const fuente = fs.readFileSync(path.join(RAIZ, 'app/sala/cascara.js'), 'utf8').match(/function tiza\(x, g, w, h\) \{[\s\S]*?\n\}/)[0];
@@ -38,12 +39,12 @@ const tiza = new Function('plural', fuente + ';return tiza;')((n, a, b) => `${n}
 const pizarra = (g, w, h) => tiza({ cat: { cursos }, est: {}, unidadesDe: () => [1], racha: () => 3, avance: c => c.id === 'quimica' ? 1 : (c.id.length % 5) / 8 }, g, w, h);
 const leerVista = v => { let [t, a, b] = v.split(':'); if (t === 'foto') t = 'holo'; if (t === 'libre') { const [x, z, giro] = a.split(',').map(Number); return { tipo: t, x, z, giro }; } return Object.assign({ tipo: t }, a && { curso: a }, b !== undefined && { rama: +b }); };
 (async () => {
-  const aula = await w.Aula.abrir(d.getElementById('caja'), { cursos, pizarra, tocar() {}, lugar() {}, modulo() {}, hayLeccion: () => true, lenta: m => console.log('pide el modo plano', m) }); await aula.cargando;
+  const aula = await w.Aula.abrir(d.getElementById('caja'), { cursos, pizarra, tocar() {}, lugar() {}, modulo() {}, hayLeccion: () => true, lenta: m => console.log('pide el modo plano', m) }); await aula.cargando; if (process.env.GENTE) { await new Promise(r => setTimeout(r, 50)); await aula.gente.cargando; }
   const kb = () => Math.round(Object.values(leidos).reduce((a, b) => a + b, 0) / 1024), primera = kb(); aula.margen(+process.env.ARRIBA || 0, +process.env.ABAJO || 0);
   for (const [i, v] of VISTAS.entries()) {
     // La foto se encuadra con la lente donde la cámara de Holo la pone sola: así la app puede volver a correrla.
     if (v.startsWith('foto:')) { const c = W > H ? 'pc' : 'celular', K = w.Holo.CAMARAS[c]; aula.disco(w.Holo.camara(c, K.an, K.al).lente[1] / K.al); }
-    aula.ir(leerVista(v), { golpe: true }); for (let k = 0; k < 6; k++) { cuadro(16); await new Promise(r => setTimeout(r, 120)); } aula.pedir(); cuadro(16);
+    aula.ir(leerVista(v), { golpe: true }); for (let k = 0; k < (process.env.GENTE ? 40 : 6); k++) { cuadro(16); await new Promise(r => setTimeout(r, process.env.GENTE ? 20 : 120)); } aula.pedir(); cuadro(16);
     const b = new Uint8Array(W * H * 4), c = NC.createCanvas(W, H), g = c.getContext('2d'), im = g.createImageData(W, H); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, b);
     for (let y = 0; y < H; y++) im.data.set(b.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4); for (let k = 3; k < im.data.length; k += 4) im.data[k] = 255; g.putImageData(im, 0, 0); fs.writeFileSync(`${SAL}${i}.png`, c.toBuffer('image/png'));
     const e = gl.getError(); console.log(v.padEnd(24), pinta.info.render.triangles, 'triángulos,', pinta.info.render.calls, 'llamadas' + (e ? `, error ${e}` : ''));
