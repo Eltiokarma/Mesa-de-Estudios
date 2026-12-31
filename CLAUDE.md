@@ -27,6 +27,7 @@ docs/historia.md               bitácora del 4 al 12 nov y lista original de la 
 docs/cuentas.md                diseño de cuentas, login, progreso y servidor, con el contrato de la API
 docs/carga.md                  prueba de carga del servidor (14 nov 2026): dónde se rompe y qué cambiar; herramientas en servidor/carga/
 servidor/                      API de cuentas y progreso (FastAPI + PostgreSQL, para Railway; ver servidor/LEEME.md); pruebas con pytest
+docs/seguridad.md              reglas de seguridad de la app y el servidor, qué falta para activar la política completa (CSP) y lo que sigue abierto
 docs/publicar.md               cómo publicar la app en Vercel (vercel.json, .vercelignore) y cómo comprobarla
 docs/guia-profesores.md        guía para el profesor del colegio piloto (enlaces, pruebas, laboratorio, datos)
 docs/pogil-v2-rive.md          auditoría de las escenas y dirección: POGIL v2, cinco rutas, dónde entra Rive, progresiones y orden de trabajo
