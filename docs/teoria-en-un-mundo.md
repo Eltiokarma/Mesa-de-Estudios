@@ -83,7 +83,7 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 ## Cómo se revisa
 1. `node --test herramientas/teoria-mundos/*.test.js`: lo que dice coincide con el motor de la unidad, cada acción cae en una palabra que existe y ninguna respuesta corta el camino.
 2. Una hoja de cuadros de cada frase en los dos tamaños, y el recorrido entero en video.
-3. `node herramientas/teoria-mundos/armar.js <carpeta>` arma la página; `armar.js <carpeta> rosa <voz>` arma la de Rosa `armar.js <carpeta> doble <voz>`, la del doble, y `armar.js <carpeta> reloj <voz>`, la de Faro.
+3. `node herramientas/teoria-mundos/armar.js <carpeta>` arma la página; `armar.js <carpeta> rosa <voz>` arma la de Rosa `armar.js <carpeta> doble <voz>`, la del doble, y `reloj`, `farol`, `globos` o `huevo` en su lugar, las de Faro, Neri y Bruna. Las pruebas comunes a cualquier lección de un mundo están en `probar-mundo.js`, y lo que se repite de un lugar a otro (telas, maderas, casas, cordeles), en `lugar-3d.js`.
 4. `node herramientas/teoria-mundos/mirar.js` saca fotos y video con la voz de la página armada, sin navegador.
 
 ## Lo que falta

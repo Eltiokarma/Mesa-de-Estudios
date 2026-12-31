@@ -56,7 +56,7 @@ Los dos se trabaron en lo mismo, y ya se corrigió con letreros, sin tocar la vo
 | ci0 a ci6 | Manos | La boletería del circo, con otra suma y sin ayuda |
 
 ## Hecha: El reloj de doña Justa, con Faro (27 frases, 3 min 41 s de voz)
-De las cuatro lecciones de la muestra (huevo, globos, farol y reloj) es la que más gana saliendo: ya pasa en un lugar, y contar pedazos se puede hacer caminando sobre ellos. Las otras tres explican algo que se mira de cerca, y para eso el objeto en 3D delante de la pizarra alcanza. Están las 27 frases (`leccion-reloj-mundo.js`, `mundo-plaza.js`).
+De las cuatro lecciones de la muestra (huevo, globos, farol y reloj) es la que más gana saliendo: ya pasa en un lugar, y contar pedazos se puede hacer caminando sobre ellos. Karma vio la plaza el 31 de diciembre y pidió lo mismo para las otras tres; están abajo. Están las 27 frases (`leccion-reloj-mundo.js`, `mundo-plaza.js`).
 
 | Tramo | Forma | Qué se ve |
 | --- | --- | --- |
@@ -89,3 +89,41 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 1. **La rampa:** el paso de la pizarra y las flechas ya existen; falta el patio.
 2. **Nico:** falta la combi por dentro.
 3. Las de los demás compañeros, cuando tengan voz.
+
+## Hecha: El farol de Lucio, con Neri (24 frases, 3 min 13 s con las preguntas)
+Ocurre en el patio del colegio, la tarde antes del paseo de faroles (`leccion-farol-mundo.js`, `mundo-faroles.js`, `solidos-3d.js`). Neri viaja en curva, y en po05 da la vuelta entera al farol para mostrar que contar con el dedo falla.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| po01 a po04 | Mundo | Lucio, su farol de 20 triángulos y las siete varas; un palito encendido con su medida |
+| po05 a po07 | Mundo | Los de atrás se pierden; el farol de cuatro triángulos se abre en caras sueltas |
+| antes de po08 | **Manos del alumno** | Pega los 12 lados de dos en dos hasta que el farol se cierra solo |
+| po08 a po14 | Mundo, con pregunta | Dos lados, un palito; 20 × 3 = 60 y 60 ÷ 2 = 30; las varas se cortan y sobra una |
+| po17 a po22 | Mundo, con pregunta | La pirámide de Inés: 16 lados, 8 palitos, y se la ve por dentro para contarlos con el dedo |
+| po23 | Pizarra | La regla, con las tres cuentas; al salir cae la noche y los faroles se encienden |
+
+## Hecha: Los globos de Nilda, con Bruna (31 frases, 3 min 58 s con las preguntas)
+Ocurre en la feria de ciencias (`leccion-globos-mundo.js`, `mundo-feria.js`). Bruna viaja derecho y frena en seco, y para contar se para en un cajón al lado del átomo.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| gm01 a gm06 | Mundo | La entrada, las tres pelotas y las dos formas posibles; Nilda y su ayudante sujetan cuatro globos en cruz |
+| antes de gm08 | **Manos del alumno** | Suelta los globos de uno en uno y ve que ninguno se queda en la cruz |
+| gm08 a gm17 | Mundo, con pregunta | El átomo aparece donde estaba el nudo, y los pares se reparten como los globos |
+| gm19 a gm24 | Mundo, con pregunta | El agua cuelga doblada; el dióxido de carbono se cuenta igual y queda recto |
+| gm25 | Pizarra | Átomos unidos más pares libres, con las dos cuentas |
+
+## Hecha: El huevo de Milagros, con Bruna (32 frases, 3 min 50 s con las preguntas)
+Ocurre en la mesa de la cocina, donde una unidad son diez centímetros (`leccion-huevo-mundo.js`, `mundo-cocina.js`).
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| es01 a es06 | Mundo | Milagros mete el huevo; por dentro, la yema y su piel; las burbujas |
+| es07 y es08 | Mundo | La cámara entra hasta la cáscara: cada ácido suelta un hidrógeno y el carbonato pide dos. La ecuación va en una receta sobre la mesa |
+| es09 a es18 | Mundo, con pregunta | Las partículas se juntan en fichas; cada una de carbonato se va con dos de ácido, y la cáscara se va por pedazos: la parte que se ve es la que queda |
+| antes de es21 | **Manos del alumno** | Gasta las seis de carbonato con el doble de vinagre |
+| es21 a es23 | Mundo | Sobran ocho, y Milagros mira la yema contra la ventana |
+| es24 | Pizarra | La regla, con los dos frascos: hay, piden y quién limita |
+
+## Lo que trabó a los lectores de estas tres
+Tres oyentes simulados que solo vieron los cuadros resolvieron sus dos casos nuevos. Se corrigió lo que no entendieron: el huevo con un sexto de cáscara se veía entero; la molécula que duda se movía sin decir que duda, y ahora lo dice un letrero; los globos en cruz seguían detrás del oxígeno; la pirámide tapaba tres de sus palitos; en la pizarra, el farol pequeño parecía un triángulo plano. Quedan dos cosas de la voz, que no se regrabó: «no se tocan, como los globos» se puede entender al revés, y no se dice qué pasa si los grupos son tres. **Falta un alumno de verdad.**
