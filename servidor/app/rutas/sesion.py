@@ -11,7 +11,7 @@ from ..db import ahora
 from ..dependencias import cfg as dep_cfg, db, ip_de, usuario_actual
 from ..errores import ErrorApi
 from ..modelos import Colegio, IntentoFallido, Renovacion, Usuario
-from ..seguridad import LARGO_MINIMO, hash_contrasena, hash_token, necesita_rehash, token_acceso, token_renovacion, verificar_contrasena
+from ..seguridad import LARGO_MINIMO, es_facil, hash_contrasena, hash_token, necesita_rehash, token_acceso, token_renovacion, verificar_contrasena
 
 r = APIRouter(prefix="/api")
 
@@ -144,6 +144,8 @@ def cambiar(datos: CambioContrasena, request: Request, s: Session = Depends(db),
         raise ErrorApi(400, "contrasena-corta", f"La contraseña nueva debe tener {largo} caracteres o más.")
     if datos.nueva == datos.actual:
         raise ErrorApi(400, "contrasena-igual", "La contraseña nueva debe ser distinta de la actual.")
+    if es_facil(datos.nueva, u.usuario):
+        raise ErrorApi(400, "contrasena-facil", "Esa contraseña es muy fácil de adivinar. Prueba con dos palabras y un número.")
     u.hash = hash_contrasena(datos.nueva)
     u.debe_cambiar = False
     # Se borran en vez de revocarse: si otro equipo suyo presentara una revocada, contaría como reuso y cerraría también esta.

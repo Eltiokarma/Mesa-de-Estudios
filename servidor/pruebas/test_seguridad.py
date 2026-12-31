@@ -175,3 +175,13 @@ def test_un_aula_entera_que_se_equivoca_entra_igual(e):
     for _ in range(2):
         assert {e.login(a["usuario"], "mal-escrita").status_code for a in creados} == {401}
     assert {e.login(a["usuario"], a["contrasena"]).status_code for a in creados} == {200}
+
+
+@pytest.mark.parametrize("facil", ["123456", "654321", "aaaaaa", "abcabc", "qwerty", "qroman26", "QROMAN", "Password"])
+def test_no_deja_poner_una_contrasena_obvia(e, facil):
+    _, adm = e.colegio()
+    a = e.cargar(adm).json()["creados"][0]
+    t = e.token(a["usuario"], a["contrasena"])
+    p = lambda n: e.c.put("/api/contrasena", json={"actual": a["contrasena"], "nueva": n}, headers=e.h(t))
+    assert p(facil).json()["error"] == "contrasena-facil"
+    assert p("papa y maiz 7").status_code == 200

@@ -144,7 +144,7 @@ Así el servidor (`servidor/`) y la app (`nucleo/sesion.js`) se pueden construir
   - La renovación rota: la anterior queda revocada. Si se reusa una renovación ya revocada, se revocan todas las de ese usuario.
 - `POST /api/salir`: envía `{ renovacion }` y la revoca.
 - `PUT /api/contrasena`
-  - Envía `{ actual, nueva }`. La nueva no puede ser igual a la actual y tiene 6 caracteres o más si es de un alumno, 10 si es de un profesor o del administrador del colegio y 14 si es del administrador general.
+  - Envía `{ actual, nueva }`. La nueva no puede ser igual a la actual y tiene 6 caracteres o más si es de un alumno, 10 si es de un profesor o del administrador del colegio y 14 si es del administrador general. Las que se adivinan primero (`123456`, el propio usuario) se rechazan con `contrasena-facil`.
   - Apaga `debe_cambiar`, cierra las demás sesiones de la cuenta y responde `{ ok, debe_cambiar }` más los tokens nuevos de esta, con el mismo cuerpo que el login (31 dic 2026).
 
 El acceso dura 15 minutos. La renovación dura 30 días y en el servidor se guarda solo su hash.

@@ -59,6 +59,19 @@ def necesita_rehash(h: str) -> bool:
 LARGO_MINIMO = {"alumno": 6, "profesor": 10, "admin": 10, "general": 14}
 
 
+_FACILES = {"contrasena", "contraseña", "password", "clave123", "admin123", "colegio", "colegio123", "peru123", "peru2026",
+            "peru2027", "juliaca", "alumno", "alumno123", "profesor", "profesor123", "mesadeestudios", "teamomama", "iloveyou"}
+_FILAS = ("01234567890", "abcdefghijklmnopqrstuvwxyz", "qwertyuiopasdfghjklzxcvbnm")
+
+
+def es_facil(clave: str, usuario: str) -> bool:
+    """Las que alguien prueba primero: el propio usuario, 123456, aaaaaa, abcabc… Con 5 intentos por cuenta, basta con
+    sacar esas para que adivinar no rinda."""
+    c = clave.strip().lower()
+    return (c in _FACILES or c in (usuario, usuario.rstrip("0123456789")) or re.fullmatch(r"(.{1,4})\1+", c) is not None
+            or any(c in f or c in f[::-1] for f in _FILAS))
+
+
 def contrasena_inicial(n: int = 6) -> str:
     return "".join(secrets.choice(ALFABETO) for _ in range(n))
 
