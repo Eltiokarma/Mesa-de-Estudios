@@ -32,7 +32,7 @@ function abrir(op) {
 
   // ---------- Tilo ----------
   async function traerTilo(json, malla) {
-    const f = await json('app/personajes/tilo.json'), b = await malla('app/personajes/tilo-0'); ficha = Object.assign({}, Mg.diestra(f), { gestos: Object.assign({}, f.gestos, GESTOS) });
+    const quien = L.quien || 'tilo', f = await json(`app/personajes/${quien}.json`), b = await malla(`app/personajes/${quien}-0`); ficha = Object.assign({}, Mg.diestra(f), { gestos: Object.assign({}, f.gestos, GESTOS) });
     const geo = A.geometria(T, Mg.guarda(P.abrir(Object.assign({}, f.niveles[0], { colores: f.colores }), b), f)); actor = P.actor(ficha, { quieto, semilla: 8 }); uH = { value: new Float32Array(NH * 4) }; uB = { value: new Float32Array(P.NBOCA * 3) }; uDaSol = { value: 1 };
     uL = { uSol: { value: v3(0, 1, 0) }, uColorSol: { value: v3(1, 1, 1) }, uCielo: { value: v3(1, 1, 1) }, uPiso: { value: v3(1, 1, 1) }, uBorde: { value: v3(1, 1, 1) } }; nodo = new T.Mesh(geo, A.material(T, Object.assign({ uH, uB, uDaSol }, uL))); nodo.frustumCulled = false; nodo.castShadow = true;
     // La sombra sigue al cuerpo que se mueve, no a la malla quieta.
@@ -70,8 +70,8 @@ function abrir(op) {
     const de = Object.values(mundos).find(w => w.sitios && w.sitios.includes(n)); if (de) return de.sitio(n, S, alta()); if (n === 'carro') { const a = mundos.parque.asiento(S); return m === mundos.aula ? M4().multiplyMatrices(mundos.aula.MA, a) : a; } return alFrente(q, m);
   }
   const MUNDO = n => { for (const [k, m] of Object.entries(mundos)) if (m.tomas.includes(n)) return k; throw new Error(`Ningún mundo tiene la toma «${n}»`); };
-  /** La mirada de una toma, dicha en los metros de otro mundo. */
-  function miradaEn(m, n, S) { const de = mundos[MUNDO(n)], q = mirada(de, n, S); if (de === m) return q; const au = mundos.aula; if (!au) return null; if (m === au && de === mundos.parque) return aMundo(q, au.MA, au.ESC, au.GIRO); if (m === mundos.parque && de === au) return aMundo(q, au.MA.clone().invert(), 1 / au.ESC, -au.GIRO); return null; }
+  /** La mirada de una toma, dicha en los metros de otro mundo. Un mundo que nace dentro de otro lo dice con `ancla`: { en, M, esc, giro }. */
+  function miradaEn(m, n, S) { const de = mundos[MUNDO(n)], q = mirada(de, n, S); if (de === m) return q; const an = de.ancla, bn = m.ancla; if (an && mundos[an.en] === m) return aMundo(q, an.M, an.esc, an.giro); if (bn && mundos[bn.en] === de) return aMundo(q, bn.M.clone().invert(), 1 / bn.esc, -bn.giro); const au = mundos.aula; if (!au) return null; if (m === au && de === mundos.parque) return aMundo(q, au.MA, au.ESC, au.GIRO); if (m === mundos.parque && de === au) return aMundo(q, au.MA.clone().invert(), 1 / au.ESC, -au.GIRO); return null; }
 
   function luces(m) { const l = m.luces; uL.uSol.value.set(...l.dir).normalize(); uL.uColorSol.value.set(...l.sol); uL.uCielo.value.set(...l.cielo); uL.uPiso.value.set(...l.piso); uL.uBorde.value.set(...l.borde); }
   function sombra(m, q) { if (!m.sol) return; const s = m.sol, R = lim(q.d * .62, 9, 34), c = s.shadow.camera, p = v3(...q.c); s.target.position.copy(p); s.position.copy(p).addScaledVector(v3(...m.dirSol).normalize(), 90); if (c.right !== R) { c.left = c.bottom = -R; c.right = c.top = R; c.near = 10; c.far = 190; c.updateProjectionMatrix(); } s.target.updateMatrixWorld(); }
@@ -159,11 +159,11 @@ function abrir(op) {
     r.clear(); r.info.reset && r.info.reset();
     if (!pasa) { seg.puerta = null; const b = lugar(B, qB); if (S.tilo.a !== 'carro') ultima[B.nombre + 'A'] = sitio(S.tilo.a, B, S, qB); if (mundos.aula) mundos.aula.cerca = B === mundos.aula && S.tilo.a === 'carro' ? S.tilo.u : 0; unMundo(B, qB, S, b, dt, true); ultima[B.nombre] = qB; ultima[B.nombre + 'N'] = cam1.a; ultima[B.nombre + 'T'] = b; return; }
     if (S.mundo.modo === 'marco') return porMarco(S, dt, A0, B);
-    const u = S.mundo.u; let qA, bA; if (crece) { qA = miradaEn(A0, cam1.a, S); const de = miradaEn(A0, cam1.de, S); qA = mezcla(de, qA, cam1.u); bA = lugar(A0, qA); mundos.aula.cerca = 1; } else { qA = ultima[A0.nombre] || mirada(A0, casa(A0), S); bA = ultima[A0.nombre + 'T'] || alFrente(qA, A0);
+    const u = S.mundo.u; let qA, bA; if (crece) { qA = miradaEn(A0, cam1.a, S); const de = miradaEn(A0, cam1.de, S); qA = mezcla(de, qA, cam1.u); bA = A0.baja ? entre(sitio(S.tilo.de, A0, S, qA), A0.baja(S), suave(lim(u * 1.5, 0, 1))) : lugar(A0, qA); if (mundos.aula) mundos.aula.cerca = 1; } else { qA = ultima[A0.nombre] || mirada(A0, casa(A0), S); bA = ultima[A0.nombre + 'T'] || alFrente(qA, A0);
       // Si al otro lado aparece en otro sitio, se mete por la puerta: nunca hay dos Tilos a la vista.
-      if (!seg.puerta) seg.puerta = seg.mano ? v3(...seg.mano) : v3().setFromMatrixPosition(bA); if (B === mundos.aula) bA = bA.clone().scale(v3(1, 1, 1).multiplyScalar(Math.max(.001, 1 - u * 4))); }
+      if (!seg.puerta) seg.puerta = seg.mano ? v3(...seg.mano) : v3().setFromMatrixPosition(bA); if (B === mundos.aula || B.casa) bA = bA.clone().scale(v3(1, 1, 1).multiplyScalar(Math.max(.001, 1 - u * 4))); }
     // El mundo de antes y, dentro del círculo, el nuevo.
-    unMundo(A0, qA, S, bA, dt, true); const w = (crece ? v3(...qA.c) : v3().copy(seg.puerta)).project(cam), a = W / H, cx = crece ? w.x : lim(w.x, -1, 1), cy = lim(w.y, -1, 1), max = Math.hypot((1 + Math.abs(cx)) * a, 1 + Math.abs(cy)) * 1.05, e = max * Math.pow(u, crece ? 1.5 : 1.7);
+    unMundo(A0, qA, S, bA, dt, true); const w = (crece ? (B.ancla ? v3().setFromMatrixPosition(B.ancla.M) : v3(...qA.c)) : v3().copy(seg.puerta)).project(cam), a = W / H, cx = crece ? w.x : lim(w.x, -1, 1), cy = lim(w.y, -1, 1), max = Math.hypot((1 + Math.abs(cx)) * a, 1 + Math.abs(cy)) * 1.05, e = max * Math.pow(u, crece ? 1.5 : 1.7);
     orto.left = -a; orto.right = a; orto.updateProjectionMatrix(); for (const c of [hueco, borde]) { c.position.set(cx * a, cy, 0); c.scale.set(e, e, 1); } hueco.visible = true; borde.visible = false; r.clearDepth(); r.render(capa, orto);
     enCirculo(B, true); [nodo, som.nodo].forEach(o => { o.material.stencilWrite = true; o.material.stencilFunc = 514; o.material.stencilRef = 1; }); const bB = lugar(B, qB); if (S.tilo.a !== 'carro') ultima[B.nombre + 'A'] = bB; unMundo(B, qB, S, bB, 0, false); enCirculo(B, false); [nodo, som.nodo].forEach(o => { o.material.stencilWrite = false; o.material.stencilFunc = 519; });
     hueco.visible = false; borde.visible = true; borde.material.opacity = 1 - u * u; r.render(capa, orto); ultima[B.nombre] = qB; ultima[B.nombre + 'T'] = bB;

@@ -69,7 +69,16 @@ dialog h2{font-size:22px;line-height:1.2;margin:0 60px 12px 0}
 dialog h3{font-size:17px;margin:18px 0 4px}
 dialog p{margin:0 0 6px;max-width:62ch}
 #t-cierra{float:right;min-height:44px;border:0;background:none;font-weight:700;color:#4b2fa8}
+.leve{font-weight:400!important}
+.perilla{display:block;font-size:17px}
+.perilla input{display:block;width:100%;height:44px;margin:0;accent-color:var(--marca)}
+.perilla .marcas{position:relative;display:block;height:18px;margin:-6px 10px 0;font-size:13px;color:var(--gris)}
+.perilla .marcas i{position:absolute;transform:translateX(-50%);font-style:normal}
+.pista{font-weight:700}
+#p-razon p{margin:0 0 8px}
+#escala{position:fixed;left:10px;max-width:56%;padding:5px 10px;border-radius:10px;background:rgba(8,38,46,.72);font-size:13px;line-height:1.3;color:#f4fbfa;pointer-events:none}
 @media (min-width:900px){
+  #escala{left:24px;top:112px;max-width:340px;font-size:14px}
   header{left:24px;right:auto;top:18px;width:430px;padding:10px 18px 8px}
   h1{font-size:18px}
   #hoja{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:min(860px,calc(100vw - 48px));border-radius:22px;padding:14px 20px 10px;display:grid;grid-template-columns:1fr auto;column-gap:18px;align-items:center;max-height:56vh}
@@ -87,5 +96,6 @@ dialog p{margin:0 0 6px;max-width:62ch}
   #panel:has(.cuaderno)>*{margin:0}
   #panel:has(.cuaderno)>.btn{grid-column:1/-1}
   .cuaderno:first-child{grid-row:span 2}
+  #p-razon{grid-column:1/-1}
   .cuaderno dl{grid-template-columns:1fr 1fr}
 }
