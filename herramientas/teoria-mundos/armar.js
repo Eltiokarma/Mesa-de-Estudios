@@ -1,4 +1,4 @@
-// Arma la página de una lección: node herramientas/teoria-mundos/armar.js <salida> [energia|rosa|doble] [archivo de voz]
+// Arma la página de una lección: node herramientas/teoria-mundos/armar.js <salida> [energia|rosa|doble|rampa] [archivo de voz]
 //   Las mallas (.bin) van en base64 dentro de paquete.js: así cualquier alojamiento las sirve. Nada sale de internet.
 //   La voz (window.VOZ3) no vive en este repositorio, que es público: se pasa aparte y solo va a la página privada.
 'use strict';
@@ -11,6 +11,8 @@ const PAGINAS = {
     antes: PIZARRA, suyos: ['viaje', 'acciones', 'leccion-rosa-mundo', 'taller3d', 'gente-3d', 'mundo-mercado', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'rosa' },
   doble: { var: 'LeccionDobleMundo', titulo: 'Rosa, con el doble: Tilo compara dos carritos', busca: 'Lección de física en 3D con voz: el gato Tilo compara el carrito de Rosa con 40 kg y con 20 kg, al lado uno del otro, para ver por qué empujar más no siempre da más rapidez. Se responden preguntas y se prueba la rapidez del carrito.',
     antes: PIZARRA, suyos: ['viaje', 'acciones', 'leccion-doble-mundo', 'taller3d', 'gente-3d', 'mundo-mercado', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'doble' },
+  rampa: { var: 'LeccionRampaMundo', titulo: 'El cajón en la rampa: Tilo la aplana contigo', busca: 'Lección de física en 3D con voz: el gato Tilo explica un cajón que resbala por una rampa de 37 grados. Las partes del peso forman un triángulo con la forma de la rampa, el alumno la aplana y mira qué cambia, y al final halla la rapidez. Es un simulador animado para el examen de admisión.',
+    antes: PIZARRA, suyos: ['viaje', 'acciones', 'leccion-rampa-mundo', 'taller3d', 'gente-3d', 'mundo-patio', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'rampa' },
 };
 module.exports = { PAGINAS }; if (require.main !== module) return;
 const q = PAGINAS[cual]; if (!S || !q) { console.error('Uso: armar.js <salida> [' + Object.keys(PAGINAS).join('|') + '] [archivo de voz]'); process.exit(1); }

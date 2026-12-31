@@ -62,7 +62,7 @@ function abrir(K, L, G) {
   }
 
   // ---------- Las fuerzas, a la misma escala ----------
-  function flecha(c, r = .034) { const g = new T.Group(), mt = new T.MeshPhongMaterial({ color: c, emissive: new T.Color(c).multiplyScalar(.4), shininess: 50, specular: '#777777', fog: false }), a = new T.Mesh(new T.CylinderGeometry(r, r, 1, 14), mt), b = new T.Mesh(new T.ConeGeometry(r * 2.7, 1, 18), mt); a.geometry.translate(0, .5, 0); g.add(a, b); esc.add(g); const Y = K.v3(0, 1, 0); return { g, pon(p, d, l, k) { g.visible = k > .01 && l > .005; if (!g.visible) return; l *= su(k); const h = Math.min(r * 5, l * .55); g.position.set(...p); g.quaternion.setFromUnitVectors(Y, K.v3(...d)); a.scale.set(1, Math.max(.001, l - h * .9), 1); b.scale.set(1, h, 1); b.position.y = l - h / 2; } }; }
+  const flecha = (c, r) => K.flecha(esc, c, r);
   const fF = flecha(C3.o), fR = flecha(C3.i, .03), fP = flecha(C3.h), fN = flecha(C3.n), decimas = []; { const g = K.palo(.052, .02, 16); for (let i = 1; i < 10; i++) { const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: '#fff3df', fog: false })); esc.add(m); decimas.push(m); } }
 
   // ---------- Letreros ----------

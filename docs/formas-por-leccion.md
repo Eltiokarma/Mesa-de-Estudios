@@ -23,16 +23,18 @@ Los dos se trabaron en lo mismo, y ya se corrigió con letreros, sin tocar la vo
 ## Las otras tres con la voz de Tilo ya grabada
 
 ### El cajón en la rampa (39 frases, 4 min 14 s)
+**Hecha el 31 dic 2026** (`leccion-rampa-mundo.js`, `mundo-patio.js`): están las 39 frases. Empieza ya dentro del patio, y la pizarra se usa dos veces, solo para las cuentas.
 | Tramo | Forma | Qué se ve |
 | --- | --- | --- |
-| k1 a k3, l1, l2 | Pizarra que se abre, y mundo | Tilo dibuja el camión y la rampa; se entra al patio de descarga y el cajón resbala |
-| l3 a l3d, l5c | Maqueta | La rampa cortada en cinco tablones iguales; las tres flechas salen del cajón y arman un triángulo al lado de la rampa |
+| k1 a k3, l1, l2 | Mundo | Llega el camión, sale la rampa y Beto suelta el cajón; uno transparente se adelanta y muestra los 2 m y cuánto baja |
+| l3 a l3d, l5c | Mundo | La rampa cortada en cinco tablones iguales; las tres flechas salen del cajón, arman un triángulo y dan media vuelta: quedan con la forma de la rampa. Los cuadrados de 9 y 16 junto al de 25 |
 | l4, l5, l5b | Pizarra | Primera cuenta: 0,6 y 0,8, junto al triángulo que ya se vio |
-| l5d a l7 | Manos | El alumno aplana la rampa y mira crecer la flecha que aprieta |
+| l5d a l7 | Manos | El alumno aplana la rampa (37°, 25°, 12°, 0°) y mira crecer la flecha que aprieta. Sube el pie, no baja la punta: así la flecha del peso siempre cabe |
 | l8 y sus respuestas | Mundo, con pregunta | La flecha que aprieta se parte en cuatro, como en Rosa se partió en diez |
 | m1 a m4 | Mundo | Dos metros de rampa: entran 12 cubos y caen 4 en cada uno |
 | n1 a nns | Pizarra | Segunda cuenta: 160 y un cuadrado de 4 por 4 |
-| p1 a p4 | Maqueta | Tres rampas juntas, plano, bajada y subida, con el mismo cajón |
+| p1, p2 | Mundo | El cajón baja de verdad y llega a 4 m/s; después lo suben |
+| p3 a p4 | Maqueta | Tres rampas juntas, plano, bajada y subida, con el mismo cajón |
 
 ### Rosa, con el doble (32 frases, 2 min 25 s)
 **Hecha el 31 dic 2026** (`leccion-doble-mundo.js`): están las 32 frases y se va una sola vez a la pizarra, para i5 y j1 juntas.
@@ -69,6 +71,5 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 | Los conectores (Iris) | Un camino que sigue derecho o dobla según el conector | Poner el conector y ver adónde lleva | La oración terminada |
 
 ## En qué orden
-1. **La rampa:** el paso de la pizarra y las flechas ya existen; falta el patio.
-2. **Nico:** falta la combi por dentro.
-3. Las de los demás compañeros, cuando tengan voz.
+1. **Nico:** falta la combi por dentro.
+2. Las de los demás compañeros, cuando tengan voz.
