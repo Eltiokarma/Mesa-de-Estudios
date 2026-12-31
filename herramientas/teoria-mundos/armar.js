@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '../..') + '/', S = process.argv[2]; if (!S) { console.error('Falta la carpeta de salida'); process.exit(1); }
 const l = [], pon = (f, b) => { fs.mkdirSync(path.dirname(path.join(S, f)), { recursive: true }); fs.writeFileSync(path.join(S, f), b); l.push(f); }, lee = f => fs.readFileSync(R + f), cp = (a, b = a) => pon(b, lee(a));
 for (const f of ['nucleo/personaje.js', 'nucleo/pizarra-viva.js', 'nucleo/pizarra-magica.js', 'app/sala/aula-personajes.js', 'app/sala/aula-modulo.js', 'app/sala/aula.js', 'app/personajes/tilo.json', 'app/sala/aula/plano.json', 'app/sala/aula/aula.json', 'app/sala/aula/aula.webp', 'app/sala/aula/aula-piso.webp', 'app/sala/aula/loseta.webp', 'app/sala/fuentes/Archivo-400.woff2', 'app/sala/fuentes/Archivo-700.woff2']) cp(f);
-cp('app/vendor/three/three-mesa.min.js', 'three-mesa.min.js'); cp('herramientas/pizarra-viva/sin-voz.js', 'sin-voz.js');
+cp('app/vendor/three/three-mesa.min.js', 'three-mesa.min.js'); cp('app/pizarra/sin-voz.js', 'sin-voz.js');
 const bin = { 'app/personajes/tilo-0.bin': 0, 'app/sala/aula/aula.bin': 0 }; for (const c of ['fisica', 'quimica', 'razonamiento-verbal', 'razonamiento-matematico']) { cp(`app/sala/aula/${c}.json`); cp(`app/sala/aula/${c}-lejos.webp`); bin[`app/sala/aula/${c}-lejos.bin`] = 0; }
 for (const f of Object.keys(bin)) bin[f] = lee(f).toString('base64');
 pon('paquete.js', `/* Las mallas, por su nombre: fetch('….bin') las encuentra aquí. */
