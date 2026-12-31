@@ -6,6 +6,7 @@ const m = { cadera: .3, cintura: .42, cuello: .65, cuelloZ: .02, quijada: [0, .8
   hombro: [.145, .585, .01], codo: [.232, .47, 0], mano: [.292, .355, .04], rMano: .061, oreja: [.14, .9, 0], ceja: [.068, .968, .128],
   ojo: { c: [.064, .885, .131], g: [6, 24], r: [.043, .05, .032], iris: 48, pupila: 33, ab: .86 }, cola: [[0, .24, -.16], [0, .2, -.25], [0, .17, -.31]] };
 m.dedo = C.dedoDe(m); const J = C.articulaciones(m); m.J = J;
+const B = C.brazalete(m, { r: .0575, t: -.024, cuentas: 9, h: .0098, color: 'c98a3c', brillo: .6, piedra: .0165 });      // cuentas de madera, como las de su ábaco
 const craneo = funde(.05, elipsoide([0, .885, .015], [.158, .135, .15]), elipsoide([0, .82, .07], [.128, .078, .115]));
 const piel = funde(.03, craneo, capsula([0, .7, .002], [0, .8, .015], .078, .08));
 const lomo = elipsoide([0, .46, -.115], [.262, .282, .192]), torso = torno([[.15, .2], [.176, .24], [.182, .36], [.165, .48], [.12, .58], [.07, .62]], [0, 0, .015], 1, .84, .02);
@@ -14,7 +15,7 @@ const placas = [[0, .47, .088], ...[30, 90, 150, 210, 270, 330].map(a => [Math.s
 module.exports = { nombre: 'Luma', alto: 1.03, anchoTotal: .6, m, J, suela: .05,
   ojos: m.ojo, boca: { c: [0, .82, .07], r: [.128, .078, .115], w: .6, y: -.12, curva: .4, omega: 0, h: .62, g: .11 }, pielBoca: ['cabeza'],
   colorOjos: { blanco: 'fff8ea', pupila: '2c2320', iris: '9a7430', parpado: '88935f', filo: '39401f' },
-  caracter: { paso: .56, largo: .22, alza: .042, cola: 4, brio: .82, mece: 1.5, vaiven: .6, braceo: .7, ancho: 1 }, dedo: [.7, 1.05],
+  brazalete: B.sitio, caracter: { paso: .56, largo: .22, alza: .042, cola: 4, brio: .82, mece: 1.5, vaiven: .6, braceo: .7, ancho: 1 }, dedo: [.7, 1.05],
   gestos: {
     // Saluda despacio: primero asiente, la mano apenas pasa el hombro. Su gesto: recorre un grupo con el índice y junta las manos al comprobar.
     saluda: [[0, { hi: 6, pi: 3 }], [.24, { hi: -2, pi: 0, aDx: .62, aDy: .3, aDz: .42, fD: 10, hl: 4, eD: 10 }], [.62, { fD: -12 }], [.92, { fD: 8 }], [1.3, { hi: 0, hl: 0, fD: null, aDx: null, aDy: null, aDz: null, eD: null }]],
@@ -23,6 +24,7 @@ module.exports = { nombre: 'Luma', alto: 1.03, anchoTotal: .6, m, J, suela: .05,
   },
   reposo: { son: .5, cx: .008, cl: -1.2, pl: 1.6, hl: -2, aDx: -.3, aDy: -.68, aDz: .6, aIx: .3, aIy: -.68, aIz: .6, rD: 25, rI: -25, eD: 18, eI: 18 },
   grupos: [
+    ...B.grupos,
     { n: 'cabeza', color: C.tono(PIEL, 'a9b67c', (x, y, z) => (y - .88) * 5 + z * 1.5), piezas: [pieza('cabeza', craneo), pieza('cabeza', elipsoide([0, .852, .165], [.052, .03, .034]), .03), pieza('pecho', capsula([0, .56, -.005], [0, .66, .0], .095, .078), .02), pieza('pecho', toro([0, .7, .004], .066, .016), .02), pieza('cabeza', capsula([0, .7, .002], [0, .8, .015], .074, .08), .025)],
       marcas: [{ color: CLARA, d: C.delante(funde(.04, elipsoide([0, .815, .16], [.13, .062, .15]), elipsoide([0, .78, .08], [.112, .062, .12])), -.01) }, ...[[-.1, .965, -.02, .02], [.04, .96, -.1, .03], [-.05, .95, -.11, .024]].map(([x, y, z, r]) => ({ color: '7c8a55', cerca: true, d: esfera([x, y, z], r * 1.15).d }))] },
     ...dos((l, s) => [C.ceja(m, l, s, craneo, '55612f', .0095, .032), { n: 'nariz' + l, color: '6d7a48', peso: 2, cerca: true, sinSombra: true, paso: .004, piezas: [pieza('cabeza', esfera([s * .015, .866, .198], .0058))] }]),

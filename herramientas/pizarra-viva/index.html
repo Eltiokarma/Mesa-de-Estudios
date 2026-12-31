@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tilo escribe en la pizarra</title>
+<meta name="claude:search" content="Lecciones animadas de pizarra para colegio, con personajes en 3D que explican con voz, subtítulos y preguntas. Se elige una lección, se escucha, se pausa y se responde. Pizarra blanca en un salón, con objetos en 3D que salen de ella.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="pizarra.css">
 <style>html,body{margin:0;background:#fbf3ec}@media (min-width:900px){html,body,#lugar{height:100%}}</style>
@@ -13,7 +14,7 @@
 <script>
   // Las mallas van en base64 dentro de un JSON: la página privada no sirve archivos binarios.
   const malla = q => fetch(`app/personajes/${q}-0.json`).then(r => r.json()).then(([d]) => Uint8Array.from(atob(d.gzip), c => c.charCodeAt(0)));
-  const ids = Pizarras.LISTA.map(q => q.id), pedida = location.hash.slice(1); let actual = ids.includes(pedida) ? pedida : ids[0];
+  const ids = window.CUALES, pedida = location.hash.slice(1); let actual = ids.includes(pedida) ? pedida : ids[0];
   const lector = LectorPizarra.abrir(document.getElementById('lugar'), { id: actual, ids, nombres: Pizarras.LISTA, malla, voz: id => window.VOCES[id] || null, quieto: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
     alCambiar: id => { lector.elegir(id); try { history.replaceState(null, '', '#' + id); } catch (e) { /* nada */ } } });
 </script>

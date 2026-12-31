@@ -154,17 +154,21 @@ P.bruna = {
 
 P.neri = {
   nombre: 'Neri', animal: 'nutria', curso: 'geometria',
-  pelo: '#7a5d45', crema: '#f0e2c8', oscuro: '#5f4938', chaleco: '#c0623d',
+  pelo: '#7a5d45', crema: '#f0e2c8', oscuro: '#5f4938', chaleco: '#c43d62', vuelta: '#f5c4b4', flor: '#f0607c', oro: '#f3c24f',
   cola: p => `<path d="${capsula(74, 98, 103, 104, 6.4, 2.6)}" fill="${p.pelo}"/>`,
   orejas: p => [`<circle cx="40.6" cy="33" r="3.6" fill="${p.pelo}"/>`, `<circle cx="79.4" cy="33" r="3.6" fill="${p.pelo}"/>`],
+  // La cantuta va en la cabeza, delante de la oreja, y las pestañas al borde del ojo.
   cabeza: p => `<path d="M60 24C74 24 81 31 81 40C81 48 72 53 60 53C48 53 39 48 39 40C39 31 46 24 60 24Z" fill="${p.pelo}"/>` +
     `<path d="M42.4 39C45 34.4 52 35.6 60 38.6C68 35.6 75 34.4 77.6 39C80 46 71 52.4 60 52.4C49 52.4 40 46 42.4 39Z" fill="${p.crema}" stroke="none"/>` +
     `<path d="M56 41C56 39.2 64 39.2 64 41C64 43.2 61.6 44.6 60 44.6C58.4 44.6 56 43.2 56 41Z" fill="${C}" stroke="none"/>` +
     `<path d="M60 44.6v1.6M56.4 47.4q3.6 2.4 7.2 0" fill="none" stroke-width="1.8"/>` +
-    `<path d="M48 45l-9-2M48.4 48.4l-8.6 1.6M72 45l9-2M71.6 48.4l8.6 1.6" stroke-width="1.6"/>`,
+    `<path d="M48 45l-9-2M48.4 48.4l-8.6 1.6M72 45l9-2M71.6 48.4l8.6 1.6" stroke-width="1.6"/>` +
+    `<path d="M49.6 33.6l-3.4-1.8M49.4 36.2l-3.6-.2M70.4 33.6l3.4-1.8M70.6 36.2l3.6-.2" fill="none" stroke-width="1.7"/>` +
+    `<path d="M80.6 31L82.6 41.4L86.2 40.4L83.4 30Z" fill="${p.flor}" stroke-width="1.6"/>` +
+    `<g stroke-width="1.6">${[0, 1, 2, 3, 4].map(i => { const g = (i * 72 - 90) * Math.PI / 180; return `<circle cx="${(80 + 3.7 * Math.cos(g)).toFixed(2)}" cy="${(27 + 3.7 * Math.sin(g)).toFixed(2)}" r="3" fill="${p.flor}"/>`; }).join('')}</g><circle cx="80" cy="27" r="2" fill="${p.oro}" stroke="none"/>`,
   torso: p => `<path d="${TORSO}" fill="${p.pelo}"/><path d="M60 60C67 60 70 70 70 80C70 91 66 96 60 96C54 96 50 91 50 80C50 70 53 60 60 60Z" fill="${p.crema}" stroke="none"/>` +
-    `<path d="M47 58C50 56 53 56 55 57L51 96C46 96 40 95 40 90C40 80 43 66 47 58Z" fill="${p.chaleco}" stroke-width="2.4"/>` +
-    `<path d="M73 58C70 56 67 56 65 57L69 96C74 96 80 95 80 90C80 80 77 66 73 58Z" fill="${p.chaleco}" stroke-width="2.4"/>`,
+    `<path d="M47 58C50 56 53 56 55 57L53 74L48.4 91C44 91 39.6 90 38.6 87.4C40.4 82 45.6 78 45.8 72C45.6 67 45.4 62 47 58Z" fill="${p.chaleco}" stroke-width="2.4"/><path d="M40.6 87.2C43 88.6 46 89.2 48.4 89.2" fill="none" stroke="${p.vuelta}" stroke-width="2.2"/>` +
+    `<path d="M73 58C70 56 67 56 65 57L67 74L71.6 91C76 91 80.4 90 81.4 87.4C79.6 82 74.4 78 74.2 72C74.4 67 74.6 62 73 58Z" fill="${p.chaleco}" stroke-width="2.4"/><path d="M79.4 87.2C77 88.6 74 89.2 71.6 89.2" fill="none" stroke="${p.vuelta}" stroke-width="2.2"/>`,
   brazo: p => ({ manga: p.pelo, mano: p.oscuro }),
   pies: p => ({ pierna: p.pelo, pie: p.oscuro }),
 };
