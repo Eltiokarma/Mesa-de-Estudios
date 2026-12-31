@@ -220,3 +220,22 @@ def test_pedidos_raros_no_dan_error_del_servidor(e):
     p = lambda n: e.c.post("/api/colegio/profesores", json={"nombre": n}, headers=e.h(adm))
     assert p("     ").json()["error"] == "nombre-invalido" and p("<b>Ana</b> Q").json()["error"] == "nombre-invalido"
     assert p("  María  José Núñez ").json()["usuario"].startswith("mjose")
+
+
+def test_por_consola_se_quita_y_se_devuelve_el_acceso_a_un_administrador(tmp_path, monkeypatch):
+    from conftest import Entorno
+
+    from app.config import Config
+    url = f"sqlite:///{tmp_path / 'c.db'}"
+    monkeypatch.setenv("DATABASE_URL", url)
+    e = Entorno(Config(database_url=url))
+    _, t = e.colegio()
+    al = e.cargar(t).json()["creados"][0]["usuario"]
+    d, out = e.login("admin1").json(), io.StringIO()
+    assert crear_admin.principal(["--quitar-acceso", "admin1"], out) == 0
+    assert e.c.get("/api/secciones", headers=e.h(d["acceso"])).status_code == 401
+    assert renueva(e, d).status_code == 401 and e.login("admin1").status_code == 401
+    assert crear_admin.principal(["--nueva-clave", "admin1"], out) == 0
+    clave = out.getvalue().split("admin1: ")[1].split("\n")[0]
+    assert e.login("admin1").status_code == 401 and e.login("admin1", clave).json()["usuario"]["debe_cambiar"] is True
+    assert crear_admin.principal(["--quitar-acceso", al], out) == 1, "un alumno no se toca por aquí"

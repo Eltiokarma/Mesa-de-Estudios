@@ -29,6 +29,9 @@ PRUEBAS_DATABASE_URL="postgresql://usuario:clave@localhost/mesa_pruebas" python 
 python -m app.crear_admin --colegio "IE Juliaca" --usuario coordinador --nombre "Ana Quispe"   # colegio + su administrador
 python -m app.crear_admin --general --usuario gerson --nombre "Gerson"                        # administrador general
 python -m app.crear_admin --listar                                                            # colegios con sus conteos
+python -m app.crear_admin --quitar-acceso coordinador                                         # un administrador o profesor que se fue
+python -m app.crear_admin --nueva-clave coordinador                                           # olvidó su contraseña o se filtró
+python -m app.crear_admin --borrar-alumnos-de 3 --si                                          # terminó el convenio: borra a sus alumnos
 ```
 
 La contraseña se imprime una sola vez (12 caracteres para los administradores) y se pide cambiarla en el primer ingreso.
