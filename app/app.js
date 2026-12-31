@@ -1116,7 +1116,7 @@ function vIngreso() {
 
 function vContrasena(obligatoria) {
   pantallaSola('contrasena');
-  const u = cuenta();
+  const u = cuenta(), largo = { alumno: 6, general: 14 }[u.rol] || 10;  // igual que LARGO_MINIMO en servidor/app/seguridad.py
   $app.innerHTML = `<section class="cuenta-caja">
     ${obligatoria ? '' : `<a class="volver" href="${u.rol === 'alumno' ? '#/perfil' : '#/panel'}" aria-label="Volver">‹</a>`}
     <h1>${obligatoria ? 'Elige tu contraseña' : 'Cambiar contraseña'}</h1>
@@ -1124,7 +1124,7 @@ function vContrasena(obligatoria) {
     <form id="fClave" class="card form-cuenta" novalidate>
       <label class="sub" for="actual">${obligatoria ? 'La contraseña de tu tarjeta' : 'Contraseña actual'}</label>
       <input type="password" id="actual" autocomplete="current-password" maxlength="80">
-      <label class="sub" for="nueva">Contraseña nueva (6 caracteres o más)</label>
+      <label class="sub" for="nueva">Contraseña nueva (${largo} caracteres o más)</label>
       <input type="password" id="nueva" autocomplete="new-password" maxlength="80">
       <label class="sub" for="repite">Repite la contraseña nueva</label>
       <input type="password" id="repite" autocomplete="new-password" maxlength="80">
@@ -1138,7 +1138,7 @@ function vContrasena(obligatoria) {
     ev.preventDefault();
     const actual = document.getElementById('actual').value, nueva = document.getElementById('nueva').value, repite = document.getElementById('repite').value;
     if (!actual) return error('Escribe tu contraseña actual.');
-    if (nueva.length < 6) return error('La contraseña nueva debe tener 6 caracteres o más.');
+    if (nueva.length < largo) return error(`La contraseña nueva debe tener ${largo} caracteres o más.`);
     if (nueva !== repite) return error('Las dos contraseñas nuevas no son iguales.');
     if (nueva === actual) return error('La contraseña nueva no puede ser igual a la actual.');
     const b = document.getElementById('guardarClave'); b.disabled = true; error('');

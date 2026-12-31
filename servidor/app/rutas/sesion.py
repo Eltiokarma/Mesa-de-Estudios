@@ -11,7 +11,7 @@ from ..db import ahora
 from ..dependencias import cfg as dep_cfg, db, ip_de, usuario_actual
 from ..errores import ErrorApi
 from ..modelos import Colegio, IntentoFallido, Renovacion, Usuario
-from ..seguridad import hash_contrasena, hash_token, necesita_rehash, token_acceso, token_renovacion, verificar_contrasena
+from ..seguridad import LARGO_MINIMO, hash_contrasena, hash_token, necesita_rehash, token_acceso, token_renovacion, verificar_contrasena
 
 r = APIRouter(prefix="/api")
 
@@ -111,14 +111,29 @@ def salir(datos: ConRenovacion, s: Session = Depends(db)):
 
 
 @r.put("/contrasena")
-def cambiar(datos: CambioContrasena, s: Session = Depends(db), u: Usuario = Depends(usuario_actual)):
+def cambiar(datos: CambioContrasena, request: Request, s: Session = Depends(db), u: Usuario = Depends(usuario_actual),
+            c=Depends(dep_cfg)):
+    """Cierra las demás sesiones de la cuenta y devuelve tokens nuevos para esta: si alguien tenía la contraseña vieja
+    o copió un token, deja de entrar."""
+    fallos = s.scalar(select(func.count()).select_from(IntentoFallido).where(
+        IntentoFallido.usuario == u.usuario, IntentoFallido.cuando >= ahora() - timedelta(minutes=c.intentos_ventana_min)))
+    if fallos >= c.intentos_max:
+        raise ErrorApi(429, "demasiados-intentos",
+                       f"Hubo muchos intentos fallidos. Espera {c.intentos_ventana_min} minutos.")
+    s.commit()
     if not verificar_contrasena(u.hash, datos.actual):
+        s.add(IntentoFallido(usuario=u.usuario, ip=ip_de(request)))
+        s.commit()
         raise ErrorApi(400, "contrasena-actual", "La contraseña actual no coincide.")
-    if len(datos.nueva) < 6:
-        raise ErrorApi(400, "contrasena-corta", "La contraseña nueva debe tener 6 caracteres o más.")
+    largo = LARGO_MINIMO.get(u.rol, 10)
+    if len(datos.nueva) < largo:
+        raise ErrorApi(400, "contrasena-corta", f"La contraseña nueva debe tener {largo} caracteres o más.")
     if datos.nueva == datos.actual:
         raise ErrorApi(400, "contrasena-igual", "La contraseña nueva debe ser distinta de la actual.")
     u.hash = hash_contrasena(datos.nueva)
     u.debe_cambiar = False
+    # Se borran en vez de revocarse: si otro equipo suyo presentara una revocada, contaría como reuso y cerraría también esta.
+    s.execute(delete(Renovacion).where(Renovacion.usuario_id == u.id))
+    out = emitir(s, c, u)
     s.commit()
-    return {"ok": True, "debe_cambiar": False}
+    return {"ok": True, "debe_cambiar": False, **out}

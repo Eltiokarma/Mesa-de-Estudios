@@ -154,7 +154,7 @@ def test_profesores(e):
     assert [(x["grado"], x["letra"], x["alumnos"]) for x in secs] == [("3", "A", 2), ("4", "B", 1)]
     r = e.c.post("/api/colegio/profesores", json={"nombre": "Rosa Quispe Mamani", "secciones": [secs[0]["id"]]},
                  headers=e.h(adm))
-    assert r.status_code == 200 and r.json()["usuario"] == "rquispe26" and len(r.json()["contrasena"]) == 6
+    assert r.status_code == 200 and r.json()["usuario"] == "rquispe26" and len(r.json()["contrasena"]) == 10
     r = e.c.post("/api/colegio/profesores", json={"nombre": "Otro", "usuario": "rquispe26"}, headers=e.h(adm))
     assert r.status_code == 409
     r = e.c.post("/api/colegio/profesores", json={"nombre": "Otro", "usuario": "profe.otro"}, headers=e.h(adm))

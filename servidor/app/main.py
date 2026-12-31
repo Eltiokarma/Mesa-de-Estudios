@@ -2,6 +2,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.datastructures import MutableHeaders
+from starlette.exceptions import HTTPException
 
 from . import errores
 from .config import Config, desde_entorno
@@ -34,6 +35,32 @@ class Cabeceras:
         await self.app(scope, receive, enviar)
 
 
+class TopeDeCuerpo:
+    """Corta los pedidos que pesan de más antes de leerlos enteros: sin esto, cualquiera sin cuenta podía llenar la
+    memoria mandando un cuerpo enorme a /api/login. El tope cubre lo más grande que se acepta, el CSV de 2 MB."""
+
+    def __init__(self, app, maximo: int = 2_500_000):
+        self.app, self.maximo = app, maximo
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] in ("GET", "HEAD", "OPTIONS"):
+            return await self.app(scope, receive, send)
+        largo = dict(scope["headers"]).get(b"content-length", b"0")
+        if not largo.isdigit() or int(largo) > self.maximo:
+            return await errores.respuesta(413)(scope, receive, send)
+        leido = 0
+
+        async def recibir():
+            nonlocal leido
+            m = await receive()
+            leido += len(m.get("body", b""))
+            if leido > self.maximo:  # llegó por partes, sin decir cuánto pesaba
+                raise HTTPException(413)  # FastAPI deja pasar esta tal cual; errores.py le pone el texto
+            return m
+
+        await self.app(scope, recibir, send)
+
+
 def crear_app(cfg: Config | None = None) -> FastAPI:
     cfg = cfg or desde_entorno()
     cfg.validar()
@@ -43,8 +70,9 @@ def crear_app(cfg: Config | None = None) -> FastAPI:
     crear_tablas(motor, Base)
     app.state.cfg, app.state.motor, app.state.sesiones = cfg, motor, crear_sesiones(motor)
     app.state.cofre = Cofre(cfg.dni_clave_fernet, cfg.dni_hmac_clave)
+    app.add_middleware(TopeDeCuerpo)
     app.add_middleware(CORSMiddleware, allow_origins=cfg.cors_origenes, allow_credentials=False,
-                       allow_methods=["GET", "POST", "PUT"], allow_headers=["Authorization", "Content-Type"],
+                       allow_methods=["GET", "POST", "PUT", "DELETE"], allow_headers=["Authorization", "Content-Type"],
                        max_age=600)
 
     app.add_middleware(Cabeceras, hsts=cfg.produccion)

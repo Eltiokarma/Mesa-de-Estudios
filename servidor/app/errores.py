@@ -24,6 +24,10 @@ _GENERICOS = {
 }
 
 
+def respuesta(estado: int):
+    return _resp(estado, *_GENERICOS[estado])
+
+
 def instalar(app: FastAPI) -> None:
     @app.exception_handler(ErrorApi)
     async def _e(_: Request, e: ErrorApi):

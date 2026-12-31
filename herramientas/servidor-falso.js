@@ -113,7 +113,8 @@ function crear({ ttlAcceso = 15 * 60 * 1000, ttlRenovacion = 30 * 864e5, ahora =
       if (!nueva || String(nueva).length < 6) return err('contrasena-corta', 400, 'La contraseña nueva debe tener 6 caracteres o más.');
       if (nueva === actual) return err('contrasena-igual', 400, 'La contraseña nueva no puede ser igual a la actual.');
       u.contrasena = nueva; u.debe_cambiar = false;
-      return { estado: 204 };
+      for (const [k, x] of d.renov) if (x.usuario === u.usuario) d.renov.delete(k);  // las demás sesiones se cierran
+      return { estado: 200, cuerpo: { ok: true, ...emitir(u) } };
     }
     if (ruta === '/api/estado' || ruta === '/api/eventos') {
       if (u.rol !== 'alumno') return err('prohibido', 403, 'Solo para alumnos.');

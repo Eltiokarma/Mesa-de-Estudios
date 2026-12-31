@@ -10,7 +10,7 @@ Stack: Python 3.12 o superior, FastAPI, SQLAlchemy 2 y PostgreSQL en producción
 cd servidor
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-python -m pytest -q                      # 79 pruebas, con SQLite en memoria
+python -m pytest -q                      # con SQLite en memoria
 python -m app.crear_admin --colegio "IE de prueba" --usuario coord --nombre "Ana Quispe"
 uvicorn app.main:app --reload --port 8000
 ```
@@ -43,11 +43,11 @@ La contraseña se imprime una sola vez (12 caracteres para los administradores) 
 | `DNI_CLAVE_FERNET` | clave de cifrado del DNI | ver abajo |
 | `DNI_HMAC_CLAVE` | clave de la huella del DNI, para buscarlo sin descifrarlo (32 o más) | ver abajo |
 | `CORS_ORIGENES` | orígenes de la app separados por coma, exactos, sin `*` | `https://mesa-de-estudios.vercel.app` |
-| `CONFIAR_PROXY` | `1` detrás del proxy de Railway: la IP del límite de intentos sale de `X-Forwarded-For` | `1` |
+| `CONFIAR_PROXY` | `1` detrás del proxy de Railway: la IP del límite de intentos sale de `X-Real-IP` | `1` |
 | `APP_URL` | dirección de la app; se imprime en las tarjetas | `https://mesa-de-estudios.vercel.app` |
 | `WEB_CONCURRENCY` | procesos de uvicorn (1 si falta). Cada uno abre hasta `DB_POOL` + `DB_POOL_EXTRA` conexiones | `2` |
 | `DB_POOL`, `DB_POOL_EXTRA` | pool de conexiones por proceso (5 y 10 si faltan) | `5`, `10` |
-| `INTENTOS_IP_MAX` | fallos de ingreso por IP en 10 minutos antes del 429 (5 si falta; un colegio entero sale por una IP) | `100` |
+| `INTENTOS_IP_MAX` | fallos de ingreso por IP en 10 minutos antes del 429 (100 si falta; un colegio entero sale por una IP) | `100` |
 | `ARGON2_T`, `ARGON2_M_KIB`, `ARGON2_P` | parámetros de argon2 (los de argon2-cffi si faltan: 3, 65536, 4). Los hashes se rehacen al entrar | `2`, `19456`, `1` |
 | `ARGON2_A_LA_VEZ` | argon2 simultáneos por proceso (4 si falta): acota la memoria en un pico de ingresos | `4` |
 
@@ -102,7 +102,7 @@ Las del contrato, más estas:
 
 - **Login:** `usuario.colegio` es `{ id, nombre }` y `usuario.seccion` es `{ id, grado, letra }`. También va `usuario.usuario`.
 - **Con `debe_cambiar` en verdadero**, todas las rutas con token responden **403** `debe-cambiar`, salvo `PUT /api/contrasena`. `/api/renovar` y `/api/salir` funcionan, porque no usan el token de acceso. La app debe pedir la contraseña nueva antes de `GET /api/estado`.
-- **`PUT /api/contrasena`** con la actual equivocada responde **400** `contrasena-actual`. Otros errores: `contrasena-corta` y `contrasena-igual`. No cierra las otras sesiones del usuario. El reinicio que hace el profesor sí las cierra.
+- **`PUT /api/contrasena`** con la actual equivocada responde **400** `contrasena-actual`. Otros errores: `contrasena-corta` y `contrasena-igual`. Cierra las otras sesiones del usuario y devuelve tokens nuevos para la que hizo el cambio. El reinicio que hace el profesor también las cierra.
 - **`GET /api/estado` y `PUT /api/estado`** devuelven `{ est, actualizado, habilitaciones }`; `est` ya trae `salidaHabilitada` y `solucionesHabilitadas` copiadas. Esas dos no se guardan desde el cliente.
 - **Lo que el contrato no nombra en la unión:** gana el cliente si lo trae; si no, se conserva lo del servidor. Si `enCurso` empata en respuestas, gana el del cliente. `dias` se guarda ordenado, con los últimos 400, como hace la app. Una unidad que el alumno desmarcó en `vistas` vuelve, porque la regla es unir.
 - **Eventos:** se descartan los que no son objeto, los que no traen `t` (texto de 1 a 40 caracteres) y los de más de 20 kB. Siguen contando en `recibidos`. Se quitan `nombre`, `nombres`, `apellidos`, `dni`, `usuario`, `contrasena`, `correo` y `telefono` del primer nivel, sin importar mayúsculas.
@@ -111,11 +111,11 @@ Las del contrato, más estas:
 - **CSV:** admite multipart (cualquier nombre de campo) o el CSV crudo en el cuerpo, hasta 2 MB y 3000 filas. Las filas se numeran como en la hoja (la cabecera es la 1). Un DNI de 7 dígitos se completa con un 0 adelante, porque Excel se come el 0 inicial. El grado se lee del primer dígito del 1 al 6 (`3`, `3.º`, `3ro`). La sección se pasa a mayúsculas y lleva de 1 a 3 letras o números. Un DNI repetido dentro del archivo es error en la segunda fila. Un DNI que ya está en el colegio actualiza nombre y sección y cuenta en `actualizados`.
 - **Usuario que choca:** se le agrega una letra: `qroman26`, `qroman26b`, `qroman26c` (sin l ni o). Decisión de Gerson, 12 nov 2026. Los apellidos con partícula se juntan: «De la Cruz» da `delacruz`.
 - **Errores de acceso a lo ajeno:** responden 404 y no 403, para no confirmar que existe una sección o un alumno de otro colegio.
-- **IP para el límite de intentos:** con `CONFIAR_PROXY=1` se toma la última de `X-Forwarded-For`, la que agrega el borde de Railway.
+- **IP para el límite de intentos:** con `CONFIAR_PROXY=1` se toma `X-Real-IP`, la que documenta Railway; si falta, la última de `X-Forwarded-For`.
 
 ## Lo que falta
 
 - `GET /api/resultados` (el resumen de `nucleo/medicion.js` en el servidor): fase C4. Por ahora se descarga `GET /api/colegio/eventos` y se pasa por `node herramientas/analizar-medicion.js`.
 - Migraciones con Alembic: hoy las tablas se crean al arrancar, y un cambio de columnas en producción requerirá una migración.
 - `GET /api/colegio/eventos` devuelve todo de una vez; con muchos meses de datos convendrá paginar.
-- Desactivar cuentas (alumnos que se retiran) y borrar los datos de un colegio cuando termine el convenio.
+- En el panel, los botones para dar de baja a un profesor y borrar a un alumno. El servidor ya lo hace: `PUT /api/colegio/profesores/{usuario}/activo` y `DELETE /api/colegio/alumnos/{usuario}`. Para borrar a todos los alumnos de un colegio que terminó: `python -m app.crear_admin --borrar-alumnos-de <id> --si`.

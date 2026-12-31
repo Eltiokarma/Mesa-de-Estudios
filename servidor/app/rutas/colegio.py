@@ -5,15 +5,16 @@ import re
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from ..auditoria import anotar
 from ..dependencias import colegio_de, con_rol, db, ip_de
 from ..errores import ErrorApi
 from ..lista import ErrorCsv, decodificar, leer
-from ..modelos import Alumno, Colegio, Evento, ProfesorSeccion, Seccion, Usuario
+from ..modelos import Alumno, Colegio, Evento, ProfesorSeccion, Renovacion, Seccion, Usuario
 from ..seguridad import base_usuario, contrasena_inicial, hash_contrasena, seudonimo, usuario_libre
+from ..borrado import borrar_alumno
 from ..tarjetas import armar
 
 r = APIRouter(prefix="/api/colegio")
@@ -25,6 +26,10 @@ class NuevoProfesor(BaseModel):
     nombre: str = Field(min_length=3, max_length=160)
     usuario: str | None = Field(default=None, max_length=40)
     secciones: list[int] = []
+
+
+class ActivoProfesor(BaseModel):
+    activo: bool
 
 
 class SeccionesProfesor(BaseModel):
@@ -146,7 +151,7 @@ def crear_profesor(datos: NuevoProfesor, request: Request, colegio: int | None =
         partes = datos.nombre.split()
         usuario = usuario_libre(base_usuario(partes[0], " ".join(partes[1:]) or partes[0], dt.date.today().year),
                                 _existe(s))
-    clave = contrasena_inicial()
+    clave = contrasena_inicial(10)
     p = Usuario(usuario=usuario, hash=hash_contrasena(clave), rol="profesor", nombre=datos.nombre.strip(),
                 debe_cambiar=True, colegio_id=col.id)
     s.add(p)
@@ -184,6 +189,38 @@ def asignar_secciones(usuario: str, datos: SeccionesProfesor, request: Request, 
     anotar(s, "asignar-secciones", u, col.id, ip_de(request), profesor=p.usuario, secciones=ids)
     s.commit()
     return {"usuario": p.usuario, "secciones": ids}
+
+
+@r.put("/profesores/{usuario}/activo")
+def activar_profesor(usuario: str, datos: ActivoProfesor, request: Request, colegio: int | None = None,
+                     s: Session = Depends(db), u: Usuario = Depends(administra)):
+    """Quien deja el colegio deja de entrar en el acto: su token de acceso ya no sirve y sus sesiones se cierran."""
+    col = _colegio(s, u, colegio)
+    p = s.scalar(select(Usuario).where(Usuario.usuario == usuario.strip().lower(), Usuario.rol == "profesor",
+                                       Usuario.colegio_id == col.id))
+    if p is None:
+        raise ErrorApi(404, "no-existe", "No encontramos a ese profesor.")
+    p.activo = datos.activo
+    if not datos.activo:
+        s.execute(update(Renovacion).where(Renovacion.usuario_id == p.id).values(revocada=True))
+    anotar(s, "activar-profesor" if datos.activo else "quitar-profesor", u, col.id, ip_de(request), profesor=p.usuario)
+    s.commit()
+    return {"usuario": p.usuario, "activo": p.activo}
+
+
+@r.delete("/alumnos/{usuario}")
+def quitar_alumno(usuario: str, request: Request, colegio: int | None = None, s: Session = Depends(db),
+                  u: Usuario = Depends(administra)):
+    """Para siempre: la persona, su DNI, su avance, sus eventos y sus sesiones (derecho de cancelación, Ley 29733)."""
+    col = _colegio(s, u, colegio)
+    al = s.scalar(select(Alumno).join(Usuario, Usuario.id == Alumno.usuario_id).where(
+        Usuario.usuario == usuario.strip().lower(), Alumno.colegio_id == col.id))
+    if al is None:
+        raise ErrorApi(404, "no-existe", "No encontramos a ese alumno.")
+    borrar_alumno(s, al)
+    anotar(s, "borrar-alumno", u, col.id, ip_de(request))  # sin decir quién era
+    s.commit()
+    return {"borrado": True}
 
 
 @r.get("/eventos")

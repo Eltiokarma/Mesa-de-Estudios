@@ -3,6 +3,7 @@
   python -m app.crear_admin --colegio "IE Juliaca" --usuario coordinador --nombre "Ana Quispe"
   python -m app.crear_admin --general --usuario gerson --nombre "Gerson"
   python -m app.crear_admin --listar
+  python -m app.crear_admin --borrar-alumnos-de 3 --si      (termina el convenio: borra a sus alumnos para siempre)
 
 La contraseña inicial se imprime una sola vez; en el primer ingreso se pide cambiarla.
 """
@@ -11,11 +12,13 @@ import json
 import re
 import sys
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
+from .auditoria import anotar
+from .borrado import borrar_alumnos_del_colegio
 from .config import desde_entorno
 from .db import Base, crear_motor, crear_sesiones, crear_tablas
-from .modelos import Colegio, Usuario
+from .modelos import Alumno, Colegio, Usuario
 from .rutas.general import resumen_colegios
 from .seguridad import contrasena_inicial, hash_contrasena
 
@@ -26,6 +29,8 @@ def principal(argv=None, salida=sys.stdout) -> int:
     ap.add_argument("--usuario", help="usuario del administrador")
     ap.add_argument("--nombre", help="nombre de la persona")
     ap.add_argument("--general", action="store_true", help="administrador general: todos los colegios")
+    ap.add_argument("--borrar-alumnos-de", type=int, metavar="ID", help="borra para siempre a los alumnos de ese colegio")
+    ap.add_argument("--si", action="store_true", help="confirma el borrado; sin esto solo dice cuántos son")
     ap.add_argument("--listar", action="store_true", help="lista los colegios con sus conteos")
     a = ap.parse_args(argv)
     cfg = desde_entorno()
@@ -35,6 +40,19 @@ def principal(argv=None, salida=sys.stdout) -> int:
     with crear_sesiones(motor)() as s:
         if a.listar:
             print(json.dumps(resumen_colegios(s), ensure_ascii=False, indent=2), file=salida)
+            return 0
+        if a.borrar_alumnos_de is not None:
+            col = s.get(Colegio, a.borrar_alumnos_de)
+            if col is None:
+                print("Error: ese colegio no existe.", file=sys.stderr)
+                return 1
+            n = s.scalar(select(func.count()).select_from(Alumno).where(Alumno.colegio_id == col.id))
+            if a.si:
+                borrar_alumnos_del_colegio(s, col.id)
+                anotar(s, "borrar-alumnos", None, col.id, alumnos=n)
+                s.commit()
+            print(f"{'Borrados' if a.si else 'Se borrarían'} {n} alumnos de «{col.nombre}»."
+                  + ("" if a.si else " Para hacerlo, repite el comando con --si."), file=salida)
             return 0
         if not a.usuario or not a.nombre or (not a.general and not a.colegio):
             ap.error("faltan --usuario y --nombre, y --colegio (o --general)")

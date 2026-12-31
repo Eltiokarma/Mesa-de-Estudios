@@ -35,7 +35,9 @@ class Config:
     acceso_minutos: int = 15
     renovacion_dias: int = 30
     intentos_max: int = 5
-    intentos_ip_max: int = 5
+    # Un colegio entero sale por una sola IP: con 5, cinco alumnos que se equivocan dejan afuera a todos por 10 minutos.
+    # El que protege cada cuenta es el tope por usuario.
+    intentos_ip_max: int = 100
     db_pool: int = 5
     db_pool_extra: int = 10
     intentos_ventana_min: int = 10

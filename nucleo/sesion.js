@@ -305,7 +305,9 @@
     }
 
     async function cambiarContrasena(actual, nueva) {
-      await pedir('PUT', '/api/contrasena', { actual, nueva });
+      // El servidor cierra las demás sesiones de la cuenta y da tokens nuevos para esta (antes de la v357 no los daba).
+      const d = await pedir('PUT', '/api/contrasena', { actual, nueva });
+      if (d && d.renovacion) guardarTokens(d);
       const s = sesion(); if (s && s.usuario) { s.usuario.debe_cambiar = false; escribir(K.sesion, s); }
       // Recién ahora el servidor deja leer el estado del alumno.
       if (esAlumno()) await sincronizar();

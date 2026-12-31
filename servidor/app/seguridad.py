@@ -55,6 +55,10 @@ def necesita_rehash(h: str) -> bool:
         return False
 
 
+# Quien administra ve nombres y parte del DNI de menores: su contraseña es más larga que la del alumno.
+LARGO_MINIMO = {"alumno": 6, "profesor": 10, "admin": 10, "general": 14}
+
+
 def contrasena_inicial(n: int = 6) -> str:
     return "".join(secrets.choice(ALFABETO) for _ in range(n))
 

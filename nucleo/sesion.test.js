@@ -98,8 +98,12 @@ test('login: guarda tokens y nunca la contraseña; credenciales y demasiados int
     assert.ok(!m.f.datos.pedidos.some(p => p.ruta === '/api/estado' && p.metodo === 'PUT'));
     await assert.rejects(m.s.cambiarContrasena('mala', 'otra-clave'), e => e.codigo === 'contrasena-actual');
     await assert.rejects(m.s.cambiarContrasena('abc234', 'abc234'), e => e.codigo === 'contrasena-igual');
+    const antes = JSON.parse(m.alm.getItem('lab-sesion-v1')).renovacion;
     await m.s.cambiarContrasena('abc234', 'nueva-clave');
     assert.equal(m.s.usuario().debe_cambiar, false);
+    assert.notEqual(JSON.parse(m.alm.getItem('lab-sesion-v1')).renovacion, antes, 'guarda los tokens nuevos');
+    m.reloj.t += 60 * 60 * 1000;
+    assert.ok(await m.s.pedir('GET', '/api/estado'), 'una hora después sigue adentro: renueva con el token nuevo');
     assert.ok(m.f.datos.pedidos.some(p => p.ruta === '/api/estado' && p.metodo === 'GET'), 'al cambiarla, trae el estado');
     assert.equal(m.f.estadoDe('qroman26').alumno, m.f.datos.usuarios.qroman26.alumno);
     assert.ok(!m.alm.todo.includes('nueva-clave'));

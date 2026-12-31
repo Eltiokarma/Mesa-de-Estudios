@@ -25,7 +25,8 @@ def db(request: Request):
 
 def ip_de(request: Request) -> str:
     if request.app.state.cfg.confiar_proxy:
-        xff = request.headers.get("x-forwarded-for", "")
+        # X-Real-IP es la que Railway documenta para la IP del cliente; X-Forwarded-For queda de respaldo.
+        xff = request.headers.get("x-real-ip") or request.headers.get("x-forwarded-for", "")
         if xff:
             # El borde de Railway agrega la IP que vio al final; lo de la izquierda lo puede inventar el cliente.
             return xff.split(",")[-1].strip()[:64]

@@ -59,6 +59,7 @@ def test_limite_por_usuario(e):
 
 
 def test_limite_por_ip(e):
+    e.cfg.intentos_ip_max = 5
     e.colegio()
     for i in range(5):
         assert e.login(f"inventado{i}", "x").status_code == 401
@@ -86,7 +87,7 @@ def test_cuatro_fallos_y_exito_limpia(e):
 
 
 def test_ip_detras_del_proxy(e):
-    e.cfg.confiar_proxy = True
+    e.cfg.confiar_proxy, e.cfg.intentos_ip_max = True, 5
     e.colegio()
     for _ in range(5):
         e.c.post("/api/login", json={"usuario": "x", "contrasena": "y"},
@@ -192,8 +193,8 @@ def test_errores_con_formato_del_contrato(e):
 
 
 def test_limite_por_ip_configurable(e):
-    # Un laboratorio entero sale por una sola IP: con INTENTOS_IP_MAX alto, 5 fallos de otros no bloquean a todos.
-    e.cfg.intentos_ip_max = 100
+    # Un laboratorio entero sale por una sola IP: tal como viene, 5 fallos de otros no bloquean a todos.
+    assert e.cfg.intentos_ip_max == 100
     e.colegio()
     for i in range(5):
         assert e.login(f"inventado{i}", "x").status_code == 401

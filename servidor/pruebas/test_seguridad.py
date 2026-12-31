@@ -1,0 +1,132 @@
+"""Revisión del 31 dic 2026: tamaño de los pedidos, sesiones al cambiar la contraseña, bajas y borrado."""
+import io
+import json
+
+import pytest
+
+from app import crear_admin
+from app.modelos import Alumno, Auditoria, EstadoAlumno, Evento, Renovacion, Usuario
+
+
+def renueva(e, d):
+    return e.c.post("/api/renovar", json={"renovacion": d["renovacion"]})
+
+
+def test_un_pedido_enorme_se_corta_sin_cuenta(e):
+    grande = b'{"usuario":"' + b"x" * 3_000_000 + b'"}'
+    r = e.c.post("/api/login", content=grande, headers={"Content-Type": "application/json"})
+    assert r.status_code == 413 and r.json()["error"] == "muy-grande"
+    assert r.headers["x-content-type-options"] == "nosniff"
+    por_partes = (b"x" * 500_000 for _ in range(7))  # sin content-length
+    assert e.c.post("/api/login", content=por_partes, headers={"Content-Type": "application/json"}).status_code == 413
+
+
+def test_la_ip_sale_de_x_real_ip(e):
+    e.cfg.confiar_proxy, e.cfg.intentos_ip_max = True, 2
+    f = lambda real, dice: e.c.post("/api/login", json={"usuario": "nadie" + dice, "contrasena": "x"},
+                                    headers={"X-Real-IP": real, "X-Forwarded-For": dice}).status_code
+    assert [f("1.1.1.1", "9.9.9.1"), f("1.1.1.1", "9.9.9.2"), f("1.1.1.1", "9.9.9.3"), f("2.2.2.2", "9.9.9.3")] == [401, 401, 429, 401]
+
+
+def test_cambiar_la_contrasena_cierra_las_otras_sesiones(e):
+    e.colegio()
+    otra, d = e.login("admin1").json(), e.login("admin1").json()
+    r = e.c.put("/api/contrasena", json={"actual": "clave-segura", "nueva": "una-nueva-larga"}, headers=e.h(d["acceso"]))
+    n = r.json()
+    assert r.status_code == 200 and n["ok"] and n["usuario"]["debe_cambiar"] is False
+    r = renueva(e, otra)
+    assert r.status_code == 401 and r.json()["error"] == "renovacion-invalida"
+    assert renueva(e, d).status_code == 401
+    assert renueva(e, n).status_code == 200, "que el otro equipo lo intente no cierra la sesión nueva"
+
+
+def test_adivinar_la_actual_tambien_tiene_tope(e):
+    _, t = e.colegio()
+    p = lambda a: e.c.put("/api/contrasena", json={"actual": a, "nueva": "una-nueva-larga"}, headers=e.h(t)).status_code
+    assert [p("mala") for _ in range(5)] == [400] * 5 and p("clave-segura") == 429
+
+
+@pytest.mark.parametrize("rol,corta,justa", [("admin", "nueve-123", "diez-12345"), ("general", "trece-1234567", "catorce-123456")])
+def test_quien_administra_usa_una_contrasena_mas_larga(e, rol, corta, justa):
+    cid, _ = e.colegio()
+    e.cuenta("persona", rol, cid if rol == "admin" else None)
+    t = e.token("persona")
+    p = lambda n: e.c.put("/api/contrasena", json={"actual": "clave-segura", "nueva": n}, headers=e.h(t))
+    assert p(corta).json()["error"] == "contrasena-corta" and p(justa).status_code == 200
+
+
+def test_el_profesor_que_se_va_deja_de_entrar_en_el_acto(e):
+    _, adm = e.colegio()
+    _, adm2 = e.colegio("Otro", "admin2")
+    p = e.c.post("/api/colegio/profesores", json={"nombre": "Rosa Quispe", "secciones": []}, headers=e.h(adm)).json()
+    t = e.alumno_listo(p)
+    d = e.login(p["usuario"], "mi-clave-nueva").json()
+    f = lambda quien, a: e.c.put(f"/api/colegio/profesores/{p['usuario']}/activo", json={"activo": a}, headers=e.h(quien))
+    assert f(adm2, False).status_code == 404 and f(t, False).status_code == 403
+    assert f(adm, False).json()["activo"] is False
+    assert e.c.get("/api/secciones", headers=e.h(d["acceso"])).status_code == 401
+    assert renueva(e, d).status_code == 401 and e.login(p["usuario"], "mi-clave-nueva").status_code == 401
+    assert f(adm, True).status_code == 200 and e.login(p["usuario"], "mi-clave-nueva").status_code == 200
+
+
+def huellas(e, usuario, seudonimo):
+    """Todo lo que la base todavía dice de esa persona."""
+    with e.db() as s:
+        return [s.query(Usuario).filter_by(usuario=usuario).count(), s.query(Alumno).filter_by(seudonimo=seudonimo).count(),
+                s.query(Evento).filter_by(alumno=seudonimo).count(),
+                sum(usuario in json.dumps(a.detalle) for a in s.query(Auditoria))]
+
+
+def test_borrar_a_un_alumno_no_deja_nada_suyo(e):
+    _, adm = e.colegio()
+    _, adm2 = e.colegio("Otro", "admin2")
+    uno, dos = e.cargar(adm).json()["creados"][:2]
+    t, t2 = e.alumno_listo(uno), e.alumno_listo(dos)
+    sd = e.login(uno["usuario"], "mi-clave-nueva").json()["usuario"]["alumno"]
+    for x in (t, t2):
+        e.c.post("/api/eventos", json={"eventos": [{"t": "1"}]}, headers=e.h(x))
+        e.c.put("/api/estado", json={"est": {"vistas": {"u": "2026-12-01"}}}, headers=e.h(x))
+    e.c.post(f"/api/alumnos/{uno['usuario']}/reiniciar", headers=e.h(adm))
+    b = lambda quien: e.c.delete(f"/api/colegio/alumnos/{uno['usuario']}", headers=e.h(quien)).status_code
+    assert b(adm2) == 404 and b(t2) == 403
+    assert huellas(e, uno["usuario"], sd) == [1, 1, 1, 1]
+    assert b(adm) == 200 and b(adm) == 404
+    assert huellas(e, uno["usuario"], sd) == [0, 0, 0, 0]
+    assert e.c.get("/api/estado", headers=e.h(t)).status_code == 401
+    assert e.c.get("/api/estado", headers=e.h(t2)).json()["est"]["vistas"], "lo del compañero sigue"
+
+
+def test_borrar_a_los_alumnos_de_un_colegio_que_termino(tmp_path, monkeypatch):
+    from conftest import Entorno
+
+    from app.config import Config
+    url = f"sqlite:///{tmp_path / 'b.db'}"
+    monkeypatch.setenv("DATABASE_URL", url)
+    e = Entorno(Config(database_url=url))
+    c1, adm = e.colegio()
+    c2, adm2 = e.colegio("Otro", "admin2")
+    e.alumno_listo(e.cargar(adm).json()["creados"][0])
+    e.cargar(adm2)
+    n = lambda: (len(e.c.get("/api/colegio/alumnos", headers=e.h(adm)).json()), len(e.c.get("/api/colegio/alumnos", headers=e.h(adm2)).json()))
+    out = io.StringIO()
+    assert crear_admin.principal(["--borrar-alumnos-de", str(c1)], out) == 0 and "Se borrarían 3" in out.getvalue() and n() == (3, 3)
+    assert crear_admin.principal(["--borrar-alumnos-de", str(c1), "--si"], out) == 0 and n() == (0, 3)
+    with e.db() as s:
+        assert s.query(EstadoAlumno).count() == 0 and s.query(Renovacion).filter(Renovacion.usuario_id > 100).count() == 0
+    assert crear_admin.principal(["--borrar-alumnos-de", "99", "--si"], out) == 1
+
+
+ABIERTAS = {("GET", "/api/salud"), ("POST", "/api/login"), ("POST", "/api/renovar"), ("POST", "/api/salir")}
+
+
+def test_ninguna_ruta_queda_sin_permiso(e):
+    """Recorre las rutas del esquema, también las que se agreguen después."""
+    rutas = {(m.upper(), p) for p, ms in e.app.openapi()["paths"].items() for m in ms}
+    assert len(rutas) >= 20 and ABIERTAS <= rutas
+    _, adm = e.colegio()
+    t = e.alumno_listo(e.cargar(adm).json()["creados"][0])
+    pide = lambda m, r, h=None: e.c.request(m, r.replace("{seccion_id}", "1").replace("{usuario}", "x"), headers=h,
+                                          **({"json": {}} if m in ("POST", "PUT") else {})).status_code
+    assert {x: s for x in sorted(rutas - ABIERTAS) if (s := pide(*x)) != 401} == {}
+    suyas = {("GET", "/api/estado"), ("PUT", "/api/estado"), ("POST", "/api/eventos"), ("PUT", "/api/contrasena")}
+    assert {x: s for x in sorted(rutas - ABIERTAS - suyas) if (s := pide(*x, h=e.h(t))) != 403} == {}

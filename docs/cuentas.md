@@ -138,14 +138,14 @@ Así el servidor (`servidor/`) y la app (`nucleo/sesion.js`) se pueden construir
 - `POST /api/login`
   - Envía `{ usuario, contrasena }`.
   - Si sale bien, responde **200** `{ acceso, renovacion, expira_en, usuario: { rol, nombre, debe_cambiar, alumno?, seccion?, colegio } }`.
-  - Si falla, responde **401** `credenciales`, o **429** `demasiados-intentos` cuando hubo 5 fallos en 10 minutos por usuario o por IP.
+  - Si falla, responde **401** `credenciales`, o **429** `demasiados-intentos` cuando en 10 minutos hubo 5 fallos de ese usuario o 100 de esa red (un colegio entero sale por una sola IP).
 - `POST /api/renovar`
   - Envía `{ renovacion }` y responde con el mismo cuerpo que el login.
   - La renovación rota: la anterior queda revocada. Si se reusa una renovación ya revocada, se revocan todas las de ese usuario.
 - `POST /api/salir`: envía `{ renovacion }` y la revoca.
 - `PUT /api/contrasena`
-  - Envía `{ actual, nueva }`. La nueva tiene 6 caracteres o más y no puede ser igual a la actual.
-  - Apaga `debe_cambiar`.
+  - Envía `{ actual, nueva }`. La nueva no puede ser igual a la actual y tiene 6 caracteres o más si es de un alumno, 10 si es de un profesor o del administrador del colegio y 14 si es del administrador general.
+  - Apaga `debe_cambiar`, cierra las demás sesiones de la cuenta y responde `{ ok, debe_cambiar }` más los tokens nuevos de esta, con el mismo cuerpo que el login (31 dic 2026).
 
 El acceso dura 15 minutos. La renovación dura 30 días y en el servidor se guarda solo su hash.
 
@@ -181,6 +181,8 @@ El acceso dura 15 minutos. La renovación dura 30 días y en el servidor se guar
   - Responde `{ creados: [{ usuario, contrasena, nombre, grado, seccion }], actualizados, errores: [{ fila, motivo }] }`.
   - Con `?formato=pdf`, responde en cambio el PDF de tarjetas de los creados. Las contraseñas iniciales solo existen en esta respuesta.
 - `POST /api/colegio/profesores` envía `{ nombre, usuario?, secciones: [id] }` y responde `{ usuario, contrasena }`.
+- `PUT /api/colegio/profesores/{usuario}/activo` envía `{ activo }`. Con `false`, el profesor deja de entrar en el acto.
+- `DELETE /api/colegio/alumnos/{usuario}` borra para siempre a un alumno: cuenta, DNI, avance, eventos y sesiones.
 - `GET /api/colegio/eventos` responde los eventos del colegio con el id seudónimo, sin nombre ni DNI. Es la entrada de `herramientas/analizar-medicion.js`.
 - `GET /api/colegio/alumnos` responde la lista con nombre, usuario, sección y los últimos 3 dígitos del DNI. El DNI completo no se lista.
 
