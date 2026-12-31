@@ -1,0 +1,109 @@
+@font-face{font-family:Archivo;src:url(app/sala/fuentes/Archivo-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(app/sala/fuentes/Archivo-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--papel:#fffaf2;--tinta:#241c38;--gris:#5f5670;--linea:#dccdbb;--marca:#6b46b8;--marca-s:#efe6ff;--base:#cdb9a0;--ok:#17784f;--ok-s:#dff3e8;--pot:#a8124a;--cin:#0a6a96;--seg:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{margin:0;height:100%;overflow:hidden;background:#eadcc4;color:var(--tinta);font:400 17px/1.4 Archivo,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+p,h1,h2{margin:0}
+#mundo{position:fixed;inset:0;width:100%;height:100%;display:block}
+#velo{position:fixed;inset:0;background:#eadcc4;opacity:1;pointer-events:none;transition:opacity .5s ease-out}
+.lista #velo{opacity:0}
+.corre #velo{transition:none}
+header{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top,0px));padding:8px 14px 6px;border-radius:16px;background:rgba(255,250,242,.94)}
+header>div{display:flex;gap:12px;justify-content:space-between;align-items:baseline}
+h1{font-size:16px;line-height:1.25;white-space:nowrap}
+#cual{font-size:14px;color:var(--gris);text-align:right}
+#partes{list-style:none;margin:2px 0 0;padding:0;display:flex;gap:4px}
+#partes li{flex:1 1 0}
+#partes button{display:block;width:100%;height:24px;padding:0;border:0;background:none}
+#partes i{display:block;height:6px;border-radius:3px;background:var(--linea)}
+#partes .hecho i{background:var(--marca)}
+#partes .aqui i{background:var(--marca);height:10px;border-radius:5px}
+#hoja{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(8px + var(--seg));border-radius:22px 22px 0 0;background:var(--papel);max-height:64vh;overflow-y:auto}
+#sub{min-height:72px;display:flex;align-items:center;font-size:18px;line-height:1.36;text-wrap:pretty}
+#mandos{display:flex;gap:4px;margin-top:6px}
+#mandos button{flex:1 1 0;min-height:48px;background:none;border:0;border-radius:12px;padding:4px 0;font-size:13px;line-height:1.2}
+#mandos button:disabled{opacity:.45;cursor:default}
+#mandos svg{display:block;margin:0 auto 1px}
+#mandos b{display:block;font-size:16px;line-height:23px}
+#panel>*{margin:0 0 10px}
+.btn{display:block;width:100%;min-height:50px;border:2px solid var(--tinta);border-radius:999px;background:var(--marca);color:#fff;font-weight:700;padding:8px 18px;box-shadow:0 4px 0 var(--base)}
+.btn.claro{background:var(--papel);color:var(--tinta)}
+.btn:active,.op:active{transform:translateY(2px);box-shadow:0 2px 0 var(--base)}
+.btn:disabled{opacity:.6;cursor:default}
+.preg{font-weight:700;font-size:18px;line-height:1.32}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:8px 8px}
+.ops.larga{grid-template-columns:1fr}
+.op{min-height:48px;border:2px solid var(--linea);border-radius:14px;background:#fff;padding:6px 12px;font-weight:700;box-shadow:0 3px 0 var(--base)}
+.op.nose{font-weight:400}
+.op:disabled{color:var(--gris);box-shadow:none;cursor:default}
+.op.elegida{border:2px dashed var(--tinta);color:var(--tinta)}
+.op.correcta{border:2px solid var(--ok);background:var(--ok-s);color:var(--tinta)}
+.enun{font-size:17px}
+.chico{font-size:15px;color:var(--gris)}
+.cuaderno{border:2px solid var(--linea);border-radius:14px;padding:10px 14px;background:#fff}
+.cuaderno h2{font-size:16px}
+.cuaderno dl{margin:6px 0 0;display:grid;gap:6px}
+.cuaderno dt{font-size:15px;color:var(--gris)}
+.cuaderno dd{margin:0;font-weight:700}
+.cuaderno p{font-size:15px;margin-top:8px}
+#aviso{font-size:15px;color:var(--gris)}
+#aviso:empty{display:none}
+#aviso button{border:0;background:none;padding:0 2px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#4b2fa8}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+dialog{border:0;border-radius:20px;padding:18px 20px 24px;max-width:640px;width:calc(100% - 24px);max-height:86vh;background:var(--papel);color:var(--tinta)}
+dialog::backdrop{background:rgba(20,30,28,.6)}
+dialog h2{font-size:22px;line-height:1.2;margin:0 60px 12px 0}
+dialog h3{font-size:17px;margin:18px 0 4px}
+dialog p{margin:0 0 6px;max-width:62ch}
+#t-cierra{float:right;min-height:44px;border:0;background:none;font-weight:700;color:#4b2fa8}
+@media (min-width:900px){
+  header{left:24px;right:auto;top:18px;width:430px;padding:10px 18px 8px}
+  h1{font-size:18px}
+  #hoja{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:min(860px,calc(100vw - 48px));border-radius:22px;padding:14px 20px 10px;display:grid;grid-template-columns:1fr auto;column-gap:18px;align-items:center;max-height:56vh}
+  #sub{min-height:56px;font-size:21px}
+  #panel{grid-column:1/-1;order:3}
+  #panel:empty{display:none}
+  #aviso{grid-column:1/-1;order:4}
+  #mandos{margin:0}
+  #mandos button{min-width:76px;font-size:14px}
+  .ops,.ops.larga{grid-template-columns:repeat(4,1fr)}
+  .btn{width:auto;min-width:280px;margin-inline:auto!important}
+  .cuaderno dl{grid-template-columns:1fr 1fr}
+}
+/* La nota de Elena: papel, las palabras con «que» en azul y las comas en oro. */
+#papel{position:fixed;left:12px;top:78px;max-width:calc(100vw - 24px);padding:10px 14px 12px;border-radius:6px;background:#fffdf6;border:1px solid #dccdbb;box-shadow:3px 4px 0 rgba(60,40,20,.2);font-weight:700;font-size:19px;line-height:1.5;transition:opacity .35s ease-out}
+#papel .que{color:#1c62a8;border-radius:5px;transition:opacity .5s ease-out}
+#papel .que.luz{background:#dcebfa}
+#papel .fuera{display:none}
+#papel .coma{display:inline-block;width:.5em;text-align:center;color:#9a5b00;font-size:1.3em;line-height:1;border-radius:50%}
+#papel .coma.no{color:transparent}
+#papel button.coma{width:36px;height:40px;margin:-6px 1px;padding:0;border:2px dashed #b98a2e;border-radius:10px;background:#fff3d0;font-weight:700;line-height:1;vertical-align:middle;padding-bottom:12px}
+#papel button.coma.no{background:#fff}
+#papel button.coma:not(.no){border-style:solid}
+#papel output{position:absolute;right:10px;bottom:-22px;padding:3px 14px 4px;border-radius:999px;background:var(--tinta);color:#fff;font-size:16px;line-height:1.35;white-space:nowrap}
+#papel output:empty{display:none}
+.ejer .texto{font-size:17px;margin:4px 0 8px;max-width:62ch}
+.ejer .cuenta{font-size:14px;color:var(--gris)}
+.op{text-align:left;font-weight:400;line-height:1.3}
+.op.probada{border:2px dashed var(--gris);background:#f6f0e6;box-shadow:none}
+.dice{border-left:4px solid #1c62a8;padding:2px 0 2px 12px;margin:10px 0!important;max-width:62ch}
+.dice b{display:block}
+.figs{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0 0}
+.figs svg{display:block}
+.figs+small{display:block;font-size:14px;color:var(--gris);margin-top:4px}
+.cuaderno .prueba{font-weight:700;font-size:16px}
+@media (min-width:900px){
+  #papel{left:470px;top:18px;max-width:calc(100vw - 500px);padding:12px 28px 14px;font-size:27px}
+  #papel button.coma{width:44px;height:46px}
+  #papel output{font-size:19px;bottom:-26px}
+  .op{text-align:center}
+  .practica #hoja{left:auto;right:24px;transform:none;bottom:24px;top:100px;width:min(620px,52vw);max-height:none;height:auto;display:block;padding:20px 24px}
+  .practica .op{text-align:left}
+  .practica .ops{grid-template-columns:1fr}
+  .practica .btn{margin-inline:0!important;min-width:220px}
+  .practica #mandos{display:none}
+}
+@media (prefers-reduced-motion:reduce){#velo,#papel,#papel .que{transition:none}}
