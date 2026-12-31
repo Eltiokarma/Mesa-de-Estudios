@@ -82,8 +82,8 @@ function abrir(T) {
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; const s = new T.Sprite(new T.SpriteMaterial({ map: t, depthTest: false, depthWrite: false, transparent: true, fog: false, toneMapped: false })); s.renderOrder = 50; s.center.set(...(op.ancla || [.5, .5])); s.visible = false;
     s.userData = { W: W / tam, H: H / tam, px: op.px || 1 }; return s;
   }
-  /** Después de mover la cámara: cada letrero toma su tamaño en píxeles. `u`: metros por píxel a un metro del ojo. */
-  const v = v3(); function escala(s, cam, u, px, k = 1) { s.visible = k > .02; if (!s.visible) return; s.getWorldPosition(v); const d = v.applyMatrix4(cam.matrixWorldInverse).z * -1, e = Math.max(.01, d) * u * px * s.userData.px * (.72 + .28 * suave(k)); s.scale.set(s.userData.W * e, s.userData.H * e, 1); s.material.opacity = suave(k); }
+  /** Después de mover la cámara: cada letrero toma su tamaño en píxeles. `u`: metros por píxel a un metro del ojo. Con `ancho` (px de pantalla), el letrero se corre lo justo para no salirse por un lado. */
+  const v = v3(); function escala(s, cam, u, px, k = 1, ancho = 0) { s.visible = k > .02; if (!s.visible) return; s.getWorldPosition(v); const d = v.applyMatrix4(cam.matrixWorldInverse).z * -1, e = Math.max(.01, d) * u * px * s.userData.px * (.72 + .28 * suave(k)); s.scale.set(s.userData.W * e, s.userData.H * e, 1); s.material.opacity = suave(k); const o = s.userData, a = o.ancla || (o.ancla = s.center.x); s.center.x = a; if (ancho && d > .01) { const x = s.getWorldPosition(v).project(cam).x, w = 2 * s.scale.x / (d * u) / ancho, m = 1 - 16 / ancho; if (Math.abs(x) < 1.1 && w < 2 * m) s.center.x = a + Math.max(0, (x + (1 - a) * w - m) / w) - Math.max(0, (-m - x + a * w) / w); } }
 
   // ---------- La luz de la mano ----------
   /** Un hilo de oro de la mano a lo que señala, con chispas que van hacia allá. `pon(a, b, k, t, grosor)`. */

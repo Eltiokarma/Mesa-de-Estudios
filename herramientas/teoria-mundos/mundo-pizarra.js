@@ -10,7 +10,7 @@ async function abrir(K, L, op) {
     mueve(S) { for (const m of mat) m.color.setScalar(.8); tab.pinta(S); },
     punto(n, S) { if (n === 'pluma') return tab.punto(...tab.punta(S)); const p = L.PIZARRA.puntos && L.PIZARRA.puntos[n]; return tab.punto(...(p || [L.PIZARRA.w / 2, L.PIZARRA.h / 2])); },
     toma(n, S, alta) { return n === 'tabla' ? { c: alta ? [0, cy - .28, Z] : [cx + .43, cy - .02, Z], w: alta ? W + .16 : W + 1.02, h: alta ? H + .75 : H + .2, gir: 0, alz: 0, fov: 30 } : undefined; },
-    sitio(n, S, alta) { return K.pos(alta ? .62 : cx + W / 2 + .4, 0, alta ? Z + .75 : Z + .28, [0, alta ? -.35 : -.3, 0], alta ? 1 : 1.22); },
+    sitio(n, S, alta) { return K.pos(alta ? .66 : cx + W / 2 + .4, 0, alta ? Z + .75 : Z + .28, [0, alta ? -.35 : -.3, 0], alta ? .8 : 1.22); },
   };
 }
 return { abrir };

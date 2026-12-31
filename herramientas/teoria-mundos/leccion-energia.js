@@ -57,14 +57,14 @@ const PASOS = [
   { d: ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6'] },
   { juega: 'altura', preg: '¿Desde qué altura lo sueltas para que pase la loma?' },
   { d: ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'd1', 'd2'] },
-  { preg: 'La loma mide 15 metros. ¿Con qué rapidez pasaremos por la cima?', ok: 'b', ops: [['a', 'Menos de 10 m/s'], ['b', '10 m/s'], ['c', 'Más de 10 m/s'], ['n', 'No sé']], va: { a: 'da', b: 'db', c: 'dc', n: 'dn' } },
+  { id: 'loma', preg: 'La loma mide 15 metros. ¿Con qué rapidez pasaremos por la cima?', ok: 'b', ops: [['a', 'Menos de 10 m/s'], ['b', '10 m/s'], ['c', 'Más de 10 m/s'], ['n', 'No sé']], va: { a: 'da', b: 'db', c: 'dc', n: 'dn' } },
   { d: ['d3', 'd4', 'e1', 'e2', 'e3', 'e4'] },
-  { preg: '¿Cuál tendrá más rapidez en el momento de llegar abajo?', ok: 'c', ops: [['a', 'La gota, que cae derecho'], ['b', 'El carrito, que recorre más'], ['c', 'Los dos, la misma'], ['n', 'No sé']], va: { a: 'ea', b: 'eb', c: 'ec', n: 'en' } },
+  { id: 'llegar', preg: '¿Cuál tendrá más rapidez en el momento de llegar abajo?', ok: 'c', ops: [['a', 'La gota, que cae derecho'], ['b', 'El carrito, que recorre más'], ['c', 'Los dos, la misma'], ['n', 'No sé']], va: { a: 'ea', b: 'eb', c: 'ec', n: 'en' } },
   { d: ['e5', 'e6', 'e7', 'f1', 'f2', 'f3', 'f4'] },
 ];
 /** Por dónde empieza cada parte, para volver a ella. */
 const INICIA = ['a1', 'b1', 'c1', 'd1', 'e1', 'f1'];
-/** Lo que queda escrito para copiar. No se lee en voz alta. */
-const CUADERNO = { titulo: 'Para tu cuaderno', lineas: [['Energía mecánica', 'E<sub>M</sub> = E<sub>C</sub> + E<sub>PG</sub>'], ['Si parte quieto y nada frena', 'v² = 2 · g · (metros que bajó)'], ['A 15 m, si salió de 20 m', 'E<sub>PG</sub> es 3/4 del total y E<sub>C</sub> es 1/4'], ['Bajó 5 m', 'v² = 2 · 10 · 5 = 100, así que v = 10 m/s'], ['Bajó 20 m', 'v² = 2 · 10 · 20 = 400, así que v = 20 m/s']], vale: 'Vale si solo actúan el peso y la pista, y nada frena. Aquí g = 10 m/s². Ojo: con cuatro veces la bajada, la rapidez es solo el doble.' };
-return { id: 'energia', unidad: 'fisica.trabajo-y-energia', idea: 'conservacion-energia', titulo: 'El carrito sin motor', tema: 'Conservación de la energía mecánica', quien: 'tilo', partes: G.PARTES, frases, HACE, CARA, PASOS, INICIA, CUADERNO, inicio, T, R, ALTURAS, sale, responde, grande, curvas, gota, alturaDe: h => P.suelta(R, sale(h), h === R.loma ? { hasta: R.cresta } : {}) };
+/** Lo que la lección guarda sola. No se dicta ni se copia (docs/formas-de-explicar.md). */
+const DESCUBRISTE = { titulo: 'Lo que descubriste', lineas: [['Energía mecánica', 'E<sub>M</sub> = E<sub>C</sub> + E<sub>PG</sub>'], ['Si parte quieto y nada frena', 'v² = 2 · g · (metros que bajó)'], ['A 15 m, si salió de 20 m', 'E<sub>PG</sub> es 3/4 del total y E<sub>C</sub> es 1/4'], ['Bajó 5 m', 'v² = 2 · 10 · 5 = 100, así que v = 10 m/s'], ['Bajó 20 m', 'v² = 2 · 10 · 20 = 400, así que v = 20 m/s']], vale: 'Vale si solo actúan el peso y la pista, y nada frena. Aquí g = 10 m/s². Ojo: con cuatro veces la bajada, la rapidez es solo el doble.' };
+return { id: 'energia', unidad: 'fisica.trabajo-y-energia', idea: 'conservacion-energia', titulo: 'El carrito sin motor', tema: 'Conservación de la energía mecánica', quien: 'tilo', partes: G.PARTES, frases, HACE, CARA, PASOS, INICIA, DESCUBRISTE, inicio, T, R, ALTURAS, sale, responde, grande, curvas, gota, alturaDe: h => P.suelta(R, sale(h), h === R.loma ? { hasta: R.cresta } : {}) };
 });

@@ -1,0 +1,25 @@
+// «El carrito de Rosa» fuera de la pizarra: no falta ninguna frase grabada, cada una dice con qué se explica, los números salen del motor y nada se dicta.
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), V = require('./viaje.js'), L = require('./leccion-rosa-mundo.js'), M = require('../../plantillas/energia/motor.js'), VIEJA = require('../../app/pizarra/leccion-rosa.js');
+const G = (() => { const w = global.window; global.window = {}; delete require.cache[require.resolve('../../app/pizarra/guion-tilo.js')]; require('../../app/pizarra/guion-tilo.js'); const g = global.window.GUION_PIZARRA.rosa; global.window = w; return g; })();
+const cerca = (a, b, d, m) => assert.ok(Math.abs(a - b) <= d, `${m || ''} ${a} y ${b}`), habladas = Object.values(L.frases).filter(f => !f.mudo).map(f => f.id).sort(), dela = p => [...(p.d || []), ...Object.values(p.va || {}), ...Object.values(p.dice || {}), ...(p.aparte ? p.aparte[1] : [])];
+const sigue = (S, id) => V.planear(Object.assign({}, S, { cara: L.frases[id].cara }), L.frases[id], L.HACE[id]), valor = (S, v) => Object.assign({}, S, { l: v, vel: v, ej: 10 * v * v });
+/** Recorre la lección con todas las respuestas y todos los valores; `por` recibe cada frase planeada. */
+function recorre(por = () => {}, otra = {}) { let S = L.inicio; const va = id => { const p = sigue(S, id); por(id, p, S); S = p.S1; }; L.PASOS.forEach((p, i) => { if (p.d) p.d.forEach(va); if (p.aparte) { const q = S; p.aparte[1].forEach(va); S = q; } if (p.va) va(p.va[otra[i] || p.ok]); if (p.busca) for (const v of [...p.van.filter(q => q !== p.busca), p.busca]) { S = valor(S, v); va(p.dice[v]); } }); return S; }
+
+test('están las 60 frases que Tilo ya tiene grabadas, sin cambiarles nada', () => {
+  assert.equal(G.length, 60); assert.deepEqual(habladas, G.map(f => f.id).sort()); for (const f of G) assert.strictEqual(L.frases[f.id].sub, f.sub);
+  const usadas = new Set(L.PASOS.flatMap(dela)); assert.deepEqual([...usadas].sort(), Object.keys(L.frases).sort()); assert.deepEqual(Object.keys(L.HACE).sort(), Object.keys(L.frases).sort()); assert.ok(VIEJA.pasos, 'el respaldo sin 3D existe'); assert.equal(L.respaldo, 'rosa');
+});
+test('cada frase dice con qué se explica, y la pizarra es la excepción', () => { const t = Object.values(L.FORMA).flat(); assert.equal(new Set(t).size, t.length); assert.deepEqual([...t].sort(), habladas); const s = l => l.reduce((a, id) => a + L.frases[id].dur, 0); assert.ok(s(L.FORMA.P) / s(t) < .3, 'menos de un tercio del tiempo en la pizarra'); assert.ok(L.FORMA.A.length && L.FORMA.Q.length); });
+test('los números son los del motor de la unidad', () => {
+  const D = L.D, neto = (D.F - D.f) * D.d; cerca(D.f, D.mu * D.P, 1e-9); cerca(D.P, D.m * 10, 1e-9); cerca(Math.sqrt(2 * neto / D.m), 3, 1e-9); cerca(Math.sqrt(2 * (neto - D.f * D.D) / D.m), 1, 1e-9); cerca(M.rapidez(neto / (D.m * 10), 0, 0, 10), 3, 1e-9);
+  const q = L.PASOS.find(p => p.busca); cerca(D.m / 2 * q.busca ** 2, neto, 1e-9); const S = recorre(); assert.equal(S.ej, neto);
+});
+test('todo lo que se hace cae en una palabra que sí se dice y cabe en su audio', () => { recorre((id, p) => { if (!L.frases[id].mudo) assert.ok(p.dur <= L.frases[id].dur + .16, `${id} sigue ${(p.dur - L.frases[id].dur).toFixed(2)} s sin voz`); for (const u of [.2, .6, 1]) for (const [k, v] of Object.entries(V.en(p, p.dur * u).S)) if (typeof v === 'number') assert.ok(isFinite(v), `${id}: ${k}`); }); });
+test('cualquier respuesta lleva al mismo sitio', () => { const S = JSON.stringify(recorre()); L.PASOS.forEach((p, i) => { for (const o of p.va ? Object.keys(p.va) : []) assert.equal(JSON.stringify(recorre(() => {}, { [i]: o })), S, `${p.preg} ${o}`); }); });
+test('lo escrito cabe en la pizarra y se escribe de verdad', () => {
+  const vistas = new Set(); recorre((id, p) => { for (const k of Object.keys(p.S1)) if (/^w_/.test(k) && p.S1[k] === 1) vistas.add(k.slice(2)); }); const { w, h, piezas, marcos } = L.PIZARRA; assert.deepEqual(Object.keys(piezas).filter(k => !vistas.has(k)), []);
+  for (const m of Object.values(marcos)) assert.ok(m[0] >= 0 && m[1] >= 0 && m[2] <= w && m[3] <= h); for (const [k, p] of Object.entries(piezas)) if (p.tipo === 'granos') for (let i = 0; i < p.n; i++) { const c = p.en(i); assert.ok(c[0] > 0 && c[0] < w && c[1] > 0 && c[1] < h, k); }
+});
+test('se entra y se sale de la pizarra por el dibujo, nunca de golpe', () => { recorre((id, p, S) => { const a = V.en(p, 0).S, b = p.S1; if (S.mundo.a !== b.mundo.a) { assert.equal(b.mundo.modo, 'marco', id); assert.ok(L.PIZARRA.marcos[b.mundo.marco], id); } void a; }); });
+test('nada se dicta: lo que queda, la lección lo guarda sola', () => { for (const f of fs.readdirSync(__dirname).filter(q => /^(leccion|guion)-.*\.js$|^app\.js$|^index\.html$/.test(q) && !/test/.test(q))) assert.ok(!/para tu cuaderno|copia (esto|en tu)|anota en|saca tu cuaderno/i.test(fs.readFileSync(`${__dirname}/${f}`, 'utf8')), f); assert.ok(L.DESCUBRISTE.lineas.length >= 4 && L.CASA.pasos.length >= 2); });

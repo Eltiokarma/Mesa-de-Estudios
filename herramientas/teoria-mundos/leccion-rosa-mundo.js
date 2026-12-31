@@ -42,7 +42,7 @@ const HACE = {
   b1: [calla(0), mira('carro', .2), senala('carro', 'quieto'), { en: 'empuja', senala: 'rosa', mira: 'rosa' }, { en: 'frena', senala: 'piso', mira: 'piso' }, suelta()],
   b2: [mira('rosa'), pon({ F: 1 }, 'empuja', .9), { en: 'horizontal', senala: 'fF', mira: 'fF' }, pon({ rF: 1 }, 'cincuenta'), suelta()],
   b3: [{ en: 0, camara: 'ruedas', dura: 1.7 }, pon({ rF: 0 }, 0, .3), senala('ruedas', 'partes'), pon({ R: 1 }, 'rozan', .8), pon({ rR: 1 }, 'frena'), suelta('depende', 'abre')],
-  b4: [senala('piso', 'materiales'), { en: 'aprieta', camara: 'fuerzas', dura: 1.6 }, senala('sacos', 'aprieta'), pon({ rM: 1 }, 'veinte'), pon({ F: 0 }, 'aprieta', .4), pon({ P: 1 }, 'pesa', .7), pon({ rP: 1, rM: 0 }, 'doscientos'), senala('fP', 'pesa')],
+  b4: [senala('piso', 'materiales'), { en: 'aprieta', camara: 'fuerzas', dura: 1.6 }, senala('sacos', 'aprieta'), pon({ rM: 1 }, 'veinte'), pon({ F: 0 }, 'aprieta', .4), pon({ P: 1, rM: 0 }, 'pesa', .7), pon({ rP: 1 }, 'doscientos'), senala('fP', 'pesa')],
   b5: [pon({ rM: 0 }, 0, .3), senala('fP', 'aprieta'), pon({ N: 1 }, 'sostiene', .8), senala('fN', 'sostiene'), pon({ rN: 1 }, 'doscientos'), suelta()],
   b6: [senala('fP', 'aprieta'), senala('fR', 'roza'), suelta('materiales', 'abre'), pon({ dec: 1, rP: 0 }, 'coeficiente', .8), senala('fN', 'coeficiente'), pon({ rD: 1, rR: 0, rN: 0 }, 'decima'), senala('fR', 'decima'), suelta()],
   c1: [calla(0, { P: 0, N: 0, dec: 0 }), { en: 0, camara: 'metro', dura: 1.6 }, pon({ F: 1 }, .4, .5), ya({ losa0: 0 }), pon({ losa: 1 }, 'lenta', .8), pon({ x: 1 }, 'avance', 1.5), mira('carro', 'avance')],

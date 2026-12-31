@@ -19,7 +19,7 @@ const GESTOS = {
 const UNA = new Set(['abre', 'saluda', 'espera', 'ofrece', 'proyecta', 'llama', 'barre', 'acompaña']);
 
 function abrir(op) {
-  const T = op.THREE, K = root.Taller3D.abrir(T), quieto = op.quieto || (() => false), r = new T.WebGLRenderer(Object.assign({ antialias: true, alpha: false, stencil: true, powerPreference: 'high-performance' }, op.contexto ? { canvas: op.lienzo, context: op.contexto } : { canvas: op.lienzo }));
+  const T = op.THREE, K = root.Taller3D.abrir(T), quieto = op.quieto || (() => false), r = new T.WebGLRenderer(Object.assign({ antialias: true, alpha: false, stencil: true, powerPreference: 'high-performance' }, op.contexto ? { canvas: op.lienzo, context: op.contexto } : { canvas: op.lienzo })); r.info.autoReset = false;
   r.outputColorSpace = T.SRGBColorSpace; r.autoClear = false; r.shadowMap.enabled = true; r.shadowMap.type = 1; r.setClearColor('#efe6da');
   let L = null, mundos = {}, W = 1, H = 1, util = 1, techo = 0, dpr = 1, hora = 0, suyo, nodo, som, actor, ficha, uH, uB, uL, uDaSol, hilo, apoyo = {}, ultima = {}, seg = { k: 0, n: null, p: null }, sen = 0;
   const cam = new T.PerspectiveCamera(40, 1, .1, 900), M4 = () => new T.Matrix4(), v3 = K.v3;
@@ -101,7 +101,7 @@ function abrir(op) {
     const u = pon(q, F), aparte = m.delante && !Object.values(mundos).some(w => w.sitios && w.sitios.includes(S.tilo.a) && w === m), en = aparte ? delante : m.escena; luces(m); en.add(suyo, hilo.g); suyo.matrix.copy(base); suyo.updateMatrixWorld(true); nodo.castShadow = S.tilo.a === 'carro'; if (conTilo) actua(S, m, base, dt); const enCarro = S.tilo.a === 'carro' && S.tilo.u > .5; seg.mano = manoEnMundo(base);
     hilo.pon(seg.mano, seg.p || seg.mano, seg.p && !enCarro ? suave(seg.k) : 0, hora, cam, u);
     for (const [n, k] of Object.entries(apoyo)) k.visible = false; const ap = apoyo[m.nombre]; if (ap) { en.add(ap); ap.visible = S.tilo.a !== 'carro' ? S.tilo.u > .35 : S.tilo.u < .3; ap.matrix.copy(ultima[m.nombre + 'A'] || base); ap.matrixWorldNeedsUpdate = true; }
-    m.letras.traverse(o => { if (o.isSprite) o.visible = false; }); const px = alta() ? 17 : 22; for (const [s, k, p] of m.rot || []) { s.position.set(...p); K.escala(s, cam, u, px, k); } sombra(m, q); if (F) vista(F.v); r.render(m.escena, cam); if (aparte) { r.clearDepth(); r.render(delante, cam); } if (F) vista(null);
+    m.letras.traverse(o => { if (o.isSprite) o.visible = false; }); const px = alta() ? 17 : 22; for (const [s, k, p] of m.rot || []) { s.position.set(...p); K.escala(s, cam, u, px, k, F ? 0 : W); } sombra(m, q); if (F) vista(F.v); r.render(m.escena, cam); if (aparte) { r.clearDepth(); r.render(delante, cam); } if (F) vista(null);
   }
   // Quien está al frente va en su propia capa: así ningún piso le corta las piernas cuando la toma se acerca mucho.
   const delante = new T.Scene(); { const s = new T.DirectionalLight('#ffe8c8', 1.6); s.position.set(-2, 5, 4); delante.add(new T.HemisphereLight('#fff3e4', '#a08c80', 1.9), s, s.target); }

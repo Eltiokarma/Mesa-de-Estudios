@@ -10,16 +10,16 @@ function abrir(K, L, G) {
   const T = K.T, esc = new T.Scene(), M = K.pos, D = L.D, lim = K.lim, su = K.suave; esc.add(K.cielo(160, CIELO)); esc.fog = K.niebla('#eebfa6', 26, 120);
 
   // ---------- El lugar ----------
-  K.semilla(23); const piso = [[K.caja(60, .1, 26), M(4, -.05, -3), '#b7a596']], raya = [], marcas = [];
+  K.semilla(23); const piso = [[K.caja(60, .1, 44), M(4, -.05, 7), '#b7a596']], raya = [], marcas = [];
   for (let i = -2; i <= 9; i++) raya.push([K.caja(.985, .02, 1.56), M(i + .5, .006, -.05), i % 2 ? '#d8c9b6' : '#cfbfab']);      // el pasillo: una losa por metro
   for (let i = 0; i <= 7; i++) marcas.push([K.caja(.035, .012, 1.56), M(i, .02, -.05), '#7d6a5e']);
   const lisa = new T.Mesh(new T.PlaneGeometry(11.9, 1.56), new T.MeshBasicMaterial({ color: '#eaf6ff', transparent: true, opacity: 0, depthWrite: false })); lisa.rotation.x = -Math.PI / 2; lisa.position.set(4, .028, -.05);
   const suelo = K.malla([...piso, ...raya, ...marcas], { sombra: false }); esc.add(suelo, lisa);
   // Los puestos: mesas con cajones, toldo apagado y un foco cada uno. Ningún toldo lleva los colores de la lección.
-  const A = [], luz = [], fruta = [['#b9503c', .05], ['#8a6a4a', .055], ['#c9a14a', .06], ['#7f9a4e', .05], ['#a8493f', .045]], tol = ['#8a6f5c', '#6f7a6a', '#94765a', '#77697a', '#7d7f63'];
+  const A = [], F = [], luz = [], fruta = [['#b9503c', .05], ['#8a6a4a', .055], ['#c9a14a', .06], ['#7f9a4e', .05], ['#a8493f', .045]], tol = ['#8a6f5c', '#6f7a6a', '#94765a', '#77697a', '#7d7f63'];
   for (let i = 0; i < 9; i++) { const x = -9.2 + i * 2.9, z = -3.5; A.push([K.caja(2.3, .08, 1), M(x, .78, z), '#9c7350'], [K.caja(2.24, .7, .06), M(x, .4, z + .44), '#7e5a40', [-.1, .8, .3]]); for (const s of [-1.05, 1.05]) A.push([K.palo(.035, 2.35, 6), M(x + s, 1.17, z + .5), '#6a4b38'], [K.palo(.035, 2.6, 6), M(x + s, 1.3, z - .5), '#6a4b38']);
     for (let k = 0; k < 8; k++) A.push([K.caja(.3, .03, 1.5), M(x - 1.05 + k * .3, 2.42, z + .1, [.17, 0, 0]), k % 2 ? '#e8dac4' : tol[i % 5]], [K.caja(.3, .17, .02), M(x - 1.05 + k * .3, 2.24, z + .84), k % 2 ? '#e8dac4' : tol[i % 5]]);
-    for (let c = 0; c < 3; c++) { const X = x - .74 + c * .74, [f, r] = fruta[(i * 2 + c) % 5]; A.push([K.caja(.64, .16, .72), M(X, .9, z + .05, [.16, 0, 0]), '#a97f57']); for (let a = 0; a < 5; a++) for (let b = 0; b < 5; b++) A.push([K.bola(r * 1.15, 6), M(X - .23 + a * .115 + K.azar(-.012, .012), 1.0 + K.azar(0, .035) - (b - 2) * .022, z - .2 + b * .125), f]); }
+    for (let c = 0; c < 3; c++) { const X = x - .74 + c * .74, [f, r] = fruta[(i * 2 + c) % 5]; A.push([K.caja(.64, .16, .72), M(X, .9, z + .05, [.16, 0, 0]), '#a97f57']); for (let a = 0; a < 5; a++) for (let b = 0; b < 5; b++) F.push([K.bola(r * 1.15, 6), M(X - .23 + a * .115 + K.azar(-.012, .012), 1.0 + K.azar(0, .035) - (b - 2) * .022, z - .2 + b * .125), f]); }
     luz.push([K.bola(.055, 8), M(x, 2.02, z + .35), '#fff1c4'], [K.palo(.008, .3, 4), M(x, 2.2, z + .35), '#3a2e2a']); }
   // La nave del fondo y su reloj: marcan la hora. Es el único hito.
   A.push([K.caja(34, 4.4, .4), M(3.5, 2.2, -8.4), '#a9826f', [0, 4, .2]], [K.caja(34.6, .28, .9), M(3.5, 4.5, -8.3), '#86604f']); for (let i = 0; i < 8; i++) A.push([K.caja(1.5, 2.2, .1), M(-11 + i * 4.2, 1.6, -8.16), '#6d5148'], [K.caja(1.3, .06, .1), M(-11 + i * 4.2, 2.3, -8.08), '#b78f78']);
@@ -29,7 +29,7 @@ function abrir(K, L, G) {
   // Delante y a los lados, lo que dejó la descarga: sacos y cajones, fuera del pasillo.
   const saco = (x, z, h, c, g = 0) => A.push([K.bola(1, 14), M(x, h * .5, z, [0, g, 0], [h * .42, h * .54, h * .34]), c, [0, h, .3]], [K.bola(1, 8), M(x, h * 1.0, z, [0, g, 0], [h * .15, h * .1, h * .13]), c]); saco(-2.6, -1.9, .72, '#cbb189', .3); saco(-3.3, -1.7, .66, '#c2a57c', -.4); saco(-2.9, -2.3, .7, '#d3bb95'); saco(9.4, -1.7, .7, '#c9ae86', .5); saco(9.9, -2.2, .62, '#d3bb95');
   for (const [x, y, z, g] of [[8.9, 0, -2.3, .1], [8.95, .3, -2.3, -.12], [-4.3, 0, -2.2, .2]]) for (let k = 0; k < 3; k++) A.push([K.caja(.62, .07, .42), M(x, y + .05 + k * .095, z, [0, g, 0]), '#a67c55']);
-  esc.add(K.malla(A), K.malla(luz, { mat: new T.MeshBasicMaterial({ vertexColors: true, fog: false }), sombra: false, recibe: false }));
+  esc.add(K.malla(A), K.malla(F, { sombra: false }), K.malla(luz, { mat: new T.MeshBasicMaterial({ vertexColors: true, fog: false }), sombra: false, recibe: false }));
   { const cable = [], n = 30; for (let i = 0; i < n; i++) { const p = j => [-10.5 + j, 2.75 - .28 * Math.abs(Math.sin(j / 2.9 * Math.PI + .85)), -3]; cable.push([K.palo(.012, 1, 4), K.entre(p(i), p(i + 1)), '#3a2e2a']); } esc.add(K.malla(cable, { sombra: false })); }
 
   // ---------- El carrito, sus sacos y su gente ----------
@@ -94,7 +94,7 @@ function abrir(K, L, G) {
       pon(rot([['1 N × 1 m = 1 J']], { ancla: [.5, 0] }), S.r1, [.5, 1.95, .2]); pon(rot([[`${L.num(D.F)} N × 1 m = ${L.num(D.F)} J`, TX.o], ['trabajo: la energía que pasa una fuerza', TX.t, 400]], { borde: C3.o, ancla: [.5, 0], chica: 1 }), S.r2, [.5, 1.95, .2]);
       for (let i = 1; i <= D.d; i++) pon(uno(`−${L.num(D.f)} J`, 'i', { ancla: [.5, 1] }), S['r' + i + 'q'] * S.piso, [i - .76, .03, .82]); for (let i = 1; i <= D.D; i++) pon(uno(`−${L.num(D.f)} J`, 'i', { ancla: [.5, 1] }), S['w' + i], [D.d + i - .76, .03, .82]);
       pon(uno(`${L.num(S.ej)} J`, S.liso15 > 0 ? 'o' : 'e', { ancla: [.5, 0], px: 1.15 }), S.rE, [xs - LARGO / 2, cima, 0]); pon(rot([['energía cinética', TX.e], [`${L.num(S.ej)} J`, TX.e]], { borde: C3.e, ancla: [.5, 0] }), S.rK, [xs - LARGO / 2, cima, 0]); pon(rot([['¿rapidez?', TX.v]], { borde: C3.v, ancla: [0, .5] }), S.rV0, [x + .16, .62, .2]);
-      pon(rot([[`${L.num(S.vel)} m/s`, TX.v]], { borde: C3.v, ancla: [0, .5], px: 1.1 }), S.rV, [x + .16, .62, .2]); pon(rot([['su trabajo: 0 J'], ['no sube ni baja', '#5f5670', 400]], { ancla: [.5, 0], chica: 1 }), S.r0, [xp, PLAT + .3 + D.P * N + .12, .42]); pon(rot([['tibio', '#a5321d']], { borde: '#ff5a3c', ancla: [.5, 1] }), S.tibio > .5 ? 1 : 0, [1.5, .02, 1.05]);
+      pon(rot([[`${L.num(S.vel)} m/s`, TX.v]], { borde: C3.v, ancla: [0, .5], px: 1.1 }), S.rV, [x + .16, .62, .2]); pon(rot([['su trabajo: 0 J'], ['no sube ni baja', '#5f5670', 400]], { ancla: [0, .5], chica: 1 }), S.r0, [x + .14, .62, .42]); pon(rot([['tibio', '#a5321d']], { borde: '#ff5a3c', ancla: [.5, 1] }), S.tibio > .5 ? 1 : 0, [1.5, .02, 1.05]);
       pon(rot([['piso liso', TX.t], ['coeficiente 0', TX.i]], { borde: C3.i, ancla: [0, .5], chica: 1 }), S.rL, [x + .25, .06, .3]); if (S.vit > .9) { const y = [1.36, 1.74, 1.56], tx = [['20 kg a 1 m/s', 1], ['40 kg a 1 m/s', 2], ['20 kg a 2 m/s', 4]]; tx.forEach(([a, q], i) => pon(rot([[a, i === 2 ? TX.v : TX.t], [`${q * 10} J`, TX.e]], { borde: C3.e, ancla: [.5, 0], px: .85 }), S['m' + i] > .95 ? 1 : 0, [VIT[0] + (i - 1) * 1.35, y[i], VIT[2]])); }
       [['¿Con cuánta empieza?', [-LARGO / 2 + .5, .34, 0], 't'], ['¿Quién da?', [3 - LARGO - 1.1, 1.05, 0], 'o'], ['¿Quién quita?', [1.7, .1, 1], 'i'], ['¿Cuánta queda?', [3 - LARGO / 2, TOPE + .75, 0], 'e']].forEach(([s, p, c], i) => pon(uno(s, c, { ancla: [.5, 0] }), S['p' + (i + 1)], i === 3 ? [Math.max(3, x) - LARGO / 2, p[1], p[2]] : p)); S.seg > .02 && [1, 2].forEach(i => pon(rot([[`${i} s`, TX.v]], { borde: C3.v, ancla: [.5, 1] }), x >= 3 * i - .04 ? S.seg : 0, [3 * i, .02, 1]));
     },
