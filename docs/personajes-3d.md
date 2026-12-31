@@ -72,7 +72,7 @@ Lo que fallaba y cómo quedó. Si se cambia un modelo, se revisa esta lista.
 
 Al caminar los brazos se sueltan solos, menos el que carga algo o va a la espalda (`caracter.lleva`).
 
-También vuelan: `actor.vuela({ x, y, z, g, r }, { dura })` los lleva a cualquier punto, con el cuerpo echado `r` radianes, y `actor.vuela(null)` los baja. Con movimiento reducido aparecen ahí. Hoy lo usa Tilo en la pizarra; ver `docs/pizarra-viva.md`.
+También vuelan: `actor.vuela({ x, y, z, g, r }, { dura })` los lleva a cualquier punto, con el cuerpo echado `r` radianes, y `actor.vuela(null)` los baja. Con movimiento reducido aparecen ahí. Hoy lo usa Tilo en la pizarra; ver `docs/pizarra-viva.md`. Desde el 31 de diciembre los ocho dan su lección desde el salón.
 
 ## En la lección
 

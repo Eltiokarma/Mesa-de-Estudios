@@ -1,10 +1,10 @@
 # La pizarra viva
 
-27 dic 2026 · rama `sala/navegacion`. Todavía no está en la app de los alumnos.
+27 dic 2026, al día el 31. Se abre desde el salón (docs/sala.md); con la sala apagada no se ve. Lo que falta para los alumnos: docs/mesa-3d-a-la-app.md.
 
 Gerson: «es la mascota el director del contenido, ya no simplemente una figura 3D que se mueve y señala». La regla que sale de ahí: **nada aparece, cambia ni se borra en la pizarra si el compañero no lo hace**. El ejemplo sigue en dos dimensiones; quien lo escribe está en tres, en la misma escena.
 
-Hay cuatro lecciones, las que Tilo ya tenía grabadas: «El carrito de Rosa», «Rosa, con el doble», «El cajón en la rampa» y «Las monedas de Nico». La rampa fue la primera, porque pide lo que hace un profesor de pie frente a la clase: dibujar, cortar en partes, escribir la cuenta, tachar, borrar y mover algo con la mano.
+Hay once lecciones, al menos una por curso (`app/pizarra/indice.js`). Las cuatro primeras son las que Tilo ya tenía grabadas: «El carrito de Rosa», «Rosa, con el doble», «El cajón en la rampa» y «Las monedas de Nico». La rampa abrió el camino, porque pide lo que hace un profesor de pie frente a la clase: dibujar, cortar en partes, escribir la cuenta, tachar, borrar y mover algo con la mano.
 
 ## Archivos
 
@@ -16,11 +16,14 @@ Hay cuatro lecciones, las que Tilo ya tenía grabadas: «El carrito de Rosa», �
 | `nucleo/personaje.js` | `toca('I', punto, cierra)` lleva la muñeca a un sitio exacto; `postura({…})` inclina o empina el cuerpo; `andar(…, { prisa })` |
 | `herramientas/personajes3d/palabras.js` | En qué segundo se dice cada palabra, a partir de la boca y las marcas de la grabación |
 | `herramientas/personajes3d/fondo.py viva` | La foto del salón con la pizarra a la altura del compañero |
-| `herramientas/pizarra-viva/` | La página que muestra las lecciones. `armar.js` junta todo |
-| `…/kit.js` | Lo que comparten las lecciones: flechas, medidas, textos con colores, gente de papel y las acciones |
-| `…/mundo-carrito.js` | El mercado de Rosa: el piso, el carrito, las fuerzas y la energía en cuadraditos de 10 J. Lo usan sus dos lecciones |
-| `…/leccion-*.js` | Una lección entera: sus piezas, lo que hace en cada frase y sus preguntas |
-| `…/lecciones.test.js` | Lo que cumple cualquier lección. Revisa sola cada `leccion-*.js` nueva |
+| `app/pizarra/indice.js` | Qué lecciones hay, de qué curso y tema son, quién las da y qué archivos traen. Es lo único que carga el salón |
+| `app/pizarra/lector.js`, `escenario.js` | La pantalla de la lección (`LectorPizarra.abrir(caja, …)` y `cerrar()`) y su 3D |
+| `app/pizarra/pizarra.css` | Su aspecto, todo dentro de `.pizarra-l` |
+| `herramientas/pizarra-viva/` | `armar.js` hace una página suelta con las lecciones; `guion-grabado.js` saca de la grabación los tiempos y la boca |
+| `app/pizarra/kit.js` | Lo que comparten las lecciones: flechas, medidas, textos con colores, gente de papel y las acciones |
+| `app/pizarra/mundo-carrito.js` | El mercado de Rosa: el piso, el carrito, las fuerzas y la energía en cuadraditos de 10 J. Lo usan sus dos lecciones |
+| `app/pizarra/leccion-*.js` | Una lección entera: sus piezas, lo que hace en cada frase y sus preguntas |
+| `app/pizarra/lecciones.test.js` | Lo que cumple cualquier lección. Revisa sola cada `leccion-*.js` nueva |
 
 ## Hacer otra lección
 
@@ -66,7 +69,9 @@ Un grano puede ser un recorte en vez de un cuadradito: con `formas: { o: '<svg�
 
 **4. Los números**, desde el motor de la unidad, con una prueba que los compare. Ver `leccion-rampa.test.js` y `leccion-rosa.test.js`.
 
-**5. Que cumpla las reglas.** `node --test herramientas/pizarra-viva/lecciones.test.js` recorre la lección con cada respuesta, en PC y en celular. Avisa si algo aparece solo, si la mano sale de la vista, si un texto cae sobre otro, si la letra queda chica, si algo va apretado o si él tapa lo escrito.
+**5. Ponerla en el salón.** Una línea en `LISTA` de `indice.js`. `indice.test.js` avisa si el tema no existe o falta un archivo.
+
+**6. Que cumpla las reglas.** `node --test app/pizarra/lecciones.test.js` recorre la lección con cada respuesta, en PC y en celular. Avisa si algo aparece solo, si la mano sale de la vista, si un texto cae sobre otro, si la letra queda chica, si algo va apretado o si él tapa lo escrito.
 
 ## Reglas
 
@@ -131,6 +136,22 @@ La pizarra es la misma; la forma de dirigirla sale del carácter (docs/personaje
 - **«Cuando el orden se da la vuelta»** (Nox): multiplicar por −1 lleva cada número al otro lado del cero, y ahí se ve por qué cambia el signo. Cada resultado se comprueba con un número que cumple y otro que no.
 - **«Dos que se contradicen»** (Faro): primero prueba caso por caso y después muestra el camino corto. Qué letrero dice la verdad lo calcula la lección; no está escrito a mano.
 - **«El agua, átomo por átomo»:** el dibujo, la ecuación y el inventario comparten columnas. Un átomo que se va deja su silueta, para que «antes» se siga viendo; el que falta se dibuja como hueco.
+
+## En el salón
+
+- **Cómo se llega:** al entrar a un curso, el compañero lleva un cartel con el nombre de su lección. Se abre con un toque en el cartel o en él, con la tecla E o con «Pizarra con …» en los botones del curso. También caminando hasta él. Ofrece la primera que no has terminado. La ruta es `#/pizarra/<id>` y «Volver» regresa al curso.
+- **Teclado:** Espacio pausa, R o ← repite la frase, → salta a la pregunta, los números responden, + y − mueven el valor que se prueba y Enter continúa.
+- **En pantalla ancha** la escena llena el alto de la ventana y la pregunta va a la derecha, en una sola columna.
+- **Al cerrar** se sueltan el 3D, el audio y las teclas.
+
+## Dónde va la voz
+
+`app/pizarra/voz/voces.json` dice qué lecciones tienen grabación. Hoy es `{}`: todas van con subtítulos y el mismo reloj. Para ponerle voz a una:
+
+1. Dejar `app/pizarra/voz/<id>.js`, que llene `window.VOZ3['<frase>'] = '<mp3 en base64>'`. Si los tiempos cambian, también `window.GUION_PIZARRA['<id>'] = [frases]`.
+2. Agregar `"<id>": "<id>.js"` a `voces.json`.
+
+El audio de Tilo no está en el repositorio, que es público. La página privada lo toma de su carpeta: `python3 herramientas/sala3d/vista.py <salida> <carpeta de la voz>`.
 
 ## Lo que falta
 

@@ -52,11 +52,13 @@ nucleo/mascota.js, app/mascotas/  hueco de mascotas Rive con respaldo SVG; proba
 nucleo/personaje.js, app/personajes/  los ocho compañeros en 3D, para el aula y la lección (docs/personajes-3d.md; se hacen en herramientas/personajes3d/)
 nucleo/personaje-guion.js  un compañero cuenta un guion grabado: boca, cara, mirada y señas (docs/personajes-guion.md)
 nucleo/pizarra-viva.js, letra-de-mano.js, pizarra-vista.js  la pizarra viva: el compañero escribe, dibuja, mueve y borra; nada aparece solo (docs/pizarra-viva.md)
+app/pizarra/                   las lecciones de pizarra que se abren desde el salón: indice.js (la lista), lector.js, escenario.js, leccion-*.js y voz/ (docs/pizarra-viva.md)
 nucleo/repaso.js, app/repaso.js  cola de repaso (versión R): preguntas de generadores en días distintos y mezcladas; estado en est.repaso
 nucleo/datos-problema.js       separa las fórmulas del recuadro «Datos» de un problema: ocultas en el simulacro, plegadas en la práctica (docs/auditoria-respuestas.md)
 nucleo/papel-opciones.js       alternativas de los problemas de papel calculadas por el motor (docs/papel-opciones.md; molde: gases)
 docs/ejercicios-7000.md        plan de la tanda de ejercicios (serán más de 10 000); validador en herramientas/validar-ejercicios.js
 docs/diseno.md                 sistema de diseño: colores de marca y de variables, componentes, celular y pantalla grande
+docs/mesa-3d-a-la-app.md       qué falta para llevar la Mesa en 3D a los alumnos, riesgos, cómo volver atrás y cambios del celular
 docs/sala.md                   la sala: interfaz espacial de toda la app detrás de un interruptor (24 dic); manda sobre diseno.md cuando está encendida
 catalogo/                      qué se enseña: cursos, unidades, en qué universidad entra cada una (JSON; ver catalogo/LEEME.md)
 plantillas/<tema>/plantilla.json  ficha del módulo: unidades que cubre, estado, versión, archivos

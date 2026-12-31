@@ -12,6 +12,7 @@ Un salón de clases en 3D por donde se camina (25 dic 2026; reemplaza a las cart
 | Todo el salón | `#/cursos` | El aula desde arriba, sin techo, con el nombre de cada curso sobre su módulo | Cualquier módulo o su nombre |
 | Curso | `#/curso/<id>` | Su módulo: muebles, objetos y luz propios. Cada tema es un objeto | Un objeto, una rama, o anterior y siguiente |
 | Tema | `#/unidad/<id>` | La mesa del curso: el dibujo del tema de pie en la luz del proyector y sus ideas debajo (`Holo.tema`) | La idea que sigue, las estaciones, la prueba y el simulacro |
+| Pizarra | `#/pizarra/<id>` | El compañero del curso da su lección (docs/pizarra-viva.md) | Las respuestas, la pausa y la velocidad |
 | Dentro | `#/unidad/<id>/…` | La estación abierta (Ideas, Ejemplos, Laboratorio, Ejercicios, Glosario); el aula queda quieta detrás | |
 
 Las rutas son las de siempre: los enlaces y la recarga siguen funcionando.
@@ -41,6 +42,8 @@ Las rutas son las de siempre: los enlaces y la recarga siguen funcionando.
 **Qué se ofrece primero.** `leccion(x)` en `cascara.js` busca dónde quedó el alumno. El que empieza de cero no ve «Continuar», ve «Elige tu primer curso».
 
 **La pizarra** del fondo lleva el avance de verdad, escrito con tiza (`tiza` en `cascara.js`); tocarla abre Avance.
+
+**Los compañeros** están cada uno en su curso y dan desde ahí su lección de pizarra: el cartel que llevan encima, un toque en ellos, la tecla E cuando estás al lado, o «Pizarra con …» entre los botones del curso.
 
 ## Modo plano
 
@@ -128,6 +131,8 @@ Son enganches mínimos y solo actúan con la sala encendida, salvo el ajuste de 
 - `app/sw.js`: los archivos nuevos en CASCARA.
 
 ## Lo que falta
+
+Para llevarla a los alumnos, con sus riesgos y cómo volver atrás: `docs/mesa-3d-a-la-app.md`.
 
 - «Ver el camino», la prueba de entrada, el perfil y los momentos de Ideas usan los colores de la sala, pero conservan su distribución de siempre.
 - Solo la balanza y la familia de parábolas tienen escena propia; las demás figuras se paran en la luz como están.
