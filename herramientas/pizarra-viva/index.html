@@ -4,55 +4,18 @@
 <meta charset="utf-8">
 <title>Tilo escribe en la pizarra</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="pizarra.css">
+<style>html,body{margin:0;background:#fbf3ec}@media (min-width:900px){html,body,#lugar{height:100%}}</style>
 </head>
 <body>
-<nav id="lecciones" aria-label="Ejercicios"></nav>
-<header><div id="cabeza"><h1 id="titulo">El cajón en la rampa</h1><p id="cual"></p></div><ol id="partes" aria-label="Partes de la lección"></ol></header>
-<main>
-  <div class="izq">
-    <div id="escena">
-      <div id="plano"><img id="fondo" alt="" decoding="async"><svg id="dib" role="img" aria-label="La pizarra donde Tilo dibuja y escribe"></svg></div>
-      <canvas id="tilo" aria-hidden="true"></canvas>
-      <i id="velo" aria-hidden="true"></i>
-    </div>
-    <p id="escrito" class="oculto"></p>
-    <p id="sub" hidden></p>
-  </div>
-  <div class="lado">
-    <p id="aviso" hidden>Tu equipo pide menos movimiento, así que <span id="quien">Tilo</span> pone cada cosa entera, sin animarla. <button type="button" id="mover">Ver con movimiento</button></p>
-    <div id="mandos" role="group" aria-label="Controles"><button type="button" id="b-pausa"></button><button type="button" id="b-frase"></button><button type="button" id="b-vel"></button><button type="button" id="b-mudo"></button><button type="button" id="b-sub"></button></div>
-    <section id="panel" aria-label="Tu turno"></section>
-    <p id="nota" role="status"></p>
-    <button type="button" id="b-saltar" hidden>Saltar hasta la pregunta</button>
-  </div>
-</main>
-<p id="aparte" class="chico">Propuesta para revisar. Todavía no está en la app de los alumnos.</p>
-<script src="three-mesa.min.js"></script>
-<script src="nucleo/personaje.js"></script>
-<script src="nucleo/personaje-guion.js"></script>
-<script src="nucleo/letra-de-mano.js"></script>
-<script src="nucleo/pizarra-viva.js"></script>
-<script src="nucleo/pizarra-magica.js"></script>
-<script src="nucleo/pizarra-vista.js"></script>
-<script src="app/sala/aula-personajes.js"></script>
-<script src="guion.js"></script>
-<script src="palabras.js"></script>
-<script src="kit.js"></script>
-<script src="mundo-carrito.js"></script>
-<script src="leccion-rosa.js"></script>
-<script src="leccion-doble.js"></script>
-<script src="leccion-rampa.js"></script>
-<script src="leccion-nico.js"></script>
-<script src="sin-voz.js"></script>
-<script src="leccion-agua.js"></script>
-<script src="leccion-angulos.js"></script>
-<script src="leccion-conectores.js"></script>
-<script src="leccion-onda.js"></script>
-<script src="leccion-cuadrado.js"></script>
-<script src="leccion-reflejo.js"></script>
-<script src="leccion-letreros.js"></script>
-<script src="escenario.js"></script>
-<script src="app.js"></script>
+<div id="lugar"></div>
+<!-- guiones -->
+<script>
+  // Las mallas van en base64 dentro de un JSON: la página privada no sirve archivos binarios.
+  const malla = q => fetch(`app/personajes/${q}-0.json`).then(r => r.json()).then(([d]) => Uint8Array.from(atob(d.gzip), c => c.charCodeAt(0)));
+  const ids = Pizarras.LISTA.map(q => q.id), pedida = location.hash.slice(1); let actual = ids.includes(pedida) ? pedida : ids[0];
+  const lector = LectorPizarra.abrir(document.getElementById('lugar'), { id: actual, ids, nombres: Pizarras.LISTA, malla, voz: id => window.VOCES[id] || null, quieto: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+    alCambiar: id => { lector.elegir(id); try { history.replaceState(null, '', '#' + id); } catch (e) { /* nada */ } } });
+</script>
 </body>
 </html>

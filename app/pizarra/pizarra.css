@@ -1,0 +1,104 @@
+/* La lección en la pizarra (app/pizarra/lector.js, docs/pizarra-viva.md). Todo cuelga de .pizarra-l, así que no toca el resto de la app.
+   En la PC la pizarra se queda con todo el ancho y el alto que haya, y a su derecha va lo que se toca. En celular, lo mismo, uno debajo del otro. */
+.pizarra-l{
+  color-scheme:light;
+  --bg:#fbf3ec; --card:#fffaf6; --ink:#2d2340; --muted:#716579; --line:#e3d3ca; --brand:var(--curso,#7046d6); --brand-soft:color-mix(in oklab,var(--brand) 12%,#fffaf6); --sobre-brand:#ffffff;
+  --c-o:#a95300; --c-e:#1c719c; --c-h:#c02a5c; --c-i:#0c7a72; --c-n:#6b46b8; --ok:#17784f; --ok-soft:#dff3e8; --halo:#fffaf6; --trazo:#3b2a52;
+  --metal:#c3c9d6; --metal2:#6e6880; --rueda:#4a4258; --costal:#d9bd92; --costal2:#cbad80; --papa:#a97c50;
+  --papel:#efe6da; --t:#2d2340; --o:#a95300; --e:#1c719c; --h:#c02a5c; --i:#0c7a72; --n:#6b46b8; --v:#8c1d18; --m:#a97c50; --puesto:#e6d1bf; --toldo2:#a9b59a; --brillo:#f4faff; --luz:#ffd98a;
+  --pant:#4a5a86; --pant2:#38456b; --zapato:#3b2f3f; --piel:#c48a63; --pelo:#33262e; --rosa:#8a5a86; --rosa2:#6f466c; --mandil:#f1e6d2; --paja:#b98d55; --beto:#6b8a5b; --beto2:#547047; --gorra:#3f5a7a;
+  --manga:#93abc6; --puno:#7b96b5; --pata:#fdf8ef; --lapiz:#f0b93a; --tinta-mano:#3b2a52;
+  position:relative;box-sizing:border-box;color:var(--ink);font:16px/1.4 var(--s-letra,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif);-webkit-text-size-adjust:100%;
+}
+.pizarra-l *{box-sizing:border-box;min-width:0}
+.pizarra-l [hidden]{display:none!important}
+.pizarra-l button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.pizarra-l p{margin:0}
+.pizarra-l h1{font-size:16px;line-height:1.2;margin:0;white-space:nowrap}
+.pizarra-l h1:focus,.pizarra-l #panel:focus{outline:none}
+.pizarra-l kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:#fff;color:var(--ink);font:700 13px/1 inherit;font-family:inherit}
+.pizarra-l #partes{list-style:none;margin:4px 0 0;padding:0;display:flex;gap:4px}
+.pizarra-l #partes li{flex:1 1 0}
+.pizarra-l #partes button{display:block;width:100%;height:24px;padding:0;border:0;background:none}
+.pizarra-l #partes i{display:block;height:6px;border-radius:3px;background:var(--line)}
+.pizarra-l #partes .hecho i{background:var(--brand)}
+.pizarra-l #partes .aqui i{background:var(--brand);height:10px;border-radius:5px}
+.pizarra-l #cabeza{display:flex;gap:10px;justify-content:space-between;align-items:baseline}
+.pizarra-l #cual{font-size:13px;color:var(--muted);text-align:right}
+.pizarra-l #sub{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--card);min-height:62px;display:flex;align-items:center}
+.pizarra-l .lado{margin-top:10px}
+.pizarra-l .o{color:var(--c-o)}.pizarra-l .h{color:var(--c-h)}.pizarra-l .e{color:var(--c-e)}.pizarra-l .i{color:var(--c-i)}.pizarra-l .n{color:var(--c-n)}
+.pizarra-l #mandos{display:flex;gap:4px;margin:4px 0 8px}
+.pizarra-l #mandos button:disabled{opacity:.45;cursor:default}
+.pizarra-l #mandos button{flex:1 1 0;min-height:48px;background:none;border:0;border-radius:12px;padding:4px 0;text-align:center;font-size:12px;line-height:1.2}
+.pizarra-l #mandos span{display:block}
+.pizarra-l #mandos svg{display:block;margin:0 auto 1px;width:22px;height:22px}
+.pizarra-l #mandos b{display:block;font-size:16px;line-height:23px}
+.pizarra-l #mandos [aria-pressed="true"]{background:var(--brand-soft)}
+.pizarra-l #panel>*{margin:0 0 10px}
+.pizarra-l .btn{display:block;width:100%;min-height:48px;border:1px solid transparent;border-radius:999px;background:var(--brand);color:var(--sobre-brand);font-weight:700;padding:8px 18px}
+.pizarra-l .btn.claro{background:var(--card);color:var(--ink);border-color:#a08a70}
+.pizarra-l .btn:disabled{opacity:.6}
+.pizarra-l .preg{font-weight:600}
+.pizarra-l .ops{display:flex;flex-wrap:wrap;gap:8px}
+.pizarra-l .op{flex:1 1 46%;min-height:48px;border:1px solid #a08a70;border-radius:14px;background:var(--card);padding:6px;font-weight:600}
+.pizarra-l .op:disabled{color:var(--muted);border-color:var(--line);cursor:default}
+.pizarra-l .op.elegida{border:2px dashed var(--ink);color:var(--ink)}
+.pizarra-l .op.correcta{border:2px solid var(--ok);background:var(--ok-soft);color:var(--ink)}
+.pizarra-l .nose{font-weight:500}
+.pizarra-l .enun{padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pizarra-l #nota{min-height:20px;font-size:14px}
+.pizarra-l #b-saltar{display:block;margin-left:auto;border:0;background:none;min-height:44px;padding:0 6px;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+.pizarra-l .chico{font-size:14px;color:var(--muted)}
+.pizarra-l :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+.pizarra-l header{padding:8px 12px 0}
+.pizarra-l #escena{position:relative;overflow:hidden;background:#e9dcc8;aspect-ratio:150/156}
+.pizarra-l #escena.magia{aspect-ratio:1120/1419}
+.pizarra-l #plano{position:absolute;left:0;top:0;transform-origin:0 0}
+.pizarra-l #fondo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pizarra-l #dib{position:absolute;display:block;overflow:visible}
+.pizarra-l #tilo{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.pizarra-l #velo{position:absolute;inset:0;background:var(--papel);opacity:0;pointer-events:none}
+.pizarra-l #escena.mirar{touch-action:pan-y;cursor:grab}
+.pizarra-l .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pizarra-l #sub{margin:8px 12px 0}
+.pizarra-l .lado{padding:0 12px;margin-top:6px}
+.pizarra-l #aviso{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--brand-soft);font-size:15px}
+.pizarra-l #mover{min-height:44px;border:0;background:none;padding:0 2px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--brand)}
+.pizarra-l #lecciones{display:flex;gap:6px;padding:8px 12px 0;overflow-x:auto;position:relative}
+.pizarra-l #lecciones button{flex:0 0 auto;min-height:52px;padding:4px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:600;font-size:15px;line-height:1.25;text-align:left}
+.pizarra-l #lecciones small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.pizarra-l #lecciones [aria-current] small{color:inherit}
+.pizarra-l #lecciones [aria-current]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.pizarra-l .fila{display:flex;gap:10px;align-items:center;justify-content:center}
+.pizarra-l .fila button{width:56px;height:56px;border:1px solid #a08a70;border-radius:16px;background:var(--card);font-size:26px;font-weight:700}
+.pizarra-l .fila button:disabled{opacity:.4}
+.pizarra-l .fila output{min-width:110px;text-align:center;font-size:24px;font-weight:700;color:#8c1d18}
+.pizarra-l .op{display:flex;align-items:center;justify-content:center;gap:8px}
+.pizarra-l a.btn{display:grid;place-items:center;text-decoration:none}
+.pizarra-l .btn:hover:not(:disabled){background:color-mix(in oklab,var(--brand) 90%,#000)}.pizarra-l .btn.claro:hover:not(:disabled),.pizarra-l .op:hover:not(:disabled){background:var(--brand-soft)}
+.pizarra-l #mandos button:hover:not(:disabled){background:var(--brand-soft)}
+.pizarra-l .cuerpo-p{padding:6px 0 24px}
+.pizarra-l #teclas{line-height:1.9}
+/* Dentro del salón el título ya va arriba, en la cabecera de siempre. */
+.pizarra-l.en-sala #titulo{display:none}
+@media (min-width:900px){
+  /* La pizarra toma todo el alto; lo que se toca va en una sola columna a su derecha. */
+  .mesa-p>div{height:100%}
+  .pizarra-l{height:100%;display:grid;grid-template:auto auto minmax(0,1fr) / minmax(0,1fr) clamp(280px,23vw,420px);gap:0 20px;padding:10px 24px 16px}
+  .pizarra-l .cuerpo-p{display:contents}
+  .pizarra-l .izq{grid-area:1/1/4/2;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+  .pizarra-l #lecciones{grid-area:1/2;display:grid;grid-template-columns:1fr 1fr;padding:0 0 10px;overflow:visible}
+  .pizarra-l header{grid-area:2/2;padding:0}
+  .pizarra-l #cabeza{display:block}.pizarra-l #cual{text-align:left;font-size:15px}
+  .pizarra-l h1{font-size:20px;white-space:normal;text-wrap:balance}
+  .pizarra-l .lado{grid-area:3/2;margin:0;padding:2px 2px 4px;overflow:auto;display:flex;flex-direction:column;scrollbar-width:thin}
+  /* La foto del salón mide 2464 × 1344: crece hasta tocar el borde que llegue primero. */
+  .pizarra-l .marco-p{container-type:size;display:grid;place-items:end center}
+  .pizarra-l #escena,.pizarra-l #escena.magia{width:min(100cqw,calc(100cqh*1.8333));aspect-ratio:2464/1344;border-radius:18px;box-shadow:0 1px 0 #fff inset,0 6px 22px rgba(74,48,26,.18)}
+  .pizarra-l #sub{justify-self:center;width:min(100%,900px);min-height:58px;margin:10px 0 0;justify-content:center;text-align:center;font-size:clamp(18px,1.35vw,24px);line-height:1.3}
+  .pizarra-l .lado>#mandos{margin-top:auto;padding-top:8px}
+  .pizarra-l .ops{flex-direction:column}.pizarra-l .op{flex:none;min-height:52px;justify-content:flex-start;padding:8px 12px;text-align:left}
+}
+@media (min-width:1600px){.pizarra-l{font-size:18px}.pizarra-l #mandos button{font-size:14px}}

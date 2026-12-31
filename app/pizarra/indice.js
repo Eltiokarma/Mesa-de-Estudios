@@ -1,0 +1,32 @@
+/* Las lecciones de pizarra: quién da cada una, en qué curso vive, de qué tema es y qué hay que traer para abrirla (docs/pizarra-viva.md).
+ * Es lo único que carga el salón; el lector, el 3D de la lección y su contenido llegan recién al abrir una.
+ *   Pizarras.de(curso) · Pizarras.del(unidad) · Pizarras.por(id) · Pizarras.traer(id, script) → Promise · Pizarras.voz(id) → archivo o null
+ * La voz: pizarra/voz/voces.json dice qué lecciones tienen grabación ({ "rosa": "rosa.js" }). Sin entrada, la lección va con subtítulos. */
+(function (root) {
+'use strict';
+const l = (id, curso, unidad, quien, nombre, corto, tema, mas = ['sin-voz']) => ({ id, curso, unidad: unidad.includes('.') ? unidad : `${curso}.${unidad}`, quien, nombre, corto, tema, mas });
+const TILO = ['mundo-carrito', 'guion-tilo'];
+const LISTA = [
+  l('rampa', 'fisica', 'trabajo-y-energia', 'Tilo', 'El cajón en la rampa', 'La rampa', 'Trabajo y energía', ['guion-tilo']),
+  l('rosa', 'fisica', 'trabajo-y-energia', 'Tilo', 'El carrito de Rosa', 'Rosa', 'Trabajo y energía', TILO),
+  l('doble', 'fisica', 'trabajo-y-energia', 'Tilo', 'Rosa, con el doble', 'El doble', 'Trabajo y energía', TILO),
+  l('nico', 'fisica', 'razonamiento-matematico.planteo-de-ecuaciones', 'Tilo', 'Las monedas de Nico', 'La combi', 'Planteo de ecuaciones', ['guion-tilo']),
+  l('agua', 'quimica', 'reacciones-y-balance', 'Bruna', 'El agua, átomo por átomo', 'El agua', 'Balance de ecuaciones'),
+  l('reflejo', 'algebra', 'inecuaciones', 'Nox', 'Cuando el orden se da la vuelta', 'El orden', 'Inecuaciones'),
+  l('cuadrado', 'aritmetica', 'mcd-y-mcm', 'Luma', 'El cuadrado más grande que entra justo', 'El cuadrado', 'Máximo común divisor'),
+  l('angulos', 'geometria', 'triangulos', 'Neri', 'Los tres ángulos, en una recta', 'Los ángulos', 'Triángulos'),
+  l('onda', 'trigonometria', 'funciones-trigonometricas', 'Mara', 'La altura que dibuja una onda', 'La onda', 'Seno y coseno'),
+  l('letreros', 'razonamiento-matematico', 'verdades-y-mentiras', 'Faro', 'Dos que se contradicen', 'Los letreros', 'Verdades y mentiras'),
+  l('conectores', 'razonamiento-verbal', 'conectores', 'Iris', 'Hacia dónde va la idea', 'Los conectores', 'Conectores'),
+];
+const COMUN = ['/nucleo/personaje.js', '/nucleo/personaje-guion.js', '/nucleo/letra-de-mano.js', '/nucleo/pizarra-viva.js', '/nucleo/pizarra-magica.js', '/nucleo/pizarra-vista.js', '/app/sala/aula-personajes.js', '/app/pizarra/kit.js'], FIN = ['/app/pizarra/escenario.js', '/app/pizarra/lector.js'];
+let voces = null, listas = {};
+const por = id => LISTA.find(q => q.id === id) || null, archivos = id => { const q = por(id); return q ? [...COMUN, ...q.mas.map(f => `/app/pizarra/${f}.js`), `/app/pizarra/leccion-${id}.js`, ...FIN] : []; };
+const api = {
+  LISTA, por, archivos, de: curso => LISTA.filter(q => q.curso === curso), del: unidad => LISTA.filter(q => q.unidad === unidad),
+  voz: id => (listas[id] ? `/app/pizarra/voz/${listas[id]}` : null),
+  /** Trae lo que la lección necesita, en orden. Si no se sabe qué tiene voz, va con subtítulos. */
+  traer: (id, script) => Promise.all([voces || (voces = fetch('pizarra/voz/voces.json').then(r => (r.ok ? r.json() : {})).then(v => { listas = v || {}; }, () => { voces = null; })), ...archivos(id).map(script)]),
+};
+root.Pizarras = api; if (typeof module === 'object' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
