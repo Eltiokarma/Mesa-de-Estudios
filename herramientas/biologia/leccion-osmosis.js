@@ -86,7 +86,10 @@ const DESCUBRISTE = { titulo: 'Lo que descubriste', lineas: [['El charquito', 'e
 const EXAMEN = { titulo: 'Así se llama en el examen', lineas: [['Ósmosis', 'el agua que cruza la membrana hacia el lado con más partículas disueltas'], ['Medio hipertónico', 'el de afuera tiene más partículas: la célula pierde agua'], ['Medio hipotónico', 'el de afuera tiene menos: la célula gana agua'], ['Medio isotónico', 'igual en los dos lados: la célula queda como está, como en el suero'], ['Plasmólisis', 'la membrana se despega de la pared, como en tu cebolla'], ['Turgencia', 'la célula llena, apretando su pared'], ['Hemólisis', 'el glóbulo rojo se rompe']] };
 const CASA = { titulo: 'Pruébalo en tu cocina', pasos: ['Corta dos rodajas iguales de pepino, papa o cebolla y sécalas con una servilleta.', 'Échale sal a una sola. Antes de mirar, apuesta: ¿cuál quedará más blanda?', 'Espera quince minutos y dobla las dos con los dedos. ¿Qué cambió, y por qué?'] };
 /** Qué es de verdad y qué es ayuda para ver, en cada lugar. Va en pantalla. */
-const ESCALA = { salon: '', celula: 'De verdad mide 0,3 mm de largo. El morado es su color real; los otros colores son para enseñar. No dibujamos el núcleo.', membrana: 'Miles de veces más cerca. Colores para enseñar y poquísima agua dibujada. La diferencia real es pequeña: con esta sal entra cerca de 1 menos por cada 100.', globulo: 'De verdad mide 0,008 mm de ancho. El rojo es real; los puntos son para enseñar.' };
+const ESCALA = { salon: null,
+  celula: { corta: 'Mide 0,3 mm de verdad', larga: 'El morado es su color real. Los otros colores son para enseñar, y no dibujamos el núcleo.' },
+  membrana: { corta: 'Miles de veces más cerca', larga: 'Los colores son para enseñar y dibujamos poquísima agua. La diferencia real es pequeña: con esta sal entra cerca de 1 menos por cada 100.' },
+  globulo: { corta: 'Mide 0,008 mm de verdad', larga: 'El rojo es real. Los puntos son para enseñar.' } };
 async function mundos(K, op, root) {
   const L = api, T = K.T, salon = await root.MundoSalonBio.abrir(K, L, op), celula = root.MundoCelula.abrir(K, L); celula.ancla = { en: 'salon', M: salon.MA, esc: root.MundoCelula.ESC, giro: 0 }; void T;
   return { salon, celula, membrana: root.MundoMembrana.abrir(K, L), globulo: root.MundoGlobulo.abrir(K, L) };
