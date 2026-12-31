@@ -22,7 +22,7 @@ Dos hileras de cuatro. Cada módulo mira al pasillo y 20° hacia la puerta, para
 
 La izquierda va de los números al razonamiento; la derecha, de las figuras a las ciencias. Los vecinos son parientes. La mesa del alumno está a 3,6 m de la puerta, al centro.
 
-Con más de ocho cursos: `docs/aula-quince-cursos.md` (propuesta, sin construir).
+Con más de ocho cursos: `docs/aula-mas-cursos.md` (propuesta, sin construir).
 
 ## Paleta
 
