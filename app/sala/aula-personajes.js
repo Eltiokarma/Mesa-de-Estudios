@@ -160,7 +160,7 @@ function abrir(op) {
     saluda(id) { const G = gente[id]; if (!G || !G.actor) return; ultimo = hora; G.toques = (G.toques || 0) + 1; G.toca = 3.2; papel(G, 'tocado'); if (quieto()) asentar(G); pedir(); },
     tocar(rayo) { let r = null, dm = 1e9; const o = rayo.origin, d = rayo.direction; for (const G of lista) { if (!G.nodo.visible) continue; const h = G.ficha.alto * G.k, x = G.nodo.position.x - o.x, z = G.nodo.position.z - o.z, a = d.x * d.x + d.z * d.z; if (a < 1e-6) continue; const t = (x * d.x + z * d.z) / a; if (t <= 0) continue; const l = Math.hypot(d.x * t - x, d.z * t - z), y = o.y + d.y * t; if (l < .3 * G.k + .02 * t && y > -.02 && y < h + .04 && t < dm) { dm = t; r = { id: G.id, curso: G.curso, en: G.en, d: t }; } } return r; },
     /** Encima de su cabeza, en metros del salón: ahí va su cartel. null si todavía no llegó. */
-    encima(id) { const G = gente[id]; return G && G.actor && G.nodo.visible ? [G.nodo.position.x, G.ficha.alto * G.k + .1, G.nodo.position.z] : null; },
+    encima(id) { const G = gente[id]; return G && G.actor && G.nodo.visible ? [G.nodo.position.x, G.ficha.alto * G.k + .16, G.nodo.position.z] : null; },
     /** Quién está a la mano (a menos de `m` metros y a la vista) cuando el alumno anda suelto. */
     junto(m = 2.7) { let r = null, dm = m; for (const G of lista) { if (!G.actor || !G.nodo.visible) continue; const s = { x: G.nodo.position.x, z: G.nodo.position.z }, d = Math.hypot(s.x - cam.x, s.z - cam.z); if (d < dm && enCuadro(s)) { dm = d; r = G.id; } } return r; },
     /** camara: { x, y, z, giro, medio } (medio: la mitad del ancho que se ve, en radianes) */
