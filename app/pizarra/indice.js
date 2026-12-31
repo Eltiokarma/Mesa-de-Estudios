@@ -15,7 +15,7 @@ const LISTA = [
   l('reflejo', 'algebra', 'inecuaciones', 'Nox', 'Cuando el orden se da la vuelta', 'El orden', 'Inecuaciones'),
   l('cuadrado', 'aritmetica', 'mcd-y-mcm', 'Luma', 'El cuadrado más grande que entra justo', 'El cuadrado', 'Máximo común divisor'),
   l('angulos', 'geometria', 'triangulos', 'Neri', 'Los tres ángulos, en una recta', 'Los ángulos', 'Triángulos'),
-  l('onda', 'trigonometria', 'funciones-trigonometricas', 'Mara', 'La altura que dibuja una onda', 'La onda', 'Seno y coseno'),
+  l('onda', 'trigonometria', 'funciones-trigonometricas', 'Mara', 'La altura del punto que gira', 'La altura', 'Seno de un ángulo'),
   l('letreros', 'razonamiento-matematico', 'verdades-y-mentiras', 'Faro', 'Dos que se contradicen', 'Los letreros', 'Verdades y mentiras'),
   l('conectores', 'razonamiento-verbal', 'conectores', 'Iris', 'Hacia dónde va la idea', 'Los conectores', 'Conectores'),
 ];

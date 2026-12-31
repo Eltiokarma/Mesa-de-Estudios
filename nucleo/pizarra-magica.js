@@ -16,7 +16,7 @@ const W = 236, H = 90, NADA = 1 / 9;
 /* El encuadre, en centímetros de la pizarra del salón. ver: lo que deja ver la cámara · R: donde se escribe, que es todo menos el sitio de él ·
    tam: su tamaño · cerca y lejos: dónde se para para trabajar y para mirar el conjunto. */
 const PLANO = {
-  pc: { ver: [72, -27, 298, 96], R: [79, 3, 224, 87], tam: .8, cerca: 253, lejos: 262, z: .1 },
+  pc: { ver: [72, -27, 298, 96], R: [81, 5.5, 223, 84.5], tam: .8, cerca: 253, lejos: 262, z: .1 },
   cel: { ver: [136, -34.6, 248, 107.3], R: [142.5, 3, 226, 87], tam: .4, cerca: 221, lejos: 222, z: .3 },
 };
 const zona = (c, vista) => { const z = (c && !Array.isArray(c) && typeof c === 'object' ? c[vista] || c.pc : c) || 'todo'; return z === 'todo' ? [0, 0, W, H] : z; };

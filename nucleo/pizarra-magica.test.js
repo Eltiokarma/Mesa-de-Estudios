@@ -19,14 +19,16 @@ test('la mano no pega tirones', () => { const o = arma('pc', false); let S = S0(
 // ---------- Cada uno a su manera: Bruna (docs/pizarra-viva.md) ----------
 const AG = require('../app/pizarra/leccion-agua.js'), FB = JSON.parse(fs.readFileSync(path.join(__dirname, '../app/personajes/bruna.json'), 'utf8')), V = require('./pizarra-viva.js');
 const bruna = vista => { const pl = M.PLANO[vista], a = P.actor(M.diestra(FB), { quieto: false, semilla: 8 }), d = M.director(a, AG.def, { mundo: (x, y, z) => [(B[0] + x / 100) / pl.tam, (B[1] + y / 100) / pl.tam, z / pl.tam], alumno: () => [.2, 1.1, 4], quieto: () => false, vista: () => vista }); d.ponte(0, false, true); a.asentar(1); return { a, d, pl }; };
-const G = Object.fromEntries(AG.guion.map(f => [f.id, f])), da = (o, id, S, ve) => { const p = o.d.frase(G[id], AG.frases[id], S); for (let t = 0; t < p.dur + .3; t += .03) { const e = o.d.en(t); o.a.paso(.03); ve(e, t, p); } return p.S1; };
+// Una balanza desigual, 2 contra 1: no sale en la lección, pero el gesto tiene que saber hacerla.
+const PESA = [{ haz: 'enfrenta', a: [37, 12], b: [113, 12], dif: 1, dura: 1.6 }];
+const G = Object.fromEntries(AG.guion.map(f => [f.id, f])), MUDA = id => ({ id, dur: 0, palabras: [], boca: '' }), da = (o, id, S, ve) => { const p = o.d.frase(G[id] || MUDA(id), AG.frases[id] || PESA, S); for (let t = 0; t < p.dur + .3; t += .03) { const e = o.d.en(t); o.a.paso(.03); ve(e, t, p); } return p.S1; };
 test('Bruna espera con la izquierda en la cintura, porque la derecha lleva el plumón', () => { const { a } = bruna('pc'), i = a.info; assert.ok(Math.abs(i.mano.D[0]) < Math.abs(i.mano.I[0]) - .05, 'la izquierda no está en la cintura'); assert.equal(M.diestra(F), F, 'a Tilo no hay que cambiarlo'); });
 test('Bruna cuenta átomo por átomo y enfrenta las palmas como una balanza', () => {
   for (const vista of ['pc', 'cel']) { const o = bruna(vista); let S = { V: Object.assign({}, AG.def.inicio), u: Object.fromEntries(AG.def.hay.map(i => [i, 1])), c: AG.def.mira }; const sube = [], alto = {};
-    for (const id of ['a1', 'a2', 'a3', 'a4', 'b1', 'b2', 'c1', 'c2', 'c3', 'c4']) S = da(o, id, S, (e, t, p) => {
-      const r = e.activa; if (r && r.haz === 'cuenta') { assert.ok(o.d.util.D && !o.d.util.I, `${id}: cuenta sin la izquierda`); const n = e.S.V[r.a.va]; if (id === 'c2' && r.a.va === 'aH' && e.S.u.nHa && n !== sube[sube.length - 1]) sube.push(n); }
+    for (const id of ['a0', 'a2', 'a3', 'a4', 'b1', 'b2', 'a1', '~cuenta', 'c1', 'pesa', 'd0', 'd0b', 'd1', 'd2', 'e1', 'e3', 'e4']) S = da(o, id, S, (e, t, p) => {
+      const r = e.activa; if (r && r.haz === 'cuenta') { assert.ok(o.d.util.D && !o.d.util.I, `${id}: cuenta sin la izquierda`); const n = e.S.V[r.a.va]; if (id === 'c1' && r.a.va === 'aH' && e.S.u.nHa && n !== sube[sube.length - 1]) sube.push(n); }
       if (r && r.haz === 'enfrenta' && e.u > .55 && e.u < .62) { const m = o.a.info.mano; alto[r.a.dif] = m.D[1] - m.I[1]; assert.ok(o.d.util.P); }
       const x = o.a.lugar.x * o.pl.tam * 100 - B[0] * 100; assert.ok(x > o.pl.cerca - 7, `${id}: se mete delante, ${x.toFixed()}`); void p; });
-    assert.deepEqual(sube, [1, 2]); assert.ok(alto[1] > .04, `con 2 y 1, la mano de «antes» baja: ${alto[1]}`); assert.ok(Math.abs(alto[0]) < .02, `con 2 y 2 quedan parejas: ${alto[0]}`); assert.equal(S.V.dO, 1); }
+    assert.deepEqual(sube, [1, 2]); assert.ok(alto[1] > .04, `con 2 y 1, la mano de «antes» baja: ${alto[1]}`); assert.ok(Math.abs(alto[0]) < .02, `con 2 y 2 quedan parejas: ${alto[0]}`); assert.equal(S.V.dO, 2); }
 });
-test('la cuenta sale igual si se salta a la mitad o se repite', () => { const D = AG.def, S = { V: Object.assign({}, D.inicio), u: {}, c: D.mira }, p = V.planear(D, S, G.c2, AG.frases.c2, { vista: 'pc' }), r = p.l[0], a = V.en(p, r.t0 + (r.t1 - r.t0) * .6), b = V.en(p, r.t0 + (r.t1 - r.t0) * .6); assert.deepEqual(a.S, b.S); assert.equal(a.S.V.aH, 1); assert.equal(p.S1.V.aH, 2); });
+test('la cuenta sale igual si se salta a la mitad o se repite', () => { const D = AG.def, S = { V: Object.assign({}, D.inicio), u: {}, c: D.mira }, p = V.planear(D, S, G.c1, AG.frases.c1, { vista: 'pc' }), r = p.l[0], a = V.en(p, r.t0 + (r.t1 - r.t0) * .6), b = V.en(p, r.t0 + (r.t1 - r.t0) * .6); assert.deepEqual(a.S, b.S); assert.equal(a.S.V.aH, 1); assert.equal(p.S1.V.aH, 2); });
