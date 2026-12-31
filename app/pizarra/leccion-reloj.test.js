@@ -1,0 +1,11 @@
+// Las cuentas de «El reloj de doña Justa» son las del simulador de relojes, y las opciones equivocadas salen del error que cada una nombra.
+const test = require('node:test'), assert = require('node:assert'), L = require('./leccion-reloj.js'), C = require('./cosas-reloj.js'), R = require('../../plantillas/relojes-calendarios/motor.js'), V = require('../../nucleo/pizarra-viva.js'), { J, N, BUS, G } = L.datos;
+const hora = m => `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')}`, op = (id, k) => L.pasos.pasos.find(q => q.op === id).ops.find(q => q[0] === k)[1];
+test('la hora real de los dos relojes y los errores que se esperan', () => {
+  for (const [d, tipo, id] of [[J, 'adelanta', 're06'], [N, 'atrasa', 're14']]) { const r = R.horaReal({ inicio: d.ini, marcada: d.marca, a: G, cada: 1, tipo }); assert.equal(r.real, d.real); assert.equal(r.errores.desfaseConTiempoMarcado, d.sinVer); assert.equal(op(id, 'a'), hora(d.real)); assert.equal(op(id, 'b'), hora(d.sinVer)); assert.equal(d.horas, 6); }
+  assert.equal(op('re06', 'c'), hora(J.marca - G)); assert.equal(op('re14', 'c'), hora(N.marca - G * N.marcadas)); assert.equal(BUS - J.real, 15);
+});
+test('la cinta mide lo que marcó el reloj, y cortada no gana ni pierde minutos', () => { for (const d of [J, N]) { const m = C.mide({ paso: d.paso, n: d.horas, esc: .32 }); assert.ok(Math.abs(m.w * d.horas - d.avanzo * .32) < 1e-9); assert.ok(Math.abs(m.x(1, 0) - m.x(0, 0) - m.w) < 1e-9); assert.ok(m.x(1, 1) > m.x(1, 0)); } });
+test('cada reloj termina en la hora que se dice, en cualquier camino', () => { const P = V.planear, G2 = Object.fromEntries(L.guion.map(f => [f.id, f]));
+  for (let n = 0; n < 4; n++) { let s = { V: Object.assign({}, L.def.inicio), u: Object.fromEntries(L.def.hay.map(i => [i, 1])), c: L.def.mira }; const ve = {}; for (const q of L.pasos.pasos) for (const id of [...(q.d || []), ...(q.op ? [q.op + q.ops[n][0]] : []), ...(q.luego || [])]) { s = P(L.def, s, G2[id], L.frases[id], { vista: 'pc' }).S1; ve[id] = Object.assign({}, s.V); }
+    assert.deepEqual([ve.re05.mj - J.ini, ve.re05.mb - J.ini, ve.re06.mj, ve.re10.mbc], [J.paso, 60, J.marca, J.real]); assert.deepEqual([ve.re14.mn, ve.re16.mn - N.ini, ve.re16.mb2 - N.ini, ve.re18.mbe], [N.marca, N.paso, 60, N.real]); } });

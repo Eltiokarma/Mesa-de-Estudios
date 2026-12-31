@@ -22,6 +22,7 @@ const LISTA = [
   l('huevo', 'quimica', 'estequiometria', 'Bruna', 'El huevo de Milagros', 'El huevo', 'Reactivo limitante', ['objetos', 'cosas-huevo', 'guion-huevo']),
   l('globos', 'quimica', 'geometria-molecular', 'Bruna', 'Los globos de Nilda', 'Los globos', 'Geometría molecular', ['objetos', 'cosas-globos', 'guion-globos']),
   l('farol', 'geometria', 'poliedros', 'Neri', 'El farol de Lucio', 'El farol', 'Poliedros', ['objetos', 'cosas-farol', 'guion-farol']),
+  l('reloj', 'razonamiento-matematico', 'cronometria-y-calendarios', 'Faro', 'El reloj de doña Justa', 'El reloj', 'Relojes y calendarios', ['objetos', 'cosas-reloj', 'guion-reloj']),
 ];
 const COMUN = ['/nucleo/personaje.js', '/nucleo/personaje-guion.js', '/nucleo/letra-de-mano.js', '/nucleo/pizarra-viva.js', '/nucleo/pizarra-magica.js', '/nucleo/pizarra-vista.js', '/app/sala/aula-personajes.js', '/app/pizarra/kit.js'], FIN = ['/app/pizarra/escenario.js', '/app/pizarra/lector.js'];
 let voces = null, listas = {};
