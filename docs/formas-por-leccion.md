@@ -90,7 +90,7 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 2. **Nico:** falta la combi por dentro.
 3. Las de los demás compañeros, cuando tengan voz.
 
-## Hecha: El farol de Lucio, con Neri (24 frases, 3 min 13 s con las preguntas)
+## Hecha: El farol de Lucio, con Neri (29 frases)
 Ocurre en el patio del colegio, la tarde antes del paseo de faroles (`leccion-farol-mundo.js`, `mundo-faroles.js`, `solidos-3d.js`). Neri viaja en curva, y en po05 da la vuelta entera al farol para mostrar que contar con el dedo falla.
 
 | Frases | Con qué | Qué se ve |
@@ -102,7 +102,7 @@ Ocurre en el patio del colegio, la tarde antes del paseo de faroles (`leccion-fa
 | po17 a po22 | Mundo, con pregunta | La pirámide de Inés: 16 lados, 8 palitos, y se la ve por dentro para contarlos con el dedo |
 | po23 | Pizarra | La regla, con las tres cuentas; al salir cae la noche y los faroles se encienden |
 
-## Hecha: Los globos de Nilda, con Bruna (31 frases, 3 min 58 s con las preguntas)
+## Hecha: Los globos de Nilda, con Bruna (31 frases)
 Ocurre en la feria de ciencias (`leccion-globos-mundo.js`, `mundo-feria.js`). Bruna viaja derecho y frena en seco, y para contar se para en un cajón al lado del átomo.
 
 | Frases | Con qué | Qué se ve |
@@ -113,7 +113,7 @@ Ocurre en la feria de ciencias (`leccion-globos-mundo.js`, `mundo-feria.js`). Br
 | gm19 a gm24 | Mundo, con pregunta | El agua cuelga doblada; el dióxido de carbono se cuenta igual y queda recto |
 | gm25 | Pizarra | Átomos unidos más pares libres, con las dos cuentas |
 
-## Hecha: El huevo de Milagros, con Bruna (32 frases, 3 min 50 s con las preguntas)
+## Hecha: El huevo de Milagros, con Bruna (32 frases)
 Ocurre en la mesa de la cocina, donde una unidad son diez centímetros (`leccion-huevo-mundo.js`, `mundo-cocina.js`).
 
 | Frases | Con qué | Qué se ve |
