@@ -49,12 +49,12 @@ Primero lo que más se pregunta, y dentro de eso lo que ya se puede armar con pi
 2. Fuentes antes que guion: cada dato con su enlace y qué tan firme es. Lo que no se halla se dice.
 3. Motor, y casos calculados por otro camino.
 4. Guion, y dos lecturas en frío de alguien que solo oye el texto. Aquí la primera encontró una docena de tropiezos y 5 contradicciones; la segunda, 6, y resolvió los tres casos nuevos.
-5. Mundos: cada uno con su medida real, su `ancla` si nace dentro de otro, y su rótulo de escala.
+5. Mundos: cada uno con su medida real, su `ancla` si nace dentro de otro, y su rótulo de escala: `corta`, de 26 letras o menos, siempre a la vista, y `larga`, que sale al tocarla y dice qué es real y qué es para enseñar.
 6. Fotos sin navegador con `herramientas/teoria-mundos/mirar.js`, y después un navegador de verdad.
 
 ## Personaje
 
-Hay tres candidatos en 3D (`herramientas/personajes3d/candidatos/`), fuera del elenco hasta que Gerson elija: **Kaira**, rana gigante del Titicaca, que respira por los pliegues de su piel; **Olmo**, oso de anteojos; y **Alba**, vicuña. Esta lección usa a Kaira de manera provisional. Cambiar de personaje es cambiar `quien` en la lección y su nombre en el guion. Olmo y Alba chocarían con los animales propuestos para Literatura (osa de anteojos) e Historia (llama).
+Hay tres candidatos en 3D (`herramientas/personajes3d/candidatos/`), todavía fuera de `elenco/` y de la app: **Kaira**, rana gigante del Titicaca, que respira por los pliegues de su piel; **Olmo**, oso de anteojos; y **Alba**, vicuña. Se quedó Kaira (31 de diciembre de 2026). Toda su piel es una sola malla, de la cabeza a los dedos, para que no se vean escalones; por eso su nivel de cerca lleva 17 700 triángulos (119 KB) y los de los ocho 5 700 (38 KB). Es el primer sitio donde ahorrar si un celular modesto se traba. Cambiar de personaje es cambiar `quien` en la lección y su nombre en el guion. Olmo y Alba chocarían con los animales propuestos para Literatura (osa de anteojos) e Historia (llama).
 
 ## Qué se probó y qué no
 
