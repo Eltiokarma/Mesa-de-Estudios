@@ -44,6 +44,16 @@ El service worker suma 42 archivos (0,40 MB) a la instalación de **todos**, tam
 
 **Varios archivos de la app de siempre cambian**, no solo los nuevos: `app/app.js`, `app/teoria.js`, `app/practica.js` y piezas de `nucleo/`. Por eso hay que correr toda la batería antes de subir, y mirar también la app con la sala apagada.
 
+## Lo que chocará con las ramas de seguridad
+
+`claude/seguridad-dominio` y `claude/seguridad-huecos` (que sale de la primera) también esperan subir. Probé la unión con las dos sin guardarla, el 31 de diciembre:
+
+- **El único choque es `app/sw.js`**, por el número de `VERSION`. Se resuelve con uno más alto que todos.
+- `app/app.js` y `app/estilos.css` se unen solos. `vercel.json` y `nucleo/sesion.js` no los toca esta rama.
+- **La política de contenidos** de `vercel.json` ya permite lo que usa el salón: el descompresor de las mallas (`wasm-unsafe-eval`) y las texturas y voces que se arman en memoria (`blob:`). Ese renglón está en modo aviso. Antes de volverlo obligatorio hay que abrir el salón y una lección con voz y mirar que la consola no avise nada. Si el audio termina en otro dominio, falta agregarlo a `media-src` y a `connect-src`.
+
+**Orden:** primero sube la seguridad a `main`; después esta rama se pone al día, sube `VERSION` y corre toda la batería. Ninguna de las dos se ha unido aquí.
+
 ## Cómo volver atrás
 
 1. **Un alumno:** Perfil → Interfaz, o abrir la app con `?sala=0`.

@@ -121,17 +121,17 @@ La pizarra es la misma; la forma de dirigirla sale del carácter (docs/personaje
 | Iris | La pasa por arriba, como una página, sin apuro | `enlaza`: tiende con el ala una flecha de una idea a la otra | Un ala doblada; el libro va bajo la otra (`guarda`) |
 | Mara | Con el brazo estirado, como un compás; las orejas llegan después | `gira` con `desde`: su brazo es el radio y marca el mismo ángulo · `proyecta`: una mano va de costado y la otra derecho hacia abajo, y las orejas hacen lo mismo | Las manos juntas, una oreja doblada |
 | Luma | La corre con el peso, de un pie al otro, despacio | `cuenta` sin levantar el índice: recorre el grupo y sube el número · `enfrenta` para comprobar: junta las manos | Las manos juntas, y se balancea |
-| Nox | Un gesto corto y preciso, con el cuerpo quieto | `enlaza`: un arco entre dos formas que dicen lo mismo · `encuadra`: abre las dos alas hacia las esquinas y la condición queda en un marco | Las alas atrás |
+| Nox | Un gesto corto y preciso, con el cuerpo quieto | `enlaza`: un arco entre dos formas que dicen lo mismo · `encuadra`: abre las dos alas hacia las esquinas y la condición queda en un marco (listo; su lección ya no lo pide) | Las alas atrás |
 | Faro | Con todo el cuerpo, y se pasa un poco | `elige`: un camino en cada palma, los sopesa y suelta el que descarta | De lado, abierto |
 
 - **`cuenta`** `{ que, va, p, g }`: `p` son los puntos, `va` la variable que sube, `que` la pieza que la escribe y `g` el grupo, para que el dibujo marque lo ya contado (`V.g`, `V.k`). Apenas empieza otra cosa, la marca se va.
 - **`enfrenta`** `{ a, b, dif }`: dónde está cada lado y cuál pesa más. Las dos manos quedan ocupadas, así que no escribe a la vez.
 - **`gira`** y **`dos`** van dentro de `mueve`: `gira: [x, y]` es el centro y `vuelta` cuántos grados; `dos: 1` usa las dos manos. **`enlaza`** `{ que }` traza una pieza con la izquierda. **`proyecta`** `{ que: [de costado, hacia abajo], p, x, y }` lleva un punto a los dos ejes a la vez. **`cuenta`** acepta `desde`: cuántos ya estaban contados. **`encuadra`** `{ que: [media, media], p }` abre un marco desde el centro. **`elige`** `{ a, b, fuera, que }` muestra dos caminos; con `fuera` descarta uno y `que` lo tacha.
-- **Una lección sin grabación** lleva `sinVoz: true` y su `guion` pasa por `sin-voz.js`: del subtítulo salen el tiempo de cada palabra y la boca. Las anclas son palabras del subtítulo. Cuando haya voz, se cambia el guion y nada más.
+- **Una lección sin grabación** lleva `sinVoz: true` y su `guion` pasa por `sin-voz.js`: del subtítulo salen el tiempo de cada palabra y la boca. Las anclas son palabras del subtítulo. Cuando haya voz, se cambia el guion y nada más. Cada cifra y cada signo dura lo que se tarda en decirlo («−20 N» no es una sílaba), y un quinto dato, `{ pausa: n }`, deja n segundos callados al final de la frase, para mirar.
 - **Hojas nuevas:** `def.h` puede ser más alta que la pizarra. La segunda ecuación del agua está 150 cm más arriba, y Bruna la baja con la palma.
 - **«Los tres ángulos, en una recta»** (Neri): no mide, demuestra. Media vuelta sobre la mitad de un lado lleva el ángulo junto a C y deja el borde paralelo a la base. La punta se puede mover y todo la sigue.
 - **«Hacia dónde va la idea»** (Iris): la relación es una flecha que llega, se quiebra o regresa, y el conector la nombra. Lo que el lector espera va en líneas cortadas; lo que pasó, en líneas llenas.
-- **«La altura que dibuja una onda»** (Mara): el ángulo, las dos proyecciones, los números y la onda salen de una sola variable, así que nunca se contradicen.
+- **«La altura del punto que gira»** (Mara): el ángulo, las dos proyecciones, los números y la onda salen de una sola variable, así que nunca se contradicen.
 - **«El cuadrado más grande que entra justo»** (Luma): el máximo común divisor, quitando cuadrados de una cartulina. Lo que sobra es la resta, y por eso el último que entra justo es la respuesta.
 - **«Cuando el orden se da la vuelta»** (Nox): multiplicar por −1 lleva cada número al otro lado del cero, y ahí se ve por qué cambia el signo. Cada resultado se comprueba con un número que cumple y otro que no.
 - **«Dos que se contradicen»** (Faro): primero prueba caso por caso y después muestra el camino corto. Qué letrero dice la verdad lo calcula la lección; no está escrito a mano.
@@ -141,7 +141,7 @@ La pizarra es la misma; la forma de dirigirla sale del carácter (docs/personaje
 
 - **Cómo se llega:** al entrar a un curso, el compañero lleva un cartel con el nombre de su lección. Se abre con un toque en el cartel o en él, con la tecla E o con «Pizarra con …» en los botones del curso. También caminando hasta él. Ofrece la primera que no has terminado. La ruta es `#/pizarra/<id>` y «Volver» regresa al curso.
 - **Teclado:** Espacio pausa, R o ← repite la frase, → salta a la pregunta, los números responden, + y − mueven el valor que se prueba y Enter continúa.
-- **En pantalla ancha** la escena llena el alto de la ventana y la pregunta va a la derecha, en una sola columna.
+- **En pantalla ancha** (desde 900 px) la escena es tan grande como deje el alto. Debajo van el subtítulo, siempre con sitio para dos renglones, y los controles; a la derecha, la pregunta. La letra crece con la ventana. A 1920 × 1080: escena de 1416 × 772, columna de 432, pregunta de 26 px y opciones de 23. Si la ventana mide menos de 861 px de alto, los controles pasan a la columna y ese alto queda para la escena.
 - **Al cerrar** se sueltan el 3D, el audio y las teclas.
 
 ## Dónde va la voz
