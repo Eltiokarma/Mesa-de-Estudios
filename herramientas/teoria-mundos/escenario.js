@@ -154,10 +154,10 @@ function abrir(op) {
     hora += dt; for (const g of gestos || []) if (g.gesto) actor.gesto(g.gesto, { lado: g.lado || (UNA.has(g.gesto) ? 'I' : 'D') });
     const pasa = S.mundo.u < 1 && S.mundo.de !== S.mundo.a, B = mundos[S.mundo.a], A0 = pasa ? mundos[S.mundo.de] : null, crece = S.mundo.modo === 'crece'; if (mundos.parque) { mundos.parque.mueve(S, hora); mundos.parque.parqueV = mundos.parque.q.v; mundos.aula.parqueV = 0; } trazar(S); for (const m of new Set([A0, B])) if (m && m !== mundos.parque) m.mueve(S, hora);
     const cam1 = S.camara, enB = miradaEn(B, cam1.a, S), deB = cam1.u < 1 ? miradaEn(B, cam1.de, S) : null, qB = enB ? (deB ? mezcla(deB, enB, cam1.u) : enB) : ultima[B.nombre] || mirada(B, casa(B), S);
-    // Dónde va Tilo en el mundo que manda.
-    const lugar = (m, q) => { const n = S.tilo, fin = miradaEn(m, cam1.a, S) || q, b = sitio(n.a, m, S, fin); if (n.u >= 1 || n.de === n.a) return b; const ini = sitio(n.de, m, S, deB && m === B ? deB : fin); return entre(ini, b, n.u); };
+    // Dónde va Tilo en el mundo que manda: si está al frente, va con la cámara también mientras ella se mueve.
+    const lugar = (m, q) => { const n = S.tilo, b = sitio(n.a, m, S, q); if (n.u >= 1 || n.de === n.a) return b; const ini = sitio(n.de, m, S, deB && m === B ? deB : q); return entre(ini, b, n.u); };
     r.clear(); r.info.reset && r.info.reset();
-    if (!pasa) { seg.puerta = null; const b = lugar(B, qB); if (S.tilo.a !== 'carro') ultima[B.nombre + 'A'] = sitio(S.tilo.a, B, S, miradaEn(B, cam1.a, S) || qB); if (mundos.aula) mundos.aula.cerca = B === mundos.aula && S.tilo.a === 'carro' ? S.tilo.u : 0; unMundo(B, qB, S, b, dt, true); ultima[B.nombre] = qB; ultima[B.nombre + 'N'] = cam1.a; ultima[B.nombre + 'T'] = b; return; }
+    if (!pasa) { seg.puerta = null; const b = lugar(B, qB); if (S.tilo.a !== 'carro') ultima[B.nombre + 'A'] = sitio(S.tilo.a, B, S, qB); if (mundos.aula) mundos.aula.cerca = B === mundos.aula && S.tilo.a === 'carro' ? S.tilo.u : 0; unMundo(B, qB, S, b, dt, true); ultima[B.nombre] = qB; ultima[B.nombre + 'N'] = cam1.a; ultima[B.nombre + 'T'] = b; return; }
     if (S.mundo.modo === 'marco') return porMarco(S, dt, A0, B);
     const u = S.mundo.u; let qA, bA; if (crece) { qA = miradaEn(A0, cam1.a, S); const de = miradaEn(A0, cam1.de, S); qA = mezcla(de, qA, cam1.u); bA = lugar(A0, qA); mundos.aula.cerca = 1; } else { qA = ultima[A0.nombre] || mirada(A0, casa(A0), S); bA = ultima[A0.nombre + 'T'] || alFrente(qA, A0);
       // Si al otro lado aparece en otro sitio, se mete por la puerta: nunca hay dos Tilos a la vista.

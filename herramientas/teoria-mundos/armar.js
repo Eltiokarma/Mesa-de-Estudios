@@ -1,4 +1,4 @@
-// Arma la página de una lección: node herramientas/teoria-mundos/armar.js <salida> [energia|rosa] [archivo de voz]
+// Arma la página de una lección: node herramientas/teoria-mundos/armar.js <salida> [energia|rosa|doble] [archivo de voz]
 //   Las mallas (.bin) van en base64 dentro de paquete.js: así cualquier alojamiento las sirve. Nada sale de internet.
 //   La voz (window.VOZ3) no vive en este repositorio, que es público: se pasa aparte y solo va a la página privada.
 'use strict';
@@ -8,7 +8,9 @@ const PAGINAS = {
   energia: { var: 'LeccionEnergia', titulo: 'Tilo explica dentro de un mundo 3D', busca: 'Lección de física en 3D: el gato Tilo explica la conservación de la energía mecánica dentro de una montaña rusa y junto a una cascada. Se mira con subtítulos, se suelta el carrito desde varias alturas y se responden dos preguntas. Es un simulador animado para el examen de admisión.',
     antes: ['app/pizarra/sin-voz.js'], suyos: ['guion-energia', 'pista', 'viaje', 'leccion-energia', 'taller3d', 'salon-3d', 'mundo-parque', 'mundo-aula', 'mundo-cascada'] },
   rosa: { var: 'LeccionRosaMundo', titulo: 'Tilo sale de la pizarra: el carrito de Rosa', busca: 'Lección de física en 3D con voz: el gato Tilo dibuja en la pizarra, entra al dibujo y explica trabajo, rozamiento y energía cinética en un mercado. Se responden preguntas, se prueba la rapidez del carrito y al final se guarda lo que descubriste. Es un simulador animado para el examen de admisión.',
-    antes: PIZARRA, suyos: ['viaje', 'leccion-rosa-mundo', 'taller3d', 'gente-3d', 'mundo-mercado', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'rosa' },
+    antes: PIZARRA, suyos: ['viaje', 'acciones', 'leccion-rosa-mundo', 'taller3d', 'gente-3d', 'mundo-mercado', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'rosa' },
+  doble: { var: 'LeccionDobleMundo', titulo: 'Rosa, con el doble: Tilo compara dos carritos', busca: 'Lección de física en 3D con voz: el gato Tilo compara el carrito de Rosa con 40 kg y con 20 kg, al lado uno del otro, para ver por qué empujar más no siempre da más rapidez. Se responden preguntas y se prueba la rapidez del carrito.',
+    antes: PIZARRA, suyos: ['viaje', 'acciones', 'leccion-doble-mundo', 'taller3d', 'gente-3d', 'mundo-mercado', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'doble' },
 };
 module.exports = { PAGINAS }; if (require.main !== module) return;
 const q = PAGINAS[cual]; if (!S || !q) { console.error('Uso: armar.js <salida> [' + Object.keys(PAGINAS).join('|') + '] [archivo de voz]'); process.exit(1); }

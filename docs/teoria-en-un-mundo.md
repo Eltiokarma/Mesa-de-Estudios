@@ -4,7 +4,7 @@
 
 Gerson: «simplemente se necesita el personaje presentando (…) puede usar su mano y proyectarlas ahí en su mismo espacio, trasladarse a un ambiente 3D (…) el texto puede mantenerse, pero va a ser nuestro motor». La regla que sale de ahí: **el personaje lleva al alumno al lugar donde el «porque» se ve ocurrir**. El texto queda de subtítulo.
 
-Hay dos lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a ella (`leccion-rosa-mundo.js`), y «El carrito sin motor», que ocurre toda en mundos. La primera que se hizo es «El carrito sin motor»: Tilo explica la conservación de la energía mecánica (`fisica.trabajo-y-energia`, idea 4) con una maqueta en el salón, dentro de una montaña rusa y al pie de una cascada.
+Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a ella (`leccion-rosa-mundo.js`); «Rosa, con el doble», que compara dos carritos y va una sola vez a la pizarra (`leccion-doble-mundo.js`), y «El carrito sin motor», que ocurre toda en mundos. La primera que se hizo es «El carrito sin motor»: Tilo explica la conservación de la energía mecánica (`fisica.trabajo-y-energia`, idea 4) con una maqueta en el salón, dentro de una montaña rusa y al pie de una cascada.
 
 ## Archivos (`herramientas/teoria-mundos/`)
 
@@ -15,6 +15,7 @@ Hay dos lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a ell
 | `pista.js` | La física: posición, altura y rapidez en cada segundo | Uno por tema |
 | `mundo-*.js` | Un lugar: su escena, su luz, sus tomas y los puntos que se señalan | Uno por lugar |
 | `viaje.js` | `planear()` y `en(plan, segundo)`: el estado sale entero de la frase y el segundo | Tal cual |
+| `acciones.js` | Las palabras con que se escribe una lección: escribir, señalar, entrar por la pizarra y volver | Tal cual |
 | `escenario.js` | Cámara, sitio del personaje, mano que señala y los dos traslados | Tal cual |
 | `pizarra-3d.js`, `mundo-pizarra.js` | La pizarra de pie en el salón, donde el personaje escribe y por donde se entra a otro lugar | Tal cual |
 | `gente-3d.js` | Personas de bulto que caminan según los metros que avanzan | Tal cual |
@@ -73,12 +74,14 @@ Hay dos lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a ell
 - Nunca hay dos personajes a la vez: si en el otro lado aparece en otro sitio, primero se mete por la puerta.
 - Su sombra solo se proyecta cuando va en el carrito. De pie en el disco está cerca de la cámara, y la sombra caía lejos como una mancha.
 - Los árboles lejanos van con menos caras y sin sombra: el parque bajó de 100 a 65 mil triángulos.
+- Quien está al frente va con la cámara también mientras ella viaja. Si se queda en su sitio del final, sale enorme o diminuto a mitad de camino.
+- Para comparar dos casos, el de antes va al lado, transparente, con su letrero («la otra vez: 30 J por metro»). Nunca encima del de ahora.
 - Un letrero no se pone sobre la cara ni sobre otro letrero. Se revisa en 390 × 760 y en 960 × 540.
 
 ## Cómo se revisa
-1. `node --test herramientas/teoria-mundos/teoria-mundos.test.js`: lo que dice coincide con el motor de la unidad, cada acción cae en una palabra que existe y ninguna respuesta corta el camino.
+1. `node --test herramientas/teoria-mundos/*.test.js`: lo que dice coincide con el motor de la unidad, cada acción cae en una palabra que existe y ninguna respuesta corta el camino.
 2. Una hoja de cuadros de cada frase en los dos tamaños, y el recorrido entero en video.
-3. `node herramientas/teoria-mundos/armar.js <carpeta>` arma la página; `armar.js <carpeta> rosa <voz>` arma la de Rosa.
+3. `node herramientas/teoria-mundos/armar.js <carpeta>` arma la página; `armar.js <carpeta> rosa <voz>` arma la de Rosa y `armar.js <carpeta> doble <voz>`, la del doble.
 
 ## Lo que falta
 - La voz de «El carrito sin motor». Hoy la boca y los tiempos salen del subtítulo (`app/pizarra/sin-voz.js`). «El carrito de Rosa» ya va con la voz grabada de Tilo; el audio no está en este repositorio, que es público, y se le pasa a `armar.js`.

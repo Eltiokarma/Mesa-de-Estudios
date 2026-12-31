@@ -1,0 +1,15 @@
+/* Las palabras con que se escribe una lección de un mundo: poner un valor, escribir, señalar, entrar por la pizarra y volver.
+     AccionesMundo(piezas, inicio, mundo) → { pon, ya, escribe, mira, senala, suelta, calla, cero, entra, vuelve, mudas, LETRAS }
+   Cada una arma acciones de viaje.js; aquí no hay nada de ninguna lección. */
+(function (root, fabrica) { const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.AccionesMundo = api; })(typeof self !== 'undefined' ? self : this, function () {
+'use strict';
+return function (piezas, inicio, mundo) {
+  const LETRAS = Object.keys(inicio).filter(k => /^(r[A-Z0-9]|r\dq|p\d|w\d)/.test(k)), cero = (l, mas) => Object.assign(Object.fromEntries(l.map(k => [k, 0])), mas), calla = (en = 0, mas) => ({ en, dura: .25, pon: cero(LETRAS, mas) });
+  const pon = (o, en, dura = .5, mas) => Object.assign({ en, dura, pon: o }, mas), ya = (o, en = 0) => pon(o, en, 0), escribe = (id, en, hasta, mas) => Object.assign({ en, lineal: 1, pon: { ['w_' + id]: 1 }, senala: 'pluma', mira: 'pluma' }, hasta === undefined ? { dura: .6 } : typeof hasta === 'number' ? { dura: hasta } : { hasta }, mas), mira = (q, en = 0, gesto) => Object.assign({ en, mira: q }, gesto ? { gesto } : {}), senala = (q, en) => ({ en, senala: q, mira: q }), suelta = (en = 'fin', gesto) => Object.assign({ en, senala: null, mira: 'alumno' }, gesto ? { gesto } : {});
+  /** Por la pizarra hacia el mundo, o del mundo a la pizarra. */
+  const entra = (camara, marco, en = 0, dura = 1.7) => [{ en, camara, dura }, { en, tilo: 'disco', dura }, { en, mundo, modo: 'marco', marco, dura }], vuelve = (toma, marco, en = 0, dura = 1.6) => [ya(Object.assign(cero(Object.keys(piezas).map(k => 'w_' + k)), toma ? { estampa: { mundo, toma, marco }, w_dib: 1 } : { w_dib: 0 }), en), { en, camara: 'tabla', dura }, { en, tilo: 'tabla', dura }, { en, mundo: 'salon', modo: 'marco', marco, dura }];
+  /** Frases sin voz: { id: [segundos, parte, subtítulo] }. */
+  const mudas = l => Object.fromEntries(Object.entries(l).map(([id, [dur, p, sub = '']]) => [id, { id, dur, sub, palabras: [], boca: '', mudo: 1, aire: .1, p, cara: 'calma' }]));
+  return { pon, ya, escribe, mira, senala, suelta, calla, cero, entra, vuelve, mudas, LETRAS };
+};
+});
