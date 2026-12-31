@@ -1,4 +1,4 @@
-// Arma la página de una lección: node herramientas/teoria-mundos/armar.js <salida> [energia|rosa|doble|rampa] [archivo de voz]
+// Arma la página de una lección: node herramientas/teoria-mundos/armar.js <salida> [energia|rosa|doble|rampa|nico] [archivo de voz]
 //   Las mallas (.bin) van en base64 dentro de paquete.js: así cualquier alojamiento las sirve. Nada sale de internet.
 //   La voz (window.VOZ3) no vive en este repositorio, que es público: se pasa aparte y solo va a la página privada.
 'use strict';
@@ -13,6 +13,8 @@ const PAGINAS = {
     antes: PIZARRA, suyos: ['viaje', 'acciones', 'leccion-doble-mundo', 'taller3d', 'gente-3d', 'mundo-mercado', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'doble' },
   rampa: { var: 'LeccionRampaMundo', titulo: 'El cajón en la rampa: Tilo la aplana contigo', busca: 'Lección de física en 3D con voz: el gato Tilo explica un cajón que resbala por una rampa de 37 grados. Las partes del peso forman un triángulo con la forma de la rampa, el alumno la aplana y mira qué cambia, y al final halla la rapidez. Es un simulador animado para el examen de admisión.',
     antes: PIZARRA, suyos: ['viaje', 'acciones', 'leccion-rampa-mundo', 'taller3d', 'gente-3d', 'mundo-patio', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'rampa' },
+  nico: { var: 'LeccionNicoMundo', titulo: 'Las monedas de Nico: Tilo cambia pasajeros en la combi', busca: 'Lección de matemática en 3D con voz: el gato Tilo resuelve cuántos escolares viajaron en una combi de 20 pasajeros que juntó 14 soles. Supone que todos eran adultos, cambia uno por uno y las monedas caen; después lo escribe como sistema de ecuaciones y propone otro caso. Es un simulador animado para el examen de admisión.',
+    antes: PIZARRA, suyos: ['viaje', 'acciones', 'leccion-nico-mundo', 'taller3d', 'gente-3d', 'mundo-combi', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'nico' },
 };
 module.exports = { PAGINAS }; if (require.main !== module) return;
 const q = PAGINAS[cual]; if (!S || !q) { console.error('Uso: armar.js <salida> [' + Object.keys(PAGINAS).join('|') + '] [archivo de voz]'); process.exit(1); }

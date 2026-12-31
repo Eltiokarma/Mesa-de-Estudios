@@ -48,14 +48,18 @@ Los dos se trabaron en lo mismo, y ya se corrigió con letreros, sin tocar la vo
 | j4 a j6 | Mundo | Los dos carritos salen a la vez: el cargado queda atrás |
 
 ### Las monedas de Nico (39 frases, 4 min 42 s)
+**Hecha el 31 dic 2026** (`leccion-nico-mundo.js`, `mundo-combi.js`): están las 39 frases y se va una sola vez a la pizarra, para el sistema de ecuaciones.
 | Tramo | Forma | Qué se ve |
 | --- | --- | --- |
-| u1 a v2 | Pizarra que se abre, y mundo | Se entra a la combi vacía, de noche, con las monedas en la mano de Nico |
-| w1 a w4 | Mundo | Los 20 asientos se llenan de adultos y las monedas se apilan hasta 20 soles |
-| x1 a xb | Manos | El alumno cambia pasajeros uno por uno y la pila baja medio sol cada vez |
-| y1 a y5 | Pizarra | Las dos ecuaciones, cada letra con el color de su pasajero |
-| z2 a z1d | Mundo | Se recorre otra vez la combi, ya resuelta |
-| ci0 a ci6 | Manos | La boletería del circo, con otra suma y sin ayuda |
+| u1 a u4 | Mundo | Llega la combi vacía, al anochecer; se ven los 20 que viajaron, en gris, y el dueño le pregunta a Nico |
+| v1 a v2, w4 | Maqueta | Un adulto y un escolar sobre pedestales, cada uno con su moneda; con S/ 5 y vuelto, contar monedas no sirve |
+| w1 a w3 | Mundo | Los 20 se vuelven adultos y las monedas llenan la regla hasta S/ 20; una marca en S/ 14 deja ver que sobran 6 |
+| x1 a x3, y la apuesta | Manos | El alumno dice cuántos cambios faltan y la combi los hace: en cada uno un adulto se vuelve escolar y cae medio sol |
+| x4 a xb | Mundo | Se cuentan los 12 cambios; las 12 monedas caídas calzan de a dos en cada sol que sobraba |
+| y1, y2 | Mundo | Las letras a y e cuelgan de los pasajeros de su color |
+| y3 a y5 | Pizarra | Las dos ecuaciones, cada letra con el color de su pasajero |
+| z2 a z1d | Mundo y maqueta | Nico le responde al dueño, y se repite el camino con los mismos objetos |
+| ci0 a ci6 | Mundo, con pregunta | La boletería del circo: otra suma, sin ayuda, y ahora cada cambio agrega 2 soles |
 
 ## Las lecciones de los demás compañeros
 Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es la forma de partida.
@@ -71,5 +75,6 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 | Los conectores (Iris) | Un camino que sigue derecho o dobla según el conector | Poner el conector y ver adónde lleva | La oración terminada |
 
 ## En qué orden
-1. **Nico:** falta la combi por dentro.
-2. Las de los demás compañeros, cuando tengan voz.
+Las cuatro con la voz de Tilo ya están. Siguen:
+
+1. Las de los demás compañeros, cuando tengan voz.
