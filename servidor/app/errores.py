@@ -2,6 +2,7 @@
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import DataError, IntegrityError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 
@@ -37,6 +38,16 @@ def instalar(app: FastAPI) -> None:
     async def _h(_: Request, e: StarletteHTTPException):
         codigo, mensaje = _GENERICOS.get(e.status_code, ("error", "Algo salió mal."))
         return _resp(e.status_code, codigo, mensaje)
+
+    # Un número que no entra en la columna o un texto con un carácter nulo: el pedido está mal, el servidor no falló.
+    @app.exception_handler(DataError)
+    @app.exception_handler(OverflowError)
+    async def _d(_: Request, e: Exception):
+        return _resp(422, "datos-invalidos", "Faltan datos o tienen un formato que no esperábamos.")
+
+    @app.exception_handler(IntegrityError)
+    async def _i(_: Request, e: IntegrityError):
+        return _resp(409, "a-la-vez", "Alguien guardó lo mismo a la vez. Actualiza la página e inténtalo de nuevo.")
 
     @app.exception_handler(RequestValidationError)
     async def _v(_: Request, e: RequestValidationError):

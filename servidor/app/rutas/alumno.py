@@ -1,10 +1,11 @@
 """GET/PUT /api/estado y POST /api/eventos."""
 import json
+from datetime import timedelta
 
 from fastapi import APIRouter, Depends
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -19,7 +20,9 @@ solo_alumno = con_rol("alumno")
 
 MAX_EVENTOS = 500
 MAX_EST_BYTES = 1_000_000
-MAX_EVENTO_BYTES = 20_000
+MAX_EVENTO_BYTES = 5_000  # el más largo de la app, una prueba con todas sus respuestas, no llega a 2 kB
+MAX_EVENTOS_DIA = 10_000  # la app guarda como mucho 5000 por subir; sin tope, una sola cuenta podía llenar la base
+MAX_HONDO = 40
 # Campos con datos personales que nunca se guardan en un evento.
 PERSONALES = {"nombre", "nombres", "apellidos", "dni", "usuario", "contrasena", "correo", "telefono"}
 
@@ -30,6 +33,21 @@ class PutEstado(BaseModel):
 
 class PostEventos(BaseModel):
     eventos: list
+
+
+def peso(x) -> int | None:
+    """Cuánto ocupa como JSON; None si no se puede guardar y volver a leer (NaN, infinito o demasiado anidado). Un dato así
+    tumbaba después el panel del profesor o la descarga del colegio, no el pedido del alumno."""
+    capa, hondo = [x], 0
+    while capa:
+        capa = [y for z in capa if isinstance(z, (dict, list)) for y in (z.values() if isinstance(z, dict) else z)]
+        hondo += 1
+        if hondo > MAX_HONDO:
+            return None
+    try:
+        return len(json.dumps(x, allow_nan=False))
+    except ValueError:
+        return None
 
 
 def habilitaciones(s: Session, seccion_id: int) -> dict:
@@ -67,7 +85,10 @@ def ver_estado(s: Session = Depends(db), u: Usuario = Depends(solo_alumno)):
 
 @r.put("/estado")
 def guardar_estado(datos: PutEstado, s: Session = Depends(db), u: Usuario = Depends(solo_alumno)):
-    if len(json.dumps(datos.est)) > MAX_EST_BYTES:
+    n = peso(datos.est)
+    if n is None:
+        raise ErrorApi(422, "datos-invalidos", "El avance tiene un formato que no esperábamos.")
+    if n > MAX_EST_BYTES:
         raise ErrorApi(413, "muy-grande", "El estado es demasiado grande.")
     al = u.alumno
     f = _fila(s, al)
@@ -98,9 +119,14 @@ def subir_eventos(datos: PostEventos, s: Session = Depends(db), u: Usuario = Dep
     for ev in datos.eventos:
         if not isinstance(ev, dict) or not isinstance(ev.get("t"), str) or not (0 < len(ev["t"]) <= 40):
             continue
-        if len(json.dumps(ev)) > MAX_EVENTO_BYTES:
+        n = peso(ev)
+        if n is None or n > MAX_EVENTO_BYTES or "\0" in ev["t"]:
             continue
         validos.setdefault(ev["t"], limpiar(ev, al.seudonimo))  # repetidos dentro del lote: el primero
+    hoy = s.scalar(select(func.count()).select_from(Evento).where(
+        Evento.alumno == al.seudonimo, Evento.recibido >= ahora() - timedelta(days=1)))
+    if hoy + len(validos) > MAX_EVENTOS_DIA:
+        raise ErrorApi(429, "muchos-eventos", "Subiste demasiados datos hoy. Lo demás sube mañana.")
     if s.bind.dialect.name == "postgresql" and validos:
         # Una sola sentencia: INSERT … ON CONFLICT DO NOTHING. Es idempotente por alumno + t aunque lleguen dos
         # envíos del mismo lote a la vez, y cuenta solo las filas que entraron.

@@ -12,7 +12,7 @@ from sqlalchemy.orm import Session
 from ..auditoria import anotar
 from ..dependencias import colegio_de, con_rol, db, ip_de
 from ..errores import ErrorApi
-from ..lista import ErrorCsv, decodificar, leer
+from ..lista import ErrorCsv, decodificar, leer, nombre_valido
 from ..modelos import Alumno, Colegio, Evento, ProfesorSeccion, Renovacion, Seccion, Usuario
 from ..seguridad import base_usuario, contrasena_inicial, hash_contrasena, seudonimo, usuario_libre
 from ..borrado import borrar_alumno
@@ -148,6 +148,10 @@ def crear_profesor(datos: NuevoProfesor, request: Request, colegio: int | None =
                    u: Usuario = Depends(administra)):
     col = _colegio(s, u, colegio)
     ids = _validar_secciones(s, col, datos.secciones)
+    try:
+        nombre = nombre_valido(datos.nombre, "nombre", 160)
+    except ValueError:
+        raise ErrorApi(400, "nombre-invalido", "Escribe el nombre y el apellido, solo con letras.")
     if datos.usuario:
         usuario = datos.usuario.strip().lower()
         if not re.fullmatch(r"[a-z0-9._\-]{3,40}", usuario):
@@ -155,11 +159,11 @@ def crear_profesor(datos: NuevoProfesor, request: Request, colegio: int | None =
         if _existe(s)(usuario):
             raise ErrorApi(409, "usuario-existe", "Ese usuario ya existe.")
     else:
-        partes = datos.nombre.split()
+        partes = nombre.split()
         usuario = usuario_libre(base_usuario(partes[0], " ".join(partes[1:]) or partes[0], dt.date.today().year),
                                 _existe(s))
     clave = contrasena_inicial(10)
-    p = Usuario(usuario=usuario, hash=hash_contrasena(clave), rol="profesor", nombre=datos.nombre.strip(),
+    p = Usuario(usuario=usuario, hash=hash_contrasena(clave), rol="profesor", nombre=nombre,
                 debe_cambiar=True, colegio_id=col.id)
     s.add(p)
     s.flush()

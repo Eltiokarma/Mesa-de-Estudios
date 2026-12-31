@@ -185,3 +185,38 @@ def test_no_deja_poner_una_contrasena_obvia(e, facil):
     p = lambda n: e.c.put("/api/contrasena", json={"actual": a["contrasena"], "nueva": n}, headers=e.h(t))
     assert p(facil).json()["error"] == "contrasena-facil"
     assert p("papa y maiz 7").status_code == 200
+
+
+@pytest.mark.parametrize("malo", ["NaN", "1e999", "[" * 60 + "]" * 60, "[" * 900 + "]" * 900])
+def test_un_dato_que_no_se_puede_leer_de_vuelta_no_se_guarda(e, malo):
+    _, adm = e.colegio()
+    t = e.alumno_listo(e.cargar(adm).json()["creados"][0])
+    h = {**e.h(t), "Content-Type": "application/json"}
+    assert e.c.put("/api/estado", content='{"est":{"x":%s}}' % malo, headers=h).status_code in (400, 422)
+    r = e.c.post("/api/eventos", content='{"eventos":[{"t":"1","x":%s},{"t":"2"}]}' % malo, headers=h)
+    assert r.status_code in (400, 422) or r.json() == {"recibidos": 2, "nuevos": 1}
+    assert e.c.get("/api/estado", headers=h).status_code == 200
+    assert e.c.get("/api/colegio/eventos", headers=e.h(adm)).status_code == 200
+
+
+def test_una_cuenta_no_puede_llenar_la_base(e, monkeypatch):
+    from app.rutas import alumno
+    monkeypatch.setattr(alumno, "MAX_EVENTOS_DIA", 10)
+    _, adm = e.colegio()
+    t = e.alumno_listo(e.cargar(adm).json()["creados"][0])
+    sube = lambda a, b: e.c.post("/api/eventos", json={"eventos": [{"t": str(i)} for i in range(a, b)]}, headers=e.h(t))
+    assert sube(0, 8).json()["nuevos"] == 8
+    r = sube(8, 12)
+    assert r.status_code == 429 and r.json()["error"] == "muchos-eventos"
+    grande = e.c.post("/api/eventos", json={"eventos": [{"t": "9", "x": "a" * 6000}]}, headers=e.h(t)).json()
+    assert grande == {"recibidos": 1, "nuevos": 0}
+
+
+def test_pedidos_raros_no_dan_error_del_servidor(e):
+    _, adm = e.colegio()
+    enorme = 10 ** 20
+    assert e.c.get(f"/api/secciones/{enorme}/avance", headers=e.h(adm)).status_code == 422
+    assert e.login("a\0b", "x").status_code in (401, 422)
+    p = lambda n: e.c.post("/api/colegio/profesores", json={"nombre": n}, headers=e.h(adm))
+    assert p("     ").json()["error"] == "nombre-invalido" and p("<b>Ana</b> Q").json()["error"] == "nombre-invalido"
+    assert p("  María  José Núñez ").json()["usuario"].startswith("mjose")

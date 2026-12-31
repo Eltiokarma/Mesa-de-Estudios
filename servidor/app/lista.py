@@ -28,11 +28,11 @@ def _limpio(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "").strip())
 
 
-def _nombre(s: str, campo: str) -> str:
+def nombre_valido(s: str, campo: str, largo: int = 80) -> str:
     s = _limpio(s)
     if not s:
         raise ValueError(f"falta {campo}")
-    if len(s) > 80:
+    if len(s) > largo:
         raise ValueError(f"{campo} demasiado largo")
     if not re.search(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]", s) or re.search(r"[0-9<>{}@]", s):
         raise ValueError(f"{campo} no válido")
@@ -87,7 +87,7 @@ def leer(texto: str) -> tuple[list[dict], list[dict]]:
             raise ErrorCsv(f"El archivo tiene más de {MAX_FILAS} filas. Divídelo en partes.")
         val = lambda c: fila[idx[c]] if idx[c] < len(fila) else ""
         try:
-            d = {"apellidos": _nombre(val("apellidos"), "apellidos"), "nombres": _nombre(val("nombres"), "nombres"),
+            d = {"apellidos": nombre_valido(val("apellidos"), "apellidos"), "nombres": nombre_valido(val("nombres"), "nombres"),
                  "dni": _dni(val("dni")), "grado": _grado(val("grado")), "seccion": _seccion(val("seccion")),
                  "fila": n}
         except ValueError as e:
