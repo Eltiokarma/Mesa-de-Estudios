@@ -161,3 +161,22 @@ def test_avance_trae_el_repaso(e, dos):
     av = e.c.get(f"/api/secciones/{d['s1']['3A']}/avance", headers=e.h(d["tp"])).json()
     fila = next(x for x in av["alumnos"] if x["usuario"] == "qroman26")
     assert fila["repaso"] == {"unidades": 2, "hechos": 2, "aciertos": 1, "ultimo": "2026-11-13"}
+
+
+def test_el_panel_solo_recibe_datos_con_sentido(e, dos):
+    """El est lo escribe el navegador del alumno: lo que no es número, fecha o nombre no llega al panel ni lo tumba."""
+    d = dos
+    t = e.alumno_listo(next(x for x in d["cr1"] if x["usuario"] == "qroman26"))
+    raro = "<b>x</b>"
+    est = {"dias": [raro, "2026-11-10", ["x"], 3], "vistas": {raro: raro},
+           "pruebas": {"fisica": {"entrada": {"aciertos": raro, "total": {"a": 1}, "fecha": raro}, "salida": [1]},
+                       raro: {"entrada": {"aciertos": 1, "total": 2}}},
+           "practica": {raro: {"hechos": 1}, "mruv": {"hechos": raro}},
+           "repaso": {"a": {"hechos": 1e308, "aciertos": raro, "ultimo": raro}, "b": {"hechos": 1e308}, "c": {"hechos": 2}}}
+    assert e.c.put("/api/estado", json={"est": est}, headers=e.h(t)).status_code == 200
+    r = e.c.get(f"/api/secciones/{d['s1']['3A']}/avance", headers=e.h(d["tp"]))
+    assert r.status_code == 200 and raro not in r.text
+    fila = next(x for x in r.json()["alumnos"] if x["usuario"] == "qroman26")
+    assert fila["dias_activos"] == 1 and fila["ultimo_dia"] == "2026-11-10"
+    assert fila["pruebas"] == {"fisica": {"entrada": {"aciertos": 0, "total": 0, "fecha": None}, "salida": None}}
+    assert fila["repaso"] == {"unidades": 3, "hechos": 2, "aciertos": 0, "ultimo": None}

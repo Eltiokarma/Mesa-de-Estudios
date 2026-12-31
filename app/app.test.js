@@ -139,3 +139,12 @@ test('los dibujos de unidad están completos, guardados sin conexión y con los 
     for (const id of Object.keys(D.porCurso[c])) assert.ok(curso.unidades.some(u => u.id === id), `dibujo de ${id}, que no es una unidad de ${c}`);
   }
 });
+
+test('el panel escapa todo lo que llega del servidor', () => {
+  const app = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+  const panel = app.slice(app.indexOf('async function vPanel()'), app.indexOf('// Papel de un módulo de lectura'));
+  assert.ok(panel.length > 5000, 'no se encontró vPanel');
+  // Cada ${a.algo}, ${r.algo}, ${x.algo}… que se pinta va dentro de esc(); los conteos .length son números.
+  const crudos = [...panel.matchAll(/\$\{\s*([a-z]\w{0,2}(?:\.\w+)+)\s*\}/g)].map(m => m[1]).filter(x => !x.endsWith('.length') && !/^(r\.actualizados|b\.dataset\.\w+)$/.test(x));
+  assert.deepEqual(crudos, []);
+});

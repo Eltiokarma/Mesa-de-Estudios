@@ -1,4 +1,5 @@
 """Secciones, avance, habilitaciones y reinicio de contraseña (profesor; también el administrador)."""
+import re
 from typing import Literal
 
 from fastapi import APIRouter, Depends, Request
@@ -31,38 +32,55 @@ def secciones(colegio: int | None = None, s: Session = Depends(db), u: Usuario =
     return out
 
 
+# El `est` lo escribe el navegador del alumno: aquí llega cualquier cosa. Al panel solo pasan números con sentido,
+# fechas y nombres de curso o de módulo; lo demás se deja fuera.
+_CLAVE = re.compile(r"[A-Za-z0-9_\-]{1,60}")
+_DIA = re.compile(r"\d{4}-\d{2}-\d{2}")
+_FECHA = re.compile(r"[0-9TZ:.+\-]{10,40}")
+MAX_CLAVES = 500
+
+
+def _num(x) -> int | float:
+    return x if isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x <= 1_000_000 else 0
+
+
+def _claves(d) -> list[tuple[str, dict]]:
+    d = d if isinstance(d, dict) else {}
+    return [(k, v) for k, v in d.items() if _CLAVE.fullmatch(k) and isinstance(v, dict)][:MAX_CLAVES]
+
+
 def _resultado(p):
     if not isinstance(p, dict):
         return None
-    return {"aciertos": p.get("aciertos"), "total": p.get("total"), "fecha": p.get("fecha")}
+    f = p.get("fecha")
+    return {"aciertos": _num(p.get("aciertos")), "total": _num(p.get("total")),
+            "fecha": f if isinstance(f, str) and _FECHA.fullmatch(f) else None}
 
 
 def _repaso(est: dict) -> dict:
     """Cola de repaso (nucleo/repaso.js): cuántas unidades tiene y cómo le fue. Sin repaso, ceros."""
     r = est.get("repaso") if isinstance(est.get("repaso"), dict) else {}
     fichas = [f for f in r.values() if isinstance(f, dict)]
-    num = lambda x: x if isinstance(x, (int, float)) and not isinstance(x, bool) else 0
-    ultimos = [f["ultimo"] for f in fichas if isinstance(f.get("ultimo"), str)]
-    return {"unidades": len(fichas), "hechos": sum(num(f.get("hechos")) for f in fichas),
-            "aciertos": sum(num(f.get("aciertos")) for f in fichas), "ultimo": max(ultimos) if ultimos else None}
+    ultimos = [f["ultimo"] for f in fichas if isinstance(f.get("ultimo"), str) and _FECHA.fullmatch(f["ultimo"])]
+    return {"unidades": len(fichas), "hechos": sum(_num(f.get("hechos")) for f in fichas),
+            "aciertos": sum(_num(f.get("aciertos")) for f in fichas), "ultimo": max(ultimos) if ultimos else None}
 
 
 def resumen_alumno(al: Alumno, est: dict) -> dict:
-    pruebas = est.get("pruebas") if isinstance(est.get("pruebas"), dict) else {}
-    practica = est.get("practica") if isinstance(est.get("practica"), dict) else {}
+    pruebas, practica = _claves(est.get("pruebas")), _claves(est.get("practica"))
     vistas = est.get("vistas") if isinstance(est.get("vistas"), dict) else {}
-    dias = est.get("dias") if isinstance(est.get("dias"), list) else []
+    dias = {d for d in est.get("dias") or [] if isinstance(d, str) and _DIA.fullmatch(d)} if isinstance(est.get("dias"), list) else set()
     return {
         "usuario": al.cuenta.usuario,
         "nombre": f"{al.apellidos}, {al.nombres}",
-        "dias_activos": len(set(dias)),
+        "dias_activos": len(dias),
         "ultimo_dia": max(dias) if dias else None,
         "unidades_vistas": len(vistas),
-        "modulos_practicados": sorted(k for k, v in practica.items() if isinstance(v, dict) and v.get("hechos")),
+        "modulos_practicados": sorted(k for k, v in practica if v.get("hechos")),
         "pruebas": {c: {"entrada": _resultado(p.get("entrada")), "salida": _resultado(p.get("salida"))}
-                    for c, p in pruebas.items() if isinstance(p, dict)},
+                    for c, p in pruebas},
         "practica": {m: {"entrada": _resultado(p.get("entrada")), "salida": _resultado(p.get("salida"))}
-                     for m, p in practica.items() if isinstance(p, dict) and (p.get("entrada") or p.get("salida"))},
+                     for m, p in practica if p.get("entrada") or p.get("salida")},
         "repaso": _repaso(est),
     }
 

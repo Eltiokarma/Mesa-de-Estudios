@@ -1197,7 +1197,7 @@ async function vPanel() {
       return `<td><button class="chip${on || porTodas ? ' on' : ''}" data-hab="${esc(c)}" data-que="${que}" data-abierto="${on ? '0' : '1'}"${porTodas ? ' disabled title="Abierta para todos los cursos"' : ''}
         aria-label="${on ? 'Cerrar' : 'Abrir'} ${que === 'salida' ? 'la salida' : 'las soluciones'} de ${esc(nombre)}">${on || porTodas ? 'Abierta' : 'Cerrada'}</button></td>`; }).join('')}</tr>`;
     const nombreCurso = id => (cat.cursos.find(c => c.id === id) || {}).nombre || id;
-    const pr = r => (r ? `${r.aciertos}/${r.total}` : '—');
+    const pr = r => (r ? `${esc(r.aciertos)}/${esc(r.total)}` : '—');
     const alumnos = (panel.avance && (panel.avance.alumnos || panel.avance)) || [];
     const filasAl = (Array.isArray(alumnos) ? alumnos : []).map(a => {
       // pruebas por curso; la de razonamiento verbal vive en practica['lectura-verbal'] (servidor/LEEME.md).
