@@ -62,6 +62,7 @@ a.cartel.invita-s{display:grid;grid-template-columns:auto auto;align-items:cente
 .invita-s kbd{grid-area:1/2/3/3;display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#fff;border:1px solid var(--s-filo-2);border-bottom-width:3px;font:700 14px/1 var(--s-letra)}
 /* La lección de pizarra ocupa el sitio del salón. */
 .mesa-p{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;--curso:var(--luz)}
+@media (min-width:900px){.mesa-p{container-type:size}}
 .sala .consola:empty{display:none}
 /* Visto desde lo alto, cada módulo lleva su nombre. */
 a.cartel{pointer-events:auto;display:inline-flex;align-items:center;min-height:36px;max-width:132px;text-decoration:none}a.cartel:hover{border-color:var(--luz)}

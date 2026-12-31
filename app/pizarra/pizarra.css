@@ -83,22 +83,48 @@
 .pizarra-l #teclas{line-height:1.9}
 /* Dentro del salón el título ya va arriba, en la cabecera de siempre. */
 .pizarra-l.en-sala #titulo{display:none}
+/* Sin nada que decir, el renglón del subtítulo no ocupa sitio en el celular. */
+.pizarra-l #sub:empty{display:none}
 @media (min-width:900px){
-  /* La pizarra toma todo el alto; lo que se toca va en una sola columna a su derecha. */
+  /* La ventana se llena: a la izquierda la escena, tan grande como deje el alto, y debajo lo que dice y los controles; a la derecha, en letra grande, lo que responde el alumno.
+     --lado: lo menos que mide la columna · --letra: la del subtítulo · --pie: subtítulo de dos renglones y aires, más los controles si van abajo · --an: el ancho de la escena, cuya foto mide 2464 × 1344. Las medidas salen de la caja de afuera (.mesa-p, en sala.css). */
   .mesa-p>.pizarra-l{height:100%}
-  .pizarra-l{height:100%;display:grid;grid-template:auto auto minmax(0,1fr) / minmax(0,1fr) clamp(280px,19vw,380px);gap:0 20px;padding:10px 24px 16px}
-  .pizarra-l .cuerpo-p{display:contents}
-  .pizarra-l .izq{grid-area:1/1/4/2;min-height:0;display:grid;align-content:start}
-  .pizarra-l #lecciones{grid-area:1/2;display:grid;grid-template-columns:1fr 1fr;padding:0 0 10px;overflow:visible}
+  .pizarra-l{--lado:clamp(290px,22.5cqw,460px);--letra:clamp(18px,1.45cqw,28px);--pie:calc(var(--letra)*2.6 + 36px);--an:min(100cqw - 72px - var(--lado),(100cqh - 26px - var(--pie))*1.8333);
+    height:100%;display:grid;grid-template:auto auto auto minmax(0,1fr) auto auto auto auto / var(--an) minmax(var(--lado),600px);justify-content:center;gap:0 24px;padding:10px 24px 16px}
+  .pizarra-l .cuerpo-p,.pizarra-l .lado{display:contents}
+  .pizarra-l .izq{grid-area:1/1/9/2;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+  .pizarra-l #escena,.pizarra-l #escena.magia{width:100%;aspect-ratio:2464/1344;border-radius:18px;box-shadow:0 1px 0 #fff inset,0 6px 22px rgba(74,48,26,.18)}
+  .pizarra-l #sub{align-self:center;min-height:calc(var(--letra)*2.6 + 16px);margin:10px 0;padding:8px 24px;justify-content:center;text-align:center;font-size:var(--letra);line-height:1.3;text-wrap:balance}
+  .pizarra-l #sub:empty{display:flex;visibility:hidden}
+  .pizarra-l #mandos{grid-area:7/2;margin:4px 0;min-height:54px}
+  .pizarra-l #mandos button{font-size:14px}
+  .pizarra-l #lecciones{grid-area:1/2;display:grid;grid-template-columns:1fr 1fr;padding:0 0 14px;overflow:visible}
   .pizarra-l header{grid-area:2/2;padding:0}
-  .pizarra-l #cabeza{display:block}.pizarra-l #cual{text-align:left;font-size:15px}
+  .pizarra-l #cabeza{display:block}.pizarra-l #cual{text-align:left;font-size:clamp(16px,1.05cqw,20px);font-weight:600;color:var(--ink)}
   .pizarra-l h1{font-size:20px;white-space:normal;text-wrap:balance}
-  .pizarra-l .lado{grid-area:3/2;margin:0;padding:2px 2px 4px;overflow:auto;display:flex;flex-direction:column;scrollbar-width:thin}
-  /* La foto del salón mide 2464 × 1344: crece hasta tocar el borde que llegue primero. Los 172 px son la cabecera, los márgenes y el subtítulo. */
-  .pizarra-l #escena,.pizarra-l #escena.magia{width:min(100%,calc((100dvh - 172px)*1.8333));margin-inline:auto;aspect-ratio:2464/1344;border-radius:18px;box-shadow:0 1px 0 #fff inset,0 6px 22px rgba(74,48,26,.18)}
-  .pizarra-l #sub{justify-self:center;width:min(100%,900px);min-height:58px;margin:10px 0 0;justify-content:center;text-align:center;font-size:clamp(18px,1.35vw,24px);line-height:1.3}
-  .pizarra-l .lado>#mandos{margin-top:auto;padding-top:8px}
-  .pizarra-l #mandos button{flex:1 1 auto}
-  .pizarra-l .ops{flex-direction:column}.pizarra-l .op{flex:none;min-height:52px;justify-content:flex-start;padding:8px 12px;text-align:left}
+  .pizarra-l #aviso{grid-area:3/2;margin:12px 0 0}
+  /* La pregunta queda a la altura de la escena, ni arriba del todo ni pegada al pie; si no entra, se desplaza ella sola. */
+  .pizarra-l #panel{grid-area:4/2;display:flex;flex-direction:column;padding:16px 3px;overflow:auto;scrollbar-width:thin;font-size:clamp(17px,1.2cqw,23px)}
+  .pizarra-l #panel::before,.pizarra-l #panel::after{content:"";margin:auto}
+  .pizarra-l #panel>*{margin:0 0 16px}
+  .pizarra-l .preg,.pizarra-l .enun{font-size:clamp(18px,1.35cqw,26px);line-height:1.35;text-wrap:pretty}
+  .pizarra-l .enun{padding:clamp(12px,1cqw,20px)}
+  .pizarra-l .ops{flex-direction:column;gap:clamp(8px,1.2cqh,14px)}.pizarra-l .op{flex:none;min-height:clamp(52px,7.4cqh,80px);justify-content:flex-start;gap:12px;padding:8px 16px;text-align:left}
+  .pizarra-l .op kbd{min-width:30px;height:30px;font-size:16px}
+  .pizarra-l .btn{min-height:clamp(50px,6cqh,64px)}
+  .pizarra-l #nota{grid-area:5/2;font-size:16px}.pizarra-l #b-saltar{grid-area:6/2;font-size:16px}
+  .pizarra-l #teclas{grid-area:8/2;align-self:center;line-height:1.7}
 }
-@media (min-width:1600px){.pizarra-l{font-size:18px}.pizarra-l #mandos button{font-size:14px}}
+/* En una ventana baja, primero que entren las cuatro opciones sin desplazar. */
+@media (min-width:900px) and (max-height:720px){
+  .pizarra-l #panel{padding:6px 3px}.pizarra-l #panel>*{margin-bottom:10px}
+  .pizarra-l .op{min-height:46px;padding:5px 14px}.pizarra-l .ops{gap:7px}.pizarra-l #teclas{display:none}
+}
+/* Con alto de sobra, los controles van debajo de la escena. En una portátil ese alto es para la escena. */
+@media (min-width:900px) and (min-height:861px){
+  .pizarra-l{--pie:calc(var(--letra)*2.6 + 92px)}
+  .pizarra-l .izq{grid-area:1/1/8/2}
+  .pizarra-l #mandos{grid-area:8/1;justify-content:center;gap:8px;margin:0}
+  .pizarra-l #mandos button{flex:0 1 132px}
+}
+@media (min-width:1600px){.pizarra-l .chico{font-size:16px}.pizarra-l #mandos button{font-size:15px}}

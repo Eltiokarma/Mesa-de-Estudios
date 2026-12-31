@@ -91,7 +91,7 @@ function abrir(raiz, op) {
     $('escena').classList.toggle('mirar', !ancha() && !L.def.magia && (modo === 'quieto' || modo === 'pausa')); if (modo === 'suena') aula.arrastra(0);
     const corre = modo === 'suena' || modo === 'hueco', ver = sub || mudo || sinAudio || !conVoz(); if (corre) boton('b-pausa', ico('pausa'), 'Pausar', 'Pausar'); else boton('b-pausa', ico('sigue'), 'Seguir', 'Seguir'); $('b-pausa').disabled = modo === 'quieto';
     boton('b-frase', ico('frase'), 'Repetir', 'Repetir la última frase'); boton('b-vel', `<b>${String(vel).replace('.', ',')}×</b>`, 'Velocidad', `Velocidad ${String(vel).replace('.', ',')}. Tocar para cambiarla`); boton('b-mudo', ico(mudo ? 'mudo' : 'son'), mudo ? 'Sin voz' : 'Con voz', 'Silenciar la voz', mudo); boton('b-sub', ico('sub'), 'Subtítulos', 'Mostrar los subtítulos', ver);
-    $('b-mudo').hidden = $('b-sub').hidden = !conVoz(); $('teclas').hidden = $('mandos').hidden || !conTeclas(); $('sub').hidden = !ver || !$('sub').textContent; $('b-saltar').hidden = !(luego && modo !== 'quieto');
+    $('b-mudo').hidden = $('b-sub').hidden = !conVoz(); $('teclas').hidden = $('mandos').hidden || !conTeclas(); $('sub').hidden = !ver; $('b-saltar').hidden = !(luego && modo !== 'quieto');
   }
   $('b-pausa').onclick = () => (modo === 'pausa' ? seguir() : pausar()); $('b-frase').onclick = repetir;
   $('b-vel').onclick = () => { if (modo === 'suena' && !reloj.audio) segundo(); vel = VEL[(VEL.indexOf(vel) + 1) % VEL.length]; audio.defaultPlaybackRate = audio.playbackRate = vel; guardar('vel', vel); estado(); };
