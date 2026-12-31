@@ -17,7 +17,7 @@ const GESTOS = {
   barre: [[0, { aDx: -.3, aDy: .1, aDz: .7, pg: -14, rD: 30, pi: 3 }], [.26, { aDx: .95, aDy: .3, aDz: .4, pg: 16, rD: 60, fD: -14, pi: -2 }], [.85, { aDx: .85, aDy: .2 }], [1.35, Object.assign({ pg: 0, pi: 0 }, LADO)]],
 };
 /** Cómo se mueve cada quien dentro de un mundo (docs/pizarra-viva.md): la forma de su luz, lo que tarda su brazo y si la cámara va en curva. Bruna frena en seco: eso lo pone su lección. */
-const MANERA = { faro: { luz: 'quiebra', brazo: .2 }, neri: { luz: 'onda', brazo: .36, arco: .16 }, bruna: { luz: 'recta', brazo: .17 } }, LISA = { brazo: .28 };
+const MANERA = { faro: { luz: 'quiebra', brazo: .2 }, neri: { luz: 'onda', brazo: .36, arco: .16 }, bruna: { luz: 'recta', brazo: .17, derecho: 1 } }, LISA = { brazo: .28 };
 const UNA = new Set(['abre', 'saluda', 'espera', 'ofrece', 'proyecta', 'llama', 'barre', 'acompaña']);
 
 function abrir(op) {
@@ -43,7 +43,7 @@ function abrir(op) {
   }
   const doble = (m, uno, s) => { const a = v3(), q = new T.Quaternion(), e = v3(), b = v3(), q2 = new T.Quaternion(), e2 = v3(); m.decompose(a, q, e); uno.decompose(b, q2, e2); return { a, q, e, b, q2, e2, s }; };
   /** De un sitio a otro, por el aire: sube un arco y cambia de tamaño en proporción. */
-  function entre(A0, B0, u) { if (u >= 1) return B0; if (u <= 0) return A0; const d = doble(A0, B0), l = d.a.distanceTo(d.b), p = d.a.clone().lerp(d.b, u), k = Math.pow(d.e2.x / d.e.x, u) * d.e.x; if (Math.abs(d.e2.x / d.e.x) < .2 || Math.abs(d.e2.x / d.e.x) > 5) { const w = (k - d.e.x) / (d.e2.x - d.e.x); p.copy(d.a).lerp(d.b, w); } p.y += Math.sin(Math.PI * u) * Math.min(l * .16, 3); return M4().compose(p, d.q.slerp(d.q2, suave(u)), v3(k, k, k)); }
+  function entre(A0, B0, u) { if (u >= 1) return B0; if (u <= 0) return A0; const d = doble(A0, B0), l = d.a.distanceTo(d.b), p = d.a.clone().lerp(d.b, u), k = Math.pow(d.e2.x / d.e.x, u) * d.e.x; if (Math.abs(d.e2.x / d.e.x) < .2 || Math.abs(d.e2.x / d.e.x) > 5) { const w = (k - d.e.x) / (d.e2.x - d.e.x); p.copy(d.a).lerp(d.b, w); } p.y += (MANERA[L.quien] || LISA).derecho ? 0 : Math.sin(Math.PI * u) * Math.min(l * .16, 3); return M4().compose(p, d.q.slerp(d.q2, suave(u)), v3(k, k, k)); }
 
   // ---------- La cámara ----------
   /** Una toma se vuelve una mirada: { c, d, gir, alz, fov, dx, dy }. Cabe en lo que haya de pantalla; en PC lo que se explica va a la izquierda y Tilo a la derecha. */
