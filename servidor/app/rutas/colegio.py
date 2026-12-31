@@ -3,6 +3,7 @@ import datetime as dt
 import re
 
 from fastapi import APIRouter, Depends, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
@@ -65,8 +66,14 @@ async def _csv(request: Request) -> bytes:
 @r.post("/alumnos")
 async def cargar_alumnos(request: Request, formato: str | None = None, colegio: int | None = None,
                          s: Session = Depends(db), u: Usuario = Depends(administra)):
-    col = _colegio(s, u, colegio)
     b = await _csv(request)
+    # Cada alumno nuevo lleva un argon2 (50 ms o más). Dentro del bucle de eventos, una lista de 300 dejaba sin respuesta a
+    # todos los demás por 15 segundos: se hace en un hilo aparte.
+    return await run_in_threadpool(_cargar, request, b, formato, colegio, s, u)
+
+
+def _cargar(request: Request, b: bytes, formato: str | None, colegio: int | None, s: Session, u: Usuario):
+    col = _colegio(s, u, colegio)
     try:
         filas, errores = leer(decodificar(b))
     except ErrorCsv as e:

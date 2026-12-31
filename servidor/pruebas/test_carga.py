@@ -29,3 +29,22 @@ def test_cabeceras_de_seguridad(e):
         assert r.headers["x-content-type-options"] == "nosniff"
         assert r.headers["referrer-policy"] == "no-referrer"
         assert "strict-transport-security" not in r.headers
+
+
+def test_cargar_la_lista_no_congela_el_servidor(e, monkeypatch):
+    # argon2 por cada alumno nuevo: si corre en el hilo del bucle de eventos, nadie más recibe respuesta mientras tanto.
+    import asyncio
+
+    from app.rutas import colegio
+    en_bucle = []
+
+    def hash_falso(c):
+        try:
+            asyncio.get_running_loop()
+            en_bucle.append(True)
+        except RuntimeError:
+            en_bucle.append(False)
+        return "x"
+    _, adm = e.colegio()
+    monkeypatch.setattr(colegio, "hash_contrasena", hash_falso)
+    assert len(e.cargar(adm).json()["creados"]) == 3 and en_bucle == [False] * 3
