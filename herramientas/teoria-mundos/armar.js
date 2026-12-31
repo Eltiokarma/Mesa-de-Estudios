@@ -1,4 +1,4 @@
-// Arma la página de una lección: node herramientas/teoria-mundos/armar.js <salida> [energia|rosa|doble] [archivo de voz]
+// Arma la página de una lección: node herramientas/teoria-mundos/armar.js <salida> [energia|rosa|doble|reloj] [archivo de voz]
 //   Las mallas (.bin) van en base64 dentro de paquete.js: así cualquier alojamiento las sirve. Nada sale de internet.
 //   La voz (window.VOZ3) no vive en este repositorio, que es público: se pasa aparte y solo va a la página privada.
 'use strict';
@@ -11,6 +11,8 @@ const PAGINAS = {
     antes: PIZARRA, suyos: ['viaje', 'acciones', 'leccion-rosa-mundo', 'taller3d', 'gente-3d', 'mundo-mercado', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'rosa' },
   doble: { var: 'LeccionDobleMundo', titulo: 'Rosa, con el doble: Tilo compara dos carritos', busca: 'Lección de física en 3D con voz: el gato Tilo compara el carrito de Rosa con 40 kg y con 20 kg, al lado uno del otro, para ver por qué empujar más no siempre da más rapidez. Se responden preguntas y se prueba la rapidez del carrito.',
     antes: PIZARRA, suyos: ['viaje', 'acciones', 'leccion-doble-mundo', 'taller3d', 'gente-3d', 'mundo-mercado', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'doble' },
+  reloj: { var: 'LeccionRelojMundo', quien: 'faro', titulo: 'Faro sale de la pizarra: el reloj de doña Justa', busca: 'Lección de razonamiento matemático en 3D con voz: el zorro Faro explica relojes que se adelantan y se atrasan en una plaza, frente a un terminal de buses. Los minutos salen del reloj en una faja; el alumno la corta en pedazos de 70 y Faro los cuenta a saltos. Es un simulador animado para el examen de admisión.',
+    antes: ['app/pizarra/kit.js', 'app/pizarra/guion-reloj.js'], suyos: ['viaje', 'acciones', 'leccion-reloj-mundo', 'taller3d', 'gente-3d', 'mundo-plaza', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'reloj' },
 };
 module.exports = { PAGINAS }; if (require.main !== module) return;
 const q = PAGINAS[cual]; if (!S || !q) { console.error('Uso: armar.js <salida> [' + Object.keys(PAGINAS).join('|') + '] [archivo de voz]'); process.exit(1); }
