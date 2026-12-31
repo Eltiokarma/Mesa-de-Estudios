@@ -56,6 +56,13 @@ html[data-aula="viva"] :is([data-nivel="sala"],[data-nivel="salon"],[data-nivel=
 .cartel{max-width:210px;padding:6px 12px;border:1px solid color-mix(in oklab,var(--luz) 55%,transparent);border-radius:8px;background:rgba(var(--s-velo),.95);color:var(--s-tinta);font:700 14px/1.2 var(--s-letra);text-align:center;text-wrap:balance}
 .cartel::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:7px;margin-left:-6px;background:rgba(var(--s-velo),.95);clip-path:polygon(0 0,100% 0,50% 100%)}
 .cartel.rama{pointer-events:auto;cursor:pointer;min-height:36px}
+/* Lo que ofrece un compañero: su lección de pizarra, encima de él. */
+a.cartel.invita-s{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 10px;width:max-content;max-width:232px;padding:8px 14px;border-radius:14px;border-color:var(--luz);box-shadow:0 8px 24px rgba(var(--s-sombra),.18);text-align:left;font-size:15px}
+.invita-s small{grid-column:1;font-weight:400;font-size:14px;color:var(--s-tinta-2)}.invita-s b{grid-column:1}
+.invita-s kbd{grid-area:1/2/3/3;display:grid;place-items:center;width:28px;height:28px;border-radius:6px;background:#fff;border:1px solid var(--s-filo-2);border-bottom-width:3px;font:700 14px/1 var(--s-letra)}
+/* La lección de pizarra ocupa el sitio del salón. */
+.mesa-p{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;--curso:var(--luz)}
+.sala .consola:empty{display:none}
 /* Visto desde lo alto, cada módulo lleva su nombre. */
 a.cartel{pointer-events:auto;display:inline-flex;align-items:center;min-height:36px;max-width:132px;text-decoration:none}a.cartel:hover{border-color:var(--luz)}
 /* El dibujo de tu lección, hecho de luz sobre el proyector de tu mesa. */
@@ -186,7 +193,7 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(var(--s-velo),.9)}
 .ramas-s{max-width:100%;display:flex;gap:8px;overflow-x:auto;padding:4px 16px;scrollbar-width:none;scroll-padding:16px}
 .ramas-s::-webkit-scrollbar{display:none}
 .ramas-s button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--s-filo);background:var(--s-panel);color:var(--s-tinta-2);font-size:14px;white-space:nowrap}
-.ramas-s .lista-s{display:inline-flex;align-items:center;gap:6px;color:var(--s-tinta);font-weight:700}.ramas-s .lista-s svg{width:18px;height:18px}
+.ramas-s a.lista-s{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--luz);background:var(--s-panel);font-size:14px;white-space:nowrap;text-decoration:none}.ramas-s .lista-s{display:inline-flex;align-items:center;gap:6px;color:var(--s-tinta);font-weight:700}.ramas-s .lista-s svg{width:18px;height:18px}
 .ramas-s button[aria-current]{background:var(--s-panel-2);border-color:var(--luz);color:var(--s-tinta);font-weight:700}
 @media (min-width:720px){.ramas-s{justify-content:center}}
 .relieve{position:relative;display:block;aspect-ratio:4/3;transform-style:preserve-3d}

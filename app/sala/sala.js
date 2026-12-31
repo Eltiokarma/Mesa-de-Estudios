@@ -22,7 +22,7 @@ const IC = {
   ejemplos: '<path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>', laboratorio: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/>',
   salon: '<path d="M3 9l9-5 9 5-9 5z"/><path d="M3 9v6l9 5 9-5V9"/>', ejercicios: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>', glosario: '<path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13"/>',
   examen: '<path d="M6 3h9l3 3v15H6z"/><path d="M9 14l2 2 4-5"/>', pregunta: '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M9 10.5h6"/>', lista: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
-  cursos: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', candado: '<path d="M8 11V8a4 4 0 0 1 8 0v3M6 11h12v9H6z"/>', hecho: '<path d="M5 13l4 4L19 7"/>', girar: '<path d="M4 12a8 4 0 1 0 16 0 8 4 0 1 0-16 0"/><path d="M9 19l-3-3.2 3.4-2"/>',
+  cursos: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>', pizarra: '<path d="M3 5h18v11H3zM8 20l2-4M16 20l-2-4"/><path d="M7 12l3-3 2 2 4-3"/>', candado: '<path d="M8 11V8a4 4 0 0 1 8 0v3M6 11h12v9H6z"/>', hecho: '<path d="M5 13l4 4L19 7"/>', girar: '<path d="M4 12a8 4 0 1 0 16 0 8 4 0 1 0-16 0"/><path d="M9 19l-3-3.2 3.4-2"/>',
 };
 Sala.icono = k => `<svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k] || ''}</svg>`;
 

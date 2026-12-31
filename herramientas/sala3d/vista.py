@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Arma la vista privada de la app en una carpeta (para una página privada, sin servidor): vista.py <salida>.
-Un paquete JSON con la base, uno por cada cuatro temas (teoría, piezas, apertura, camino y práctica), y las imágenes sueltas."""
+"""Arma la vista privada de la app en una carpeta (para una página privada, sin servidor): vista.py <salida> [carpeta de la voz].
+Un paquete JSON con lo que pide la primera pantalla, otro con lo que pide una lección, los glosarios por curso, uno por cada cuatro
+temas (teoría, piezas, apertura, camino y práctica), las lecciones de pizarra y las imágenes sueltas. La voz grabada no está en el
+repositorio: si se da su carpeta (voz1.js a voz4.js), entra en la página."""
 import json, os, re, shutil, sys, glob
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); os.chdir(RAIZ)
 sal = sys.argv[1]; os.makedirs(sal, exist_ok=True)
@@ -10,7 +12,13 @@ cat = json.load(open('app/datos/catalogo.json'))
 pistas = lambda o: {x[1:] for x in re.findall(r'"(/(?:app|nucleo|contenido|plantillas)/[^"]+)"', json.dumps(o, ensure_ascii=False)) if not x.endswith('.html') and os.path.isfile(x[1:])}
 base = {f for p in ('app/*.js', 'app/*.css', 'app/dibujos/*.js', 'app/sala/*.js', 'app/sala/*.css', 'app/datos/*.json', 'app/datos/glosario/*.json', 'app/mascotas/*.json', 'app/mascotas/*/*.json', 'app/mascotas/*/*.svg', 'nucleo/*.js', 'nucleo/*.css', 'nucleo/kit/*.js', 'nucleo/kit/*.css') for f in glob.glob(p)}
 base = {f for f in base if not re.search(r'\.test\.js$|sw\.js$|config\.js$|-reglas\.js$|empacar\.js$|muestra|app/datos/pruebas\.json', f)}
-paq = {'base': base, 'tres': {'app/vendor/three/three-mesa.min.js'}, 'pruebas': {'app/datos/pruebas.json'}, 'verbal': set(glob.glob('contenido/razonamiento-verbal/**/*.json', recursive=True))}
+# La primera pantalla solo necesita esto; lo demás de la base baja cuando se abre algo. Antes eran 6,8 MB de golpe.
+html = open('app/index.html', encoding='utf8').read(); fuente = open('app/app.js', encoding='utf8').read()
+inicio = {('app/' + x if x[0] != '/' else x[1:]) for x in re.findall(r'<script src="([^"]+)" defer', html)} | {x[1:] for x in re.findall(r"'(/[^']+\.js)'", re.search(r'\n  sala: \[(.*?)\]', fuente).group(1))}
+inicio = {f for f in base if f in inicio or f in ('app/datos/catalogo.json', 'app/estilos.css') or re.match(r'app/(dibujos/|mascotas/|sala/[a-z-]+\.css)', f)}
+paq = {'base': inicio, 'leer': {f for f in base - inicio if '/glosario/' not in f}, 'pizarra': {f for f in glob.glob('app/pizarra/*') if re.search(r'\.(js|css|json)$', f) and not f.endswith('.test.js')} - inicio | {'app/pizarra/voz/voces.json'}, 'tres': {'app/vendor/three/three-mesa.min.js'}, 'pruebas': {'app/datos/pruebas.json'}, 'verbal': set(glob.glob('contenido/razonamiento-verbal/**/*.json', recursive=True))}
+for f in base:
+    if '/glosario/' in f: paq['glosario-' + os.path.basename(f)[:-5]] = {f}
 de = {}
 for c in cat['cursos']:
     for k, u in enumerate(c['unidades']):
@@ -35,9 +43,13 @@ for k in sorted({os.path.basename(f)[:-5] for f in glob.glob('app/personajes/*.j
     y = {f: 'base64,' + base64.b64encode(open(f, 'rb').read()).decode() if f.endswith('.bin') else open(f, encoding='utf8').read() for f in [f'app/personajes/{k}.json'] + sorted(glob.glob(f'app/personajes/{k}-*.bin'))}
     nombres.append('personaje-' + k); json.dump(y, open(f'{sal}/paquetes/personaje-{k}.json', 'w'), separators=(',', ':'))
     for f in y: donde.setdefault(f, []).append(len(nombres) - 1)
-for f in glob.glob('app/sala/**/*.webp', recursive=True) + glob.glob('app/sala/fuentes/*.woff2') + ['app/iconos/icono.svg']:
+# La grabación de Tilo, una lección por paquete, y la lista de cuáles tienen voz.
+if len(sys.argv) > 2:
+    VOZ = {'rosa': 'voz1.js', 'doble': 'voz2.js', 'rampa': 'voz3.js', 'nico': 'voz4.js'}; t = json.load(open(f'{sal}/paquetes/pizarra.json')); t['app/pizarra/voz/voces.json'] = json.dumps(VOZ); json.dump(t, open(f'{sal}/paquetes/pizarra.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    for k, v in VOZ.items():
+        f = f'app/pizarra/voz/{v}'; nombres.append('voz-' + k); json.dump({f: open(os.path.join(sys.argv[2], v), encoding='utf8').read()}, open(f'{sal}/paquetes/voz-{k}.json', 'w'), separators=(',', ':')); donde[f] = [len(nombres) - 1]
+for f in glob.glob('app/pizarra/*.webp') + glob.glob('app/sala/**/*.webp', recursive=True) + glob.glob('app/sala/fuentes/*.woff2') + ['app/iconos/icono.svg']:
     os.makedirs(os.path.dirname(f'{sal}/{f}'), exist_ok=True); shutil.copy(f, f'{sal}/{f}')
-html = open('app/index.html', encoding='utf8').read()
 arr = ['/app/' + s if s[0] != '/' else s for s in re.findall(r'<script src="([^"]+)" defer', html) if s != 'config.js']
 cuerpo = re.search(r'<body>(.*)</body>', html, re.S).group(1).replace('src="iconos/', 'src="app/iconos/').replace('<div id="app" aria-live="polite"></div>', '<div id="app" aria-live="polite"><p class="vista-carga">Abriendo la sala…</p></div>')
 json.dump(donde and {'paquetes': nombres, 'donde': donde, 'arranque': arr, 'unidad': de}, open(f'{sal}/indice.json', 'w'), separators=(',', ':'))

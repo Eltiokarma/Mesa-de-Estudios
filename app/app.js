@@ -129,7 +129,7 @@ const ctxSala = () => ({ $app, cat, est, esc, guardar, registrar, marcarDia, rac
   cursoDeRuta: (h = location.hash) => cursoDeRuta(h) || cat.cursos.find(c => c.id === decodeURIComponent(h.split('/')[2] || '')) || null,
   unidadDeRuta: (h = location.hash) => { const [, r, a, b] = h.split('/').map(x => decodeURIComponent(x)); const suya = ((cat.plantillas[a] || {}).unidades || [])[0]; return unidadPorId(r === 'practica' ? b || suya || '' : r === 'papel' || r === 'lectura' ? suya || '' : a || ''); },
   seguir: () => { const d = [est.proximo, est.ultima].find(x => x && diasDesde(x.fecha) <= 21 && tituloRuta(x.hash)); const c = d && cursoDeRuta(d.hash); return d ? { hash: d.hash, titulo: tituloRuta(d.hash), curso: c && c.id } : null; },
-  dibujos: c => cargarDibujos(c.id),
+  dibujos: c => cargarDibujos(c.id), script,
   // El aula en 3D o en modo plano. `solo`: el equipo no pudo con ella; no se guarda como elección.
   aula: (v, solo) => { if (!solo) { est.prefs = Object.assign({}, est.prefs, { aula: v }); guardar(); } sinAula = !!(solo && v === 'plana'); aplicarSala(); render(); },
   tres: () => (window.THREE ? Promise.resolve() : script('/app/vendor/three/three-mesa.min.js')),
@@ -1410,7 +1410,7 @@ async function vPapel(id) {
 // cargan sus scripts al entrar a su ruta. Todos están en la CASCARA de sw.js, así que sin conexión salen de la caché.
 const MODULOS = {
   // Interfaz de sala (docs/sala.md): solo se carga si está encendida.
-  sala: ['/app/sala/sala.js', '/nucleo/personaje.js', '/app/sala/aula-personajes.js', '/app/sala/aula.js', '/app/sala/aula-modulo.js', '/app/sala/mesa3d-sala.js', '/app/sala/holo.js', '/app/sala/holo-escenas.js', '/app/sala/holo-taller.js', '/app/sala/holo-objetos.js', '/app/sala/holo-sala.js', '/app/sala/holo-cuento.js', '/app/sala/estaciones.js', '/app/sala/cascara.js'],
+  sala: ['/app/pizarra/indice.js', '/app/sala/sala.js', '/nucleo/personaje.js', '/app/sala/aula-personajes.js', '/app/sala/aula.js', '/app/sala/aula-modulo.js', '/app/sala/mesa3d-sala.js', '/app/sala/holo.js', '/app/sala/holo-escenas.js', '/app/sala/holo-taller.js', '/app/sala/holo-objetos.js', '/app/sala/holo-sala.js', '/app/sala/holo-cuento.js', '/app/sala/estaciones.js', '/app/sala/cascara.js'],
   prueba: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/app/prueba.js'],
   practica: ['/nucleo/azar.js', '/nucleo/predicciones.js', '/nucleo/convencion.js', '/app/practica.js'],
   lectura: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/nucleo/lectura.js', '/app/prueba.js', '/app/lectura.js'],

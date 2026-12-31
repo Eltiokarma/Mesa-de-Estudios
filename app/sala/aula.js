@@ -138,7 +138,7 @@ Aula.abrir = (caja, op) => viva || (viva = armar(caja, op).catch(e => { viva = n
 Aula.viva = () => viva;
 async function armar(caja, op) {
   const T = root.THREE, base = BASE(), plano = await json(base + 'plano.json'), quieto = () => !!document.documentElement.dataset.quieto;
-  const el = document.createElement('div'); el.className = 'aula'; el.innerHTML = '<div class="aula-letreros"></div>'; const hojas = el.firstChild;
+  const el = document.createElement('div'); el.className = 'aula'; el.innerHTML = '<div class="aula-letreros"></div><div class="aula-letreros"></div>'; const hojas = el.firstChild, carteles = hojas.nextSibling;
   const r = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', alpha: false }); r.outputColorSpace = T.SRGBColorSpace; r.setClearColor(0xcfe3f1); const cv = r.domElement; cv.className = 'aula-lienzo'; cv.setAttribute('aria-hidden', 'true'); el.prepend(cv);
   const esc = new T.Scene(), cam = new T.PerspectiveCamera(60, 1, 0.08, 70); cam.rotation.order = 'YXZ';
   const c = { x: 0, y: OJO, z: -1, giro: 0, alza: 0, campo: 66, corre: 0, lado: 0 }; let alturaDisco = 0;
@@ -248,6 +248,7 @@ async function armar(caja, op) {
     const vivo = mover(dt), cerca = donde.curso && mods[donde.curso], late = !quieto() && donde.tipo !== 'holo' && (cerca ? !!cerca.pieza : t < vida); if (late) for (const m of cerca ? [cerca] : Object.values(mods)) if (m.pieza) m.pieza.mover(t / 1000);
     if (!quieto()) polvo.hora.value = t / 1000; afinar(); poner();
     const anda = gente && gente.mover(seguido ? dt / 1000 : 0, { x: c.x, y: c.y, z: c.z, giro: c.giro, medio: Math.atan(Math.tan(c.campo * R / 2) * w / h) }); r.render(esc, cam); cuadros++; sucio = false; rotular();
+    if (gente && op.junto) { const j = donde.tipo === 'libre' && !viaje ? gente.junto() : null; if (j !== alLado) { alLado = j; op.junto(j); } }
     // Si el equipo no llega, primero se dibuja con menos puntos; si ni así, se ofrece el modo plano.
     if (vivo && seguido) { suma += dt; if (++medidas >= 24) { const m = suma / medidas; medidas = suma = 0; if (m > 27 && dpr > 0.7) { dpr = Math.max(0.65, dpr * 0.78); medir(); } else if (m > 50 && dpr <= 0.7) { if (++lentos >= 3 && op.lenta) { lentos = -99; op.lenta(m); } } else lentos = Math.max(0, lentos - 1); } }
     if (vivo) vida = t + 20000;
@@ -274,7 +275,10 @@ async function armar(caja, op) {
   let etiquetas = [];
   const letreros = l => { hojas.textContent = ''; etiquetas = l.map(q => { const n = q.nodo; n.classList.add('aula-letrero'); hojas.appendChild(n); return Object.assign({}, q); }); pedir(); };
   const punto = q => (q.curso ? local(q.curso, q.p) : q.p);
-  const rotular = () => { for (const q of etiquetas) { const s = enPantalla(punto(q)), ve = s.delante && s.x > -80 && s.x < w + 80 && s.y > margen[0] + 30 && s.y < h; if (q.ve !== ve) { q.ve = ve; q.nodo.style.visibility = ve ? '' : 'hidden'; } if (ve) q.nodo.style.transform = `translate3d(${lim(s.x, q.borde || 0, w - (q.borde || 0)).toFixed(1)}px,${s.y.toFixed(1)}px,0) translate(-50%,-100%)`; } };
+  // El cartel de un compañero va con él: si camina, el cartel lo sigue.
+  let invitan = [], alLado = null; const invitar = l => { carteles.textContent = ''; invitan = l.map(q => { q.nodo.classList.add('aula-letrero'); q.nodo.style.visibility = 'hidden'; carteles.appendChild(q.nodo); return Object.assign({}, q); }); pedir(); };
+  const rotular = () => { for (const q of invitan) { const p = gente && gente.encima(q.personaje), s = p && enPantalla(p), ve = !!(s && s.delante && s.x > -40 && s.x < w + 40 && s.y > margen[0] + 40 && s.y < h - margen[1]); q.nodo.style.visibility = ve ? '' : 'hidden'; if (ve) q.nodo.style.transform = `translate3d(${lim(s.x, q.borde, w - q.borde).toFixed(1)}px,${s.y.toFixed(1)}px,0) translate(-50%,-100%)`; }
+    for (const q of etiquetas) { const s = enPantalla(punto(q)), ve = s.delante && s.x > -80 && s.x < w + 80 && s.y > margen[0] + 30 && s.y < h; if (q.ve !== ve) { q.ve = ve; q.nodo.style.visibility = ve ? '' : 'hidden'; } if (ve) q.nodo.style.transform = `translate3d(${lim(s.x, q.borde || 0, w - (q.borde || 0)).toFixed(1)}px,${s.y.toFixed(1)}px,0) translate(-50%,-100%)`; } };
 
   // ---------- Tocar ----------
   const rayo = new T.Raycaster(), caja3 = new T.Box3(), inv = new T.Matrix4(), ry = rayo.ray.clone(), pt = new T.Vector2(), piso = new T.Plane(new T.Vector3(0, 1, 0), 0);
@@ -296,7 +300,7 @@ async function armar(caja, op) {
     const k = DEG() * 1.15, dx = e.clientX - g.x, dy = e.clientY - g.y; c.giro -= dx * k; c.alza = lim(c.alza + dy * k * 0.8, -1.2, 0.9); g.h.push([e.timeStamp, dx * k, dy * k * 0.8]); g.h = g.h.filter(q => e.timeStamp - q[0] < 100); g.x = e.clientX; g.y = e.clientY; pedir(); });
   cv.addEventListener('pointerleave', () => { if (op.sobre) op.sobre(null); });
   const soltar = e => { if (!g || g.id !== e.pointerId) return; const q = g; g = null; cv.style.cursor = 'grab'; if (q.m) { const T0 = q.h.length ? Math.max(16, e.timeStamp - q.h[0][0]) : 0; if (T0 && !quieto() && e.type === 'pointerup') { vel.giro = lim(-q.h.reduce((s, z) => s + z[1], 0) / T0, -0.004, 0.004); vel.alza = lim(q.h.reduce((s, z) => s + z[2], 0) / T0, -0.002, 0.002); pedir(); } return; }
-    if (e.type !== 'pointerup' || llegar()) return; const z = que(e.clientX, e.clientY); if (z && z.tipo === 'personaje') return gente.saluda(z.personaje); if (z) op.tocar(z); };
+    if (e.type !== 'pointerup' || llegar()) return; const z = que(e.clientX, e.clientY); if (z && z.tipo === 'personaje') gente.saluda(z.personaje); if (z) op.tocar(z); };
   cv.addEventListener('pointerup', soltar); cv.addEventListener('pointercancel', soltar);
   cv.addEventListener('wheel', e => { if (e.ctrlKey || donde.tipo === 'holo') return; e.preventDefault(); if (donde.tipo === 'alto') return; viaje = null; andar(-Math.sign(e.deltaY) * Math.min(0.5, Math.abs(e.deltaY) * 0.006)); if (donde.tipo !== 'libre') { donde = { tipo: 'libre' }; if (op.lugar) op.lugar(donde); } pedir(); }, { passive: false });
   const MANDO = { w: 'ade', s: 'atr', a: 'lizq', d: 'lder', arrowleft: 'izq', arrowright: 'der', arrowup: 'arr', arrowdown: 'aba' };
@@ -308,6 +312,8 @@ async function armar(caja, op) {
   caja.appendChild(el); medir(); ro.observe(el); pizarra(); Object.assign(c, sitio(donde)); poner(); pedir();
   return {
     get gente() { return gente; }, el, plano, cargando, ir, letreros, pizarra, pedir,
+    // Un cartel sobre un compañero: [{ nodo, personaje, borde }]. Dura hasta el siguiente invitar().
+    invitar,
     get donde() { return donde; }, get dpr() { return dpr; }, get cuadros() { return cuadros; }, get camara() { return Object.assign({}, c); }, set camara(q) { viaje = null; Object.assign(c, q); pedir(); },
     get viajando() { return !!viaje; }, modulo: id => mods[id], mirarA: a => enPantalla(a),
     // Cuánto tapan la cabecera y la consola, en px. Va antes de ir().
