@@ -124,6 +124,16 @@ La pizarra es la misma; la forma de dirigirla sale del carácter (docs/personaje
 | Nox | Un gesto corto y preciso, con el cuerpo quieto | `enlaza`: un arco entre dos formas que dicen lo mismo · `encuadra`: abre las dos alas hacia las esquinas y la condición queda en un marco (listo; su lección ya no lo pide) | Las alas atrás |
 | Faro | Con todo el cuerpo, y se pasa un poco | `elige`: un camino en cada palma, los sopesa y suelta el que descarta | De lado, abierto |
 
+**También cambia el ritmo** (31 dic, pedido de Karma: «ese movimiento también delata su personalidad»). `MANERAS`, en `nucleo/pizarra-viva.js`:
+
+| | La cámara | Lo que arrastra | El plumón en el aire |
+| --- | --- | --- | --- |
+| Bruna | Derecho, frena en seco | Igual | Corto |
+| Neri | En curva, un poco más larga | Parejo, sin tirones | Amplio: es la que más escribe |
+| Faro | Un cuarto más rápida; quiebra el rumbo a medio camino y se pasa un poquito | Rápido, con rebote | Suelto |
+
+Lo rápido es el traslado, no la lectura: el dibujo queda quieto el mismo tiempo en los ocho. **La luz sale del brazalete** (`muneca`, en `escenario.js`): fuerte al tomar algo y después baja, para no quitarle la mirada al dibujo.
+
 - **`cuenta`** `{ que, va, p, g }`: `p` son los puntos, `va` la variable que sube, `que` la pieza que la escribe y `g` el grupo, para que el dibujo marque lo ya contado (`V.g`, `V.k`). Apenas empieza otra cosa, la marca se va.
 - **`enfrenta`** `{ a, b, dif }`: dónde está cada lado y cuál pesa más. Las dos manos quedan ocupadas, así que no escribe a la vez.
 - **`gira`** y **`dos`** van dentro de `mueve`: `gira: [x, y]` es el centro y `vuelta` cuántos grados; `dos: 1` usa las dos manos. **`enlaza`** `{ que }` traza una pieza con la izquierda. **`proyecta`** `{ que: [de costado, hacia abajo], p, x, y }` lleva un punto a los dos ejes a la vez. **`cuenta`** acepta `desde`: cuántos ya estaban contados. **`encuadra`** `{ que: [media, media], p }` abre un marco desde el centro. **`elige`** `{ a, b, fuera, que }` muestra dos caminos; con `fuera` descarta uno y `que` lo tacha.
@@ -152,6 +162,10 @@ La pizarra es la misma; la forma de dirigirla sale del carácter (docs/personaje
 2. Agregar `"<id>": "<id>.js"` a `voces.json`.
 
 El audio de Tilo no está en el repositorio, que es público. La página privada lo toma de su carpeta: `python3 herramientas/sala3d/vista.py <salida> <carpeta de la voz>`.
+
+**De un audio grabado a un guion:** `python3 herramientas/pizarra-viva/voz-a-guion.py <carpeta de los mp3> <modelo ASR> <salida> [lección]` escucha cada frase y escribe `app/pizarra/guion-<lección>.js` (texto, segundos de cada palabra y boca). La voz sale aparte, en la carpeta de salida, y no va al repositorio.
+
+**Verla sin navegador:** `herramientas/pizarra-viva/grabar.js foto|tira|video <lección> <salida> …` corre el lector de verdad sobre un WebGL por software. Sirve para revisar y para mostrar; no reemplaza al navegador.
 
 ## Lo que falta
 
