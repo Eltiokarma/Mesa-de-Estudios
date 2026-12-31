@@ -1,4 +1,4 @@
-// Arma la página de una lección: node herramientas/teoria-mundos/armar.js <salida> [energia|rosa|doble|reloj|farol|globos] [archivo de voz]
+// Arma la página de una lección: node herramientas/teoria-mundos/armar.js <salida> [energia|rosa|doble|reloj|farol|globos|huevo] [archivo de voz]
 //   Las mallas (.bin) van en base64 dentro de paquete.js: así cualquier alojamiento las sirve. Nada sale de internet.
 //   La voz (window.VOZ3) no vive en este repositorio, que es público: se pasa aparte y solo va a la página privada.
 'use strict';
@@ -17,6 +17,8 @@ const PAGINAS = {
     antes: ['app/pizarra/kit.js', 'app/pizarra/guion-farol.js', 'app/pizarra/cosas-farol.js'], suyos: ['viaje', 'acciones', 'leccion-farol-mundo', 'taller3d', 'gente-3d', 'lugar-3d', 'solidos-3d', 'mundo-faroles', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'farol' },
   globos: { var: 'LeccionGlobosMundo', quien: 'bruna', titulo: 'Bruna sale de la pizarra: los globos de Nilda', busca: 'Lección de química en 3D con voz: la castora Bruna explica la geometría molecular en una feria de ciencias. El alumno suelta cuatro globos amarrados, ve que dejan la cruz y cuenta los pares de electrones del agua y del dióxido de carbono. Es un simulador animado para el examen de admisión.',
     antes: ['app/pizarra/kit.js', 'app/pizarra/guion-globos.js', 'app/pizarra/objetos.js', 'app/pizarra/cosas-globos.js'], suyos: ['viaje', 'acciones', 'leccion-globos-mundo', 'taller3d', 'gente-3d', 'lugar-3d', 'mundo-feria', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'globos' },
+  huevo: { var: 'LeccionHuevoMundo', quien: 'bruna', titulo: 'Bruna sale de la pizarra: el huevo de Milagros', busca: 'Lección de química en 3D con voz: la castora Bruna explica el reactivo limitante en la mesa de una cocina, con un huevo crudo en vinagre. Se entra hasta la cáscara, y el alumno gasta las fichas de carbonato con las de ácido hasta que una se acaba. Es un simulador animado para el examen de admisión.',
+    antes: ['app/pizarra/kit.js', 'app/pizarra/guion-huevo.js', 'app/pizarra/objetos.js', 'app/pizarra/cosas-huevo.js'], suyos: ['viaje', 'acciones', 'leccion-huevo-mundo', 'taller3d', 'gente-3d', 'lugar-3d', 'mundo-cocina', 'salon-3d', 'pizarra-3d', 'mundo-pizarra'], respaldo: 'huevo' },
 };
 module.exports = { PAGINAS }; if (require.main !== module) return;
 const q = PAGINAS[cual]; if (!S || !q) { console.error('Uso: armar.js <salida> [' + Object.keys(PAGINAS).join('|') + '] [archivo de voz]'); process.exit(1); }
