@@ -61,7 +61,7 @@ const frases = {
   gm21b: [MUEVE({ masc: 1 }, V => [70 - 12 * V.masc, CC + 38], 'pone', 1.6), TOCA([56, CC + 40], 'pares#2', .4), MUEVE({ junc: 1, nubc: 1 }, V => [58, CC + 40], 'separan', 1.6), ESCRIBE('grupos', 'rodean', undefined, RAPIDO)],
   gm22: [], gm22a: [MUEVE({ dudac: 0, recc: 1 }, V => [70, CC + 40 + 10 * V.recc], 'línea', 1)], gm22b: [TOCA([42, CC + 48], 'carbono', .5)], gm22n: [TOCA([58, CC + 42], 'grupos', .4), TOCA([26, CC + 42], 'electrones', .4)],
   gm23: [MUEVE({ dudac: 0, recc: 1 }, V => [70, CC + 40 + 10 * V.recc], 'aparta', 1.3), MUEVE({ saleD: 1 }, en(42, CC + 16), 'dos#2', .8), ESCRIBE('lineal', undefined, undefined, RAPIDO)],
-  gm24: [CAMARA(zona(D), 0, .9), MUEVE({ nubb: 1, hinb: 1, hilb: .001 }, en(38, D + 78), 'pares', 1.1)],
+  gm24: [CAMARA(zona(D), 'porque', .9), MUEVE({ nubb: 1, hinb: 1, hilb: .001 }, en(38, D + 78), 'pares', 1.1)],
   gm25: [ESCRIBE('na', 0, undefined, RAPIDO), ESCRIBE('nd', undefined, undefined, RAPIDO), ESCRIBE('que', 'Suma', undefined, RAPIDO), ESCRIBE('s2', 'Si', undefined, RAPIDO), ESCRIBE('v2', 'línea', undefined, RAPIDO), ESCRIBE('s1', 'cuatro', undefined, RAPIDO), ESCRIBE('v1', undefined, undefined, RAPIDO)],
 };
 const dice = id => guion.find(f => f.id === id).sub, o = (c, t) => `<b class="${c}">${t}</b>`;

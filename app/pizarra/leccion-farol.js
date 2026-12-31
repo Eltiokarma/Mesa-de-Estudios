@@ -44,7 +44,7 @@ const frases = {
   po05: [GIRA({ gya: GY - 504 }, G1, da(G1, 30, V => (GY - 144 - V.gya) / 360, 20, 360), 'girar', 3.4, { vuelta: 360, desde: 20 }), CAMARA(zona(B), 'Mejor', 1.1), MUEVE({ sb: 1 }, en(GT), 'pequeño', .8)],
   po06: [MUEVE({ papb: .34, gxb: 24 }, en(GT, 8, 0), 'queda', 1), TOCA([42, B + 32], 'base', .4), RECORRE([[22, B + 40], [42, B + 74], [62, B + 40]], 'tres', 'punta'), MUEVE({ e1b: 1 }, en(GT, 0, -14), 'tres#2', .6), MUEVE({ e2b: 1, e1b: 0 }, en(GT, 0, 12), 'tres#3', .6), ESCRIBE('seis', 'seis', undefined, MUY)],
   po07: [MUEVE({ e2b: 0 }, en(GT), 0, .3), MUEVE({ abb: 1, papb: .85, gyb: 0, gxb: 0 }, V => [42 + 28 * V.abb, B + 48], 'cuatro', 1.9, { dos: 1 }), ESCRIBE('doce', 'suman', undefined, MUY), ESCRIBE('porque', 'qué', undefined, MUY)],
-  po08: [BORRA(['porque'], 0, MUY), MUEVE({ jub: 1 }, V => [30 - 4 * V.jub, B + 48], 'cada', 1.6, { dos: 1 }), MUEVE({ unb: 1 }, en([28, B + 48]), 'dos', .5), MUEVE({ abb: 0, cab: 1, gyb: -50, gxb: 18 }, V => [28 + 24 * (1 - V.abb), B + 48], 'basta', 2, { dos: 1 })],
+  po08: [BORRA(['porque'], 'al', MUY), MUEVE({ jub: 1 }, V => [30 - 4 * V.jub, B + 48], 'cada', 1.6, { dos: 1 }), MUEVE({ unb: 1 }, en([28, B + 48]), 'dos', .5), MUEVE({ abb: 0, cab: 1, gyb: -50, gxb: 18 }, V => [28 + 24 * (1 - V.abb), B + 48], 'basta', 2, { dos: 1 })],
   po09: [MUEVE({ nub: 1 }, V => [32 + 22 * V.nub, B + 46], 'dos', 1.9), ESCRIBE('mitad', 'doce', 'seis')],
   po10: [MUEVE({ nub: 0, unb: 0, cab: 1 }, en(GT, 4, -6), 0, .4), DIBUJA('acara', 'cara', undefined, RAPIDO), ESCRIBE('cara', undefined, undefined, RAPIDO), MUEVE({ unb: 1 }, en(GT, 14, 4), 'juntan', .5), DIBUJA('aar', 'llama', undefined, RAPIDO), ESCRIBE('arista', 'arista', undefined, RAPIDO)],
   po11: [CAMARA(zona(C), 0, 1.1), GIRA({ gyc: GY - 72 }, G3, da(G3, 28, V => (GY - V.gyc) / 72, 20, 90), 'veinte', 1.2, { vuelta: 90, desde: 20 }), RECORRE([[vx(0), C + 17], [vx(6), C + 17]], 'palitos', 'lleva')],
@@ -58,7 +58,7 @@ const frases = {
   po19: [BORRA(['duda'], 0, MUY), MUEVE({ lad: PIR.caras }, da([42, D + 47], 26, V => V.lad / 5, -90, -300), 'cuatro', 1.8), ESCRIBE('tri', 'doce', undefined, MUY), ESCRIBE('mas', 'cuatro#2', undefined, MUY)],
   po20: [MUEVE({ abd: 0, lad: 0, gyd: -34, gxd: -14 }, V => [G4[0] + 26 * V.abd, G4[1]], 'cerremos', 2.1, { dos: 1 }), MUEVE({ und: 1 }, en([50, D + 38]), 'palito', .6), ESCRIBE('ocho', 'dos#2', 'ocho')],
   po21: [MUEVE({ und: 0, gxd: 18 }, en(G4, 6, 0), 0, .8), MUEVE({ e1d: 1 }, en(G4, 0, -12), 'cuatro', .6), MUEVE({ e1d: 0, e2d: 1 }, en(G4, 0, 8), 'cuatro#2', .6), ESCRIBE('cuatro', undefined, undefined, MUY)],
-  po22: [CAMARA(zona(E), 0, 1), MUEVE({ se: 1 }, V => [40 + 60 * V.se, E + 62], 'cerrada', 1, { dos: 1 }), ESCRIBE('poli', 'llama', undefined, RAPIDO), MUEVE({ un5: 1 }, V => [30 + 90 * V.un5, E + 56], 'mismo', 1.2), ESCRIBE('dedos', 'arista', 'caras#2')],
+  po22: [CAMARA(zona(E), 'sus', 1), MUEVE({ se: 1 }, V => [40 + 60 * V.se, E + 62], undefined, 1, { dos: 1 }), ESCRIBE('poli', 'llama', undefined, RAPIDO), MUEVE({ un5: 1 }, V => [30 + 90 * V.un5, E + 56], 'mismo', 1.2), ESCRIBE('dedos', 'arista', 'caras#2')],
   po23: [ESCRIBE('regla', 'suma', 'dos'), ESCRIBE('k1', 'Ese', undefined, RAPIDO), ESCRIBE('k2', undefined, undefined, RAPIDO), ESCRIBE('k3', undefined, undefined, RAPIDO)],
 };
 const dice = id => guion.find(f => f.id === id).sub, o = (c, t) => `<b class="${c}">${t}</b>`;

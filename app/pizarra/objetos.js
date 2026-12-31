@@ -56,7 +56,7 @@ function abrir(T, { sol, pizarra }) {
     for (const q of lista) {
       const p = q.o.en(V), s = p.sale === undefined ? 1 : p.sale; q.g.visible = false; if (s <= .001) continue; const c = q.o.caja(V), a = [(c[0] - w[0]) * k, (c[1] - w[1]) * k, (c[2] - w[0]) * k, (c[3] - w[1]) * k], an = a[2] - a[0], al = a[3] - a[1];
       // Al correr la pizarra no se sale por el borde: se vuelve a aplanar y se va con lo escrito.
-      const cabe = Math.max(0, Math.min(a[2], R[2] + 3) - Math.max(a[0], R[0] - 3)) * Math.max(0, Math.min(a[3], R[3] + 3) - Math.max(a[1], R[1] - 3)) / (an * al || 1), f = suave((cabe - .62) / .34); if (f < .01) continue;
+      const cabe = Math.max(0, Math.min(a[2], R[2] + 3) - Math.max(a[0], R[0] - 3)) * Math.max(0, Math.min(a[3], R[3] + 3) - Math.max(a[1], R[1] - 3)) / (an * al || 1), f = suave((cabe - .84) / .15); if (f < .01) continue;
       const e = k / 100 * (p.e || 1), u = suave(s) * f; q.g.visible = hay = true; q.g.position.set(bx + (p.x - w[0]) * k / 100, by + (p.y - w[1]) * k / 100, Z0 + .002 + mez(.004, (p.z || 13) / 100 * Math.min(1.2, k), u)); q.g.scale.set(e * mez(.86, 1, f), e * mez(.86, 1, f), e * mez(.015, 1, u) * (p.hondo || 1)); q.m.mueve(V, t);
     } return hay;
   }
