@@ -1,0 +1,61 @@
+/* Mira una lección de pizarra sin navegador y saca fotos o video: es el lector de la app, con su reloj, sobre un WebGL por software. Lo que se ve aquí todavía no es un navegador.
+ *   node herramientas/pizarra-viva/grabar.js foto  <leccion> <salida.png>  <frase@segundo | frase@fin …>
+ *   node herramientas/pizarra-viva/grabar.js tira  <leccion> <salida.png>  <frase> [desde hasta cuántas]
+ *   node herramientas/pizarra-viva/grabar.js video <leccion> <salida.mp4>  <frase…>      («op:respuesta» elige una opción cuando pregunta)
+ * Variables: VISTA=pc|cel · VOZ=<carpeta con <leccion>.js> · ANCHO=1232 · FPS=30 · SUB=1 pone el subtítulo debajo
+ * Pide en NODE_PATH: gl, jsdom, @napi-rs/canvas y @resvg/resvg-js. En Linux se corre con xvfb-run -a. */
+'use strict';
+const fs = require('fs'), path = require('path'), zlib = require('zlib'), { spawn, spawnSync } = require('child_process'), R = path.join(__dirname, '../..') + '/';
+const { JSDOM } = require('jsdom'), createGL = require('gl'), { createCanvas, ImageData, loadImage } = require('@napi-rs/canvas'), { Resvg } = require('@resvg/resvg-js');
+const [, , MODO, LEC, SAL, ...ARG] = process.argv, VISTA = process.env.VISTA || 'pc', FPS = +(process.env.FPS || 30), W = +(process.env.ANCHO || (VISTA === 'pc' ? 1232 : 560)), H = Math.round(W * (VISTA === 'pc' ? 1344 / 2464 : 1419 / 1120) / 2) * 2, SUB = !!process.env.SUB, VOZ = process.env.VOZ, PARTE = (process.env.PARTE || '').split('/').map(Number), TROZO = 60;
+// El video se reparte entre los procesadores: cada proceso corre la lección entera y solo pinta sus trozos.
+if (MODO === 'video' && !process.env.PARTE) { const n = Math.max(1, Math.min(4, require('os').cpus().length)); Promise.all(Array.from({ length: n }, (_, i) => new Promise((si, no) => spawn(process.execPath, process.argv.slice(1), { env: Object.assign({}, process.env, { PARTE: `${i}/${n}` }), stdio: 'inherit' }).on('close', c => (c ? no(new Error('falló una parte')) : si()))))).then(une).catch(e => { console.error(e); process.exit(1); }); return; }
+const P = require('../../app/pizarra/indice.js'), css = fs.readFileSync(R + 'app/pizarra/pizarra.css', 'utf8'), COL = Object.fromEntries([...css.matchAll(/--([\w-]+):(#[0-9a-f]{3,8})/g)].map(m => [m[1], m[2]]));
+const w = new JSDOM('<!doctype html><body><div id="lugar"></div></body>', { runScripts: 'outside-only', pretendToBeVisual: false, url: 'http://localhost/' }).window; let reloj = 0, cola = [];
+const Q = MODO === 'video' ? 1 : 2; const lienzo = () => createGL.createCanvas ? createGL.createCanvas(W * Q, H * Q) : new createGL.HeadlessCanvas(W * Q, H * Q); let gl = null;
+Object.assign(w, { matchMedia: q => ({ matches: /900px/.test(q) ? VISTA === 'pc' : false, addEventListener() {} }), requestAnimationFrame: f => (cola.push(f), cola.length), ResizeObserver: class { observe() {} disconnect() {} }, WebGLRenderingContext: function () {}, devicePixelRatio: Q, Response, Blob, DecompressionStream, Uint8Array, atob: s => Buffer.from(s, 'base64').toString('binary') });
+Object.defineProperty(w.performance, 'now', { value: () => reloj * 1000 }); w.eval('window.WebGLRenderingContext = window.WebGLRenderingContext || function () {}');
+w.Audio = class { constructor() { this.t0 = 0; this.currentTime = 0; this.ended = false; } play() { return Promise.resolve(); } pause() {} addEventListener() {} removeAttribute() {} };
+w.fetch = u => Promise.resolve().then(() => { const b = fs.readFileSync(R + u.replace(/^\//, '')); return { ok: true, json: async () => JSON.parse(b), arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) }; });
+for (const [k, d] of [['clientWidth', W], ['clientHeight', H]]) Object.defineProperty(w.HTMLElement.prototype, k, { get() { return d; }, configurable: true });
+w.HTMLCanvasElement.prototype.getContext = function (t, o) { if (!/webgl2/.test(t)) return null; if (!gl) { this._c = lienzo(); gl = this._c.getContext('webgl2', Object.assign({}, o, { antialias: true, preserveDrawingBuffer: true })); } return gl; };
+const arch = ['/app/vendor/three/three-mesa.min.js', ...P.archivos(LEC)]; for (const f of arch) w.eval(fs.readFileSync(R + f.slice(1), 'utf8').replace(/^var THREE=/, 'window.THREE='));
+if (!w.THREE) w.eval(fs.readFileSync(R + 'app/vendor/three/three-mesa.min.js', 'utf8') + ';window.THREE=THREE;');
+function une() {
+  const d = path.dirname(SAL), b = path.basename(SAL), t = fs.readdirSync(d).filter(f => f.startsWith(b + '.t') && f.endsWith('.mp4')).sort(); fs.writeFileSync(SAL + '.txt', t.map(f => `file '${path.resolve(d, f)}'`).join('\n')); const ini = JSON.parse(fs.readFileSync(SAL + '.json', 'utf8')); const q = {}; if (VOZ) new Function('window', fs.readFileSync(`${VOZ}/${LEC}.js`, 'utf8'))(q);
+  const ent = [], fil = [], borra = [SAL + '.txt', SAL + '.json', ...t.map(f => path.join(d, f))]; if (VOZ) ini.filter(([id]) => q.VOZ3[id]).forEach(([id, s], i) => { const f = `${SAL}.${i}.mp3`; fs.writeFileSync(f, Buffer.from(q.VOZ3[id], 'base64')); borra.push(f); ent.push('-i', f); fil.push(`[${i + 1}:a]adelay=${Math.round(s * 1000)}:all=1[a${i}]`); });
+  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', SAL + '.txt', ...ent, ...(fil.length ? ['-filter_complex', `${fil.join(';')};${fil.map((_, i) => `[a${i}]`).join('')}amix=inputs=${fil.length}:normalize=0,apad[a]`, '-map', '0:v', '-map', '[a]', '-shortest', '-c:a', 'aac', '-b:a', '128k'] : []), '-c:v', 'copy', '-movflags', '+faststart', SAL], { stdio: 'inherit' }); for (const f of borra) fs.unlinkSync(f); if (r.status) process.exit(1);
+}
+(async () => {
+  const caja = w.document.getElementById('lugar'), l = w.LectorPizarra.abrir(caja, { id: LEC, base: 'app/pizarra/', personajes: 'app/personajes/', malla: async q => new Uint8Array(zlib.gunzipSync(fs.readFileSync(`${R}app/personajes/${q}-0.bin`))), voz: () => null, quieto: () => !!process.env.QUIETO });
+  const late = () => { const q = cola; cola = []; for (const f of q) f(reloj * 1000); }; for (let i = 0; i < 200 && !l.aula.actor; i++) { await new Promise(r => setTimeout(r, 5)); } if (!l.aula.actor) throw new Error('no llegó el cuerpo'); await new Promise(r => setTimeout(r, 30));
+  const fondo = await loadImage(fs.readFileSync(R + 'app/pizarra/fondo-viva.webp')), F = l.aula.F, dib = w.document.getElementById('dib') || caja.querySelector('#dib'), px = new Uint8Array(W * Q * H * Q * 4), tabla = [0, 0, 0, 0];
+  const ALTO = H + (SUB ? 64 : 0), c = createCanvas(W, ALTO), g = c.getContext('2d'), t3 = createCanvas(W * Q, H * Q), g3 = t3.getContext('2d');
+  function cuadro() {
+    const v = l.aula.ver, k = W / (v[1] - v[0]), f = F.ver; g.fillStyle = '#fbf3ec'; g.fillRect(0, 0, W, ALTO); g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); g.drawImage(fondo, (f[0] - v[0]) * k, (v[3] - f[3]) * k, (f[1] - f[0]) * k, (f[3] - f[2]) * k);
+    const [a, b, an, al] = F.pizarra, bw = Math.round(an * k), bh = Math.round(al * k), copia = dib.cloneNode(true); for (const q of copia.querySelectorAll('g')) if (q.getAttribute('display') === 'none' || /scale\(0[ )]/.test(q.getAttribute('transform') || '')) q.remove(); const svg = copia.outerHTML.replace(/var\(--([\w-]+)\)/g, (m, q) => COL[q] || '#f0f').replace('<svg', `<svg xmlns="http://www.w3.org/2000/svg" width="${bw}" height="${bh}"`);
+    const im = new Resvg(svg, { fitTo: { mode: 'width', value: bw }, font: { loadSystemFonts: false } }).render(), t = createCanvas(im.width, im.height); t.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(im.pixels), im.width, im.height), 0, 0); g.drawImage(t, (a - v[0]) * k, (v[3] - b - al) * k);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(0, 0, W * Q, H * Q, gl.RGBA, gl.UNSIGNED_BYTE, px); const d = new Uint8ClampedArray(px.length), s = W * Q * 4; for (let y = 0; y < H * Q; y++) d.set(px.subarray((H * Q - 1 - y) * s, (H * Q - y) * s), y * s); for (let i = 0; i < d.length; i += 4) { const q = d[i + 3]; if (q && q < 255) { d[i] = Math.min(255, d[i] * 255 / q); d[i + 1] = Math.min(255, d[i + 1] * 255 / q); d[i + 2] = Math.min(255, d[i + 2] * 255 / q); } }
+    g3.putImageData(new ImageData(d, W * Q, H * Q), 0, 0); g.imageSmoothingQuality = 'high'; g.drawImage(t3, 0, 0, W, H); g.restore(); void tabla;
+    if (SUB) { const s = caja.querySelector('#sub').textContent; g.fillStyle = '#2d2340'; g.textAlign = 'center'; g.font = '21px sans-serif'; const p = s.split(' '), r = ['']; for (const x of p) { if (g.measureText(r[r.length - 1] + ' ' + x).width > W - 60) r.push(''); r[r.length - 1] += (r[r.length - 1] ? ' ' : '') + x; } r.slice(0, 2).forEach((x, i) => g.fillText(x, W / 2, H + (r.length > 1 ? 26 : 38) + i * 26)); }
+    return c;
+  }
+  const DT = 1 / FPS, st = () => l.estado, pasa = () => { reloj += DT; late(); };
+  if (MODO === 'video') {
+    // «op:respuesta» elige una opción cuando la lección pregunta; lo demás son frases, y corre desde la primera hasta la última.
+    const ids = ARG.filter(q => !/:/.test(q)), elige = ARG.filter(q => /:/.test(q)).map(q => q.split(':')[1]), ini = [], ultima = ids[ids.length - 1]; l.desde(ids[0]); let n = 0, ult = null, cierra = 0, ff = null, espera = 0, k0 = -1, salta = false; const dibuja = gl.drawElements, codifica = k => spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${ALTO}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', `${SAL}.t${String(k).padStart(4, '0')}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
+    gl.drawElements = function (...a) { return salta ? undefined : dibuja.apply(gl, a); }; const cierraFf = async () => { if (!ff) return; ff.stdin.end(); await new Promise(r => ff.on('close', r)); ff = null; };
+    for (;;) {
+      const k = Math.floor(n / TROZO), mio = k % PARTE[1] === PARTE[0]; salta = !mio; pasa(); const e = st(); if (e.frase && e.frase !== ult) { if (ult === ultima) break; ult = e.frase; ini.push([ult, n / FPS]); }
+      if (k !== k0) { await cierraFf(); k0 = k; if (mio) ff = codifica(k); } if (mio) { const b = cuadro().data(); if (!ff.stdin.write(Buffer.from(b))) await new Promise(r => ff.stdin.once('drain', r)); } n++;
+      if (ult === ultima && e.modo !== 'suena' && ++cierra > FPS * .4) break; if (e.modo === 'quieto' && ult !== ultima) { if (++espera > FPS * (elige.length ? 1.6 : .5)) { const q = elige.length && caja.querySelector(`#panel [data-op="${elige[0]}"]`), b = q || caja.querySelector('#panel .btn'); if (!b) break; if (q) elige.shift(); espera = 0; b.click(); } } if (n > FPS * 600) break;
+    }
+    await cierraFf(); if (!PARTE[0]) { fs.writeFileSync(SAL + '.json', JSON.stringify(ini)); console.log((n / FPS).toFixed(1), 's', ini.map(q => q[0] + '@' + q[1].toFixed(1)).join(' ')); }
+  } else {
+    let pide = ARG.map(q => q.split('@')); if (MODO === 'tira') { l.desde(ARG[0]); pasa(); const d = st().plan.dur, a = +(ARG[1] || 0), b = +(ARG[2] || d), n = +(ARG[3] || 12); pide = Array.from({ length: n }, (_, i) => [ARG[0], (a + (b - a) * i / (n - 1)).toFixed(2)]); }
+    const K = +(process.env.CADA || (VISTA === 'pc' ? 2 : 4)), fotos = []; let va = null; const E = +(process.env.ESCALA || (pide.length > 2 ? .62 : 1));
+    for (const [id, q] of pide) { if (id !== va || q !== 'fin' && +q < st().t) { l.desde(id); va = id; } const meta = q === 'fin' ? 1e9 : +q; for (let i = 0; i < 4000; i++) { const e = st(); if (e.frase !== id || e.modo !== 'suena' || e.t >= meta) break; if (q === 'fin' && e.t > e.plan.dur - .06) break; pasa(); } const s = cuadro(), k = createCanvas(Math.round(W * E), Math.round(ALTO * E)), z = k.getContext('2d'); z.imageSmoothingQuality = 'high'; z.drawImage(s, 0, 0, k.width, k.height); fotos.push([`${id} ${st().t.toFixed(2)}`, k]); }
+    const a = fotos[0][1].width, b = fotos[0][1].height, col = Math.min(K, fotos.length), h = createCanvas(a * col + 4 * (col - 1), (b + 20) * Math.ceil(fotos.length / col)), z = h.getContext('2d'); z.fillStyle = '#fff'; z.fillRect(0, 0, h.width, h.height); z.font = '14px sans-serif'; fotos.forEach(([t, k], i) => { const x = i % col * (a + 4), y = Math.floor(i / col) * (b + 20); z.drawImage(k, x, y + 18); z.fillStyle = '#111'; z.fillText(t, x + 4, y + 13); }); fs.writeFileSync(SAL, h.toBuffer('image/png'));
+  }
+  process.exit(0);
+})().catch(e => { console.error(e); process.exit(1); });
