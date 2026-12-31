@@ -30,7 +30,7 @@ Es 3D en los dos sitios para que el alumno reconozca al mismo personaje, para no
 | 2 | 1 400 | hasta 11 m | 11 KB |
 | 3 | 520 | más lejos | 4 KB |
 
-Los ocho con todas sus mallas suman 590 KB. En el salón es una llamada de dibujo por personaje y una sola para todas las sombras.
+Los ocho con todas sus mallas suman 582 KB. En el salón es una llamada de dibujo por personaje y una sola para todas las sombras.
 
 ## Carácter
 
@@ -73,6 +73,14 @@ Lo que fallaba y cómo quedó. Si se cambia un modelo, se revisa esta lista.
 Al caminar los brazos se sueltan solos, menos el que carga algo o va a la espalda (`caracter.lleva`).
 
 También vuelan: `actor.vuela({ x, y, z, g, r }, { dura })` los lleva a cualquier punto, con el cuerpo echado `r` radianes, y `actor.vuela(null)` los baja. Con movimiento reducido aparecen ahí. Hoy lo usa Tilo en la pizarra; ver `docs/pizarra-viva.md`. Desde el 31 de diciembre los ocho dan su lección desde el salón.
+
+## Tercera pasada: el brazalete y Neri
+
+31 dic 2026. Karma aprobó a Neri como está: «está mucho más femenina y se ve muy bien».
+
+- **Los ocho llevan un brazalete en la izquierda**, la mano mágica, cada uno a su estilo (`C.brazalete`, en `cuerpo.js`). Lo llevan todos para que el alumno aprenda una sola regla: **el plumón escribe; el brazalete mueve**. Su piedra es el sitio de donde sale la luz (`ficha.brazalete`). En la malla 3, la de lejos, no va.
+- **Neri** es una nutria mujer: chaleco frambuesa ceñido (`#c43d62`, vuelta rosada), una cantuta en la oreja y pestañas. La cantuta rompe el contorno, así que en grises y de lejos no se confunde con Bruna. El respaldo SVG lleva lo mismo.
+- Las pestañas van prendidas del párpado: bajan con él y no tocan la ceja.
 
 ## En la lección
 

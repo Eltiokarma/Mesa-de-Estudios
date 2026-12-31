@@ -6,13 +6,14 @@ const m = { cadera: .31, cintura: .43, cuello: .635, cuelloZ: 0, quijada: [0, .7
   hombro: [.14, .575, 0], codo: [.22, .455, -.01], mano: [.272, .335, .035], rMano: .058, oreja: [.12, .99, -.01], oreja2: [.15, 1.03, -.01], ceja: [.084, .938, .15],
   ojo: { c: [.075, .848, .126], g: [2, 22], r: [.05, .058, .034], pupila: 40, ab: .88 }, cola: [[0, .28, -.14], [0, .22, -.22], [0, .17, -.28]] };
 m.dedo = C.dedoDe(m); const J = C.articulaciones(m); m.J = J;
+const B = C.brazalete(m, { r: .058, t: -.02, h: .0125, color: 'd39f3b', brillo: 1.2, borde: 'f0c768', piedra: .0165 });      // cinta ancha, como su pañuelo
 const craneo = funde(.06, elipsoide([0, .835, 0], [.185, .15, .152]), capsula([.1, .9, -.005], [.168, .995, -.01], .075, .018), capsula([-.1, .9, -.005], [-.168, .995, -.01], .075, .018));
 const piel = funde(.05, craneo, capsula([0, .58, 0], [0, .68, 0], .125, .13));
 const abrigo = torno([[.15, .2], [.172, .215], [.188, .32], [.186, .42], [.16, .53], [.09, .615]], [0, 0, 0], 1, .88, .018), capa = torno([[.2, .405], [.213, .415], [.2, .49], [.165, .56], [.09, .625]], [0, 0, 0], 1, .9, .012);
 module.exports = { nombre: 'Iris', alto: 1.01, anchoTotal: .54, m, J, suela: .045,
   ojos: m.ojo, boca: { c: [0, .8, .1], r: [.05, .05, .1], w: 0, y: 0, curva: 0, h: 0, g: .1 },
   colorOjos: { blanco: 'e0a544', pupila: '241a1c', parpado: 'e6d3b6', filo: '4a3226' },
-  caracter: { lleva: 'I', paso: .48, largo: .22, alza: .045, cola: 3, brio: .88, mece: 1.2, vaiven: .5, braceo: .5 }, dedo: [.85, 1.12],
+  brazalete: B.sitio, caracter: { lleva: 'I', paso: .48, largo: .22, alza: .045, cola: 3, brio: .88, mece: 1.2, vaiven: .5, braceo: .5 }, dedo: [.85, 1.12],
   gestos: {
     // Saluda inclinando la cabeza, con el ala al pecho. Su gesto: subraya una línea en el aire y enlaza dos párrafos con un arco.
     saluda: [[0, { pi: 3, hi: 4 }], [.22, { pi: 7, hi: 8, aDx: -.2, aDy: -.42, aDz: .62, rD: -20 }], [.85, { pi: 0, hi: -2, hl: 6 }], [1.25, { hi: 0, hl: 0, rD: null, aDx: null, aDy: null, aDz: null }]],
@@ -22,6 +23,7 @@ module.exports = { nombre: 'Iris', alto: 1.01, anchoTotal: .54, m, J, suela: .04
   },
   reposo: { son: 0, hl: 5, cx: -.006, pl: -1.5, aIx: .26, aIy: -.5, aIz: .62, eI: 20, aDx: .44, aDy: -.84, aDz: .14 },
   grupos: [
+    ...B.grupos,
     { n: 'cabeza', color: C.tono('9c7049', 'c69a70', (x, y, z) => (y - .8) * 3.5 + z), brillo: 1.6, piezas: [pieza('cabeza', craneo), ...dos((l, s) => [pieza('ore' + l, tubo(curva([[s * .12, .95, .0, .045], [s * .168, 1.0, -.012, .028], [s * .2, 1.045, -.03, .005]], 4)), .03)]), pieza('pecho', capsula([0, .56, 0], [0, .68, 0], .12, .125), .05)],
       marcas: [{ color: '7d5636', d: C.delante(funde(.035, elipsoide([.074, .85, .14], [.1, .11, .14]), elipsoide([-.074, .85, .14], [.1, .11, .14]), elipsoide([0, .765, .13], [.092, .068, .14])), -.02) }, { color: DISCO, brillo: 1.5, d: C.delante(funde(.035, elipsoide([.072, .848, .14], [.088, .097, .14]), elipsoide([-.072, .848, .14], [.088, .097, .14]), elipsoide([0, .77, .13], [.08, .058, .14])), .0) }] },
     ...dos((l, s) => [C.ceja(m, l, s, craneo, '6e4526', .0125, .042, .012)]),

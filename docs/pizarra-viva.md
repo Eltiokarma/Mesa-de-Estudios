@@ -22,6 +22,7 @@ Hay once lecciones, al menos una por curso (`app/pizarra/indice.js`). Las cuatro
 | `herramientas/pizarra-viva/` | `armar.js` hace una página suelta con las lecciones; `guion-grabado.js` saca de la grabación los tiempos y la boca |
 | `app/pizarra/kit.js` | Lo que comparten las lecciones: flechas, medidas, textos con colores, gente de papel y las acciones |
 | `app/pizarra/mundo-carrito.js` | El mercado de Rosa: el piso, el carrito, las fuerzas y la energía en cuadraditos de 10 J. Lo usan sus dos lecciones |
+| `app/pizarra/objetos.js`, `cosas-*.js` | Lo que sale de la pizarra en 3D: quién lo pinta y las cosas de cada lección (abajo, «Sale de la pizarra») |
 | `app/pizarra/leccion-*.js` | Una lección entera: sus piezas, lo que hace en cada frase y sus preguntas |
 | `app/pizarra/lecciones.test.js` | Lo que cumple cualquier lección. Revisa sola cada `leccion-*.js` nueva |
 
@@ -124,6 +125,16 @@ La pizarra es la misma; la forma de dirigirla sale del carácter (docs/personaje
 | Nox | Un gesto corto y preciso, con el cuerpo quieto | `enlaza`: un arco entre dos formas que dicen lo mismo · `encuadra`: abre las dos alas hacia las esquinas y la condición queda en un marco (listo; su lección ya no lo pide) | Las alas atrás |
 | Faro | Con todo el cuerpo, y se pasa un poco | `elige`: un camino en cada palma, los sopesa y suelta el que descarta | De lado, abierto |
 
+**También cambia el ritmo** (31 dic, pedido de Karma: «ese movimiento también delata su personalidad»). `MANERAS`, en `nucleo/pizarra-viva.js`:
+
+| | La cámara | Lo que arrastra | El plumón en el aire |
+| --- | --- | --- | --- |
+| Bruna | Derecho, frena en seco | Igual | Corto |
+| Neri | En curva, un poco más larga | Parejo, sin tirones | Amplio: es la que más escribe |
+| Faro | Un cuarto más rápida; quiebra el rumbo a medio camino y se pasa un poquito | Rápido, con rebote | Suelto |
+
+Lo rápido es el traslado, no la lectura: el dibujo queda quieto el mismo tiempo en los ocho. **La luz sale del brazalete** (`muneca`, en `escenario.js`): fuerte al tomar algo y después baja, para no quitarle la mirada al dibujo.
+
 - **`cuenta`** `{ que, va, p, g }`: `p` son los puntos, `va` la variable que sube, `que` la pieza que la escribe y `g` el grupo, para que el dibujo marque lo ya contado (`V.g`, `V.k`). Apenas empieza otra cosa, la marca se va.
 - **`enfrenta`** `{ a, b, dif }`: dónde está cada lado y cuál pesa más. Las dos manos quedan ocupadas, así que no escribe a la vez.
 - **`gira`** y **`dos`** van dentro de `mueve`: `gira: [x, y]` es el centro y `vuelta` cuántos grados; `dos: 1` usa las dos manos. **`enlaza`** `{ que }` traza una pieza con la izquierda. **`proyecta`** `{ que: [de costado, hacia abajo], p, x, y }` lleva un punto a los dos ejes a la vez. **`cuenta`** acepta `desde`: cuántos ya estaban contados. **`encuadra`** `{ que: [media, media], p }` abre un marco desde el centro. **`elige`** `{ a, b, fuera, que }` muestra dos caminos; con `fuera` descarta uno y `que` lo tacha.
@@ -144,7 +155,32 @@ Decisión de Gerson, 31 de diciembre. Vale para todas las lecciones.
 - **No se recorta nada de «Las monedas de Nico» ni de «El carrito de Rosa».** Los cortes que se habían propuesto quedan descartados: «Con letras» y la regla en Nico; el peso, la normal y el piso liso en Rosa.
 - Si algo no entra o no se entiende, primero se busca otra forma de explicarlo: una segunda pizarra, un objeto, una animación en 3D. Solo se borra lo que confunde o satura.
 - El personaje no dicta para que el alumno copie en su cuaderno.
-- Salir de la pizarra hacia una escena 3D se trabaja aparte; aquí se anota cuando esté.
+- Lo que ya sale de la pizarra está en la sección que sigue. Entrar a un lugar en 3D se trabaja aparte; aquí se anota cuando esté.
+
+## Sale de la pizarra
+
+Pedido de Karma (31 dic): «tienes que salir de la pizarra. Y esa es una regla». Lo que ocurre o tiene volumen se ve en 3D delante de la pizarra; en ella quedan solo las cuentas. `app/pizarra/objetos.js` pinta los objetos en el mismo lienzo y con la misma cámara que el compañero, y les pone su sombra sobre lo escrito.
+
+```js
+objetos: { farol: { en: V => ({ x, y, sale, z, hondo, e }), caja: V => [x0, y0, x1, y1], hace: K => ({ g, mueve(V, t) }) } }
+```
+
+- **`en`** dice dónde está, en centímetros de lo escrito. `sale` va de 0 (plano, no se ve) a 1 (afuera); `z`, cuánto se despega; `hondo`, qué parte de su fondo se guarda, para lo que es grueso y alargaría mucho la sombra.
+- **`hace`** arma el objeto una vez con el taller `K` (materiales, formas y `letra`, que usa la misma mano que la pizarra). **`mueve`** lo pone como digan las variables. Todo sale de `V`, que se mueve con `MUEVE`: por eso pausar, repetir o saltar muestra siempre lo correcto. `t` es solo para lo que flota o burbujea.
+- **Al correr la pizarra** el objeto se aplana y se va con ella; no cruza el marco.
+- **Lo que se mide o se lee va de frente y quieto.** Se inclina para entender el volumen y vuelve de frente para contar.
+- **Sin WebGL** no hay compañero, pero los mismos objetos se dibujan en un lienzo común (`pintaPlano`). Con movimiento reducido no flotan.
+- **Cada hoja va 150 cm más arriba** que la anterior; más cerca, en celular se asoma la vecina.
+- **No usar `V.g` ni `V.k`:** son de `cuenta`.
+
+Las piezas de cada lección están en `cosas-<lección>.js`:
+
+| Lección | Quién | Qué sale de la pizarra |
+| --- | --- | --- |
+| «El huevo de Milagros» | Bruna | El frasco con su huevo y el gas, la cáscara tan de cerca que se ven sus partículas, el huevo a contraluz |
+| «Los globos de Nilda» | Bruna | Cuatro globos atados que se acomodan solos, y las dos moléculas con sus pares |
+| «El farol de Lucio» | Neri | Los faroles, que se abren en caras y se cierran, y las varas que se cortan |
+| «El reloj de doña Justa» | Faro | El puesto, el terminal y su bus, los relojes, y una cinta de minutos que se corta en pedazos |
 
 ## En el salón
 
@@ -161,6 +197,10 @@ Decisión de Gerson, 31 de diciembre. Vale para todas las lecciones.
 2. Agregar `"<id>": "<id>.js"` a `voces.json`.
 
 El audio de Tilo no está en el repositorio, que es público. La página privada lo toma de su carpeta: `python3 herramientas/sala3d/vista.py <salida> <carpeta de la voz>`.
+
+**De un audio grabado a un guion:** `python3 herramientas/pizarra-viva/voz-a-guion.py <carpeta de los mp3> <modelo ASR> <salida> [lección]` escucha cada frase y escribe `app/pizarra/guion-<lección>.js` (texto, segundos de cada palabra y boca). La voz sale aparte, en la carpeta de salida, y no va al repositorio.
+
+**Verla sin navegador:** `herramientas/pizarra-viva/grabar.js foto|tira|video <lección> <salida> …` corre el lector de verdad sobre un WebGL por software. Sirve para revisar y para mostrar; no reemplaza al navegador.
 
 ## Lo que falta
 

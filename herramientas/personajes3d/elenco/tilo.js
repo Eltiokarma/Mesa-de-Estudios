@@ -6,6 +6,7 @@ const m = { cadera: .36, cintura: .5, cuello: .735, cuelloZ: -.005, quijada: [0,
   hombro: [.115, .69, 0], codo: [.195, .565, -.01], mano: [.262, .435, .035], rMano: .058, oreja: [.105, 1.08, -.005], oreja2: [.128, 1.15, -.005], ceja: [.08, 1.04, .16],
   ojo: { c: [.08, .954, .14], g: [4, 21], r: [.047, .055, .037], pupila: 33, ab: .92 }, cola: [[0, .36, -.1], [0, .37, -.27], [0, .52, -.375]], tela: [[.05, .725, .115], [.055, .63, .15]] };
 m.dedo = C.dedoDe(m); const J = C.articulaciones(m); m.J = J;
+const B = C.brazalete(m, { r: .044, t: -.02, h: .0125, color: '9c5c2a', brillo: .25, borde: 'd08f2e', engaste: 'efe4cc', piedra: .0145 });      // correa de cuero con caja redonda, como su cronómetro
 const craneo = funde(.05, elipsoide([0, .95, 0], [.2, .175, .172]), elipsoide([.095, .885, .035], [.09, .075, .1]), elipsoide([-.095, .885, .035], [.09, .075, .1]));
 const hocico = funde(.028, elipsoide([.038, .873, .15], [.056, .044, .05]), elipsoide([-.038, .873, .15], [.056, .044, .05]), elipsoide([0, .842, .125], [.052, .036, .05]));
 const oreja = s => { const c = [s * .108, 1.04, -.005]; return gira({ bb: [[c[0] - .11, c[1] - .03, -.06], [c[0] + .11, c[1] + .21, .05]], d: capsula([c[0] / 1, c[1] + .02, c[2]], [c[0] + s * .012, c[1] + .165, c[2]], .078, .008).d }, c, [0, 0, 0]); };
@@ -13,7 +14,7 @@ const orejas = Object.fromEntries([-1, 1].map(s => { const f = oreja(s), z0 = -.
 module.exports = { nombre: 'Tilo', alto: 1.24, anchoTotal: .5, m, J, suela: .05,
   ojos: m.ojo, boca: { c: [0, .866, .1], r: [.082, .046, .097], w: .62, y: -.2, curva: .42, omega: .3, h: .8, g: .13 },
   colorOjos: { blanco: 'ecc062', pupila: '231d2e', parpado: NEGRO, filo: '15121c' },
-  caracter: { paso: .44, largo: .3, alza: .055, cola: 10, brio: 1 }, dedo: [.72, 1.08],
+  brazalete: B.sitio, caracter: { paso: .44, largo: .3, alza: .055, cola: 10, brio: 1 }, dedo: [.72, 1.08],
   gestos: {
     // Su gesto: sostiene una mano quieta mientras la otra cambia una condición; termina con la palma arriba.
     hito: [[0, { cy: -.045, pi: 9, hi: 7, est: -.08, aDx: .3, aDy: -.7, aDz: .3 }], [.15, { cy: .03, pi: -6, pl: -6, hi: -8, hl: -5, est: .09, aDx: .34, aDy: .88, aDz: .22, eD: 10, aIx: -.5, aIy: -.62, aIz: -.2, qc: 24 }], [.45, { est: 0, cy: 0, aDy: .74 }], [.62, { aDy: .88 }], [1.4, { pi: 0, pl: 0, hi: 0, hl: 0, qc: 0, eD: null, aDx: null, aDy: null, aDz: null, aIx: null, aIy: null, aIz: null }]],
@@ -21,6 +22,7 @@ module.exports = { nombre: 'Tilo', alto: 1.24, anchoTotal: .5, m, J, suela: .05,
   },
   reposo: { son: .4, qg: 14, qa: 0, cx: .012, cl: -2, pl: 3, hl: -3, aIx: -.44, aIy: -.84, aIz: .22, aDx: .36, oIr: 3 },
   grupos: [
+    ...B.grupos,
     { n: 'cabeza', color: C.tono(NEGRO, '4b475a', (x, y, z) => (y - .98) / .16 - Math.abs(x) * 2), brillo: 1.5, piezas: [pieza('cabeza', craneo), pieza('cabeza', hocico, .014), ...dos((l, s) => [pieza('ore' + l, orejas[s], .03), pieza('cabeza', C.capsula([s * .15, .885, .03], [s * .212, .868, .01], .045, .006), .03)]), pieza('pecho', capsula([0, .7, -.01], [0, .8, 0], .07, .075), .03)],
       marcas: [{ color: BLANCO, d: C.delante(funde(.05, elipsoide([.052, .875, .17], [.066, .058, .1]), elipsoide([-.052, .875, .17], [.066, .058, .1]), elipsoide([0, .835, .15], [.07, .05, .1]), tubo(curva([[0, .9, .17, .04], [0, .975, .185, .021], [0, 1.05, .16, .004]], 4))), .02) }, ...[-1, 1].map(s => ({ color: ROSA, brillo: 0, d: C.delante(capsula([s * .108, 1.075, .0], [s * .117, 1.17, .0], .047, .008), .001) }))] },
     { n: 'nariz', color: 'c97f86', brillo: .35, peso: 3, sinSombra: true, paso: .005, piezas: [pieza('cabeza', funde(.012, elipsoide([0, .905, .196], [.02, .0115, .012]), elipsoide([0, .896, .195], [.01, .011, .01])))] },

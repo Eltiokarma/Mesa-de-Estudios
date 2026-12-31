@@ -51,7 +51,8 @@ function abrir(raiz, op) {
   function fuente(id) { if (!VOZ[id]) return null; if (!urls.has(id)) { const b = atob(VOZ[id]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); urls.set(id, URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' }))); } return urls.get(id); }
   function cargarVoz(listo) { const id = U.ini[0]; if (VOZ[id]) return listo(true); const s = document.createElement('script'); s.src = op.voz(L.id); s.onload = () => listo(!!VOZ[id]); s.onerror = () => listo(false); document.head.appendChild(s); }
 
-  function pintar(e) { vista.pinta(e || { S, activa: null }); if (!e && L.def.magia) vista.encuadra(M.ventana(S.c, cual()), M.dentro(L.def, S, S.c, cual())); else if (!e) aula.camara({ de: S.c, a: S.c, u: 1 }); const t = vista.texto((e || { S }).S); if (t !== null) $('escrito').textContent = t; }
+  const muestra = (w, luz, s) => { vista.encuadra(w, luz); aula.escrito(w, s.V); };
+  function pintar(e) { vista.pinta(e || { S, activa: null }); if (!e && L.def.magia) muestra(M.ventana(S.c, cual()), M.dentro(L.def, S, S.c, cual()), S); else if (!e) aula.camara({ de: S.c, a: S.c, u: 1 }); const t = vista.texto((e || { S }).S); if (t !== null) $('escrito').textContent = t; }
   function verParte(p) { $('partes').innerHTML = U.partes.map((t, i) => `<li class="${i < p ? 'hecho' : i === p ? 'aqui' : ''}"><button type="button" data-p="${i}" aria-label="${i + 1}. ${t}"${i === p ? ' aria-current="step"' : ''}><i></i></button></li>`).join(''); $('cual').textContent = p < 0 ? L.tema : `${p + 1} de ${U.partes.length} · ${U.partes[p]}`; for (const b of $('partes').querySelectorAll('button')) b.onclick = () => ir(+b.dataset.p); }
   let parteVista = -2; const parte = p => { if (p !== undefined && p !== parteVista) { parteVista = p; verParte(p); } };
 
@@ -67,7 +68,7 @@ function abrir(raiz, op) {
   // Si la voz terminó y a la mano le falta, el reloj sigue solo hasta que acabe.
   function segundo() { if (reloj.audio && audio.ended) reloj = { t: Math.max(act.dur, reloj.t), antes: ahora(), audio: false }; if (reloj.audio) return reloj.t = audio.currentTime || 0; const a = ahora(); reloj.t += (a - reloj.antes) * vel; reloj.antes = a; return reloj.t; }
   /** La cámara va a donde dice el guion; en celular, además, a la mitad donde está por escribir. */
-  function mirarA(e, t) { if (L.def.magia) return plan ? vista.encuadra(M.cuadro(plan, t, cual(), quieto), M.luz(plan, (e && e.S) || S, t, cual(), quieto, e && e.activa)) : vista.encuadra(M.ventana(S.c, cual()), M.dentro(L.def, S, S.c, cual())); const r = e.activa || (e.punta && e.hecha && t < e.hecha.t1 + .5 ? e.hecha : null), s = plan && plan.l[(e.k === undefined ? -1 : e.k) + 1], q = s && s.t0 - t < 1.15 && !e.activa ? s : r, x = q && q.xs.length ? q.xs.reduce((a, p) => a + p[0], 0) / q.xs.length : null; aula.camara(V.camara(plan, t, quieto), x === null ? '' : x < L.def.sitios[0][0] ? 'dibujo' : 'cuenta'); }
+  function mirarA(e, t) { if (L.def.magia) return plan ? muestra(M.cuadro(plan, t, cual(), quieto), M.luz(plan, (e && e.S) || S, t, cual(), quieto, e && e.activa), (e && e.S) || S) : muestra(M.ventana(S.c, cual()), M.dentro(L.def, S, S.c, cual()), S); const r = e.activa || (e.punta && e.hecha && t < e.hecha.t1 + .5 ? e.hecha : null), s = plan && plan.l[(e.k === undefined ? -1 : e.k) + 1], q = s && s.t0 - t < 1.15 && !e.activa ? s : r, x = q && q.xs.length ? q.xs.reduce((a, p) => a + p[0], 0) / q.xs.length : null; aula.camara(V.camara(plan, t, quieto), x === null ? '' : x < L.def.sitios[0][0] ? 'dibujo' : 'cuenta'); }
   let previo = 0, listo = false;      // `listo`: ya va caminando a donde sigue
   function cuadro(ms) {
     if (!vivo) return; requestAnimationFrame(cuadro); if (ms - previo < 15) return; previo = ms;
@@ -145,7 +146,7 @@ function abrir(raiz, op) {
   const aviso = () => { $('aviso').hidden = !quieto; }; $('mover').onclick = () => { quieto = false; aviso(); aula.despierta(); }; aviso();
   inicio(); requestAnimationFrame(cuadro);
   const llega = () => { tilo = aula.leccion(L.def); if (modo === 'quieto') { if (!$('mandos').hidden) tilo.espera(); else tilo.cara('calma', 'saluda'); } else if (act) { plan = tilo.frase(act, L.frases[act.id] || [], S0); } };
-  { const l = L; aula.cargar(L.def).then(() => { if (vivo) return l === L ? llega() : aula.traer(L.def).then(() => vivo && llega()); }).catch(e => { if (!vivo) return; console.warn(e); $('tilo').hidden = true; }); }
+  { const l = L; aula.cargar(L.def).then(() => { if (vivo) return l === L ? llega() : aula.traer(L.def).then(() => vivo && llega()); }).catch(e => { if (!vivo) return; console.warn(e); $('tilo').hidden = true; aula.plana(L.def); }); }
   return {
     get def() { return L.def; }, get leccion() { return L; }, get estado() { return { modo, k, cola, frase: act && act.id, S, plan, t: reloj.t, vel, mudo, sub, sinAudio }; }, elegir, get pasos() { return U; }, ruta, antesDe, saltar, pausar, audio, aula, get tilo() { return tilo; }, frase, inicio,
     desde(id) { cortar(); luego = null; const l = ruta(), q = U.pasos.find(p => p.op && p.ops.some(o => p.op + o[0] === id)); S = antesDe(q ? q.op + q.ok : id); pintar(); $('mandos').hidden = false; tocar(l.includes(id) ? l.slice(l.indexOf(id)) : [id]); },
