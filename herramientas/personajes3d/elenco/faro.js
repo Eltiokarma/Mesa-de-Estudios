@@ -6,6 +6,7 @@ const m = { cadera: .37, cintura: .52, cuello: .765, cuelloZ: 0, quijada: [0, .8
   hombro: [.122, .715, 0], codo: [.202, .585, -.01], mano: [.26, .455, .035], rMano: .056, oreja: [.1, 1.08, -.01], oreja2: [.125, 1.18, -.01], ceja: [.074, 1.062, .136],
   ojo: { c: [.073, .985, .133], g: [8, 25], r: [.04, .046, .031], iris: 47, pupila: 32, ab: .9 }, cola: [[0, .37, -.1], [0, .33, -.27], [0, .46, -.45]] };
 m.dedo = C.dedoDe(m); const J = C.articulaciones(m); m.J = J;
+const B = C.brazalete(m, { r: .044, t: -.02, bandas: [[-.0098, .0044], [0, .0044], [.0098, .0044]], color: 'cf5a3c', brillo: 1.3, piedra: .0155 });      // tres vueltas de cordón
 const craneo = funde(.05, elipsoide([0, .985, 0], [.168, .145, .15]), capsula([.08, .945, .02], [.185, .912, .0], .07, .016), capsula([-.08, .945, .02], [-.185, .912, .0], .07, .016), capsula([0, .94, .08], [0, .918, .225], .078, .03));
 const oreja = s => C.punta([s * .096, 1.07, -.01], [s * .138, 1.275, -.015], .078, 2.1), or = { '-1': oreja(-1), 1: oreja(1) };
 const torso = torno([[.12, .33], [.142, .35], [.147, .44], [.14, .56], [.12, .66], [.075, .735]], [0, 0, 0], 1, .87, .02);
@@ -13,7 +14,7 @@ const rabo = tubo(curva([[0, .37, -.06, .035], [0, .32, -.19, .06], [0, .33, -.3
 module.exports = { nombre: 'Faro', alto: 1.28, anchoTotal: .5, m, J, suela: .05,
   ojos: m.ojo, boca: { c: [0, .918, .1], r: [.07, .045, .13], w: .82, y: -.42, curva: .42, omega: .12, h: .75, g: .12 }, pielBoca: ['cabeza'],
   colorOjos: { blanco: 'fffaf0', pupila: '2c1d1a', iris: '6f8a4a', parpado: 'b9652f', filo: '35201c' },
-  caracter: { paso: .38, largo: .31, alza: .06, cola: 12, brio: 1.12, mece: .9, vaiven: 1.15 }, dedo: [.72, 1.08],
+  brazalete: B.sitio, caracter: { paso: .38, largo: .31, alza: .06, cola: 12, brio: 1.12, mece: .9, vaiven: 1.15 }, dedo: [.72, 1.08],
   gestos: {
     // Saludo abierto, con el cuerpo entero. Su gesto: dos palmas como dos caminos, descarta uno y cierra las manos.
     saluda: [[0, { cx: -.014, pl: 3, est: -.025, qg: 14 }], [.14, { cx: .012, pl: -4, hl: 9, est: .03, aDx: .72, aDy: .56, aDz: .2, fD: 16, eD: 14, qg: -14 }], [.36, { fD: -18, est: 0 }], [.54, { fD: 16 }], [.72, { fD: -10 }], [.95, { qg: 0, cx: 0, pl: 0, hl: 0, fD: null, aDx: null, aDy: null, aDz: null, eD: null }]],
@@ -23,6 +24,7 @@ module.exports = { nombre: 'Faro', alto: 1.28, anchoTotal: .5, m, J, suela: .05,
   },
   reposo: { son: .7, lad: .25, qg: -16, cx: .014, cl: -3, pl: 4.5, pg: -7, hg: 5, hl: -5, aDx: .5, aDy: -.8, aDz: .1, eD: 14, aIx: .12, aIy: -.36, aIz: .5, rI: -20, eI: 22 },
   grupos: [
+    ...B.grupos,
     { n: 'cabeza', color: C.tono('b8622c', 'd98545', (x, y, z) => (y - .95) * 4 + z), brillo: 1.6, piezas: [pieza('cabeza', craneo), ...dos((l, s) => [pieza((x, y) => { const a = 1 / (1 + Math.exp((1.18 - y) / .015)); return { ['ore' + l]: 1 - a, ['or2' + l]: a }; }, or[s], .03)]), pieza('cabeza', capsula([0, 1.11, .03], [.02, 1.158, .045], .03, .006), .03)],
       marcas: [{ color: CREMA, brillo: 1.5, d: (x, y, z) => Math.max(y - (.934 - Math.max(0, z - .1) * .12 - Math.abs(Math.abs(x) - .1) * .16), .0 - z - Math.max(0, .9 - y)) }, ...[-1, 1].map(s => ({ color: C.tono('e9cfae', CREMA, (x, y) => (y - 1.1) / .1), brillo: 1.4, d: C.delante(capsula([s * .1, 1.1, .0], [s * .124, 1.205, .0], .044, .01), .004) })), { color: OSCURO, d: (x, y) => Math.max(1.2 - y - Math.abs(Math.abs(x) - .128) * .5, .055 - Math.abs(x)) }] },
     { n: 'nariz', color: NARIZ, brillo: .55, peso: 3, sinSombra: true, paso: .006, piezas: [pieza('cabeza', elipsoide([0, .94, .25], [.026, .02, .018]))] },

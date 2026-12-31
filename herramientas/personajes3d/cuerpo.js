@@ -47,6 +47,20 @@ function brazo(m, l, s, o) {
 const axila = m => (x, y, z) => { const t = Math.max(0, Math.min(1, (Math.hypot(Math.abs(x) - m.hombro[0], y - m.hombro[1], z - m.hombro[2]) - .05) / .09)); return .02 + (.005 - .02) * t * t * (3 - 2 * t); };
 /** El tronco de una pieza: abajo sigue a la cadera y arriba al pecho, y se dobla en la cintura sin costura. */
 const tronco = (m, f, k = 0) => pieza((x, y) => { const a = 1 / (1 + Math.exp((m.cintura - y) / .028)); return { cadera: 1 - a, pecho: a }; }, f, k);
+/** Una banda alrededor del antebrazo, a `t` metros de la muñeca: R su radio, h su medio ancho, r cuánto se redondea. */
+const banda = (c, u, R, h, r) => { const k = R + r + .004; return { bb: [c.map(v => v - k), c.map(v => v + k)], d: (x, y, z) => { const p = [x - c[0], y - c[1], z - c[2]], a = p[0] * u[0] + p[1] * u[1] + p[2] * u[2], q = Math.sqrt(Math.max(0, p[0] ** 2 + p[1] ** 2 + p[2] ** 2 - a * a)), A = q - R + r, B = Math.abs(a) - h + r; return Math.hypot(Math.max(A, 0), Math.max(B, 0)) + Math.min(0, Math.max(A, B)) - r; } }; };
+/** El brazalete: de ahí sale la luz con que mueven la pizarra (docs/pizarra-viva.md). Va en su izquierda, la mano mágica. La piedra es la misma en los ocho; la pulsera es de cada uno.
+    o: { r: radio del brazo ahí, t: metros desde la muñeca, h: medio ancho, color, brillo, borde, bandas: [[corrida, medio ancho]…], cuentas, piedra: su radio, engaste: color } → { grupos, sitio } */
+const PIEDRA = 'ffc45c';
+function brazalete(m, o) {
+  const w = enBrazo(m, 1), t = o.t === undefined ? -.03 : o.t, a = w(t - .01), b = w(t + .01), L = Math.hypot(...b.map((v, i) => v - a[i])), u = b.map((v, i) => (v - a[i]) / L), c = w(t), R = o.r + .006, br = o.brillo === undefined ? .5 : o.brillo;
+  // La piedra mira hacia afuera y adelante: así se ve con el brazo abajo y también con la mano en alto.
+  const f = [.62, 0, .78], k = f[0] * u[0] + f[2] * u[2], n0 = f.map((v, i) => v - k * u[i]), l = Math.hypot(...n0), n = n0.map(v => v / l), v = [u[1] * n[2] - u[2] * n[1], u[2] * n[0] - u[0] * n[2], u[0] * n[1] - u[1] * n[0]], en = (g, q, z = 0) => c.map((x, i) => x + (n[i] * Math.cos(g) + v[i] * Math.sin(g)) * q + u[i] * z), g = [], comun = { brazo: 'D', peso: 1.7, paso: .0062, blando: .004 };
+  if (o.cuentas) g.push(grupo(Object.assign({ n: 'pulsera', color: o.color, brillo: br, piezas: Array.from({ length: o.cuentas }, (_, i) => pieza('antD', esfera(en((i + .5) * 2 * Math.PI / o.cuentas, R + .004), o.h))) }, comun)));
+  else for (const [i, [z, h]] of (o.bandas || [[0, o.h]]).entries()) g.push(grupo(Object.assign({ n: 'pulsera' + i, color: o.color, brillo: br, marcas: o.borde ? [{ color: o.borde, brillo: br, cerca: true, d: (x, y, q) => h * .55 - Math.abs((x - c[0]) * u[0] + (y - c[1]) * u[1] + (q - c[2]) * u[2] - z) }] : [], piezas: [pieza('antD', banda(c.map((x, i) => x + u[i] * z), u, R + .005, h, .003))] }, comun)));
+  const r = o.piedra || .016; if (o.engaste) g.push(grupo(Object.assign({ n: 'engaste', color: o.engaste, brillo: .55, piezas: [pieza('antD', esfera(en(0, R + .001), r * 1.22))] }, comun))); g.push(grupo(Object.assign({ n: 'piedra', color: PIEDRA, brillo: .9, sinSombra: true, piezas: [pieza('antD', esfera(en(0, R + r * .5), r))] }, comun, { peso: 2.6, paso: .005 })));
+  return { grupos: g, sitio: { c: c.map(x => +x.toFixed(4)), u: u.map(x => +x.toFixed(4)), p: en(0, R + r).map(x => +x.toFixed(4)), r: +(R + .008).toFixed(4) } };
+}
 /** Mano: palma, dos dedos, el índice (que se estira al señalar) y el pulgar, con aire entre los dedos para que se lean de lejos. */
 function mano(m, l, s, r, color, op = {}) {
   const w = [m.mano[0] * s, m.mano[1], m.mano[2]], d = m.mano.map((v, i) => v - m.codo[i]), L = Math.hypot(...d), u = [d[0] / L * s, d[1] / L, d[2] / L], ad = [0, 0, 1], af = [u[1] * ad[2] - u[2] * ad[1], u[2] * ad[0] - u[0] * ad[2], u[0] * ad[1] - u[1] * ad[0]].map(v => v * s), en = (a, b, c) => w.map((v, i) => v + u[i] * a * r + ad[i] * b * r + af[i] * c * r);
@@ -84,4 +98,4 @@ const tira = (puntos, ancho, hueso, color) => { const V = [], T = [], n = puntos
 const mueve = (g, c, a) => { const f = d => gira({ bb: [[-1, -1, -1], [1, 1, 1]], d }, c, a).d; return Object.assign({}, g, { piezas: g.piezas.map(p => Object.assign({}, p, { f: gira(p.f, c, a) })), marcas: (g.marcas || []).map(q => Object.assign({}, q, { d: f(q.d) })) }); };
 /** La línea de un color sobre una forma: lo que cae dentro de `f` y del lado de adelante (z mayor que `z0`). */
 const delante = (f, z0) => (x, y, z) => Math.max(f.d(x, y, z), z0 - z);
-module.exports = Object.assign({ articulaciones, ojos, boca, tono, enBrazo, brazo, mueve, delante, axila, tronco, mano, ala, pata, dedoDe, pierna, ceja, puno, punta, tira, dos, hex, TINTA, G }, F);
+module.exports = Object.assign({ banda, brazalete, PIEDRA, articulaciones, ojos, boca, tono, enBrazo, brazo, mueve, delante, axila, tronco, mano, ala, pata, dedoDe, pierna, ceja, puno, punta, tira, dos, hex, TINTA, G }, F);

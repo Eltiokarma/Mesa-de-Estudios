@@ -6,12 +6,13 @@ const m = { cadera: .46, cintura: .62, cuello: .955, cuelloZ: 0, quijada: [0, 1.
   hombro: [.1, .895, 0], codo: [.172, .735, -.02], mano: [.225, .575, .03], rMano: .056, oreja: [0, 1.3, -.02], oreja2: [0, 1.36, -.05], ceja: [.07, 1.244, .13],
   ojo: { c: [.065, 1.158, .121], g: [2, 27], r: [.041, .047, .03], iris: 46, pupila: 31, ab: .96 }, cola: [[0, .44, -.12], [0, .36, -.24], [0, .3, -.32]] };
 m.dedo = C.dedoDe(m); const J = C.articulaciones(m); m.J = J;
+const B = C.brazalete(m, { r: .058, t: -.02, h: .0062, color: 'd3d8e0', brillo: .7, piedra: .0155 });      // un solo aro delgado
 const craneo = funde(.05, elipsoide([0, 1.15, 0], [.156, .15, .15]), capsula([0, 1.12, .1], [0, 1.115, .15], .062, .045)), abrigo = torno([[.17, .3], [.186, .31], [.168, .45], [.14, .62], [.118, .78], [.095, .89], [.06, .94]], [0, 0, 0], 1, .88, .016);
 const cresta = (g, y, L, r) => { const a = [0, 1.27, -.01 - g * .03], b = [0, 1.27 + L * Math.cos(g), -.01 - g * .03 - L * Math.sin(g)]; return capsula(a, b, r, .007); };
 module.exports = { nombre: 'Nox', alto: 1.4, anchoTotal: .46, m, J, suela: .05,
   ojos: m.ojo, boca: { c: [0, 1.1, .1], r: [.05, .05, .1], w: 0, y: 0, curva: 0, h: 0, g: .1 },
   colorOjos: { blanco: 'fdf6e6', pupila: '20202a', iris: '5c7f9c', parpado: 'd8cfbe', filo: '1b1c22' },
-  caracter: { lleva: 'ID', paso: .5, largo: .34, alza: .06, cola: 3, brio: .9, mece: .6, vaiven: .5, braceo: .45, punta: 6 }, dedo: [.85, 1.12],
+  brazalete: B.sitio, caracter: { lleva: 'ID', paso: .5, largo: .34, alza: .06, cola: 3, brio: .9, mece: .6, vaiven: .5, braceo: .45, punta: 6 }, dedo: [.85, 1.12],
   gestos: {
     // Saludo breve: el ala apenas se abre. Su gesto: un arco corto entre dos formas equivalentes, y encuadra la condición con las dos alas.
     saluda: [[0, { hi: 5 }], [.2, { hi: -2, aDx: .66, aDy: -.12, aDz: .5, rD: 40, hl: -5 }], [.85, { hi: 0, hl: 0, rD: null, aDx: null, aDy: null, aDz: null }]],
@@ -21,6 +22,7 @@ module.exports = { nombre: 'Nox', alto: 1.4, anchoTotal: .46, m, J, suela: .05,
   },
   reposo: { son: 0, cl: 0, pi: -2, hi: 3, hl: 3, aDx: -.13, aDy: -.84, aDz: -.4, aIx: .13, aIy: -.84, aIz: -.4, eD: 30, eI: 30 },
   grupos: [
+    ...B.grupos,
     { n: 'cabeza', color: C.tono(PLUMA, '55627a', (x, y, z) => (y - 1.14) * 4 - z * 1.2), brillo: 1.25, piezas: [pieza('cabeza', craneo), pieza('pecho', capsula([0, .9, 0], [0, .97, 0], .082, .082), .02), pieza('cabeza', capsula([0, 1.0, 0], [0, 1.08, 0], .082, .09), .03),
       ...[['cabeza', 0, .15, .034], ['oreI', -.6, .12, .028], ['oreD', .55, .125, .028]].map(([h, g, L, r]) => pieza(h, tubo(curva([[Math.sin(g) * .05, 1.265, .02, r], [Math.sin(g) * .1, 1.265 + L * .6, .0, r * .8], [Math.sin(g) * .17, 1.265 + L * (1 - Math.abs(g) * .25), -.06, .005]], 4)), .012))],
       marcas: [-1, 1].map(s => ({ color: DISCO, brillo: 1.2, d: C.delante(elipsoide([s * .07, 1.16, .13], [.062, .069, .1]), .03) })) },
