@@ -3,7 +3,7 @@
 (function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./sin-voz.js') : root.SinVoz, n ? require('../../nucleo/letra-de-mano.js') : root.LetraDeMano); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).onda = api; })(typeof self !== 'undefined' ? self : this, function (K, SinVoz, Letra) {
 'use strict';
 const { texto, trazo, arco, ESCRIBE, DIBUJA, RESALTA, TOCA, GIRA, PROYECTA, CAMARA, NS } = K, G = Math.PI / 180, cos = g => Math.cos(g * G), sen = g => Math.sin(g * G); void Letra;
-const O = [40, 46], R = 32, H2 = 150, O2 = [H2 + 34, 46], R2 = 26, X0 = H2 + 71, POR = .185, F = X0 + 360 * POR, H = H2 + 146;
+const O = [40, 46], R = 32, H2 = 150, O2 = [H2 + 34, 46], R2 = 26, X0 = H2 + 71, POR = .185, H = H2 + 146;
 const en = (o, r, g) => [o[0] + r * cos(g), o[1] + r * sen(g)], P1 = V => en(O, R, V.th), P2 = V => en(O2, R2, V.t), T2 = V => [X0 + POR * V.t, 46 + R2 * sen(V.t)];
 /** El valor con dos decimales mientras se mueve, y como se escribe cuando se detiene. */
 const num = (x, quieto) => { const r = (Math.round(x * 100) / 100 || 0).toFixed(2); return (quieto ? r.replace(/\.?0+$/, '') : r).replace('.', ',').replace('-', '−'); }, lee = (f, n) => V => { const g = V.th, q = Math.abs(g - Math.round(g / 30) * 30) < .01; return `${n} ${Math.round(g)}° = ${num(f(g), q)}`; };
@@ -20,9 +20,9 @@ const P = {
   rad0: trazo(rayas(O, en(O, R, 30)), 't', 1, { encima: 1 }), pt0: punto(() => en(O, R, 30), 'o', 1), nivel: trazo(rayas(en(O, R, 30), en(O, R, 150)), 'o', 1, { encima: 1 }), a30: trazo([...arco(O, 19, 0, 30, 8), ...arco(O, 19, 150, 180, 8)], 'v', 1.3),
   // La hoja de al lado: la misma vuelta, y sus alturas una al costado de la otra
   ejes2: trazo([[[H2 + 5, 46], [H2 + 63, 46]], [[O2[0], 17], [O2[0], 75]]], 'm', .9), circ2: trazo(arco(O2, R2, 0, 360, 48), 't', 1.2), radio2: trazo(V => [[O2, P2(V)]], 't', 1.8), pto2: punto(P2),
-  recta: trazo([[[X0, 46], [H, 46]], [[X0, 18], [X0, 74]], [[X0 + 180 * POR, 44.4], [X0 + 180 * POR, 47.6]], [[F, 44.4], [F, 47.6]]], 'm', .9), n180: texto('180°', X0 + 180 * POR + 2.4, 49.4, 'v', 7.2), n360: texto('360°', F, 49.4, 'v', 7.2, { centro: 1 }), u1: texto('1', X0 - 6, 68.4, 'o', 7.2), m1: texto('−1', X0 - 9.6, 16.6, 'o', 7.2),
+  recta: trazo([[[X0, 46], [H, 46]], [[X0, 18], [X0, 74]], ...[90, 180, 270, 360].map(g => [[X0 + g * POR, 44.4], [X0 + g * POR, 47.6]])], 'm', .9), guias: trazo([180, 360].flatMap(g => rayas([X0 + g * POR, 43.6], [X0 + g * POR, 16.6])), 'm', .8, { encima: 1 }), ...Object.fromEntries([180, 360].map(g => ['n' + g, texto(g + '°', X0 + g * POR, 7.6, 'v', 7.2, { centro: 1 })])), u1: texto('1', X0 - 6, 68.4, 'o', 7.2), m1: texto('−1', X0 - 9.6, 16.6, 'o', 7.2),
   lleva: trazo(V => rayas(P2(V), T2(V)), 'o', 1, { encima: 1 }), onda: trazo(onda, 'o', 2, { encima: 1 }), pta: trazo(V => V.t > .5 ? arco(T2(V), 1.3, 90, 450, 12) : [], 'o', 1.8, { encima: 1 }),
-  y: texto('y = [o:sen] [v:θ]', X0 + 20, 79.6, 't', 8), ala2: trazo(V => linea(P2(V), [O2[0], P2(V)[1]]), 'i', 1.8, { encima: 1 }), alto2: trazo(V => linea(P2(V), [P2(V)[0], O2[1]]), 'o', 1.8, { encima: 1 }), s210: texto('sen 210° = −0,5', X0 + 10, 4.4, 'o', 7.6),
+  y: texto('y = [o:sen] [v:θ]', X0 + 20, 79.6, 't', 8), ala2: trazo(V => linea(P2(V), [O2[0], P2(V)[1]]), 'i', 1.8, { encima: 1 }), alto2: trazo(V => linea(P2(V), [P2(V)[0], O2[1]]), 'o', 1.8, { encima: 1 }), s210: texto('sen 210° = −0,5', H2 + 3.4, 5.6, 'o', 7.6),
 };
 const UNA = { pc: [2, 3, 148, 89], cel: [2, -20, 148, 90] }, DOS = { pc: [H2 + 2, 3, H2 + 148, 89], cel: [H2 + 2, -20, H2 + 148, 90] };
 const def = { quien: 'mara', mira: UNA, w: 302, h: 92, magia: true, sitios: [[146, 128], [999, 246]], inicio: { th: 0, t: 0, tm: 0 }, hay: ['gira', 'gir2', 'lleva', 'onda', 'pta'], piezas: P }, L = { rapidez: 1.4 };
@@ -37,7 +37,7 @@ const frases = {
   b2: [vuelta(O, 90, 150, 'baja', 2)],
   b3: [DIBUJA('a30', '30°'), DIBUJA('rad0', undefined, undefined, L), DIBUJA('pt0', undefined, undefined, L), DIBUJA('nivel', 'misma')],
   b4: [TOCA([en(O, R, 150)[0] + 14, en(O, R, 150)[1]], 'coseno', .6), TOCA([97, 38], 'signo', .7)],
-  c1: [CAMARA(DOS, 0, 1.4), DIBUJA('ejes2', undefined, undefined, L), DIBUJA('circ2', undefined, undefined, L), DIBUJA('radio2', undefined, undefined, L), DIBUJA('pto2', undefined, undefined, L), DIBUJA('recta', undefined, undefined, L), ESCRIBE('n180', undefined, undefined, L), ESCRIBE('n360', undefined, undefined, L), ESCRIBE('u1', undefined, undefined, L), ESCRIBE('m1', undefined, undefined, L)],
+  c1: [CAMARA(DOS, 0, 1.4), DIBUJA('ejes2', undefined, undefined, L), DIBUJA('circ2', undefined, undefined, L), DIBUJA('radio2', undefined, undefined, L), DIBUJA('pto2', undefined, undefined, L), DIBUJA('recta', undefined, undefined, L), DIBUJA('guias', undefined, undefined, { rapidez: 2 }), ...[180, 360].map(g => ESCRIBE('n' + g, undefined, undefined, { rapidez: 1.7 })), ESCRIBE('u1', undefined, undefined, L), ESCRIBE('m1', undefined, undefined, L)],
   rrec: [], rond: [], rcir: [], rns: [],
   c2: [vuelta(O2, 0, 360, 'giro', 6.5, { tm: 360 })],
   c3: [TOCA([X0 + 90 * POR, 72], 'hasta', .5), TOCA([X0 + 180 * POR, 46], 'cero', .5), TOCA([X0 + 270 * POR, 20], 'llega', .5)],
