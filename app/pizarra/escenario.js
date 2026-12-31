@@ -12,7 +12,7 @@
   function abrir(op) {
     const $ = op.$; T = window.THREE; const malla = op.malla || (async q => { const r = await fetch(`${op.personajes}${q}-0.bin`); if (!r.ok) throw new Error(q); return new Uint8Array(await r.arrayBuffer()); }); let cerrado = false;
     let magia = false, TAM = window.PizarraViva.TAM;      // con la mano mágica la cámara no se mueve y él mide otra cosa: lo dice PizarraMagica.PLANO
-    const lienzo = $('tilo'), caja = $('escena'), plano = $('plano'), quieto = op.quieto; let F = null, r = null, esc, suyo, cam, som, nodo, pared, plumon, mota, uH, uB, actor = null, dir = null, ficha = null, antes = 0, ve = true, sucio = true, lento = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), hora = 0, agarre = 0, tinta = '', borrando = 0;
+    const lienzo = $('tilo'), caja = $('escena'), plano = $('plano'), quieto = op.quieto; let F = null, r = null, esc, suyo, cam, som, nodo, pared, plumon, mota, uH, uB, actor = null, dir = null, ficha = null, antes = 0, ve = true, sucio = true, lento = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), hora = 0, agarre = 0, tinta = '', borrando = 0, objetos = null, conObjetos = false, escrito = null, llano = null, sinTarjeta = false;
     // ---------- La cámara: el ojo no se mueve; se corre y se acerca el encuadre ----------
     // Lo que se quiere ver sale del guion: { de, a, u } entre dos partes de la pizarra. «todo» es la foto entera en PC y, en celular, la mitad donde está trabajando.
     let zona = 'cuenta', pide = { de: 'todo', a: 'todo', u: 1 }, clave = '', ver = null, va = null, corre = 0; const ojo = () => F.ojo, celular = () => !op.ancha();
@@ -119,7 +119,7 @@
         const s = ultM.T, L = .17 * e, l = []; for (let i = 0; i <= 8; i++) { const x = i / 4 - 1; l.push([s[0] + (ultM.palma === 2 ? x * L : 0), s[1] + (ultM.palma === 1 ? x * L : 0), .03, 1, garra * (1 - x * x)]); } brillo.cinta(l, .016 * e, PRIMOR); brillo.disco([s[0], s[1], .03], .13 * e, [1, .8, .35], .3 * garra);
       } else if (garra > .02 && ultM) { // la mano que toma de lejos: un aro en la palma y otro, igual, en lo que tomó
         const s = ultM.T, pu = ultM.puño === undefined ? (ultM.limpia ? 0 : 1) : ultM.puño;
-        const o = [s[0], s[1], .03], R = (ultM.limpia ? .1 : .085 - .02 * pu) * e; brillo.disco(o, R * 1.5, [1, .8, .35], .42 * garra); brillo.aro(o, R, .012 * e, PRIMOR, garra); for (let i = 0; i < 4; i++) { const x = t * 1.9 + i * Math.PI / 2; brillo.estrella([o[0] + Math.cos(x) * R * 1.3, o[1] + Math.sin(x) * R * 1.3, .032], .02 * e, PRIMOR, garra, x); }
+        const o = [s[0], s[1], .03], R = (ultM.limpia ? .1 : .085 - .02 * pu) * e; brillo.disco(o, R * 1.5, [1, .8, .35], .28 * garra); brillo.aro(o, R, .009 * e, PRIMOR, .75 * garra); for (let i = 0; i < 4; i++) { const x = t * 1.9 + i * Math.PI / 2; brillo.estrella([o[0] + Math.cos(x) * R * 1.3, o[1] + Math.sin(x) * R * 1.3, .032], .02 * e, PRIMOR, garra, x); }
       } brillo.listo(); void punteado;
     }
 
@@ -134,13 +134,13 @@
     function pintar() {
       const l = actor.lugar; for (const n of [nodo, pared]) { n.position.set(l.x, 0, l.z); n.rotation.y = l.g; } uH.value.set(actor.huesos); uB.value.set(actor.boca); const C = Math.cos(l.g), S = Math.sin(l.g);
       ['I', 'D'].forEach((q, j) => { const p = actor.info['pie' + q], x = p[0], z = p[2] + .022, al = Math.max(0, p[1] - ficha.suela), k = .125 + al * .5; som.pon(0, j, l.x + x * C + z * S, l.z - x * S + z * C, C * k, -S * k, S * k * 1.32, C * k * 1.32, .5 / (1 + al * 13)); });
-      const h = Math.hypot(SOL[0], SOL[2]), dx = -SOL[0] / h, dz = -SOL[2] / h, L = .4; som.pon(0, 2, l.x + dx * L * .6, l.z + dz * L * .3, dx * L, dz * L, dz * .24, -dx * .24, .24 / (1 + l.y * 1.6)); r.render(esc, cam);
+      const h = Math.hypot(SOL[0], SOL[2]), dx = -SOL[0] / h, dz = -SOL[2] / h, L = .4; som.pon(0, 2, l.x + dx * L * .6, l.z + dz * L * .3, dx * L, dz * L, dz * .24, -dx * .24, .24 / (1 + l.y * 1.6)); r.clear(); if (conObjetos) objetos.pinta(r, cam); r.render(esc, cam);
     }
     let habia = '', donde = null;
     function paso(t) {
-      const dt = antes ? t - antes : .016; antes = t; hora += Math.min(dt, .1); if (!ve || !F) return; enfoca(); if (!actor) return;
+      const dt = antes ? t - antes : .016; antes = t; hora += Math.min(dt, .1); if (!ve || !F) return; enfoca(); if (llano) sinGpu(); if (!actor) return;
       if (dt < .2) { lento += (dt - lento) * .04; if (lento > .036 && dpr > 1 && hora > 3) { dpr = Math.max(1, dpr - .35); lento = .016; colocar(); } }
-      const x = Math.min(.1, Math.max(.001, dt)); let vivo = actor.paso(Math.min(.05, x)); if (x > .05) vivo = actor.paso(x - .05) || vivo; utiles(x);
+      const x = Math.min(.1, Math.max(.001, dt)); if (objetos) { conObjetos = objetos.pon(escrito && escrito.w, Mg.PLANO[celular() ? 'cel' : 'pc'].R, escrito && escrito.V, quieto() ? 0 : hora); if (conObjetos) sucio = true; } let vivo = actor.paso(Math.min(.05, x)); if (x > .05) vivo = actor.paso(x - .05) || vivo; utiles(x);
       // Con movimiento reducido no vuela: aparece donde hace falta, con un fundido corto.
       { const l = actor.lugar, d = donde ? Math.hypot(l.x - donde[0], l.y - donde[1]) : 0; if (quieto() && d > .06 && lienzo.animate) lienzo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); donde = [l.x, l.y]; }
       const q = quieto() ? actor.boca[4] + ',' + actor.huesos.slice(36, 48).join() + actor.huesos.slice(240, 300).join() + tinta : ''; if (!vivo && !sucio && q === habia) return; habia = q; sucio = false; pintar();
@@ -151,17 +151,20 @@
     function entra(q) { const e = elenco[q] && elenco[q].listo; if (!e || !r) { lienzo.style.visibility = 'hidden'; actor = null; quien = ''; return false; } if (quien !== q) { quien = q; ficha = e.ficha; actor = e.actor; nodo.geometry = pared.geometry = e.geo; } lienzo.style.visibility = ''; return true; }
     async function cargar(def) {
       F = (await json(op.base + 'fondo.json')).viva; if (cerrado) return; $('fondo').src = op.base + 'fondo-viva.webp'; const [x0, x1, y0, y1] = F.ver, [a, b, w, h] = F.pizarra; Object.assign($('dib').style, { left: (a - x0) / (x1 - x0) * 100 + '%', top: (y1 - b - h) / (y1 - y0) * 100 + '%', width: w / (x1 - x0) * 100 + '%', height: h / (y1 - y0) * 100 + '%' }); colocar(); if (!T || !window.WebGLRenderingContext) throw new Error('sin 3D'); const e = await traer(id(def)); if (cerrado) return;
-      r = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' }); r.outputColorSpace = T.SRGBColorSpace; r.setClearColor(0, 0); esc = new T.Scene(); cam = new T.PerspectiveCamera(); som = A.sombras(T, 1); suyo = new T.Group(); suyo.scale.setScalar(TAM); esc.add(suyo); suyo.add(som.nodo);
+      r = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true, powerPreference: 'high-performance' }); r.outputColorSpace = T.SRGBColorSpace; r.setClearColor(0, 0); r.autoClear = false; esc = new T.Scene(); cam = new T.PerspectiveCamera(); som = A.sombras(T, 1); suyo = new T.Group(); suyo.scale.setScalar(TAM); esc.add(suyo); suyo.add(som.nodo);
       const v3 = q => v(...q); uH = { value: new Float32Array(P.NB * 12) }; uB = { value: new Float32Array(P.NBOCA * 3) }; const geo = e.geo;
       nodo = new T.Mesh(geo, A.material(T, { uH, uB, uSol: { value: v3(SOL).normalize() }, uColorSol: { value: v3(LUZ.sol) }, uCielo: { value: v3(LUZ.cielo) }, uPiso: { value: v3(LUZ.piso) }, uBorde: { value: v3(LUZ.borde) }, uDaSol: { value: 1 } })); nodo.frustumCulled = false; nodo.renderOrder = 2; pared = sombraPared(geo); suyo.add(pared, nodo); hacerUtiles();
-      entra(id(def)); colocar();
+      entra(id(def)); colocar(); if (window.ObjetosPizarra) objetos = window.ObjetosPizarra.abrir(T, { sol: SOL, pizarra: F.pizarra });
     }
     /** Tilo se prepara para una lección. Sin 3D no hay actor, y la pizarra se hace sola. */
-    function leccion(def) { modo(def); if (brillo) { brillo.limpia(); brillo.listo(); } if (!entra(id(def))) { dir = null; return null; } dir = (magia ? Mg : window.PizarraViva).director(actor, def, { mundo, alumno, quieto, vista: () => (celular() ? 'cel' : 'pc') }); dir.ponte(def.sitios[1][1], false, true); actor.mirar(alumno()); if (quieto()) actor.paso(.02); else actor.asentar(1); sucio = true; return dir; }
+    function leccion(def) { modo(def); if (objetos) objetos.carga(def); else if (sinTarjeta) plana(def); if (brillo) { brillo.limpia(); brillo.listo(); } if (!entra(id(def))) { dir = null; return null; } dir = (magia ? Mg : window.PizarraViva).director(actor, def, { mundo, alumno, quieto, vista: () => (celular() ? 'cel' : 'pc') }); dir.ponte(def.sitios[1][1], false, true); actor.mirar(alumno()); if (quieto()) actor.paso(.02); else actor.asentar(1); sucio = true; return dir; }
     const ro = new ResizeObserver(colocar), io = window.IntersectionObserver ? new IntersectionObserver(e => { ve = e[e.length - 1].isIntersecting; }) : null; ro.observe(caja); if (io) io.observe(caja);
     // Al salir se devuelve la memoria del video: el salón sigue abierto detrás con su propio lienzo.
-    function cerrar() { cerrado = true; ve = false; ro.disconnect(); if (io) io.disconnect(); for (const q of Object.values(elenco)) if (q.listo) q.listo.geo.dispose(); if (!r) return; esc.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.material) for (const x of [].concat(m.material)) x.dispose(); }); r.dispose(); const x = r.getContext().getExtension('WEBGL_lose_context'); if (x) x.loseContext(); r = null; actor = dir = null; }
-    return { cargar, traer: def => (r ? traer(id(def)) : Promise.reject(new Error('sin 3D'))), leccion, modo, cerrar, paso, camara, get magia() { return magia; }, arrastra, colocar, get dir() { return dir; }, get actor() { return actor; }, get zona() { return zona; }, get ver() { return ver; }, get F() { return F; }, despierta() { if (actor) actor.asentar(.3); sucio = true; } };
+    /** Sin WebGL no hay compañero, pero lo que sale de la pizarra se dibuja igual, en un lienzo común encima de lo escrito. */
+    function plana(def) { sinTarjeta = true; if (cerrado || llano || !F || !T || !window.ObjetosPizarra || !(def && def.objetos)) return; const c = document.createElement('canvas'), g = c.getContext('2d'); if (!g) return; c.setAttribute('aria-hidden', 'true'); Object.assign(c.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none' }); caja.insertBefore(c, lienzo); cam = cam || new T.PerspectiveCamera(); objetos = window.ObjetosPizarra.abrir(T, { sol: SOL, pizarra: F.pizarra }); objetos.carga(def); llano = { c, g, k: '' }; aplica(); }
+    function sinGpu() { const w = caja.clientWidth, h = caja.clientHeight, d = Math.min(Math.max(dpr, 1.4), 2, Math.sqrt(1.7e6 / (w * h || 1))), k = escrito && ver ? JSON.stringify([escrito.w, escrito.V, ver, w, h]) : ''; if (!k || k === llano.k) return; llano.k = k; const W = Math.round(w * d), H = Math.round(h * d); llano.c.width = W; llano.c.height = H; objetos.pon(escrito.w, Mg.PLANO[celular() ? 'cel' : 'pc'].R, escrito.V, 0); objetos.pintaPlano(llano.g, cam, W, H); }
+    function cerrar() { cerrado = true; ve = false; ro.disconnect(); if (io) io.disconnect(); for (const q of Object.values(elenco)) if (q.listo) q.listo.geo.dispose(); if (!r) return; if (objetos) objetos.cerrar(); esc.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.material) for (const x of [].concat(m.material)) x.dispose(); }); r.dispose(); const x = r.getContext().getExtension('WEBGL_lose_context'); if (x) x.loseContext(); r = null; actor = dir = null; }
+    return { cargar, plana, /** Lo escrito como está ahora: qué parte se ve y con qué valores. De ahí salen los objetos. */ escrito(w, V) { escrito = { w, V }; }, traer: def => (r ? traer(id(def)) : Promise.reject(new Error('sin 3D'))), leccion, modo, cerrar, paso, camara, get magia() { return magia; }, arrastra, colocar, get dir() { return dir; }, get actor() { return actor; }, get zona() { return zona; }, get ver() { return ver; }, get F() { return F; }, despierta() { if (actor) actor.asentar(.3); sucio = true; } };
   }
   window.Escenario = { abrir };
 })();
