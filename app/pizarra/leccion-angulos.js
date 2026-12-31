@@ -24,8 +24,8 @@ const P = {
   c1: trazo(copia(MA, 'g1', 's1', IZQ), 'm', 1.1), c2: trazo(copia(MB, 'g2', 's2', DER), 'm', 1.1), tri: trazo(V => [[A, B, C(V), A]], 't', 1.4), m1: punto(MA), m2: punto(MB), recta: trazo(V => [[[V.cx - 71, V.cy], [V.cx + 71, V.cy]]], 't', 2.2, { encima: 1 }),
   eA: texto('esquina', A[0], 10, 't', 7.6, { centro: 1 }), eB: texto('esquina', B[0], 10, 't', 7.6, { centro: 1 }), eC: texto('punta', V => V.cx, V => V.cy + 5, 't', 7.6, { centro: 1 }),
   nA: letra('A', 'o', V => [A, dir(A, C(V)) / 2], 19), nB: letra('B', 'e', V => [B, 90 + dir(B, C(V)) / 2]), nC: letra('C', 'i', V => [C(V), 180 + (dir(A, C(V)) + dir(B, C(V))) / 2, V.lc]), tA: letra('A', 'o', V => [C(V), 180 + dir(A, C(V)) / 2]), tB: letra('B', 'e', V => [C(V), 270 + dir(B, C(V)) / 2], 25),
-  // La base va hacia la derecha; después de media vuelta, la de cada copia apunta al revés.
-  pb: trazo(flechita(85, 22), 'v', 1.3, { encima: 1 }), p1: trazo(V => flechita(V.cx - 34, V.cy, -1), 'v', 1.3, { encima: 1 }), p2: trazo(V => flechita(V.cx + 34, V.cy, -1), 'v', 1.3, { encima: 1 }), q1: texto('paralela', 5.5, 79.5, 'v', 7.2), q2: texto('a la base', 5.5, 70.2, 'v', 7.2),
+  // Las puntas marcan paralelas, así que las tres miran al mismo lado.
+  pb: trazo(flechita(85, 22), 'v', 1.3, { encima: 1 }), p1: trazo(V => flechita(V.cx - 34, V.cy), 'v', 1.3, { encima: 1 }), p2: trazo(V => flechita(V.cx + 34, V.cy), 'v', 1.3, { encima: 1 }), q1: texto('paralela', 5.5, 79.5, 'v', 7.2), q2: texto('a la base', 5.5, 70.2, 'v', 7.2),
   vuelta: trazo(V => [...arco(C(V), MR, 180, 360, 28), [[V.cx + MR - 2.6, V.cy - 3.6], [V.cx + MR, V.cy - .6], [V.cx + MR + 2.4, V.cy - 3.8]]], 'v', 1.4), suma: texto('[o:A] + [e:B] + [i:C] = 180°', 101, 80, 't', 8.4, { centro: 1 }),
   a20: texto('20°', 45, 9, 'o', 8.6, { centro: 1 }), a30: texto('30°', 125, 9, 'e', 8.6, { centro: 1 }), falta: texto('?', CHATO[0], CHATO[1] + 3.6, 'i', 9.6, { centro: 1 }), sale: texto('130°', CHATO[0], CHATO[1] + 3.6, 'i', 8.6, { centro: 1 }),
   d20: pedazo(0, 20, 'o'), d30: pedazo(20, 50, 'e'), d130: pedazo(50, 180, 'i'), media: trazo([[[O[0] - RM - 3, O[1]], [O[0] + RM + 3, O[1]]], ...arco(O, RM, 180, 360, 36)], 't', 1.4), n50: texto('50°', ...en(26, 15.6), 't', 7.2, { centro: 1 }), n130: texto('130°', ...en(115, 15), 'i', 8, { centro: 1 }),
@@ -41,7 +41,7 @@ const frases = {
   b0b: [CAMARA(TODO, 'busco')],
   b1: [MUEVE({ s1: 1 }, V => sale(MA(V), IZQ, V.s1), 'copia', .7), MUEVE({ s1: 0 }, V => sale(MA(V), IZQ, V.s1), undefined, .6), DIBUJA('m1', 'mitad'), GIRA({ g1: 180 }, MA(CASA), V => rot(A, MA(V), V.g1), 'giro', 2.2, { que: ['c1', 'kA'] })],
   b2: [RECORRE([A, MA(CASA), C0], 'extremos'), ESCRIBE('tA', 'llega')],
-  b3: [RESALTA('r1', 'base'), DIBUJA('pb'), DIBUJA('p1', 'apunta'), RESALTA('rb', 'sigue'), ESCRIBE('q1', 'acostada', undefined, R), ESCRIBE('q2', undefined, undefined, R)],
+  b3: [RESALTA('r1', 'base'), DIBUJA('pb'), DIBUJA('p1', 'acostada'), RESALTA('rb', 'otra'), ESCRIBE('q1', 'paralela', undefined, R), ESCRIBE('q2', undefined, undefined, R)],
   b4: [MUEVE({ s2: 1 }, V => sale(MB(V), DER, V.s2), 'copia', .6), MUEVE({ s2: 0 }, V => sale(MB(V), DER, V.s2), undefined, .5), DIBUJA('m2'), GIRA({ g2: -180 }, MB(CASA), V => rot(B, MB(V), V.g2), 'lo mismo', 2, { vuelta: -180, que: ['c2', 'kB'] }), ESCRIBE('tB', 'llega')],
   b4b: [RESALTA('l1', 'comparte'), RESALTA('l2', 'lado')],
   b5: [BORRA(['l1', 'l2'], 0, { rapidez: 1.8, ancho: 20 }), TOCA([C0[0] - 34, C0[1] - 3], 'dos', .5), RESALTA('r2', 'acostadas'), DIBUJA('p2')],
@@ -66,7 +66,7 @@ const guion = SinVoz.frases([
   ['b0b', 0, 'piensa', '¿Se compensan justo? A ojo diría que sí, pero busco la razón: junto los tres ángulos en la punta.', S1],
   ['b1', 1, 'explica', 'Clavo una copia del triángulo a mitad del lado izquierdo y la giro media vuelta: sus ángulos no cambian.', S1],
   ['b2', 1, 'curioso', 'Al girar ahí, los extremos del lado cambian de sitio: la esquina izquierda de la copia llega a la punta.', S1],
-  ['b3', 1, 'piensa', 'La base de la copia, con media vuelta, apunta al revés, pero sigue acostada.', S2],
+  ['b3', 1, 'piensa', 'La base de la copia, con media vuelta, queda acostada otra vez: es paralela a la de abajo.', S2],
   ['b4', 1, 'explica', 'Con otra copia hago lo mismo por el lado derecho, y la otra esquina también llega a la punta.', S1],
   ['b4b', 1, 'explica', 'Los tres ángulos quedan pegados, porque cada copia comparte un lado con el triángulo.', S1],
   ['b5', 1, 'curioso', 'Y por la punta pasan ahora dos bases acostadas, una hacia cada lado.', S1],
