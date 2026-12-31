@@ -22,6 +22,8 @@ Dos hileras de cuatro. Cada módulo mira al pasillo y 20° hacia la puerta, para
 
 La izquierda va de los números al razonamiento; la derecha, de las figuras a las ciencias. Los vecinos son parientes. La mesa del alumno está a 3,6 m de la puerta, al centro.
 
+Con más de ocho cursos: `docs/aula-quince-cursos.md` (propuesta, sin construir).
+
 ## Paleta
 
 Es de día, a media tarde. El sol entra por las ventanas del oeste, a 30° de altura, y deja la forma de cada ventana en el pasillo; el cielo aclara todo lo demás por los dos lados, así que ninguna sombra llega a negra. Las campanas están apagadas; cada curso conserva su foco, a la vista en el tijeral, apenas más claro que lo que lo rodea. Todas las luces están en `herramientas/aula3d/luz.py`, con su razón.

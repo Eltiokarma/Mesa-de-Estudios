@@ -137,6 +137,15 @@ La pizarra es la misma; la forma de dirigirla sale del carácter (docs/personaje
 - **«Dos que se contradicen»** (Faro): primero prueba caso por caso y después muestra el camino corto. Qué letrero dice la verdad lo calcula la lección; no está escrito a mano.
 - **«El agua, átomo por átomo»:** el dibujo, la ecuación y el inventario comparten columnas. Un átomo que se va deja su silueta, para que «antes» se siga viendo; el que falta se dibuja como hueco.
 
+## La pizarra no obliga a recortar
+
+Decisión de Gerson, 31 de diciembre. Vale para todas las lecciones.
+
+- **No se recorta nada de «Las monedas de Nico» ni de «El carrito de Rosa».** Los cortes que se habían propuesto quedan descartados: «Con letras» y la regla en Nico; el peso, la normal y el piso liso en Rosa.
+- Si algo no entra o no se entiende, primero se busca otra forma de explicarlo: una segunda pizarra, un objeto, una animación en 3D. Solo se borra lo que confunde o satura.
+- El personaje no dicta para que el alumno copie en su cuaderno.
+- Salir de la pizarra hacia una escena 3D se trabaja aparte; aquí se anota cuando esté.
+
 ## En el salón
 
 - **Cómo se llega:** al entrar a un curso, el compañero lleva un cartel con el nombre de su lección. Se abre con un toque en el cartel o en él, con la tecla E o con «Pizarra con …» en los botones del curso. También caminando hasta él. Ofrece la primera que no has terminado. La ruta es `#/pizarra/<id>` y «Volver» regresa al curso.
