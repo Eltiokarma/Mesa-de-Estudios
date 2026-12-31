@@ -118,4 +118,5 @@ Las del contrato, más estas:
 - `GET /api/resultados` (el resumen de `nucleo/medicion.js` en el servidor): fase C4. Por ahora se descarga `GET /api/colegio/eventos` y se pasa por `node herramientas/analizar-medicion.js`.
 - Migraciones con Alembic: hoy las tablas se crean al arrancar, y un cambio de columnas en producción requerirá una migración.
 - `GET /api/colegio/eventos` devuelve todo de una vez; con muchos meses de datos convendrá paginar.
-- En el panel, los botones para dar de baja a un profesor y borrar a un alumno. El servidor ya lo hace: `PUT /api/colegio/profesores/{usuario}/activo` y `DELETE /api/colegio/alumnos/{usuario}`. Para borrar a todos los alumnos de un colegio que terminó: `python -m app.crear_admin --borrar-alumnos-de <id> --si`.
+- En el panel, crear un profesor y asignarle secciones: el servidor ya lo hace, la pantalla no.
+- Borrar a un alumno no toca los respaldos de la base: sigue en ellos hasta que cada uno venza.

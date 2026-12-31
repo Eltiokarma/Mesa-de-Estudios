@@ -92,7 +92,7 @@ Con esto, `?salida=fisica` y `?soluciones=` dejan de ser enlaces que se reparten
   - una tabla por sección, con cada alumno, los módulos vistos, la entrada y la salida por curso, y los errores más frecuentes;
   - botones para abrir la salida y las soluciones;
   - reinicio de contraseña.
-- **Panel del administrador:** subir la lista, imprimir las tarjetas y descargar resultados.
+- **Panel del administrador:** subir la lista, imprimir las tarjetas, descargar resultados, quitar o devolver el acceso a un profesor y borrar a un alumno (pide escribir su usuario; 31 dic 2026).
 
 ## Qué pasa con lo que ya existe
 

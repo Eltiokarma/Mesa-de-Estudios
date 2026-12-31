@@ -86,7 +86,7 @@ function crear({ ttlAcceso = 15 * 60 * 1000, ttlRenovacion = 30 * 864e5, ahora =
       if (d.fallos.filter(x => x.usuario === usuario).length >= 5 || d.fallos.filter(x => x.ip === ip).length >= 5)
         return err('demasiados-intentos', 429, 'Demasiados intentos. Espera unos minutos y vuelve a probar.');
       const u = d.usuarios[usuario];
-      if (!u || u.contrasena !== contrasena) { d.fallos.push({ usuario, ip, t: ahora() }); return err('credenciales', 401, 'Usuario o contraseña incorrectos.'); }
+      if (!u || u.activo === false || u.contrasena !== contrasena) { d.fallos.push({ usuario, ip, t: ahora() }); return err('credenciales', 401, 'Usuario o contraseña incorrectos.'); }
       return { estado: 200, cuerpo: emitir(u) };
     }
     if (metodo === 'POST' && ruta === '/api/renovar') {
@@ -106,6 +106,7 @@ function crear({ ttlAcceso = 15 * 60 * 1000, ttlRenovacion = 30 * 864e5, ahora =
     const a = d.acceso.get(String(cab.authorization || '').replace(/^Bearer /, ''));
     if (!a || a.expira < ahora()) return err('token-vencido', 401, 'Tu sesión venció.');
     const u = d.usuarios[a.usuario];
+    if (!u || u.activo === false) return err('no-autorizado', 401, 'Tienes que ingresar.');
     if (u.debe_cambiar && !(metodo === 'PUT' && ruta === '/api/contrasena')) return err('debe-cambiar', 403, 'Primero elige una contraseña nueva.');
     if (metodo === 'PUT' && ruta === '/api/contrasena') {
       const { actual, nueva } = json(cuerpo);
@@ -187,6 +188,22 @@ function crear({ ttlAcceso = 15 * 60 * 1000, ttlRenovacion = 30 * 864e5, ahora =
       if (ruta === '/api/colegio/alumnos' && metodo === 'POST') return cargarCSV(csvDe(cuerpo, cab), q.get('formato'));
       if (ruta === '/api/colegio/alumnos' && metodo === 'GET')
         return { estado: 200, cuerpo: Object.values(d.usuarios).filter(x => x.rol === 'alumno').map(x => ({ nombre: x.nombre, usuario: x.usuario, seccion: x.seccion, dni: x.dni ? '…' + x.dni.slice(-3) : '' })) };
+      if ((m = ruta.match(/^\/api\/colegio\/alumnos\/([^/]+)$/)) && metodo === 'DELETE') {
+        const x = d.usuarios[decodeURIComponent(m[1])];
+        if (!x || x.rol !== 'alumno') return err('no-existe', 404, 'No encontramos a ese alumno.');
+        delete d.usuarios[x.usuario]; delete d.estados[x.alumno];
+        for (const k of [...d.eventos.keys()]) if (k.startsWith(x.alumno + '|')) d.eventos.delete(k);
+        return { estado: 200, cuerpo: { borrado: true } };
+      }
+      if (ruta === '/api/colegio/profesores' && metodo === 'GET')
+        return { estado: 200, cuerpo: Object.values(d.usuarios).filter(x => x.rol === 'profesor').map(x => ({ usuario: x.usuario, nombre: x.nombre, secciones: x.secciones, activo: x.activo !== false })) };
+      if ((m = ruta.match(/^\/api\/colegio\/profesores\/([^/]+)\/activo$/)) && metodo === 'PUT') {
+        const x = d.usuarios[decodeURIComponent(m[1])];
+        if (!x || x.rol !== 'profesor') return err('no-existe', 404, 'No encontramos a ese profesor.');
+        x.activo = !!json(cuerpo).activo;
+        if (!x.activo) for (const [k, r] of d.renov) if (r.usuario === x.usuario) d.renov.delete(k);
+        return { estado: 200, cuerpo: { usuario: x.usuario, activo: x.activo } };
+      }
       if (ruta === '/api/colegio/eventos' && metodo === 'GET') return { estado: 200, cuerpo: [...d.eventos.values()].sort((p, r) => String(p.t).localeCompare(String(r.t))) };
       if (ruta === '/api/colegio/profesores' && metodo === 'POST') {
         const { nombre, usuario, secciones = [] } = json(cuerpo);
@@ -240,7 +257,7 @@ function crear({ ttlAcceso = 15 * 60 * 1000, ttlRenovacion = 30 * 864e5, ahora =
   const json = b => { try { return JSON.parse(b.toString('utf8') || '{}') || {}; } catch { return {}; } };
 
   // ---------- HTTP ----------
-  const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, PUT, OPTIONS' };
+  const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS' };
   const servidor = http.createServer((req, res) => {
     const partes = [];
     req.on('data', c => partes.push(c));

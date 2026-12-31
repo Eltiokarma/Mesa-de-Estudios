@@ -570,6 +570,17 @@ input[type=file]{font:inherit;max-width:100%}
 .aviso-panel{margin-top:14px;line-height:1.6}
 .clave-nueva{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;font-weight:800;letter-spacing:.08em;background:var(--brand-soft);border-radius:10px;padding:2px 10px}
 .pruebas-al span{display:block;white-space:nowrap}
+.btn.rojo{color:#a1152f;border-color:currentColor}
+.btn.peligro{background:#b3203a;color:#fff}
+.btn.peligro:disabled{opacity:.45;cursor:default}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.rojo{color:#ff9fb0}}
+:root[data-theme="dark"] .btn.rojo{color:#ff9fb0}
+.acc-al{display:grid;gap:6px;justify-items:start}
+.pregunta{width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border:2px solid var(--borde);border-radius:var(--radius-s);padding:20px;background:var(--card);color:var(--ink)}
+.pregunta::backdrop{background:rgba(29,22,38,.55)}
+.pregunta form{display:grid;gap:12px}
+.pregunta h2{margin:0;display:block}
+.pregunta p{margin:0 0 8px}
 .tabla .chip:disabled{opacity:.7}
 @media (min-width:900px){
   body[data-ruta="ingreso"] #app{max-width:1080px;padding:32px}

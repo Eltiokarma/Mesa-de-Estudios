@@ -335,6 +335,14 @@ test('profesor y administrador: secciones, avance, reinicio y carga de la lista'
     assert.equal(pdf.headers.get('content-type'), 'application/pdf');
     assert.ok((await pdf.text()).startsWith('%PDF'));
     assert.ok(Array.isArray(await p.pedir('GET', '/api/colegio/eventos')));
+    // Bajas: el profesor que se va deja de entrar, y el alumno borrado desaparece de la sección.
+    assert.equal((await p.pedir('PUT', '/api/colegio/profesores/profe/activo', { activo: false })).activo, false);
+    assert.deepEqual((await p.pedir('GET', '/api/colegio/profesores')).map(x => x.activo), [false]);
+    await p.pedir('DELETE', '/api/colegio/alumnos/lmamani26');
+    assert.equal((await p.pedir('GET', '/api/secciones/s4a/avance')).alumnos.length, 1);
+    await assert.rejects(p.pedir('DELETE', '/api/colegio/alumnos/lmamani26'), e => e.estado === 404);
+    await p.salir();
+    await assert.rejects(p.login('profe', 'profe123'), e => e.codigo === 'credenciales');
   } finally { await m.cerrar(); }
 });
 

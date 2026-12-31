@@ -145,6 +145,7 @@ test('el panel escapa todo lo que llega del servidor', () => {
   const panel = app.slice(app.indexOf('async function vPanel()'), app.indexOf('// Papel de un módulo de lectura'));
   assert.ok(panel.length > 5000, 'no se encontró vPanel');
   // Cada ${a.algo}, ${r.algo}, ${x.algo}… que se pinta va dentro de esc(); los conteos .length son números.
-  const crudos = [...panel.matchAll(/\$\{\s*([a-z]\w{0,2}(?:\.\w+)+)\s*\}/g)].map(m => m[1]).filter(x => !x.endsWith('.length') && !/^(r\.actualizados|b\.dataset\.\w+)$/.test(x));
+  const crudos = [...panel.matchAll(/\$\{\s*([a-z]\w{0,2}(?:\.\w+)+)\s*\}/g)].map(m => m[1]).filter(x => !x.endsWith('.length') && !/^(r\.actualizados|b\.dataset\.\w+|e\.message)$/.test(x));
+  assert.match(panel, /\$\{esc\(panel\.error\)\}/); // ahí termina e.message
   assert.deepEqual(crudos, []);
 });

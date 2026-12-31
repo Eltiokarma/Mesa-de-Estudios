@@ -1185,11 +1185,37 @@ async function vSalir(forzar = false) {
 
 // Panel del profesor (fase C3 mínima): sus secciones, el avance por alumno, abrir y cerrar la salida y las soluciones
 // por curso, y el reinicio de contraseña. El administrador del colegio ve además la carga de la lista y los eventos.
-const panelVacio = () => ({ secciones: null, sel: '', avance: null, hab: {}, aviso: '', error: '', admin: null });
+const panelVacio = () => ({ secciones: null, sel: '', avance: null, hab: {}, aviso: '', error: '', admin: null, profes: null });
 const panel = panelVacio();
+// Pregunta antes de un cambio que otros van a notar. Con escribir, el botón se activa recién al copiar esa palabra: es
+// para lo que no se puede deshacer. Responde true o false; el foco empieza en Cancelar o en la casilla.
+function preguntar({ titulo, cuerpo, boton, escribir = '' }) {
+  return new Promise(ok => {
+    const d = document.createElement('dialog');
+    d.className = 'pregunta'; d.setAttribute('aria-labelledby', 'pregT'); d.setAttribute('aria-describedby', 'pregC');
+    d.innerHTML = `<form method="dialog"><h2 id="pregT">${esc(titulo)}</h2><div id="pregC">${cuerpo}</div>
+      ${escribir ? `<label for="pregE">Para confirmar, escribe su usuario: <b>${esc(escribir)}</b></label>
+        <input type="text" id="pregE" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40">` : ''}
+      <div class="acciones-datos"><button class="btn borde" value="no" type="submit" id="pregNo">Cancelar</button>
+        <button class="btn peligro" value="si" type="button" id="pregSi"${escribir ? ' disabled' : ''}>${esc(boton)}</button></div></form>`;
+    document.body.appendChild(d);
+    const si = d.querySelector('#pregSi'), e = d.querySelector('#pregE');
+    const igual = () => !escribir || e.value.trim().toLowerCase() === escribir;
+    if (e) {
+      e.oninput = () => { si.disabled = !igual(); };
+      e.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); if (igual()) si.click(); } };
+    }
+    si.onclick = () => d.close('si');
+    d.onclose = () => { d.remove(); ok(d.returnValue === 'si'); };
+    d.showModal();
+    (e || d.querySelector('#pregNo')).focus();
+  });
+}
 async function vPanel() {
   pantallaSola('panel');
   const u = cuenta(), admin = ADMIN.has(u.rol);
+  // El administrador general ve todos los colegios juntos: para borrar o quitar accesos, entra el de cada colegio.
+  const delColegio = admin && u.rol !== 'general';
   const pintar = () => {
     if (location.hash.split('/')[1] !== 'panel') return;
     const secs = panel.secciones || [];
@@ -1210,7 +1236,13 @@ async function vPanel() {
       return `<tr><th scope="row">${esc(a.nombre)}</th><td>${esc(a.usuario)}</td><td>${esc(a.dias_activos ?? a.dias ?? 0)}</td><td>${esc(a.unidades_vistas ?? a.modulos ?? 0)}</td>
         <td class="pruebas-al">${cursos.length ? cursos.map(([c, x]) => `<span>${esc(nombreCurso(c))}: ${pr(x.entrada)} → ${pr(x.salida)}</span>`).join('') : '<span class="sub">Sin pruebas</span>'}</td>
         <td>${a.repaso && a.repaso.hechos ? `${esc(a.repaso.aciertos)}/${esc(a.repaso.hechos)}<br><span class="sub">${esc(a.repaso.unidades)} ${a.repaso.unidades == 1 ? 'tema' : 'temas'}</span>` : a.repaso && a.repaso.unidades ? `<span class="sub">${esc(a.repaso.unidades)} en cola</span>` : '—'}</td>
-        <td><button class="btn borde chico" data-reiniciar="${esc(a.usuario)}">Reiniciar contraseña</button></td></tr>`; }).join('');
+        <td><span class="acc-al"><button class="btn borde chico" data-reiniciar="${esc(a.usuario)}">Reiniciar contraseña</button>${delColegio ? `
+        <button class="btn borde chico rojo" data-borrar="${esc(a.usuario)}" data-nombre="${esc(a.nombre)}" aria-label="Borrar a ${esc(a.nombre)}">Borrar</button>` : ''}</span></td></tr>`; }).join('');
+    const nombreSec = id => { const x = secs.find(s => s.id == id); return x ? x.grado + '.º ' + x.letra : ''; };
+    const filasPr = (panel.profes || []).map(p => `<tr><th scope="row">${esc(p.nombre)}</th><td>${esc(p.usuario)}</td>
+        <td>${esc(p.secciones.map(nombreSec).filter(Boolean).join(', ') || 'Ninguna')}</td><td>${p.activo ? 'Puede entrar' : '<b>Sin acceso</b>'}</td>
+        <td><button class="btn borde chico${p.activo ? ' rojo' : ''}" data-acceso="${esc(p.usuario)}" data-nombre="${esc(p.nombre)}" data-activo="${p.activo ? '1' : ''}"
+          aria-label="${p.activo ? 'Quitar el acceso a' : 'Devolver el acceso a'} ${esc(p.nombre)}">${p.activo ? 'Quitar acceso' : 'Devolver acceso'}</button></td></tr>`).join('');
     $app.innerHTML = `<header class="panel-cab"><div><p class="sub">${esc(admin ? 'Administración del colegio' : 'Panel del profesor')}</p><h1>Hola, ${esc(u.nombre || '')}</h1></div>
         <span class="panel-acc"><a class="btn borde chico" href="#/contrasena">Cambiar contraseña</a><a class="btn morado chico" href="#/salir">Cerrar sesión</a></span></header>
       ${panel.aviso ? `<div class="card aviso-panel" role="status">${panel.aviso}</div>` : ''}
@@ -1228,6 +1260,10 @@ async function vPanel() {
           <tbody>${filasAl || '<tr><td colspan="7" class="sub">Sin alumnos.</td></tr>'}</tbody></table></div>
           <p><button class="btn borde chico" id="recargar">Actualizar</button></p>`}
       </div></div>` : ''}
+      ${delColegio ? `<h2>Profesores</h2>
+      <p class="sub">Si un profesor deja el colegio, quítale el acceso ese mismo día. Sus alumnos y sus avances no cambian.</p>
+      ${panel.profes === null ? '<p class="sub">Cargando…</p>' : `<div class="tabla card"><table><thead><tr><th>Profesor</th><th>Usuario</th><th>Secciones</th><th>Estado</th><th></th></tr></thead>
+        <tbody>${filasPr || '<tr><td colspan="5" class="sub">Todavía no hay profesores.</td></tr>'}</tbody></table></div>`}` : ''}
       ${admin ? `<h2>Lista de alumnos</h2>
       <div class="card form-cuenta">
         <p class="sub" style="margin:0">Un archivo CSV con las columnas <code>apellidos,nombres,dni,grado,seccion</code>. Si un DNI ya está, el alumno se actualiza y no se duplica. Las contraseñas iniciales solo aparecen en la respuesta de esta carga: baja las tarjetas en ese momento.</p>
@@ -1257,6 +1293,28 @@ async function vPanel() {
         panel.aviso = `Nueva contraseña de <b>${esc(r.usuario)}</b>: <span class="clave-nueva">${esc(r.contrasena)}</span><br><span class="sub">Dísela al alumno. Al entrar, la app le pide elegir otra.</span>`;
         panel.error = '';
       } catch (e) { panel.error = e.message; }
+      pintar(); window.scrollTo(0, 0);
+    });
+    $app.querySelectorAll('[data-borrar]').forEach(b => b.onclick = async () => {
+      const { borrar: usuario, nombre } = b.dataset;
+      if (!await preguntar({ titulo: `¿Borrar a ${nombre}?`, boton: 'Borrar para siempre', escribir: usuario,
+        cuerpo: '<p>Se borran su cuenta, su nombre, su DNI, su avance y sus respuestas. <b>No se puede deshacer.</b></p><p>Si solo olvidó su contraseña, cancela y usa «Reiniciar contraseña».</p>' })) return;
+      try {
+        await ses.pedir('DELETE', `/api/colegio/alumnos/${encodeURIComponent(usuario)}`);
+        panel.aviso = `Se borró a <b>${esc(nombre)}</b> y todo lo suyo.`; panel.error = '';
+      } catch (e) { panel.aviso = ''; panel.error = `No se borró a ${nombre}. ${e.message}`; }
+      panel.avance = null; pintar(); window.scrollTo(0, 0); cargarSecciones(); cargarAvance();
+    });
+    $app.querySelectorAll('[data-acceso]').forEach(b => b.onclick = async () => {
+      const { acceso: usuario, nombre } = b.dataset, quitar = !!b.dataset.activo;
+      if (quitar && !await preguntar({ titulo: `¿Quitarle el acceso a ${nombre}?`, boton: 'Quitar acceso',
+        cuerpo: '<p>Deja de entrar ahora mismo, también en los equipos donde ya había entrado. Sus alumnos siguen igual. Puedes devolverle el acceso cuando quieras.</p>' })) return;
+      try {
+        const r = await ses.pedir('PUT', `/api/colegio/profesores/${encodeURIComponent(usuario)}/activo`, { activo: !quitar });
+        panel.profes = panel.profes.map(p => (p.usuario === usuario ? { ...p, activo: r.activo } : p));
+        panel.aviso = r.activo ? `<b>${esc(nombre)}</b> puede entrar otra vez, con la contraseña que tenía.` : `<b>${esc(nombre)}</b> ya no puede entrar.`;
+        panel.error = '';
+      } catch (e) { panel.aviso = ''; panel.error = `No se cambió el acceso de ${nombre}. ${e.message}`; }
       pintar(); window.scrollTo(0, 0);
     });
     const rc = document.getElementById('recargar'); if (rc) rc.onclick = () => { panel.avance = null; cargarAvance(); pintar(); };
@@ -1306,7 +1364,12 @@ async function vPanel() {
     } catch (e) { panel.avance = []; panel.error = e.message; }
     pintar();
   }
+  async function cargarProfes() {
+    try { panel.profes = await ses.pedir('GET', '/api/colegio/profesores'); } catch (e) { panel.profes = []; panel.error = e.message; }
+    pintar();
+  }
   pintar();
+  if (delColegio && panel.profes === null) cargarProfes();
   if (panel.secciones === null) cargarSecciones();
   else if (panel.sel && panel.avance === null) cargarAvance();
 }
