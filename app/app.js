@@ -1109,6 +1109,8 @@ function vIngreso() {
     } finally { cambiandoCuenta = false; }
     sessionStorage.clear();
     recargarEst();
+    // Si la sesión anterior venció sin cerrarse, el panel todavía tenía los alumnos de la otra persona.
+    Object.assign(panel, panelVacio());
     if (u.rol === 'alumno') ses.arrancar({ ventana: window, doc: document });
     ir(destinoCuenta(u));
   };
@@ -1166,7 +1168,7 @@ async function vSalir(forzar = false) {
   if (location.hash !== '#/salir') return;
   if (r.ok) {
     sessionStorage.clear(); recargarEst(); guardar();
-    Object.assign(panel, { secciones: null, sel: '', avance: null, hab: {}, aviso: '', error: '', admin: null });
+    Object.assign(panel, panelVacio());
     return ir('#/ingreso');
   }
   $app.innerHTML = `<section class="cuenta-caja"><h1>Cerrar sesión</h1>
@@ -1183,7 +1185,8 @@ async function vSalir(forzar = false) {
 
 // Panel del profesor (fase C3 mínima): sus secciones, el avance por alumno, abrir y cerrar la salida y las soluciones
 // por curso, y el reinicio de contraseña. El administrador del colegio ve además la carga de la lista y los eventos.
-const panel = { secciones: null, sel: '', avance: null, hab: {}, aviso: '', error: '', admin: null };
+const panelVacio = () => ({ secciones: null, sel: '', avance: null, hab: {}, aviso: '', error: '', admin: null });
+const panel = panelVacio();
 async function vPanel() {
   pantallaSola('panel');
   const u = cuenta(), admin = ADMIN.has(u.rol);
