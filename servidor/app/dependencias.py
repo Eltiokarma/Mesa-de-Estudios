@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session, joinedload
 
 from .errores import ErrorApi
 from .modelos import Alumno, ProfesorSeccion, Seccion, Usuario
-from .seguridad import leer_acceso
+from .seguridad import huella_clave, leer_acceso
 
 # Rutas que se pueden usar con la contraseña inicial (antes de cambiarla).
 _PERMITIDAS_SIN_CAMBIO = {"/api/contrasena"}
@@ -47,6 +47,8 @@ def usuario_actual(request: Request, s: Session = Depends(db)) -> Usuario:
     s.commit()
     if not u or not u.activo:
         raise ErrorApi(401, "no-autorizado", "Tienes que ingresar.")
+    if d.get("clv") != huella_clave(u):  # la contraseña cambió después de emitir este token
+        raise ErrorApi(401, "token-vencido", "Tu sesión venció. Ingresa de nuevo.")
     if u.debe_cambiar and request.url.path not in _PERMITIDAS_SIN_CAMBIO:
         raise ErrorApi(403, "debe-cambiar", "Primero elige una contraseña nueva.")
     return u

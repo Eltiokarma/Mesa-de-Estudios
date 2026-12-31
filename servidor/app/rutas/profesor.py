@@ -4,7 +4,7 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
-from sqlalchemy import func, select, update
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, joinedload
 
 from ..auditoria import anotar
@@ -122,8 +122,9 @@ def reiniciar(usuario: str, request: Request, s: Session = Depends(db), u: Usuar
     nueva = contrasena_inicial()
     cuenta = al.cuenta
     cuenta.hash, cuenta.debe_cambiar = hash_contrasena(nueva), True
-    # Se cierran sus sesiones abiertas: quien tuviera su token deja de entrar.
-    s.execute(update(Renovacion).where(Renovacion.usuario_id == cuenta.id).values(revocada=True))
+    # Se cierran sus sesiones abiertas: quien tuviera su token deja de entrar. Se borran en vez de revocarse: si un equipo
+    # viejo presentara una revocada, contaría como robo y cerraría también la sesión que el alumno acaba de abrir.
+    s.execute(delete(Renovacion).where(Renovacion.usuario_id == cuenta.id))
     anotar(s, "reiniciar-contrasena", u, al.colegio_id, ip_de(request), alumno=cuenta.usuario)
     s.commit()
     return {"usuario": cuenta.usuario, "contrasena": nueva}

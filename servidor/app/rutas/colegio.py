@@ -5,7 +5,7 @@ import re
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from ..auditoria import anotar
@@ -202,7 +202,7 @@ def activar_profesor(usuario: str, datos: ActivoProfesor, request: Request, cole
         raise ErrorApi(404, "no-existe", "No encontramos a ese profesor.")
     p.activo = datos.activo
     if not datos.activo:
-        s.execute(update(Renovacion).where(Renovacion.usuario_id == p.id).values(revocada=True))
+        s.execute(delete(Renovacion).where(Renovacion.usuario_id == p.id))
     anotar(s, "activar-profesor" if datos.activo else "quitar-profesor", u, col.id, ip_de(request), profesor=p.usuario)
     s.commit()
     return {"usuario": p.usuario, "activo": p.activo}

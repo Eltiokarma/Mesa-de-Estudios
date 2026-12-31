@@ -34,6 +34,8 @@ def test_cambiar_la_contrasena_cierra_las_otras_sesiones(e):
     r = e.c.put("/api/contrasena", json={"actual": "clave-segura", "nueva": "una-nueva-larga"}, headers=e.h(d["acceso"]))
     n = r.json()
     assert r.status_code == 200 and n["ok"] and n["usuario"]["debe_cambiar"] is False
+    assert e.c.get("/api/secciones", headers=e.h(otra["acceso"])).status_code == 401, "el token de acceso viejo cae en el acto"
+    assert e.c.get("/api/secciones", headers=e.h(n["acceso"])).status_code == 200
     r = renueva(e, otra)
     assert r.status_code == 401 and r.json()["error"] == "renovacion-invalida"
     assert renueva(e, d).status_code == 401
@@ -130,3 +132,13 @@ def test_ninguna_ruta_queda_sin_permiso(e):
     assert {x: s for x in sorted(rutas - ABIERTAS) if (s := pide(*x)) != 401} == {}
     suyas = {("GET", "/api/estado"), ("PUT", "/api/estado"), ("POST", "/api/eventos"), ("PUT", "/api/contrasena")}
     assert {x: s for x in sorted(rutas - ABIERTAS - suyas) if (s := pide(*x, h=e.h(t))) != 403} == {}
+
+
+def test_tras_el_reinicio_el_equipo_viejo_no_cierra_la_sesion_nueva(e):
+    _, adm = e.colegio()
+    a = e.cargar(adm).json()["creados"][0]
+    viejo = e.login(a["usuario"], a["contrasena"]).json()
+    clave = e.c.post(f"/api/alumnos/{a['usuario']}/reiniciar", headers=e.h(adm)).json()["contrasena"]
+    nuevo = e.login(a["usuario"], clave).json()
+    assert e.c.put("/api/contrasena", json={"actual": a["contrasena"], "nueva": "otra-mas"}, headers=e.h(viejo["acceso"])).status_code == 401
+    assert renueva(e, viejo).status_code == 401 and renueva(e, nuevo).status_code == 200

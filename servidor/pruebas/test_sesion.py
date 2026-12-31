@@ -179,7 +179,7 @@ def test_cambio_de_contrasena(e):
     assert malo(cr["contrasena"], cr["contrasena"]).json()["error"] == "contrasena-igual"
     r = malo(cr["contrasena"], "nueva-clave")
     assert r.status_code == 200 and r.json()["debe_cambiar"] is False
-    assert e.c.get("/api/estado", headers=e.h(t)).status_code == 200
+    assert e.c.get("/api/estado", headers=e.h(r.json()["acceso"])).status_code == 200
     assert e.login(cr["usuario"], cr["contrasena"]).status_code == 401
     d = e.login(cr["usuario"], "nueva-clave").json()
     assert d["usuario"]["debe_cambiar"] is False

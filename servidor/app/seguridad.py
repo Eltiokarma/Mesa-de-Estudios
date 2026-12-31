@@ -70,9 +70,15 @@ def seudonimo() -> str:
 
 # ---------- Tokens ----------
 
+def huella_clave(usuario) -> str:
+    """Amarra el token de acceso a la contraseña con que se emitió: al cambiarla, los anteriores dejan de servir en el
+    acto y no cuando vencen (15 minutos)."""
+    return hash_token(usuario.hash)[:16]
+
+
 def token_acceso(cfg, usuario) -> str:
     t = ahora()
-    datos = {"sub": str(usuario.id), "rol": usuario.rol, "col": usuario.colegio_id, "typ": "acceso",
+    datos = {"sub": str(usuario.id), "rol": usuario.rol, "col": usuario.colegio_id, "typ": "acceso", "clv": huella_clave(usuario),
              "iat": t, "exp": t + timedelta(minutes=cfg.acceso_minutos)}
     return jwt.encode(datos, cfg.jwt_secreto, algorithm="HS256")
 

@@ -68,7 +68,7 @@ class Entorno:
         t = self.token(creado["usuario"], creado["contrasena"])
         r = self.c.put("/api/contrasena", json={"actual": creado["contrasena"], "nueva": nueva}, headers=self.h(t))
         assert r.status_code == 200, r.text
-        return t
+        return r.json()["acceso"]
 
 
 @pytest.fixture
