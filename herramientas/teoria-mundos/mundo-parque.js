@@ -43,7 +43,7 @@ function abrir(K, L) {
   const marca = K.malla([[K.palo(.07, 15, 6), K.pos(0, 7.5, 0), O.tinta], [K.caja(1.6, .14, .14), K.pos(0, 15, 0), O.tinta], [K.caja(1.6, .14, .14), K.pos(0, .07, 0), O.tinta]], { mat: new T.MeshBasicMaterial({ vertexColors: true, fog: false }), sombra: false, recibe: false }); const cres = R.en(R.cresta).p; marca.position.set(cres[0], 0, cres[2] + 3.2); esc.add(marca);
   const luz = new T.HemisphereLight('#dcefff', '#a99a68', 1.75), sol = new T.DirectionalLight('#ffe6b8', 2.7); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.bias = -.0008; sol.shadow.normalBias = .05; esc.add(luz, sol, sol.target);
   let q = null; const LADO = 3.6, sitioBarra = p => [p[0] + LADO, 0, p[2] + 2.6]; let giro = 0, antes = 0, visto = -1;
-  const M = { nombre: 'parque', escena: esc, sol, dirSol: [-.5, .72, .5], pista, cadena, letras, barra, luces: { sol: [.92, .8, .6], cielo: [.6, .66, .74], piso: [.4, .42, .26], borde: [.5, .5, .46], dir: [-.5, .72, .5] },
+  const M = { nombre: 'parque', apoyo: 'disco', tomas: ['cima', 'frente', 'alto', 'quince', 'valle', 'loma'], escena: esc, sol, dirSol: [-.5, .72, .5], pista, cadena, letras, barra, luces: { sol: [.92, .8, .6], cielo: [.6, .66, .74], piso: [.4, .42, .26], borde: [.5, .5, .46], dir: [-.5, .72, .5] },
     get q() { return q; }, carro: S => carro(L, S), col,
     mueve(S, t) {
       q = carro(L, S); K.enRiel(col, R, q.s, .35); const p = R.en(q.s).p, b = sitioBarra(p); barra.g.position.set(...b); barra.pon(q.alto, S.barra, [p[0], 0, p[2]]); techo.visible = S.techo > .01; techo.position.y = L.alturaDe(S.h).h0 + .9; techo.scale.set(1, 1, 1);

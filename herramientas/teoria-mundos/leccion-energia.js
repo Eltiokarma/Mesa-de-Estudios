@@ -1,6 +1,6 @@
 /* «El carrito sin motor»: la teoría de «Conservación de la energía mecánica» contada por Tilo. Qué pasa en cada frase, qué pregunta y qué queda escrito.
    Las palabras están en guion-energia.js; los metros y los segundos salen de pista.js, no se escriben a mano. */
-(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./guion-energia.js') : root.GuionEnergia, n ? require('./pista.js') : root.Pista, n ? require('../pizarra-viva/sin-voz.js') : root.SinVoz, n ? require('./viaje.js') : root.Viaje); if (n) module.exports = api; else root.LeccionEnergia = api; })(typeof self !== 'undefined' ? self : this, function (G, P, Voz, V) {
+(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./guion-energia.js') : root.GuionEnergia, n ? require('./pista.js') : root.Pista, n ? require('../../app/pizarra/sin-voz.js') : root.SinVoz, n ? require('./viaje.js') : root.Viaje); if (n) module.exports = api; else root.LeccionEnergia = api; })(typeof self !== 'undefined' ? self : this, function (G, P, Voz, V) {
 'use strict';
 const R = P.PARQUE, grande = P.suelta(R, R.salida), s15 = R.busca(15, R.salida), media = R.busca(10, R.salida), chico = P.suelta(R, media), curvas = P.suelta(P.CURVAS, 0), gota = P.cae(20);
 // Los momentos del viaje, en segundos desde que lo sueltan.

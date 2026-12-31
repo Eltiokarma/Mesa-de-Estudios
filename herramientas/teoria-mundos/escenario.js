@@ -1,6 +1,9 @@
 /* Quien pinta: los mundos, la cámara, Tilo y los dos traslados. Recibe el estado de viaje.js y no guarda nada de la lección.
      «crece»: la cámara baja hasta la maqueta y, desde el centro, se abre el mundo de verdad. Las dos pistas calzan porque son la misma a otra escala.
      «puerta»: Tilo barre con la mano derecha y de ahí se abre un círculo con el otro lugar.
+     «marco»: la pizarra es una ventana. Lo dibujado es el otro lugar visto desde su toma, así que al abrirse el trazo calza con la cosa; al volver,
+     el lugar se encoge hasta su sitio en la pizarra y queda en trazos, al lado de la cuenta (docs/formas-de-explicar.md).
+   Cada mundo dice qué es suyo: `tomas` (dónde mira la cámara) y `sitios` (dónde se para el compañero). La lección trae sus mundos en `L.mundos(K, op, root)`.
    Escenario.abrir({ lienzo | contexto, THREE, medida, quieto, … }) → { cargar(leccion), pinta(S, dt, gestos), tocar… } */
 (function (root) {
 'use strict';
@@ -24,7 +27,7 @@ function abrir(op) {
   // ---------- Medidas ----------
   /** Lo útil es la franja de arriba: abajo van el subtítulo y las opciones. El mundo sigue por detrás. */
   /** `u`: alto libre para el mundo; `t`: dónde empieza (debajo del título). */
-  function medida(w, h, u, d = 1, t = 0) { techo = t; if (w !== W || h !== H || d !== dpr) { W = w; H = h; dpr = d; r.setPixelRatio(d); r.setSize(w, h, false); } util = u || h; if (mundos.aula) mundos.aula.gira(alta()); }
+  function medida(w, h, u, d = 1, t = 0) { techo = t; if (w !== W || h !== H || d !== dpr) { W = w; H = h; dpr = d; r.setPixelRatio(d); r.setSize(w, h, false); } util = u || h; for (const m of Object.values(mundos)) if (m.gira) m.gira(alta()); }
   const alta = () => W / util < 1.4;
 
   // ---------- Tilo ----------
@@ -42,31 +45,33 @@ function abrir(op) {
 
   // ---------- La cámara ----------
   /** Una toma se vuelve una mirada: { c, d, gir, alz, fov, dx, dy }. Cabe en lo que haya de pantalla; en PC lo que se explica va a la izquierda y Tilo a la derecha. */
-  function mirada(m, n, S) {
-    const q = m.toma(n, S, alta()), a = W / util, t = Math.tan(q.fov * G / 2), pc = !alta(), w = q.w / (pc && q.al ? .62 : 1), d = Math.max(q.h / 2 / t / .97, w / 2 / (t * a));
+  function mirada(m, n, S, a = W / util) {
+    const q = m.toma(n, S, alta()), t = Math.tan(q.fov * G / 2), pc = !alta(), w = q.w / (pc && q.al ? .62 : 1), d = Math.max(q.h / 2 / t / .97, w / 2 / (t * a));
     // En celular, lo que se explica sube hasta el borde y deja abajo el sitio de Tilo.
-    return { c: q.c, d, gir: q.gir * G, alz: q.alz * G, fov: q.fov, dx: pc && q.al ? -.24 : 0, dy: !pc && q.al ? lim(.95 - q.h / 2 / (t * d), 0, .43) : 0 };
+    return { c: q.c, d, gir: q.gir * G, alz: q.alz * G, fov: q.fov, dx: pc && q.al ? -.24 : 0, dy: !pc && q.al ? lim(.95 - q.h / 2 / (t * d), 0, .43) : 0, q };
   }
   const aMundo = (q, M, esc, giro) => ({ c: v3(...q.c).applyMatrix4(M).toArray(), d: q.d * esc, gir: q.gir + giro, alz: q.alz, fov: q.fov, dx: q.dx, dy: q.dy });
   function mezcla(a, b, u) { if (u <= 0) return a; if (u >= 1) return b; const f = b.d / a.d, lejos = f > 2.2 || f < .45, d = Math.pow(f, u) * a.d, w = lejos ? (d - a.d) / (b.d - a.d) : u, o = { c: a.c.map((x, i) => mez(x, b.c[i], w)), d }; for (const k of ['gir', 'alz', 'fov', 'dx', 'dy']) o[k] = mez(a[k], b[k], u); return o; }
-  function pon(q) {
-    const f = [Math.sin(q.gir) * Math.cos(q.alz), Math.sin(q.alz), Math.cos(q.gir) * Math.cos(q.alz)], C = v3(...q.c); cam.fov = q.fov; cam.aspect = W / util; cam.position.copy(C).addScaledVector(v3(...f), q.d); cam.up.set(0, 1, 0); cam.lookAt(C); cam.near = q.d < 1 ? q.d * .12 : Math.min(.5, q.d * .05); cam.far = q.d < 1 ? Math.max(14, q.d * 900) : 900;
+  /** `F`: el marco por donde se mira, si no es la pantalla entera: { v, u } en píxeles (lo que se pinta y lo útil). */
+  function pon(q, F) {
+    const v = F ? F.v : [0, 0, W, H], z = F ? F.u : [0, techo, W, util];
+    const f = [Math.sin(q.gir) * Math.cos(q.alz), Math.sin(q.alz), Math.cos(q.gir) * Math.cos(q.alz)], C = v3(...q.c); cam.fov = q.fov; cam.aspect = z[2] / z[3]; cam.position.copy(C).addScaledVector(v3(...f), q.d); cam.up.set(0, 1, 0); cam.lookAt(C); cam.near = q.d < 1 ? q.d * .12 : Math.min(.5, q.d * .05); cam.far = q.d < 1 ? Math.max(14, q.d * 900) : 900;
     // El encuadre se corre sin girar la cámara: así la altura no se deforma.
-    cam.setViewOffset(W, util, -q.dx * W / 2, q.dy * util / 2 - techo, W, H); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); return 2 * Math.tan(q.fov * G / 2) / util;
+    cam.setViewOffset(z[2], z[3], v[0] - z[0] - q.dx * z[2] / 2, v[1] - z[1] + q.dy * z[3] / 2, v[2], v[3]); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); return 2 * Math.tan(q.fov * G / 2) / z[3];
   }
   /** Tilo cerca del vidrio, de pie sobre su disco (o su roca): siempre en la misma esquina y del mismo tamaño, mire a donde mire la toma. */
-  function alFrente(q, m) {
+  function alFrente(q, m, a = W / util) {
     const t = Math.tan(q.fov * G / 2), pc = !alta(), al = pc ? .66 : m.nombre === 'cascada' ? .345 : .37, z = 1.24 * 1.6 / (2 * t * al), nx = pc ? .62 : .6, ny = pc ? -.86 : -.93, f = v3(-Math.sin(q.gir) * Math.cos(q.alz), -Math.sin(q.alz), -Math.cos(q.gir) * Math.cos(q.alz)), d = v3(Math.cos(q.gir), 0, -Math.sin(q.gir)), u = d.clone().cross(f), o = v3(...q.c).addScaledVector(f, -q.d);
-    o.addScaledVector(f, z).addScaledVector(d, (nx - q.dx) * t * z * W / util).addScaledVector(u, (ny - q.dy) * t * z); return M4().compose(o, new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), q.gir - (pc ? .3 : .2)), v3(1.6, 1.6, 1.6));
+    o.addScaledVector(f, z).addScaledVector(d, (nx - q.dx) * t * z * a).addScaledVector(u, (ny - q.dy) * t * z); return M4().compose(o, new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), q.gir - (pc ? .3 : .2)), v3(1.6, 1.6, 1.6));
   }
 
   // ---------- Dónde está Tilo ----------
   function sitio(n, m, S, q) {
-    if (n === 'aula') return mundos.aula.pie(alta()); if (n === 'carro') { const a = mundos.parque.asiento(S); return m === mundos.aula ? M4().multiplyMatrices(mundos.aula.MA, a) : a; } return alFrente(q, m);
+    const de = Object.values(mundos).find(w => w.sitios && w.sitios.includes(n)); if (de) return de.sitio(n, S, alta()); if (n === 'carro') { const a = mundos.parque.asiento(S); return m === mundos.aula ? M4().multiplyMatrices(mundos.aula.MA, a) : a; } return alFrente(q, m);
   }
-  const esAula = n => n === 'aula' || n === 'maqueta', MUNDO = n => (esAula(n) ? 'aula' : n === 'cascada' ? 'cascada' : 'parque');
+  const MUNDO = n => { for (const [k, m] of Object.entries(mundos)) if (m.tomas.includes(n)) return k; throw new Error(`Ningún mundo tiene la toma «${n}»`); };
   /** La mirada de una toma, dicha en los metros de otro mundo. */
-  function miradaEn(m, n, S) { const de = mundos[MUNDO(n)], q = mirada(de, n, S); if (de === m) return q; const au = mundos.aula; if (m === au && de === mundos.parque) return aMundo(q, au.MA, au.ESC, au.GIRO); if (m === mundos.parque && de === au) return aMundo(q, au.MA.clone().invert(), 1 / au.ESC, -au.GIRO); return null; }
+  function miradaEn(m, n, S) { const de = mundos[MUNDO(n)], q = mirada(de, n, S); if (de === m) return q; const au = mundos.aula; if (!au) return null; if (m === au && de === mundos.parque) return aMundo(q, au.MA, au.ESC, au.GIRO); if (m === mundos.parque && de === au) return aMundo(q, au.MA.clone().invert(), 1 / au.ESC, -au.GIRO); return null; }
 
   function luces(m) { const l = m.luces; uL.uSol.value.set(...l.dir).normalize(); uL.uColorSol.value.set(...l.sol); uL.uCielo.value.set(...l.cielo); uL.uPiso.value.set(...l.piso); uL.uBorde.value.set(...l.borde); }
   function sombra(m, q) { if (!m.sol) return; const s = m.sol, R = lim(q.d * .62, 9, 34), c = s.shadow.camera, p = v3(...q.c); s.target.position.copy(p); s.position.copy(p).addScaledVector(v3(...m.dirSol).normalize(), 90); if (c.right !== R) { c.left = c.bottom = -R; c.right = c.top = R; c.near = 10; c.far = 190; c.updateProjectionMatrix(); } s.target.updateMatrixWorld(); }
@@ -92,23 +97,51 @@ function abrir(op) {
   const capa = new T.Scene(), orto = new T.OrthographicCamera(-1, 1, 1, -1, -1, 1); let hueco, borde;
   function hacerCapa() { hueco = new T.Mesh(new T.CircleGeometry(1, 72), new T.MeshBasicMaterial({ color: '#000' })); Object.assign(hueco.material, { depthTest: false, depthWrite: false, colorWrite: false, stencilWrite: true, stencilFunc: 519, stencilRef: 1, stencilZPass: 7681, stencilZFail: 7681, stencilFail: 7681 }); borde = new T.Mesh(new T.RingGeometry(.985, 1.03, 72), new T.MeshBasicMaterial({ color: '#ffe9a8', transparent: true, depthTest: false })); capa.add(hueco, borde); }
   const enCirculo = (m, si) => { m.escena.traverse(o => { for (const x of o.material ? [].concat(o.material) : []) { x.stencilWrite = si; x.stencilFunc = si ? 514 : 519; x.stencilRef = 1; } }); };
-  function unMundo(m, q, S, base, dt, conTilo) {
-    const u = pon(q); luces(m); m.escena.add(suyo, hilo.g); suyo.matrix.copy(base); suyo.updateMatrixWorld(true); nodo.castShadow = S.tilo.a === 'carro'; if (conTilo) actua(S, m, base, dt); const enCarro = S.tilo.a === 'carro' && S.tilo.u > .5; seg.mano = manoEnMundo(base);
+  function unMundo(m, q, S, base, dt, conTilo, F) {
+    const u = pon(q, F), aparte = m.delante && !Object.values(mundos).some(w => w.sitios && w.sitios.includes(S.tilo.a) && w === m), en = aparte ? delante : m.escena; luces(m); en.add(suyo, hilo.g); suyo.matrix.copy(base); suyo.updateMatrixWorld(true); nodo.castShadow = S.tilo.a === 'carro'; if (conTilo) actua(S, m, base, dt); const enCarro = S.tilo.a === 'carro' && S.tilo.u > .5; seg.mano = manoEnMundo(base);
     hilo.pon(seg.mano, seg.p || seg.mano, seg.p && !enCarro ? suave(seg.k) : 0, hora, cam, u);
-    for (const [n, k] of Object.entries(apoyo)) k.visible = false; const ap = apoyo[m.nombre]; if (ap) { m.escena.add(ap); ap.visible = S.tilo.a !== 'carro' ? S.tilo.u > .35 : S.tilo.u < .3; ap.matrix.copy(ultima[m.nombre + 'A'] || base); ap.matrixWorldNeedsUpdate = true; }
-    m.letras.traverse(o => { if (o.isSprite) o.visible = false; }); const px = alta() ? 17 : 22; for (const [s, k, p] of m.rot || []) { s.position.set(...p); K.escala(s, cam, u, px, k); } sombra(m, q); r.render(m.escena, cam);
+    for (const [n, k] of Object.entries(apoyo)) k.visible = false; const ap = apoyo[m.nombre]; if (ap) { en.add(ap); ap.visible = S.tilo.a !== 'carro' ? S.tilo.u > .35 : S.tilo.u < .3; ap.matrix.copy(ultima[m.nombre + 'A'] || base); ap.matrixWorldNeedsUpdate = true; }
+    m.letras.traverse(o => { if (o.isSprite) o.visible = false; }); const px = alta() ? 17 : 22; for (const [s, k, p] of m.rot || []) { s.position.set(...p); K.escala(s, cam, u, px, k); } sombra(m, q); if (F) vista(F.v); r.render(m.escena, cam); if (aparte) { r.clearDepth(); r.render(delante, cam); } if (F) vista(null);
+  }
+  // Quien está al frente va en su propia capa: así ningún piso le corta las piernas cuando la toma se acerca mucho.
+  const delante = new T.Scene(); { const s = new T.DirectionalLight('#ffe8c8', 1.6); s.position.set(-2, 5, 4); delante.add(new T.HemisphereLight('#fff3e4', '#a08c80', 1.9), s, s.target); }
+  const vista = v => { if (v) { const y = H - v[1] - v[3]; r.setViewport(v[0], y, v[2], v[3]); r.setScissor(v[0], y, v[2], v[3]); r.setScissorTest(true); } else { r.setScissorTest(false); r.setViewport(0, 0, W, H); } };
+
+  // ---------- La pizarra que se abre ----------
+  /** Lo que se dibuja en la pizarra es el otro mundo visto desde una toma: S.estampa = { mundo, toma, marco }. Por eso el trazo y la cosa calzan. */
+  const conTabla = () => Object.values(mundos).find(m => m.tablero); let ultEst = '';
+  function trazar(S) {
+    const e = S.estampa, m = conTabla(); if (!e || !m || !(S.w_dib > 0)) return; const w = mundos[e.mundo], tb = m.tablero, ll = [e.mundo, e.toma, w.clave(S), alta()].join('/'); if (ultEst === e.marco + ll) return; ultEst = e.marco + ll; w.mueve(S, hora);
+    const a = tb.razon(e.marco), q = mirada(w, e.toma, S, a); pon(q, { v: [0, 0, 1000 * a, 1000], u: [0, 0, 1000 * a, 1000] }); const p = v3(); tb.dibujo(e.marco, w.lineas(S).map(l => ({ t: l.t, p: l.p.map(z => { p.set(...z).project(cam); return [(p.x + 1) / 2, (p.y + 1) / 2]; }) })), ll);
+  }
+  const lienzo2 = new T.Scene(), orto2 = new T.OrthographicCamera(0, 1, 1, 0, -1, 1); let velo = null, lados = [];
+  function hacerVelo() { const u = new T.PlaneGeometry(1, 1); u.translate(.5, .5, 0); velo = new T.Mesh(u, new T.MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false })); lados = [0, 1, 2, 3].map(() => new T.Mesh(u, new T.MeshBasicMaterial({ color: '#b77f45', depthTest: false, depthWrite: false }))); lienzo2.add(velo, ...lados); lados.forEach(l => { l.renderOrder = 2; }); }
+  /** Entra por la pizarra o vuelve a ella. El compañero se mete primero y sale después: nunca hay dos a la vista. */
+  function porMarco(S, dt, A0, B) {
+    const entra = !!A0.tablero, P0 = entra ? A0 : B, O = entra ? B : A0, tb = P0.tablero, mc = S.mundo.marco || 'todo', cam1 = S.camara, u = S.mundo.u, k = suave(lim((entra ? u : 1 - u) * 1.08, 0, 1));
+    const qP = miradaEn(P0, entra ? (ultima[P0.nombre + 'N'] || casa(P0)) : cam1.a, S) || mirada(P0, casa(P0), S), bP = sitio(P0.sitios[0], P0, S, qP), chico = z => bP.clone().scale(v3(1, 1, 1).multiplyScalar(Math.max(.001, z)));
+    // La pizarra, de frente, dice dónde está su marco en la pantalla.
+    unMundo(P0, qP, S, chico(entra ? 1 - suave(u * 3.4) : suave((u - .72) / .28)), entra ? dt : 0, entra); const [a, b] = tb.esquinas(mc).map(p => v3(...p).project(cam)), r0 = [(a.x + 1) / 2 * W, (1 - b.y) / 2 * H, (b.x - a.x) / 2 * W, (b.y - a.y) / 2 * H], F = { v: r0.map((x, i) => mez(x, [0, 0, W, H][i], k)), u: r0.map((x, i) => mez(x, [0, techo, W, util][i], k)) };
+    // Junto a la pizarra se mira desde la toma del dibujo; ya lejos de ella, desde la que pide la lección.
+    const e = S.estampa, est = S.w_dib > 0 && e && mundos[e.mundo] === O ? e.toma : null, nO = entra ? cam1.a : (ultima[O.nombre + 'N'] || casa(O)), a1 = F.u[2] / F.u[3], q1 = mirada(O, nO, S, a1), qO = est && est !== nO ? mezcla(mirada(O, est, S, a1), q1, suave(lim((k - .3) / .7, 0, 1))) : q1, bO = alFrente(qO, O, a1).scale(v3(1, 1, 1).multiplyScalar(Math.max(.001, entra ? suave((u - .66) / .3) : 1 - suave(u * 3.4))));
+    r.setScissorTest(false); vista(F.v); r.clear(true, true, true); vista(null); unMundo(O, qO, S, bO, entra ? 0 : dt, !entra, F);
+    // Encima, el papel con su dibujo: se aclara al entrar y vuelve al salir. Y el marco de madera, que crece con la ventana.
+    const [x, y, w, h] = F.v, papel = 1 - suave(lim(k / .42, 0, 1)), [x0, y0, x1, y1] = tb.def.marcos[mc], uv = velo.geometry.attributes.uv; [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].forEach(([p, q], i) => { const j = [2, 3, 0, 1][i]; uv.setXY(j, p / tb.def.w, q / tb.def.h); }); uv.needsUpdate = true; velo.material.map = tb.textura; velo.material.opacity = papel; velo.visible = papel > .01; velo.position.set(x, H - y - h, 0); velo.scale.set(w, h, 1);
+    const g = Math.max(3, h * .024) * (1 - k * .5); [[x - g, H - y, w + 2 * g, g], [x - g, H - y - h - g, w + 2 * g, g], [x - g, H - y - h, g, h], [x + w, H - y - h, g, h]].forEach((q, i) => { lados[i].position.set(q[0], q[1], 0); lados[i].scale.set(q[2], q[3], 1); }); orto2.right = W; orto2.top = H; orto2.updateProjectionMatrix(); r.render(lienzo2, orto2);
+    ultima[B.nombre] = entra ? mirada(O, nO, S) : qP; ultima[B.nombre + 'N'] = cam1.a;
   }
   /** La toma de cada mundo cuando se llega de golpe (al saltar a una parte). */
-  const CASA = { aula: 'maqueta', parque: 'loma', cascada: 'cascada' };
+  const CASA = { aula: 'maqueta', parque: 'loma', cascada: 'cascada' }, casa = m => CASA[m.nombre] || m.tomas[0];
   function pinta(S, dt, gestos) {
     hora += dt; for (const g of gestos || []) if (g.gesto) actor.gesto(g.gesto, { lado: g.lado || (UNA.has(g.gesto) ? 'I' : 'D') });
-    const pasa = S.mundo.u < 1 && S.mundo.de !== S.mundo.a, B = mundos[S.mundo.a], A0 = pasa ? mundos[S.mundo.de] : null, crece = S.mundo.modo === 'crece'; mundos.parque.mueve(S, hora); for (const m of new Set([A0, B])) if (m && m !== mundos.parque) m.mueve(S, hora); mundos.parque.parqueV = mundos.parque.q.v; mundos.aula.parqueV = 0;
-    const cam1 = S.camara, enB = miradaEn(B, cam1.a, S), deB = cam1.u < 1 ? miradaEn(B, cam1.de, S) : null, qB = enB ? (deB ? mezcla(deB, enB, cam1.u) : enB) : ultima[B.nombre] || mirada(B, CASA[B.nombre], S);
+    const pasa = S.mundo.u < 1 && S.mundo.de !== S.mundo.a, B = mundos[S.mundo.a], A0 = pasa ? mundos[S.mundo.de] : null, crece = S.mundo.modo === 'crece'; if (mundos.parque) { mundos.parque.mueve(S, hora); mundos.parque.parqueV = mundos.parque.q.v; mundos.aula.parqueV = 0; } trazar(S); for (const m of new Set([A0, B])) if (m && m !== mundos.parque) m.mueve(S, hora);
+    const cam1 = S.camara, enB = miradaEn(B, cam1.a, S), deB = cam1.u < 1 ? miradaEn(B, cam1.de, S) : null, qB = enB ? (deB ? mezcla(deB, enB, cam1.u) : enB) : ultima[B.nombre] || mirada(B, casa(B), S);
     // Dónde va Tilo en el mundo que manda.
     const lugar = (m, q) => { const n = S.tilo, fin = miradaEn(m, cam1.a, S) || q, b = sitio(n.a, m, S, fin); if (n.u >= 1 || n.de === n.a) return b; const ini = sitio(n.de, m, S, deB && m === B ? deB : fin); return entre(ini, b, n.u); };
     r.clear(); r.info.reset && r.info.reset();
-    if (!pasa) { seg.puerta = null; const b = lugar(B, qB); if (S.tilo.a !== 'carro') ultima[B.nombre + 'A'] = sitio(S.tilo.a, B, S, miradaEn(B, cam1.a, S) || qB); mundos.aula.cerca = B === mundos.aula && S.tilo.a === 'carro' ? S.tilo.u : 0; unMundo(B, qB, S, b, dt, true); ultima[B.nombre] = qB; ultima[B.nombre + 'T'] = b; return; }
-    const u = S.mundo.u; let qA, bA; if (crece) { qA = miradaEn(A0, cam1.a, S); const de = miradaEn(A0, cam1.de, S); qA = mezcla(de, qA, cam1.u); bA = lugar(A0, qA); mundos.aula.cerca = 1; } else { qA = ultima[A0.nombre] || mirada(A0, CASA[A0.nombre], S); bA = ultima[A0.nombre + 'T'] || alFrente(qA, A0);
+    if (!pasa) { seg.puerta = null; const b = lugar(B, qB); if (S.tilo.a !== 'carro') ultima[B.nombre + 'A'] = sitio(S.tilo.a, B, S, miradaEn(B, cam1.a, S) || qB); if (mundos.aula) mundos.aula.cerca = B === mundos.aula && S.tilo.a === 'carro' ? S.tilo.u : 0; unMundo(B, qB, S, b, dt, true); ultima[B.nombre] = qB; ultima[B.nombre + 'N'] = cam1.a; ultima[B.nombre + 'T'] = b; return; }
+    if (S.mundo.modo === 'marco') return porMarco(S, dt, A0, B);
+    const u = S.mundo.u; let qA, bA; if (crece) { qA = miradaEn(A0, cam1.a, S); const de = miradaEn(A0, cam1.de, S); qA = mezcla(de, qA, cam1.u); bA = lugar(A0, qA); mundos.aula.cerca = 1; } else { qA = ultima[A0.nombre] || mirada(A0, casa(A0), S); bA = ultima[A0.nombre + 'T'] || alFrente(qA, A0);
       // Si al otro lado aparece en otro sitio, se mete por la puerta: nunca hay dos Tilos a la vista.
       if (!seg.puerta) seg.puerta = seg.mano ? v3(...seg.mano) : v3().setFromMatrixPosition(bA); if (B === mundos.aula) bA = bA.clone().scale(v3(1, 1, 1).multiplyScalar(Math.max(.001, 1 - u * 4))); }
     // El mundo de antes y, dentro del círculo, el nuevo.
@@ -119,9 +152,10 @@ function abrir(op) {
   }
 
   async function cargar(lec) {
-    L = lec; hacerCapa(); hilo = K.hilo(); const pq = mundos.parque = root.MundoParque.abrir(K, L); mundos.cascada = root.MundoCascada.abrir(K, L, root.Pista); await Promise.all([traerTilo(op.json, op.malla), root.MundoAula.abrir(K, L, pq, { json: op.json, aula: op.aula || 'app/sala/aula/', Aula: root.Aula, Modulo: root.Modulo }).then(m => { mundos.aula = m; })]);
+    L = lec; hacerCapa(); hacerVelo(); hilo = K.hilo(); if (lec.mundos) { const o = Object.assign({ aula: 'app/sala/aula/', Aula: root.Aula, Modulo: root.Modulo }, op); await Promise.all([traerTilo(op.json, op.malla), Promise.resolve(lec.mundos(K, o, root)).then(m => { mundos = m; })]); for (const m of Object.values(mundos)) if (m.gira) m.gira(alta()); apoyos(); return; } const pq = mundos.parque = root.MundoParque.abrir(K, L); mundos.cascada = root.MundoCascada.abrir(K, L, root.Pista); await Promise.all([traerTilo(op.json, op.malla), root.MundoAula.abrir(K, L, pq, { json: op.json, aula: op.aula || 'app/sala/aula/', Aula: root.Aula, Modulo: root.Modulo }).then(m => { mundos.aula = m; })]); apoyos(); }
+  function apoyos() {
     // En qué se para: un disco de luz en el parque y una roca en la cascada.
-    const d = new T.Group(); d.add(K.malla([[K.palo(.44, .05, 32, .5), K.pos(0, -.027, 0), '#fff3df'], [new T.TorusGeometry(.47, .028, 8, 40), K.pos(0, -.02, 0, [Math.PI / 2, 0, 0]), K.COLOR.oro], [K.palo(.02, .16, 24, .36), K.pos(0, -.13, 0, [Math.PI, 0, 0], [1, 1, 1]), '#e9c98a']], { mat: new T.MeshLambertMaterial({ vertexColors: true, emissive: '#5a4a28', fog: false }), sombra: false })); apoyo = { parque: d, cascada: d.clone() }; for (const k of Object.values(apoyo)) { k.matrixAutoUpdate = false; k.traverse(o => { if (o.material) o.material.fog = false; }); }
+    const d = new T.Group(); d.add(K.malla([[K.palo(.44, .05, 32, .5), K.pos(0, -.027, 0), '#fff3df'], [new T.TorusGeometry(.47, .028, 8, 40), K.pos(0, -.02, 0, [Math.PI / 2, 0, 0]), K.COLOR.oro], [K.palo(.02, .16, 24, .36), K.pos(0, -.13, 0, [Math.PI, 0, 0], [1, 1, 1]), '#e9c98a']], { mat: new T.MeshLambertMaterial({ vertexColors: true, emissive: '#5a4a28', fog: false }), sombra: false })); apoyo = {}; for (const m of Object.values(mundos)) if (m.apoyo) apoyo[m.nombre] = d.clone(); for (const k of Object.values(apoyo)) { k.matrixAutoUpdate = false; k.traverse(o => { if (o.material) o.material.fog = false; }); }
   }
   return { cargar, medida, pinta, hablar: f => actor && actor.hablar(f), get actor() { return actor; }, get mundos() { return mundos; }, K, r, cam, alta, olvida() { ultima = {}; seg.puerta = null; seg.mano = null; }, get medidas() { return { llamadas: r.info.render.calls, triangulos: r.info.render.triangles }; } };
 }

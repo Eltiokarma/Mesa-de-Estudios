@@ -1,15 +1,10 @@
-/* El espacio de Tilo: el salón de Mesa en 3D (app/sala/aula, sin tocarlo) y, delante de él, la maqueta que proyecta con la mano.
+/* El espacio de Tilo: el salón de Mesa en 3D (salon-3d.js) y, delante de él, la maqueta que proyecta con la mano.
    La maqueta es la pista del parque, la misma malla, a 1:92. Por eso se puede entrar en ella sin cortar. */
-(function (root, fabrica) { root.MundoAula = fabrica(); if (typeof module === 'object' && module.exports) module.exports = root.MundoAula; })(typeof window !== 'undefined' ? window : globalThis, function () {
+(function (root, fabrica) { root.MundoAula = fabrica(root); if (typeof module === 'object' && module.exports) module.exports = root.MundoAula; })(typeof window !== 'undefined' ? window : globalThis, function (root) {
 'use strict';
 const ESC = 1 / 92, MITAD = 66, SITIO = [0, .46, -24.62], G = Math.PI / 180;
 async function abrir(K, L, parque, op) {
-  const T = K.T, esc = new T.Scene(); let mat = null; const base = op.aula, plano = await op.json(base + 'plano.json');
-  const [A, ...mod] = await Promise.all([op.Aula.malla(T, base + 'aula'), ...['fisica', 'quimica', 'razonamiento-verbal', 'razonamiento-matematico'].map(c => op.Modulo.cargar(c, { THREE: T, base }).catch(() => null))]);
-  esc.add(A.grupo); mat = [A.mat]; for (const m of mod) if (m) { const s = plano.modulos[m.curso].sitio; m.grupo.position.set(s[0], 0, -s[1]); m.grupo.rotation.y = s[2] * Math.PI / 180; m.grupo.traverse(o => { if (o.material && o.material.map) mat.push(o.material); }); esc.add(m.grupo); }
-  // El piso es aparte, como en la app: losetas con su luz horneada (aquí sin el encerado).
-  { const [iL, iP] = await Promise.all([op.Aula.imagen(base + 'loseta.webp'), op.Aula.imagen(base + 'aula-piso.webp')]), A2 = plano.ancho / 2, L2 = plano.largo, gp = new T.BufferGeometry(); gp.setAttribute('position', new T.Float32BufferAttribute([-A2, 0, 0, A2, 0, 0, A2, 0, -L2, -A2, 0, -L2], 3)); gp.setAttribute('uv', new T.Float32BufferAttribute([-A2 / 2, 0, A2 / 2, 0, A2 / 2, L2 / 2, -A2 / 2, L2 / 2], 2)); gp.setAttribute('uv1', new T.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); gp.setIndex([0, 1, 2, 0, 2, 3]);
-    const suelo = new T.MeshBasicMaterial({ map: op.Aula.textura(T, iL, { repite: true, lineal: true, anis: 8 }), lightMap: op.Aula.textura(T, iP, { canal: 1 }), lightMapIntensity: 2 * Math.PI }); mat.push(suelo); esc.add(new T.Mesh(gp, suelo)); }
+  const T = K.T, { escena: esc, mat } = await root.Salon3D.abrir(K, op);
   // La sombra de la maqueta, para que se note que flota.
   const cs = document.createElement('canvas'); cs.width = cs.height = 64; { const x = cs.getContext('2d'), d = x.createRadialGradient(32, 32, 4, 32, 32, 32); d.addColorStop(0, 'rgba(60,40,30,.42)'); d.addColorStop(1, 'rgba(60,40,30,0)'); x.fillStyle = d; x.fillRect(0, 0, 64, 64); } const umbra = new T.Mesh(new T.PlaneGeometry(1.9, .72), new T.MeshBasicMaterial({ map: new T.CanvasTexture(cs), transparent: true, depthWrite: false })); umbra.rotation.x = -Math.PI / 2; umbra.position.set(0, .012, SITIO[2]); esc.add(umbra);
   // La maqueta: un pedazo de parque que flota. Las mismas mallas del parque, así pesa casi nada.
@@ -22,7 +17,7 @@ async function abrir(K, L, parque, op) {
   const O = K.COLOR, letras = new T.Group(), hechos = {}, metros = (n, _ = n = Math.round(n)) => hechos[n] || (hechos[n] = (() => { const s = K.letrero([[`${n} metros`]], { borde: O.oro, ancla: n < 8 ? [1, .5] : [.5, 0] }); letras.add(s); return s; })()), rLoma = K.letrero([['loma: 15 metros']], { borde: O.tinta, ancla: [.62, 0] }); letras.add(rLoma); esc.add(letras);
   const luz = new T.HemisphereLight('#fff7ea', '#b59a78', 2.0), sol = new T.DirectionalLight('#ffedcf', 2.3); sol.position.set(-2, 5, -22); sol.target.position.set(...SITIO); sol.castShadow = false; esc.add(luz, sol, sol.target);
   let q = null; const v = K.v3(), al = p => v.set(...p).applyMatrix4(MA).toArray(), R = L.R;
-  return { nombre: 'aula', escena: esc, sol: null, letras, MA, ESC, gira, get GIRO() { return giro; }, col, luces: { sol: [.8, .69, .52], cielo: [.6, .635, .7], piso: [.42, .3, .19], borde: [.44, .46, .52], dir: [-.62, .62, .48] },
+  return { nombre: 'aula', tomas: ['aula', 'maqueta'], sitios: ['aula'], sitio: (n, S, alta) => K.pos(alta ? .34 : .82, 0, -25.2, [0, -.12, 0]), escena: esc, sol: null, letras, MA, ESC, gira, get GIRO() { return giro; }, col, luces: { sol: [.8, .69, .52], cielo: [.6, .635, .7], piso: [.42, .3, .19], borde: [.44, .46, .52], dir: [-.62, .62, .48] },
     mueve(S, t) {
       q = parque.carro(S); const k = Math.max(.001, K.suave(S.maqueta)); K.enRiel(col, R, q.s, .35); const cerca = this.cerca || 0; col.scale.setScalar(2.1 + (1 - 2.1) * cerca);      // en la maqueta el carrito va más grande, para verlo; al entrar toma su tamaño
       maq.matrixAutoUpdate = false; maq.matrix.copy(MA); if (k < .999) maq.matrix.multiply(new T.Matrix4().makeTranslation(MITAD, 12, 0).scale(K.v3(k, k, k)).multiply(new T.Matrix4().makeTranslation(-MITAD, -12, 0))); maq.matrix.elements[13] += Math.sin(t * 1.3) * .004 * (1 - cerca); maq.matrixWorldNeedsUpdate = true; maq.visible = umbra.visible = S.maqueta > .01; umbra.material.opacity = k; umbra.rotation.z = giro;
