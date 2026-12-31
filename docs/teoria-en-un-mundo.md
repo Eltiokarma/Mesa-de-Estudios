@@ -58,6 +58,8 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 1. El otro mundo da `lineas(S)`: trazos en metros, `{ t: tinta, g: grosor, p: [[x, y, z], …] }`, y `clave(S)`, que cambia cuando el dibujo cambia. `escenario.js` los proyecta desde una toma de ese mismo mundo; por eso el trazo y la cosa calzan sin acomodar nada a mano.
 2. La lección dice `estampa: { mundo, toma, marco }` (qué se dibuja y en qué zona de la pizarra) y `w_dib` de 0 a 1 (cuánto va dibujado). Lo que se escribe va en `PIZARRA.piezas`.
 3. El traslado: `{ en: 0, mundo: 'mercado', modo: 'marco', marco: 'izq', dura: 1.6 }`, junto con el de `camara` y el de `tilo`. `leccion-rosa-mundo.js` los tiene juntos en `entra()` y `vuelve()`.
+- Un compañero puede pararse dentro del mundo y no solo en su disco: el mundo lo dice con `sitios` y `sitio(n, S)`, y `actitud(S)` acomoda el cuerpo. `mundo-plaza.js` lo usa para que Faro cuente a saltos.
+- El paso `{ corta }` de `PASOS` deja que el alumno aparte de a uno hasta que no sobre nada (`app.js`, `aparta`).
 - Con movimiento reducido no hay viaje: cambia de una vez, con un fundido de un cuarto de segundo.
 - Sin 3D se abre la lección de pizarra de siempre con la misma voz (`respaldo` en la lección). Se descarga recién cuando hace falta.
 
@@ -81,7 +83,8 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 ## Cómo se revisa
 1. `node --test herramientas/teoria-mundos/*.test.js`: lo que dice coincide con el motor de la unidad, cada acción cae en una palabra que existe y ninguna respuesta corta el camino.
 2. Una hoja de cuadros de cada frase en los dos tamaños, y el recorrido entero en video.
-3. `node herramientas/teoria-mundos/armar.js <carpeta>` arma la página; `armar.js <carpeta> rosa <voz>` arma la de Rosa y `armar.js <carpeta> doble <voz>`, la del doble.
+3. `node herramientas/teoria-mundos/armar.js <carpeta>` arma la página; `armar.js <carpeta> rosa <voz>` arma la de Rosa `armar.js <carpeta> doble <voz>`, la del doble, y `armar.js <carpeta> reloj <voz>`, la de Faro.
+4. `node herramientas/teoria-mundos/mirar.js` saca fotos y video con la voz de la página armada, sin navegador.
 
 ## Lo que falta
 - La voz de «El carrito sin motor». Hoy la boca y los tiempos salen del subtítulo (`app/pizarra/sin-voz.js`). «El carrito de Rosa» ya va con la voz grabada de Tilo; el audio no está en este repositorio, que es público, y se le pasa a `armar.js`.

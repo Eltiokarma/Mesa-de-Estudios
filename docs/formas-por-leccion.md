@@ -55,6 +55,23 @@ Los dos se trabaron en lo mismo, y ya se corrigió con letreros, sin tocar la vo
 | z2 a z1d | Mundo | Se recorre otra vez la combi, ya resuelta |
 | ci0 a ci6 | Manos | La boletería del circo, con otra suma y sin ayuda |
 
+## Hecha: El reloj de doña Justa, con Faro (27 frases, 3 min 41 s de voz)
+De las cuatro lecciones de la muestra (huevo, globos, farol y reloj) es la que más gana saliendo: ya pasa en un lugar, y contar pedazos se puede hacer caminando sobre ellos. Las otras tres explican algo que se mira de cerca, y para eso el objeto en 3D delante de la pizarra alcanza. Están las 27 frases (`leccion-reloj-mundo.js`, `mundo-plaza.js`).
+
+| Tramo | Forma | Qué se ve |
+| --- | --- | --- |
+| re01 a re03 | Mundo | El puesto, el terminal, el bus de las 2:15 y un reloj de luz con «?»: la hora real |
+| re04 a re06 | Mundo, con pregunta | Los dos relojes avanzan a la vez; del que se adelanta sale una faja, una franja por cada 10 minutos |
+| re07, re08 | Mundo | La faja de 420 minutos se tiende en el piso y la tijera aparta el primer pedazo de 70 |
+| (sin voz) | Manos | El alumno corta los que faltan y lee cuánto queda, hasta que no sobra nada |
+| re09 | Mundo | Faro cuenta los seis pedazos a saltos, uno por uno |
+| re10 | Mundo | Cada pedazo mueve una hora el reloj real y el sol; doña Justa camina al bus |
+| re11 | Mundo | El camino que falla, 7 × 10, y las seis puntas naranjas que se juntan en 60 |
+| re12 a re19 | Mundo, con pregunta | El vecino, con pedazos de 50 |
+| re20 | Pizarra, una sola vez | Las cuatro cuentas, al lado de la faja dibujada |
+
+Un oyente simulado que solo vio los cuadros resolvió dos casos nuevos (se adelanta 20, se atrasa 15) y dijo por qué falla quitar 7 veces 10. Lo que lo trabó ya se corrigió: la luz cruzaba un reloj para señalar el otro, el error no decía a qué hora llevaba (1:50), y no se veía a doña Justa en el bus. **Falta un alumno de verdad.**
+
 ## Las lecciones de los demás compañeros
 Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es la forma de partida.
 
