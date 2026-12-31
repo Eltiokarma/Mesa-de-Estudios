@@ -18,7 +18,7 @@ const PIZARRA = { w: 210, h: 120, piezas, marcos: { todo: [0, 0, 210, 120], izq:
 
 // ---------- Cómo empieza ----------
 const inicio = Object.assign({ mundo: V.quieta('combi'), camara: V.quieta('calle'), tilo: V.quieta('disco'), cara: 'calma', mira: 'alumno', senala: null, estampa: { mundo: 'combi', toma: 'ficha', marco: 'izq' }, w_dib: 0, x: 0,
-  ent: -9, sube: 0, tipo: 0, cam: 0, baja: 0, bar: 0, mon: 0, meta: 0, hue: 0, par: 0, vit: 0, mo1: 0, mo2: 0, m5: 0, gen: 1, fuera: 0, vuelve: 0, due: 1, tk: 0, ct: 0, cc: 0, bar2: 0, meta2: 0, hue2: 0,
+  ent: -9, pue: 0, cor: 0, sube: 0, tipo: 0, cam: 0, baja: 0, bar: 0, mon: 0, meta: 0, hue: 0, par: 0, vit: 0, mo1: 0, mo2: 0, m5: 0, gen: 1, fuera: 0, vuelve: 0, due: 1, tk: 0, ct: 0, cc: 0, bar2: 0, meta2: 0, hue2: 0,
   r20: 0, r14: 0, rQ: 0, rP1: 0, rP2: 0, rV: 0, rV2: 0, rC1: 0, rC2: 0, rRes: 0, rSup: 0, rT: 0, rM: 0, rG: 0, rK: 0, rN: 0, rSe: 0, rE: 0, rA: 0, rE6: 0, rA8: 0, rSu: 0, rDiv: 0, rLa: 0, rLe: 0, rS: 0, rW1: 0, rW2: 0, rF: 0, rD2: 0, rC10: 0, rC38: 0, rCs: 0, rCf: 0, rCk: 0, rC4: 0, rC6: 0, rCn: 0, rCa: 0 }, Object.fromEntries(Object.keys(piezas).map(k => ['w_' + k, 0])));
 const { pon, ya, escribe, mira, senala, suelta, calla, entra, vuelve, mudas } = A(piezas, inicio, 'combi'), cam = (camara, en = 0, dura = 1.3) => ({ en, camara, dura }), PLATA = { rT: 1, rM: 1 }, L1 = { lineal: 1 };
 const cambia = (n, en, dura, mas) => pon({ cam: n, baja: n }, en, dura, Object.assign({}, L1, mas)), borra = (l, en = 0) => ya(Object.fromEntries(l.map(k => ['w_' + k, 0])), en);
@@ -26,8 +26,8 @@ const cambia = (n, en, dura, mas) => pon({ cam: n, baja: n }, en, dura, Object.a
 // ---------- Las acciones ----------
 const falta = (diez, treinta, faltan) => [calla(0, { rC10: 1, rC38: 1 }), pon({ ct: 10 }, diez, 1.2, L1), senala('pone', diez), pon({ rCs: 1 }, treinta, .3), senala('punta', treinta), pon({ rC38: 0 }, faltan, .2), pon({ hue2: 1, rCf: 1 }, faltan, .4), senala('hueco', faltan)], cuatro = k => [pon({ rCk: 1, rCf: 0 }, 'cada', .4), pon({ cc: 4 }, 'cambio', 2.4, Object.assign({ mas: .3 }, L1)), senala('cambia', 'cambio'), pon({ hue2: 0, rC38: 1 }, 'sumar', .3), senala('punta', 'sumar'), pon({ rCk: 0, rC4: 1 }, k, .4), suelta()];
 const HACE = {
-  u1: [pon({ ent: 0 }, 0, 2.4, { curva: z => 1 - (1 - z) * (1 - z) }), mira('combi'), senala('combi', 'combi'), suelta()],
-  u2: [senala('nico', 'nico'), pon({ sube: 20 }, 'llevo', 1.3, L1), senala('pasajeros', 'veinte'), pon({ r20: 1 }, 'veinte', .4), cam('charla', 'junto', 1.2), pon({ r14: 1 }, 'catorce', .4), senala('nico', 'catorce'), suelta()],
+  u1: [pon({ ent: 0 }, 0, 2.4, { curva: z => 1 - (1 - z) * (1 - z) }), mira('combi'), senala('combi', 'combi'), pon({ pue: 1 }, 'vuelta', .9), suelta()],
+  u2: [senala('nico', 'nico'), pon({ cor: 1 }, 0, 1.1), pon({ sube: 20 }, 'llevo', 1.3, L1), senala('pasajeros', 'veinte'), pon({ r20: 1 }, 'veinte', .4), cam('charla', 'junto', 1.2), pon({ r14: 1 }, 'catorce', .4), senala('nico', 'catorce'), suelta()],
   u3: [calla(0, { r14: 1 }), cam('charla', 0, 1), pon({ due: 0 }, 0, 1.6), senala('dueno', 'dueno'), pon({ rQ: 1 }, 'cuantos', .4), senala('nico', 'nico'), suelta()], u4: [mira('alumno', 0, 'abre'), senala('dueno', 'saberlo'), suelta()],
   v1: [calla(0), cam('precios', 0, 1.3), pon({ vit: 1 }, 0, .7), senala('adulto', 'adulto'), pon({ mo1: 1 }, 'un', .4), pon({ rP1: 1 }, 'sol', .3), senala('escolar', 'escolar'), pon({ mo2: 1 }, 'mitad', .4), pon({ rP2: 1 }, 'cincuenta', .3), senala('medio', 'cincuenta'), suelta()],
   v1b: [senala('medio', 'monedas'), suelta('no'), pon({ m5: 1 }, 'cinco', .5), pon({ rV: 1 }, 'cinco', .3), senala('medio', 'cinco'), pon({ rV2: 1 }, 'recibieron', .4), suelta()],

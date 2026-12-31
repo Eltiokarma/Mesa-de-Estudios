@@ -27,7 +27,7 @@ Los dos se trabaron en lo mismo, y ya se corrigió con letreros, sin tocar la vo
 | Tramo | Forma | Qué se ve |
 | --- | --- | --- |
 | k1 a k3, l1, l2 | Mundo | Llega el camión, sale la rampa y Beto suelta el cajón; uno transparente se adelanta y muestra los 2 m y cuánto baja |
-| l3 a l3d, l5c | Mundo | La rampa cortada en cinco tablones iguales; las tres flechas salen del cajón, arman un triángulo y dan media vuelta: quedan con la forma de la rampa. Los cuadrados de 9 y 16 junto al de 25 |
+| l3 a l3d, l5c | Mundo | La rampa cortada en cinco tablones iguales. Las tres flechas se quedan en el cajón, con el peso hacia abajo; una copia arma un triángulo sobre una lámina, que voltea entera y despacio hasta tener la forma de la rampa. Los cuadrados de 9 y 16 junto al de 25 |
 | l4, l5, l5b | Pizarra | Primera cuenta: 0,6 y 0,8, junto al triángulo que ya se vio |
 | l5d a l7 | Manos | El alumno aplana la rampa (37°, 25°, 12°, 0°) y mira crecer la flecha que aprieta. Sube el pie, no baja la punta: así la flecha del peso siempre cabe |
 | l8 y sus respuestas | Mundo, con pregunta | La flecha que aprieta se parte en cuatro, como en Rosa se partió en diez |
@@ -51,7 +51,7 @@ Los dos se trabaron en lo mismo, y ya se corrigió con letreros, sin tocar la vo
 **Hecha el 31 dic 2026** (`leccion-nico-mundo.js`, `mundo-combi.js`): están las 39 frases y se va una sola vez a la pizarra, para el sistema de ecuaciones.
 | Tramo | Forma | Qué se ve |
 | --- | --- | --- |
-| u1 a u4 | Mundo | Llega la combi vacía, al anochecer; se ven los 20 que viajaron, en gris, y el dueño le pregunta a Nico |
+| u1 a u4 | Mundo | Llega la combi vacía y cerrada, al anochecer, y abre su puerta corrediza; recién entonces se le corta ese costado y se ven los 20 que viajaron, en gris, y el dueño le pregunta a Nico |
 | v1 a v2, w4 | Maqueta | Un adulto y un escolar sobre pedestales, cada uno con su moneda; con S/ 5 y vuelto, contar monedas no sirve |
 | w1 a w3 | Mundo | Los 20 se vuelven adultos y las monedas llenan la regla hasta S/ 20; una marca en S/ 14 deja ver que sobran 6 |
 | x1 a x3, y la apuesta | Manos | El alumno dice cuántos cambios faltan y la combi los hace: en cada uno un adulto se vuelve escolar y cae medio sol |
