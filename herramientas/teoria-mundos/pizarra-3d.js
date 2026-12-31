@@ -24,7 +24,7 @@ function abrir(K, def) {
   const T = K.T, k = def.pixeles || 9, c = document.createElement('canvas'); c.width = Math.round(def.w * k); c.height = Math.round(def.h * k); const x = c.getContext('2d'), pin = pintor(x, def, k), tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8; tx.generateMipmaps = false; tx.minFilter = T.LinearFilter;
   const g = new T.Group(), W = def.w / 100, H = def.h / 100, hoja = new T.Mesh(new T.PlaneGeometry(W, H), new T.MeshBasicMaterial({ map: tx })); g.add(hoja);
   const B = .055, m = '#b77f45', l = [[K.caja(W + 2 * B, B, .05), K.pos(0, H / 2 + B / 2, 0), m], [K.caja(W + 2 * B, B, .07), K.pos(0, -H / 2 - B / 2, .01), m], [K.caja(B, H, .05), K.pos(-W / 2 - B / 2, 0, 0), m], [K.caja(B, H, .05), K.pos(W / 2 + B / 2, 0, 0), m], [K.caja(W + 2 * B, H + 2 * B, .02), K.pos(0, 0, -.03), '#8d5f33']]; if (def.patas) for (const s of [-1, 1]) l.push([K.caja(.05, def.patas, .05), K.pos(s * W * .4, -H / 2 - B - def.patas / 2, -.02), '#8d5f33'], [K.caja(.06, .05, .5), K.pos(s * W * .4, -H / 2 - B - def.patas + .03, 0), '#8d5f33'], ...[-.2, .2].map(z => [K.bola(.035, 8), K.pos(s * W * .4, -H / 2 - B - def.patas + .01, z), '#3a3348'])); g.add(K.malla(l));
-  const vivo = def.piezas; let visto = '', puntaU = [def.w * .6, def.h * .5];
+  const vivo = def.piezas; let visto = '', puntaU = [def.w * .6, def.h * .5], tintaU = 't';
   /** El dibujo que viene de un mundo: trazos ya puestos en centímetros. */
   const dib = { tipo: 'trazo', de: () => dib.T, T: [], tinta: 't', g: .95 };
   const mia = (id, S) => { const u = S['w_' + id]; return u === undefined ? 0 : u; };
@@ -35,7 +35,9 @@ function abrir(K, def) {
     /** Los trazos del mundo, vistos desde su toma, puestos en un marco. */
     dibujo(marco, trazos, llave) { if (dib.llave === marco + llave) return; const [x0, y0, x1, y1] = def.marcos[marco], T = [], en = q => [x0 + q[0] * (x1 - x0), y0 + q[1] * (y1 - y0)]; for (const t of trazos) { let l = []; const pon = () => { if (l.length > 1) { l.tinta = t.t; T.push(l); } l = []; }; t.p.forEach((q, i) => { const e = i && corta(t.p[i - 1], q); if (!i) { if (dentro(q)) l.push(en(q)); return; } if (!e) return pon(); if (!l.length) l.push(en(e[0])); l.push(en(e[1])); if (!dentro(q)) pon(); }); pon(); } dib.T = T; dib.llave = marco + llave; },
     /** Por dónde va la punta: el trazo que se está haciendo, o el último. */
-    punta(S) { for (const id of ['dib', ...Object.keys(vivo)]) { const u = mia(id, S); if (u > 0 && u < 1) { const p = id === 'dib' ? dib : vivo[id]; if (p.tipo === 'granos') { const q = p.en(Math.min(p.n - 1, Math.floor(u * p.n)), S); if (q) puntaU = q; } else { const T = P.trazosDe(p, S); if (T.length) { const e = P.enRuta(pin.ruta(id, T), u); puntaU = [e.x, e.y]; } } } } return puntaU; },
+    punta(S) { for (const id of ['dib', ...Object.keys(vivo)]) { const u = mia(id, S); if (u > 0 && u < 1) { const p = id === 'dib' ? dib : vivo[id]; tintaU = p.tinta || 't'; if (p.tipo === 'granos') { const q = p.en(Math.min(p.n - 1, Math.floor(u * p.n)), S); if (q) puntaU = q; } else { const T = P.trazosDe(p, S); if (T.length) { const e = P.enRuta(pin.ruta(id, T), u); puntaU = [e.x, e.y]; } } } } return puntaU; },
+    /** El color con que está escribiendo: el de la tapa del plumón. */
+    tinta(S) { this.punta(S); return TINTA[tintaU]; },
     punto(a, b) { return K.v3((a - def.w / 2) / 100, (b - def.h / 2) / 100, .01).applyMatrix4(g.matrixWorld).toArray(); },
     esquinas(m) { const [x0, y0, x1, y1] = def.marcos[m]; return [this.punto(x0, y0), this.punto(x1, y1)]; }, razon(m) { const [x0, y0, x1, y1] = def.marcos[m]; return (x1 - x0) / (y1 - y0); },
     /** Lo escrito, para quien no ve. */

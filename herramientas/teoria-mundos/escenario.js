@@ -37,7 +37,7 @@ function abrir(op) {
     uL = { uSol: { value: v3(0, 1, 0) }, uColorSol: { value: v3(1, 1, 1) }, uCielo: { value: v3(1, 1, 1) }, uPiso: { value: v3(1, 1, 1) }, uBorde: { value: v3(1, 1, 1) } }; nodo = new T.Mesh(geo, A.material(T, Object.assign({ uH, uB, uDaSol }, uL))); nodo.frustumCulled = false; nodo.castShadow = true;
     // La sombra sigue al cuerpo que se mueve, no a la malla quieta.
     const md = new T.MeshBasicMaterial(); md.onBeforeCompile = s => { s.uniforms.uH = uH; s.uniforms.uB = uB; s.vertexShader = `attribute vec4 hue, pes, extra; uniform vec4 uH[${NH}]; uniform vec3 uB[${P.NBOCA}];\n` + s.vertexShader.replace('#include <begin_vertex>', 'vec3 p0 = position; int bo = int(extra.x + .5); if (bo > 0) p0 = uB[bo - 1]; vec4 f0 = vec4(0.), f1 = vec4(0.), f2 = vec4(0.); for (int k = 0; k < 4; k++) { int h = int(hue[k] + .5) * 3; f0 += pes[k] * uH[h]; f1 += pes[k] * uH[h + 1]; f2 += pes[k] * uH[h + 2]; } vec4 q0 = vec4(p0, 1.); vec3 transformed = vec3(dot(f0, q0), dot(f1, q0), dot(f2, q0));'); }; md.customProgramCacheKey = () => 'personaje-hondo'; nodo.customDepthMaterial = md;
-    som = A.sombras(T, 1); suyo = new T.Group(); suyo.matrixAutoUpdate = false; suyo.add(som.nodo, nodo); actor.poner(0, 0, 0); actor.asentar(1);
+    som = A.sombras(T, 1); suyo = new T.Group(); suyo.matrixAutoUpdate = false; suyo.add(som.nodo, nodo, hacerPlumon()); actor.poner(0, 0, 0); actor.asentar(1);
   }
   const doble = (m, uno, s) => { const a = v3(), q = new T.Quaternion(), e = v3(), b = v3(), q2 = new T.Quaternion(), e2 = v3(); m.decompose(a, q, e); uno.decompose(b, q2, e2); return { a, q, e, b, q2, e2, s }; };
   /** De un sitio a otro, por el aire: sube un arco y cambia de tamaño en proporción. */
@@ -76,32 +76,50 @@ function abrir(op) {
   function luces(m) { const l = m.luces; uL.uSol.value.set(...l.dir).normalize(); uL.uColorSol.value.set(...l.sol); uL.uCielo.value.set(...l.cielo); uL.uPiso.value.set(...l.piso); uL.uBorde.value.set(...l.borde); }
   function sombra(m, q) { if (!m.sol) return; const s = m.sol, R = lim(q.d * .62, 9, 34), c = s.shadow.camera, p = v3(...q.c); s.target.position.copy(p); s.position.copy(p).addScaledVector(v3(...m.dirSol).normalize(), 90); if (c.right !== R) { c.left = c.bottom = -R; c.right = c.top = R; c.near = 10; c.far = 190; c.updateProjectionMatrix(); } s.target.updateMatrixWorld(); }
 
+  // ---------- Lo que lleva: el plumón escribe y el brazalete mueve ----------
+  /** El mismo plumón de la pizarra (app/pizarra/escenario.js). La punta está en el origen y el cuerpo sube por y. */
+  let plumon; const eje = v3(0, 1, 0);
+  function hacerPlumon() {
+    const torno = (...p) => new T.LatheGeometry(p.map(q => new T.Vector2(...q)), 14), b = c => new T.MeshBasicMaterial({ color: c, side: T.DoubleSide, fog: false }), tinta = [torno([.0015, 0], [.0042, .004], [.0045, .012], [.0085, .022]), torno([0, .18], [.0124, .18], [.0124, .222], [.0095, .23], [0, .23]), torno([.0122, .046], [.0122, .06])].map(g => new T.Mesh(g, b('#2d2340')));
+    plumon = new T.Group(); plumon.add(new T.Mesh(torno([0, .022], [.0085, .022], [.0115, .034], [.0118, .185], [0, .185]), b('#f6f1e7')), ...tinta); plumon.traverse(m => { m.frustumCulled = false; }); plumon.tinta = c => { for (const m of tinta) m.material.color.set(c); }; plumon.scale.setScalar(1.5); plumon.visible = false; return plumon;
+  }
+  /** Un punto dicho en un hueso, en los metros de Tilo. */
+  function enHueso(p, hueso) { const M = actor.huesos, o = P.N[hueso] * 12; return v3(...[0, 1, 2].map(i => M[o + 4 * i] * p[0] + M[o + 4 * i + 1] * p[1] + M[o + 4 * i + 2] * p[2] + M[o + 4 * i + 3])); }
+  const palma = (q, l = .62) => [0, 1, 2].map(i => ficha.j['man' + q][i] + (ficha.j['ded' + q][i] - ficha.j['man' + q][i]) * l);
+  /** El plumón va en la derecha, y solo en la pizarra: apunta a donde escribe, un poco alzado para que se le vea entero. */
+  function empuna(S, m) {
+    plumon.visible = !!m.tablero; if (!plumon.visible) return; const C = enHueso(palma('I'), 'manI'), suelto = enHueso([palma('I')[0], palma('I')[1] + .3, palma('I')[2] + 1], 'manI').sub(C).normalize(), k = seg.q === 'I' ? suave(seg.k) : 0;
+    if (k > 0 && seg.p) suelto.lerp(v3(...seg.p).applyMatrix4(inv).sub(C).normalize().multiplyScalar(.8).add(v3(-.1, .5, .3)).normalize(), k).normalize(); plumon.position.copy(C).addScaledVector(suelto, .15); plumon.quaternion.setFromUnitVectors(eje, suelto.negate()); const c = m.tablero.tinta(S); if (plumon.c !== c) plumon.tinta(plumon.c = c);
+  }
+
   // ---------- Los brazos y la mirada ----------
   const inv = M4(), loc = v3(); let ultGesto = '', miro = null;
   function actua(S, m, base, dt) {
     inv.copy(base).invert(); const a = p => loc.set(...p).applyMatrix4(inv).toArray(), ojo = cam.position.toArray(), carro = S.tilo.a === 'carro' && S.tilo.u > .5;
-    let mi = S.mira === 'alumno' || S.mira === 'camara' || !S.mira ? a(ojo) : a(m.punto(S.mira, S)); const l = Math.hypot(...mi) || 1; if (l > 6) mi = mi.map(x => x * 6 / l); actor.mirar(mi); actor.expresion(L.CARA[S.cara] || S.cara || 'E0');
-    // Señala con la derecha, el brazo estirado de verdad hacia la cosa; la luz llega hasta ella.
-    const h = ficha.j.braI, B = .31, quiere = S.senala && !carro; if (quiere) { const p = m.punto(S.senala, S), q = a(p), d = [q[0] - h[0], q[1] - h[1], q[2] - h[2]], n = Math.hypot(...d) || 1, z = Math.max(d[2] / n, .16), y = d[1] / n, u = [Math.min(d[0] / n, -.62 * Math.abs(y), -.12), y, z], k = Math.hypot(...u); seg.p = p; seg.b = u.map((x, i) => h[i] + x / k * Math.min(B * .97, n)); }
+    let mi = S.mira === 'alumno' || S.mira === 'camara' || !S.mira ? a(ojo) : a(m.punto(S.mira, S)); const l = Math.hypot(...mi) || 1; if (l > 6) mi = mi.map(x => x * 6 / l); if (S.mira !== 'alumno' && S.mira) mi[2] = Math.max(mi[2], .5 * Math.abs(mi[0]), .3 * Math.abs(mi[1])); actor.mirar(mi); actor.expresion(L.CARA[S.cara] || S.cara || 'E0');
+    // Escribe con la derecha, la del plumón. Señala y mueve con la izquierda, la del brazalete: la alza delante del pecho y la luz va de ahí a la cosa.
+    const quiere = S.senala && !carro, q0 = S.senala === 'pluma' ? 'I' : 'D', h = ficha.j['bra' + (quiere ? q0 : seg.q || 'I')], B = .31; if (quiere && q0 !== seg.q) { seg.q = q0; seg.k = 0; }
+    if (quiere && q0 === 'D') { const p = m.punto(S.senala, S), q = a(p), dx = q[0] - h[0], dy = q[1] - h[1], n = Math.hypot(dx, dy) || 1, c = dx / n, s = lim(dy / n, -.55, .8), x = mez(c > 0 ? c : .42 * c, .62, suave((s - .2) / .4)), w = Math.hypot(x, s, .42); seg.p = p; seg.b = [h[0] + .28 * x / w, h[1] + .28 * s / w - (s < 0 ? 0 : .02), h[2] + .28 * .42 / w]; }
+    else if (quiere) { const p = m.punto(S.senala, S), q = a(p), d = [q[0] - h[0], q[1] - h[1], q[2] - h[2]], n = Math.hypot(...d) || 1, z = Math.max(d[2] / n, .16), y = d[1] / n, u = [Math.min(d[0] / n, -.62 * Math.abs(y), -.12), y, z], k = Math.hypot(...u); seg.p = p; seg.b = u.map((x, i) => h[i] + x / k * Math.min(B * .97, n)); }
     seg.k = lim(seg.k + (quiere ? dt / .28 : -dt / .16), 0, 1); if (quieto()) seg.k = quiere ? 1 : 0; const v = m.parqueV || 0;
     if (carro) { const agarre = [[-.2, .55, .2], [.2, .55, .2]]; actor.toca('I', agarre[0], .9, .3); actor.toca('D', agarre[1], .9, .3); const w = suave(v / 16) * (1 - S.hielo); actor.postura({ pi: -4 * w, hi: 4 * w, oIa: -30 * w, oDa: -30 * w, oIr: 12 * w, oDr: 12 * w, qa: 16 * w, est: .02 * w }); }
-    else if (quiere || seg.k > .02 && seg.b) { actor.toca('I', quiere ? seg.b : null, 0, .3); actor.toca('D', null); actor.postura({ dI: 1, pg: -5, pi: 1 }); } else { actor.toca('I', null); actor.toca('D', null); actor.postura({}); }
+    else if (quiere || seg.k > .02 && seg.b) { const D = seg.q === 'D'; actor.toca('I', quiere && !D ? seg.b : null, 0, .3); actor.toca('D', quiere && D ? seg.b : null, 0, .3); actor.postura(D ? { pg: -7, pi: 1 } : { dI: 1, pg: -5, pi: 1 }); } else { actor.toca('I', null); actor.toca('D', null); actor.postura({}); }
     if (dt > 0) { let d = Math.min(dt, .1); while (d > 0) { actor.paso(Math.min(.025, d)); d -= .025; } } else actor.paso(0); uH.value.set(actor.huesos); uB.value.set(actor.boca); nodo.rotation.y = actor.lugar.g;
     if (carro && v > 2 && !S.hielo) aire(v); // la punta de la bufanda aletea con el viento
     ['I', 'D'].forEach((q, j) => { const p = actor.info['pie' + q], al = Math.max(0, p[1] - ficha.suela), k = .125 + al * .5; som.pon(0, j, p[0], p[2] + .022, k, 0, 0, k * 1.32, .42 / (1 + al * 13)); }); som.pon(0, 2, .05, .02, .3, 0, 0, .16, .16); som.nodo.visible = !carro;
   }
   function aire(v) { const w = suave(v / 14), an = (.5 + .35 * Math.sin(hora * 17)) * w; for (const [h, k] of [['tel1', .55], ['tel2', 1.1]]) { const o = P.N[h] * 12, X = uH.value, j = ficha.j[h], c = Math.cos(an * k), s = Math.sin(an * k), p = [0, 1, 2].map(i => X[o + 4 * i] * j[0] + X[o + 4 * i + 1] * j[1] + X[o + 4 * i + 2] * j[2] + X[o + 4 * i + 3]); for (let q = 0; q < 4; q++) { const x = X[o + q] - (q === 3 ? p[0] : 0), y = X[o + 4 + q] - (q === 3 ? p[1] : 0); X[o + q] = x * c - y * s + (q === 3 ? p[0] : 0); X[o + 4 + q] = x * s + y * c + (q === 3 ? p[1] : 0); } } }
-  function manoEnMundo(base) { const M = actor.huesos, o = P.N.manI * 12, m = ficha.j.manI, d = ficha.j.dedI, p = [0, 1, 2].map(i => m[i] + (d[i] - m[i]) * 1.7), x = [0, 1, 2].map(i => M[o + 4 * i] * p[0] + M[o + 4 * i + 1] * p[1] + M[o + 4 * i + 2] * p[2] + M[o + 4 * i + 3]); return v3(...x).applyMatrix4(base).toArray(); }
+  const manoEnMundo = base => (seg.q === 'I' && plumon.visible ? plumon.position.clone() : enHueso(palma(seg.q || 'I', 1.5), 'man' + (seg.q || 'I'))).applyMatrix4(base).toArray(), piedraEnMundo = base => enHueso(ficha.brazalete.p, 'antD').applyMatrix4(base).toArray();
 
   // ---------- Un cuadro ----------
   const capa = new T.Scene(), orto = new T.OrthographicCamera(-1, 1, 1, -1, -1, 1); let hueco, borde;
   function hacerCapa() { hueco = new T.Mesh(new T.CircleGeometry(1, 72), new T.MeshBasicMaterial({ color: '#000' })); Object.assign(hueco.material, { depthTest: false, depthWrite: false, colorWrite: false, stencilWrite: true, stencilFunc: 519, stencilRef: 1, stencilZPass: 7681, stencilZFail: 7681, stencilFail: 7681 }); borde = new T.Mesh(new T.RingGeometry(.985, 1.03, 72), new T.MeshBasicMaterial({ color: '#ffe9a8', transparent: true, depthTest: false })); capa.add(hueco, borde); }
   const enCirculo = (m, si) => { m.escena.traverse(o => { for (const x of o.material ? [].concat(o.material) : []) { x.stencilWrite = si; x.stencilFunc = si ? 514 : 519; x.stencilRef = 1; } }); };
   function unMundo(m, q, S, base, dt, conTilo, F) {
-    const u = pon(q, F), aparte = m.delante && !Object.values(mundos).some(w => w.sitios && w.sitios.includes(S.tilo.a) && w === m), en = aparte ? delante : m.escena; luces(m); en.add(suyo, hilo.g); suyo.matrix.copy(base); suyo.updateMatrixWorld(true); nodo.castShadow = S.tilo.a === 'carro'; if (conTilo) actua(S, m, base, dt); const enCarro = S.tilo.a === 'carro' && S.tilo.u > .5; seg.mano = manoEnMundo(base);
-    hilo.pon(seg.mano, seg.p || seg.mano, seg.p && !enCarro ? suave(seg.k) : 0, hora, cam, u);
+    const u = pon(q, F), aparte = m.delante && !Object.values(mundos).some(w => w.sitios && w.sitios.includes(S.tilo.a) && w === m), en = aparte ? delante : m.escena; luces(m); en.add(suyo, hilo.g); suyo.matrix.copy(base); suyo.updateMatrixWorld(true); nodo.castShadow = S.tilo.a === 'carro'; if (conTilo) actua(S, m, base, dt); empuna(S, m); const enCarro = S.tilo.a === 'carro' && S.tilo.u > .5; seg.mano = manoEnMundo(base);
+    hilo.pon(seg.mano, seg.p || seg.mano, seg.p && !enCarro ? suave(seg.k) : 0, hora, cam, u, seg.q === 'I' ? { tinta: plumon.c } : { piedra: piedraEnMundo(base) });
     for (const [n, k] of Object.entries(apoyo)) k.visible = false; const ap = apoyo[m.nombre]; if (ap) { en.add(ap); ap.visible = S.tilo.a !== 'carro' ? S.tilo.u > .35 : S.tilo.u < .3; ap.matrix.copy(ultima[m.nombre + 'A'] || base); ap.matrixWorldNeedsUpdate = true; }
-    m.letras.traverse(o => { if (o.isSprite) o.visible = false; }); const px = alta() ? 17 : 22; for (const [s, k, p] of m.rot || []) { s.position.set(...p); K.escala(s, cam, u, px, k, F ? 0 : W); } sombra(m, q); if (F) vista(F.v); r.render(m.escena, cam); if (aparte) { r.clearDepth(); r.render(delante, cam); } if (F) vista(null);
+    m.letras.traverse(o => { if (o.isSprite) o.visible = false; }); const px = (alta() ? 17 : 22) * (m.letra || 1); for (const [s, k, p] of m.rot || []) { s.position.set(...p); K.escala(s, cam, u, px, k, F ? 0 : W); } sombra(m, q); if (F) vista(F.v); r.render(m.escena, cam); if (aparte) { r.clearDepth(); r.render(delante, cam); } if (F) vista(null);
   }
   // Quien está al frente va en su propia capa: así ningún piso le corta las piernas cuando la toma se acerca mucho.
   const delante = new T.Scene(); { const s = new T.DirectionalLight('#ffe8c8', 1.6); s.position.set(-2, 5, 4); delante.add(new T.HemisphereLight('#fff3e4', '#a08c80', 1.9), s, s.target); }

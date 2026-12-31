@@ -16,7 +16,7 @@ De unos cinco minutos, la pizarra ocupa la cuarta parte. Se comparó con la vers
 | La décima parte de la normal | «Solo copié» | Lo vio en la flecha partida en diez |
 | Más rapidez, mucha más energía | «Me lo creí, no lo vi» | Lo vio en los tres pedestales |
 
-Los dos se trabaron en lo mismo, y ya se corrigió con letreros, sin tocar la voz: cuánto es 50 N, qué son «los 10 de la gravedad» y cuánto vale cada cubo. Sigue pendiente por qué va la mitad de la masa: hoy se explica en «¿De dónde sale esa fórmula?», que es opcional. No se borró nada: están las 60 frases. Solo cambió un orden, para ir una sola vez a la pizarra: «el trabajo del rozamiento es negativo» ahora va antes de «¿y esos 60?».
+Los dos se trabaron en lo mismo, y ya se corrigió con letreros, sin tocar la voz: cuánto es 50 N, qué son «los 10 de la gravedad» y cuánto vale cada cubo. También se trabaron en por qué va la mitad de la masa. Ahora se ve después de encontrar la rapidez, sin voz: el carrito parte de 0 y acaba a 3 m/s, otro transparente va parejo a 1,5 m/s, y llegan juntos. La cuenta completa sigue en «¿De dónde sale esa fórmula?». No se borró nada: están las 60 frases. Solo cambió un orden, para ir una sola vez a la pizarra: «el trabajo del rozamiento es negativo» ahora va antes de «¿y esos 60?».
 
 **Un oyente simulado encuentra huecos; no demuestra que un alumno aprenda más.** Eso se prueba con alumnos.
 

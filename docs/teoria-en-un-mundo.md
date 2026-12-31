@@ -67,7 +67,9 @@ Hay dos lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a ell
 **8. El color dice una cosa.** Carmín: energía potencial. Celeste: energía cinética. Oro: lo que el personaje señala. El fondo va apagado para no competir.
 
 ## Reglas que ya costaron un arreglo
-- El personaje es diestro y señala con la derecha, desde su sitio. En el código su mano derecha es `'I'`.
+- El plumón escribe y el brazalete mueve, como en la pizarra. Con la derecha (`'I'`) lleva el plumón, y solo lo tiene junto a la pizarra (`senala: 'pluma'`). Con la izquierda (`'D'`), la del brazalete, señala y mueve todo lo demás: la alza delante del pecho, la piedra se prende y de ahí sale el hilo de luz.
+- El lugar va en tonos fríos y apagados, y lo que se estudia, claro y cálido con los bordes oscuros. Si el carrito y el piso son del mismo tono, no se encuentra.
+- La cámara sigue a lo que se mueve (`sigue`) y solo se abre cuando importa la distancia entera (`tramo`). Se comprueba a 390 píxeles de ancho: el letrero se lee y el carrito ocupa por lo menos un cuarto del ancho.
 - Nunca hay dos personajes a la vez: si en el otro lado aparece en otro sitio, primero se mete por la puerta.
 - Su sombra solo se proyecta cuando va en el carrito. De pie en el disco está cerca de la cámara, y la sombra caía lejos como una mancha.
 - Los árboles lejanos van con menos caras y sin sombra: el parque bajó de 100 a 65 mil triángulos.
