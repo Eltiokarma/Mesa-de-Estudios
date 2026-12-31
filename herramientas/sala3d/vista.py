@@ -15,6 +15,9 @@ base = {f for f in base if not re.search(r'\.test\.js$|sw\.js$|config\.js$|-regl
 # La primera pantalla solo necesita esto; lo demás de la base baja cuando se abre algo. Antes eran 6,8 MB de golpe.
 html = open('app/index.html', encoding='utf8').read(); fuente = open('app/app.js', encoding='utf8').read()
 inicio = {('app/' + x if x[0] != '/' else x[1:]) for x in re.findall(r'<script src="([^"]+)" defer', html)} | {x[1:] for x in re.findall(r"'(/[^']+\.js)'", re.search(r'\n  sala: \[(.*?)\]', fuente).group(1))}
+base |= {'app/pizarra/indice.js'}
+# El banco de pruebas lo pide la primera pantalla: su código va con ella.
+inicio |= {'app/prueba.js', 'nucleo/pruebas.js', 'nucleo/azar.js'}
 inicio = {f for f in base if f in inicio or f in ('app/datos/catalogo.json', 'app/estilos.css') or re.match(r'app/(dibujos/|mascotas/|sala/[a-z-]+\.css)', f)}
 paq = {'base': inicio, 'leer': {f for f in base - inicio if '/glosario/' not in f}, 'pizarra': {f for f in glob.glob('app/pizarra/*') if re.search(r'\.(js|css|json)$', f) and not f.endswith('.test.js')} - inicio | {'app/pizarra/voz/voces.json'}, 'tres': {'app/vendor/three/three-mesa.min.js'}, 'pruebas': {'app/datos/pruebas.json'}, 'verbal': set(glob.glob('contenido/razonamiento-verbal/**/*.json', recursive=True))}
 for f in base:

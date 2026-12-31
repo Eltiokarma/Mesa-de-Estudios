@@ -41,7 +41,8 @@
     cola = cola.then(() => texto(k)).then(t => { this.text = t + `\n//# sourceURL=${k}`; avisar('load'); }).catch(() => avisar('error'));
   } });
   Object.defineProperty(HTMLLinkElement.prototype, 'href', { configurable: true, get() { return this.dataset.r || href.get.call(this); }, set(u) {
-    const k = clave(u); if (!k || !/\.css$/.test(k)) { href.set.call(this, u); return; }
+    const k = clave(u); if (k && this.rel === 'preload') { this.dataset.r = u; if (/\.webp$/.test(k)) href.set.call(this, real(k)); else texto(k).catch(() => { /* se pedirá cuando haga falta */ }); return; }
+    if (!k || !/\.css$/.test(k)) { href.set.call(this, u); return; }
     this.dataset.r = u; const dir = k.replace(/[^/]*$/, '');
     texto(k).then(t => { const s = document.createElement('style'); s.dataset.de = k; s.textContent = t.replace(/url\((?!["']?(?:data:|#|\/))/g, `url(${real(dir)}`); document.head.appendChild(s); setTimeout(() => this.dispatchEvent(new Event('load'))); })
       .catch(() => setTimeout(() => this.dispatchEvent(new Event('error'))));

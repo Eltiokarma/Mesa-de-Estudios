@@ -119,7 +119,10 @@ function aplicarSala() {
   // El holograma no usa WebGL: solo se apaga si el alumno elige la pantalla plana, no porque el equipo sea lento.
   if (on && (est.prefs || {}).aula === 'plana') raiz.dataset.pantalla = 'plana'; else delete raiz.dataset.pantalla;
   if (on) { raiz.dataset.interfaz = 'sala'; raiz.dataset.theme = 'light';
-    if (!document.getElementById('css-sala')) document.head.append(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/estaciones.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/holo.css' })); }
+    if (!document.getElementById('css-sala')) document.head.append(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/estaciones.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/holo.css' })); 
+    // El salón pide sus archivos en cadena (la cáscara, el 3D, la malla y recién la imagen). Avisados desde ya, bajan juntos.
+    if (raiz.dataset.aula === 'viva') for (const [as, l] of [['script', ['vendor/three/three-mesa.min.js']], ['fetch', ['plano.json', 'aula.json', 'aula.bin', 'mesa.json', 'mesa.bin'].map(f => 'sala/aula/' + f)], ['image', ['aula.webp', 'mesa.webp', 'aula-piso.webp', 'loseta.webp'].map(f => 'sala/aula/' + f)]])
+      for (const f of l) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as }, as === 'fetch' ? { crossOrigin: 'anonymous' } : {}, { href: f })); }
   else { delete raiz.dataset.interfaz; if (window.SalaApp) SalaApp.apagar(); }
   if (on !== antes && cat) setTimeout(render);
 }

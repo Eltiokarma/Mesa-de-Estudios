@@ -136,6 +136,8 @@ function motas(T, plano) {
 let viva = null;
 Aula.abrir = (caja, op) => viva || (viva = armar(caja, op).catch(e => { viva = null; throw e; }));
 Aula.viva = () => viva;
+// Tope de puntos por cuadro: en una pantalla muy grande (2,5K o 4K) se dibuja un poco menos fino desde el principio, en vez de arrancar a tirones y bajar después.
+const PUNTOS = 5.6e6;
 async function armar(caja, op) {
   const T = root.THREE, base = BASE(), plano = await json(base + 'plano.json'), quieto = () => !!document.documentElement.dataset.quieto;
   const el = document.createElement('div'); el.className = 'aula'; el.innerHTML = '<div class="aula-letreros"></div><div class="aula-letreros"></div>'; const hojas = el.firstChild, carteles = hojas.nextSibling;
@@ -254,7 +256,7 @@ async function armar(caja, op) {
     if (vivo) vida = t + 20000;
     if (vivo || late || anda || sucio) { if (!raf) raf = requestAnimationFrame(bucle); } else antes = 0;
   }
-  const medir = () => { const b = el.getBoundingClientRect(); w = Math.max(1, b.width); h = Math.max(1, b.height); r.setPixelRatio(dpr); r.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, Math.round(c.lado * w), Math.round(c.corre * h), w, h); };
+  const medir = () => { const b = el.getBoundingClientRect(); w = Math.max(1, b.width); h = Math.max(1, b.height); r.setPixelRatio(Math.min(dpr, Math.sqrt(PUNTOS / (w * h)))); r.setSize(w, h, false); cam.aspect = w / h; cam.setViewOffset(w, h, Math.round(c.lado * w), Math.round(c.corre * h), w, h); };
   const ro = new ResizeObserver(() => { const a = [w, h]; medir(); if (a[0] !== w || a[1] !== h) { if (!viaje && donde.tipo !== 'libre') Object.assign(c, sitio(donde)); poner(); ubicarProyector(); } pedir(); });
 
   // ---------- Módulos: primero con la textura de lejos; la buena baja al acercarse ----------
@@ -266,10 +268,11 @@ async function armar(caja, op) {
   const afinar = () => { if (viaje) { const M = !viaje.luego && viaje.t0 > viaje.d * 0.3 && donde.curso && mods[donde.curso]; if (M && M.pieza && M.pieza.cerca && !M.pieza.fino) M.pieza.cerca(true); return; } let M1 = donde.curso ? mods[donde.curso] : null; if (!M1 && donde.tipo === 'libre') for (const M of Object.values(mods)) if (lejos(M) < (M.pieza && M.pieza.fino ? 8.5 : 7) && (!M1 || lejos(M) < lejos(M1) - 0.6)) M1 = M;
     for (const M of Object.values(mods)) if (M.pieza && M.pieza.cerca && M.pieza.fino !== (M === M1)) M.pieza.cerca(M === M1); };
   // Si no llegó ningún módulo (sin red o equipo muy antiguo), un aula vacía no sirve: se pasa al modo plano.
-  let fallas = 0; const cargando = (async () => { for (const M of orden) { try { await traer(M); } catch (e) { fallas++; console.warn('Módulo', M.id, e); } } if (fallas === orden.length && op.lenta) op.lenta(0); })();
+  // Bajan de a tres, del más cercano al más lejano: de uno en uno, cada curso esperaba dos vueltas de red al anterior.
+  let fallas = 0; const cola = orden.slice(), turno = async () => { for (let M; (M = cola.shift());) try { await traer(M); } catch (e) { fallas++; console.warn('Módulo', M.id, e); } }, cargando = Promise.all([turno(), turno(), turno()]).then(() => { if (fallas === orden.length && op.lenta) op.lenta(0); });
 
-  // ---------- Compañeros (aula-personajes.js): llegan después de los módulos ----------
-  let gente = null; cargando.then(() => { if (soltado || !root.AulaPersonajes) return; gente = AulaPersonajes.abrir({ THREE: T, escena: esc, plano, base: base.replace(/sala\/aula\/$/, 'personajes/'), pedir, quieto, leccion: op.leccion }); gente.ir(donde); pedir(); });
+  // ---------- Compañeros (aula-personajes.js): el de tu mesa llega primero, porque es lo más cerca que tienes ----------
+  let gente = null; Promise.resolve().then(() => { if (soltado || !root.AulaPersonajes) return; gente = AulaPersonajes.abrir({ THREE: T, escena: esc, plano, base: base.replace(/sala\/aula\/$/, 'personajes/'), pedir, quieto, leccion: op.leccion }); gente.ir(donde); pedir(); });
 
   // ---------- Letreros HTML pegados a un punto del aula ----------
   let etiquetas = [];

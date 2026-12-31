@@ -45,7 +45,7 @@
       plano.style.transform = `translate3d(${((f[0] - x0) * k).toFixed(2)}px,${((y1 - f[3]) * k).toFixed(2)}px,0) scale(${(k / K).toFixed(5)})`; plano.style.willChange = andando ? 'transform' : 'auto';
       if (cam) { const [X, Y, D] = ojo(), n = .3, q = n / D; cam.position.set(X, Y, D); cam.projectionMatrix.makePerspective((x0 - X) * q, (x1 - X) * q, (y1 - Y) * q, (y0 - Y) * q, n, 20); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); } sucio = true;
     }
-    function colocar() { if (!F) return; const w = caja.clientWidth, h = caja.clientHeight; if (r && w && h) { r.setPixelRatio(dpr); r.setSize(w, h, false); } if (magia) { const t = Mg.PLANO[celular() ? 'cel' : 'pc'].tam; if (t !== TAM) { TAM = t; if (suyo) suyo.scale.setScalar(t); if (dir) dir.ponte(0, false, true); } } ver = quiere(); va = null; andando = 0; aplica(); }
+    function colocar() { if (!F) return; const w = caja.clientWidth, h = caja.clientHeight; if (r && w && h) { r.setPixelRatio(Math.min(dpr, Math.sqrt(5.6e6 / (w * h)))); r.setSize(w, h, false); } if (magia) { const t = Mg.PLANO[celular() ? 'cel' : 'pc'].tam; if (t !== TAM) { TAM = t; if (suyo) suyo.scale.setScalar(t); if (dir) dir.ponte(0, false, true); } } ver = quiere(); va = null; andando = 0; aplica(); }
     /** En celular, cuando él espera, el alumno corre la vista con el dedo para mirar el resto. En pantalla se mide en metros. */
     function arrastra(dx) { if (!F || !dx) { if (corre) corre = 0; return; } const v = encuadre(cual(pide.a)); corre = lim(corre - dx * (v[1] - v[0]) / caja.clientWidth, F.ver[0] - v[0], F.ver[1] - v[1]); clave = JSON.stringify([cual(pide.a), cual(pide.a) === 'todo' && zona, corre]); }
 

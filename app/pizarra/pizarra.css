@@ -85,20 +85,20 @@
 .pizarra-l.en-sala #titulo{display:none}
 @media (min-width:900px){
   /* La pizarra toma todo el alto; lo que se toca va en una sola columna a su derecha. */
-  .mesa-p>div{height:100%}
-  .pizarra-l{height:100%;display:grid;grid-template:auto auto minmax(0,1fr) / minmax(0,1fr) clamp(280px,23vw,420px);gap:0 20px;padding:10px 24px 16px}
+  .mesa-p>.pizarra-l{height:100%}
+  .pizarra-l{height:100%;display:grid;grid-template:auto auto minmax(0,1fr) / minmax(0,1fr) clamp(280px,19vw,380px);gap:0 20px;padding:10px 24px 16px}
   .pizarra-l .cuerpo-p{display:contents}
-  .pizarra-l .izq{grid-area:1/1/4/2;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+  .pizarra-l .izq{grid-area:1/1/4/2;min-height:0;display:grid;align-content:start}
   .pizarra-l #lecciones{grid-area:1/2;display:grid;grid-template-columns:1fr 1fr;padding:0 0 10px;overflow:visible}
   .pizarra-l header{grid-area:2/2;padding:0}
   .pizarra-l #cabeza{display:block}.pizarra-l #cual{text-align:left;font-size:15px}
   .pizarra-l h1{font-size:20px;white-space:normal;text-wrap:balance}
   .pizarra-l .lado{grid-area:3/2;margin:0;padding:2px 2px 4px;overflow:auto;display:flex;flex-direction:column;scrollbar-width:thin}
-  /* La foto del salón mide 2464 × 1344: crece hasta tocar el borde que llegue primero. */
-  .pizarra-l .marco-p{container-type:size;display:grid;place-items:end center}
-  .pizarra-l #escena,.pizarra-l #escena.magia{width:min(100cqw,calc(100cqh*1.8333));aspect-ratio:2464/1344;border-radius:18px;box-shadow:0 1px 0 #fff inset,0 6px 22px rgba(74,48,26,.18)}
+  /* La foto del salón mide 2464 × 1344: crece hasta tocar el borde que llegue primero. Los 172 px son la cabecera, los márgenes y el subtítulo. */
+  .pizarra-l #escena,.pizarra-l #escena.magia{width:min(100%,calc((100dvh - 172px)*1.8333));margin-inline:auto;aspect-ratio:2464/1344;border-radius:18px;box-shadow:0 1px 0 #fff inset,0 6px 22px rgba(74,48,26,.18)}
   .pizarra-l #sub{justify-self:center;width:min(100%,900px);min-height:58px;margin:10px 0 0;justify-content:center;text-align:center;font-size:clamp(18px,1.35vw,24px);line-height:1.3}
   .pizarra-l .lado>#mandos{margin-top:auto;padding-top:8px}
+  .pizarra-l #mandos button{flex:1 1 auto}
   .pizarra-l .ops{flex-direction:column}.pizarra-l .op{flex:none;min-height:52px;justify-content:flex-start;padding:8px 12px;text-align:left}
 }
 @media (min-width:1600px){.pizarra-l{font-size:18px}.pizarra-l #mandos button{font-size:14px}}
