@@ -52,7 +52,7 @@ function abrir(K, Lec) {
     punto(n) { return { celula: [0, 0, L.c], agua: [-5, .4, f.c], particula: [ADENTRO[3][0] * f.a, ADENTRO[3][1] * f.b, f.c], pared: [-9, L.b + .2, L.c], membrana: [4, -f.b, f.c * .6], sal: [8.5, 4.6, 1], hueco: [-f.a - .4, 0, f.c * .5] }[n] || [0, 0, 0]; },
     toma(n, S, alta) { return { celula: { c: [0, 0, 0], w: 35, h: 13, gir: 0, alz: 9, fov: 30, al: 1 }, capas: { c: [-7.2, 1.2, 1.5], w: 16.5, h: 8.6, gir: -16, alz: 12, fov: 30, al: 1 }, orilla: { c: [8.6, -1.6, 1.6], w: 15, h: 8, gir: 14, alz: 7, fov: 30, al: 1 }, dibujo: { c: [0, 0, 0], w: 37, h: 7.6, gir: 0, alz: 0, fov: 26 } }[n]; },
     /** Kaira entra (o sale) por aquí cuando el mundo que sigue nace dentro de este. */
-    baja: () => K.pos(4, -2.4, 1.2, [0, 0, 0], .02),
+    baja: () => K.pos(12.9, 0, 1.6, [0, 0, 0], .02),
     /** Para la pizarra: pared, membrana y partículas, vistas de frente. */
     lineas(S) { const l = [], g = P.forma(S.V, L), k = g.k, rr = (a, b, n, z, t) => l.push({ t, p: Array.from({ length: 73 }, (_, i) => { const x = i / 72 * 2 * Math.PI, s = P.piel([Math.cos(x), Math.sin(x), 0], { a, b, c: 1, n }); return [s.p[0], s.p[1], z]; }) }); rr((L.a + GROSOR) * k, (L.b + GROSOR) * k, 9, L.c, 'i'); rr(L.a * k * .985, L.b * k * .97, 9, L.c, 'i'); rr(g.a * .955, g.b * .87, g.n, L.c, 'h'); ADENTRO.slice(0, 18).forEach(p => l.push({ t: 'o', p: Array.from({ length: 9 }, (_, i) => [p[0] * g.a * .88 + .26 * Math.cos(i / 4 * Math.PI), p[1] * g.b * .75 + .26 * Math.sin(i / 4 * Math.PI), L.c]) })); return l; },
     clave: S => S.V.toFixed(3),

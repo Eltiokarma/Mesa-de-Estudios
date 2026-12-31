@@ -100,7 +100,7 @@ function abrir(op) {
   function unMundo(m, q, S, base, dt, conTilo, F) {
     const u = pon(q, F), aparte = m.delante && !Object.values(mundos).some(w => w.sitios && w.sitios.includes(S.tilo.a) && w === m), en = aparte ? delante : m.escena; luces(m); en.add(suyo, hilo.g); suyo.matrix.copy(base); suyo.updateMatrixWorld(true); nodo.castShadow = S.tilo.a === 'carro'; if (conTilo) actua(S, m, base, dt); const enCarro = S.tilo.a === 'carro' && S.tilo.u > .5; seg.mano = manoEnMundo(base);
     hilo.pon(seg.mano, seg.p || seg.mano, seg.p && !enCarro ? suave(seg.k) : 0, hora, cam, u);
-    for (const [n, k] of Object.entries(apoyo)) k.visible = false; const ap = apoyo[m.nombre]; if (ap) { en.add(ap); ap.visible = S.tilo.a !== 'carro' ? S.tilo.u > .35 : S.tilo.u < .3; ap.matrix.copy(ultima[m.nombre + 'A'] || base); ap.matrixWorldNeedsUpdate = true; }
+    for (const [n, k] of Object.entries(apoyo)) k.visible = false; const ap = apoyo[m.nombre]; if (ap) { en.add(ap); ap.visible = (S.tilo.a !== 'carro' ? S.tilo.u > .35 : S.tilo.u < .3) && !(m.baja && S.mundo.u < 1 && S.mundo.modo === 'crece' && mundos[S.mundo.de] === m); ap.matrix.copy(ultima[m.nombre + 'A'] || base); ap.matrixWorldNeedsUpdate = true; }
     m.letras.traverse(o => { if (o.isSprite) o.visible = false; }); const px = alta() ? 17 : 22; for (const [s, k, p] of m.rot || []) { s.position.set(...p); K.escala(s, cam, u, px, k, F ? 0 : W); } sombra(m, q); if (F) vista(F.v); r.render(m.escena, cam); if (aparte) { r.clearDepth(); r.render(delante, cam); } if (F) vista(null);
   }
   // Quien está al frente va en su propia capa: así ningún piso le corta las piernas cuando la toma se acerca mucho.

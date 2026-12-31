@@ -3,7 +3,7 @@
    S: corre 0|1 el agua se mueve · cuenta 0→1 pasan las que se cuentan · entran cuántas entran (8 o 3) · salM 0→1 la sal afuera · reb, reb2 0→1 un rebote, afuera y adentro · rAd, rAf, rMe, rCu letreros */
 (function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./piezas-celula.js') : root.PiezasCelula); if (n) module.exports = api; else root.MundoMembrana = api; })(typeof window !== 'undefined' ? window : globalThis, function (P) {
 'use strict';
-const { lim, mez } = P, suave = u => { u = lim(u, 0, 1); return u * u * (3 - 2 * u); }, X = 2.2, N = 8, ESC = .0016, CIELO = [[0, '#0a2f3b'], [.35, '#114a5a'], [.7, '#1a6675'], [1, '#247f8c']];
+const { lim, mez } = P, suave = u => { u = lim(u, 0, 1); return u * u * (3 - 2 * u); }, X = 2.2, N = 8, ESC = .0016, ORILLA = [12.9, 0, 1.55] /* la membrana de la célula encogida, en su mundo */, CIELO = [[0, '#0a2f3b'], [.35, '#114a5a'], [.7, '#1a6675'], [1, '#247f8c']];
 const az = P.azarDe(913), R_AGUA = .16, R_SAL = .36, R_AZ = .47;
 const ALTO = 7.2;      // alto del pedazo de membrana que se ve
 /** Las que se cuentan: cada una cruza por su propio sitio, repartidas de arriba abajo. */
@@ -29,14 +29,14 @@ function abrir(K) {
   const rebote = (u, s) => { const x0 = 5.6, x1 = X + .4 + R_SAL + .1, v = lim(u, 0, 1); return { x: s * (v < .42 ? mez(x0, x1, Math.pow(v / .42, 1.15)) : mez(x1, x0 + .6, suave((v - .42) / .58))), y: s > 0 ? .55 : -.5, z: 1.5, fuera: suave((v - .42) / .5) }; }, JUNTO = [[.05, .62], [-.1, -.6], [.34, .1], [.28, -.25], [.18, .34]];
   return {
     nombre: 'membrana', escena: esc, sol: null, letras, rot: [], apoyo: 1, delante: 1, tomas: ['membrana', 'choque', 'choqueAdentro'], sitios: [], ESC, luces: { sol: [.75, .7, .6], cielo: [.6, .72, .75], piso: [.2, .36, .4], borde: [.5, .7, .75], dir: [-.45, .7, .55] },
-    ancla: { en: 'celula', M: new T.Matrix4().makeScale(ESC, ESC, ESC).setPosition(13.2, -.5, 2.45), esc: ESC, giro: 0 },
+    ancla: { en: 'celula', M: new T.Matrix4().makeScale(ESC, ESC, ESC).setPosition(...ORILLA), esc: ESC, giro: 0 },
     mueve(S, t) {
       const d = lim(t - antes, 0, .1) * S.corre; antes = t; reloj += d; const u1 = S.reb > 0 && S.reb < 1, u2 = S.reb2 > 0 && S.reb2 < 1, k = suave(S.salM); q = { r1: rebote(S.reb, 1), r2: rebote(S.reb2, -1) };
       azu.limpia(); AD.forEach((p, i) => { if (u2 && i === 0) azu.pon([q.r2.x, q.r2.y, q.r2.z], R_AZ); else azu.pon(bulle(p, i, .3, reloj), R_AZ); }); AF.forEach((p, i) => azu.pon(bulle(p, i + 9, .3, reloj), R_AZ)); azu.cierra();
       sal.limpia(); SALES.forEach((p, i) => { if (u1 && i === 0) return sal.pon([q.r1.x, q.r1.y, q.r1.z], R_SAL * 1.1); sal.pon(bulle([p[0] + (1 - k) * 9, p[1], p[2]], i + 20, .34, reloj), R_SAL * lim(k * 1.4, 0, 1)); }); sal.cierra();
       agua.limpia(); AGUA.forEach((l, j) => l.forEach((p, i) => agua.pon(bulle(p, i + j * 80, .34, reloj * 1.8), R_AGUA))); agua.cierra();
       cuenta.limpia(); const n = Math.round(S.entran), c = S.cuenta;
-      if (c > 0) { for (let i = 0; i < N; i++) cuenta.pon(cruza(ORDEN[i], avance(c, i), 1), .235); for (let i = 0; i < n; i++) cuenta.pon(cruza(ORDEN[(i * 3 + 1) % N], avance(c, i * N / n), 0), .235); }
+      if (c > 0) { for (let i = 0; i < N; i++) cuenta.pon(cruza(ORDEN[i], avance(c, i), 1), .27); for (let i = 0; i < n; i++) cuenta.pon(cruza(ORDEN[(i * 3 + 1) % N], avance(c, i * N / n), 0), .27); }
       else if (S.corre > .5) for (let i = 0; i < N; i++) { const v = (reloj / 5 + i * .618) % 1, w = (reloj / 5 + i * .618 + .37) % 1; cuenta.pon(cruza(i, v, 1), .21 * Math.min(1, 8 * v, 8 * (1 - v))); if (i < mez(N, 3, k)) cuenta.pon(cruza(i, w, 0), .21 * Math.min(1, 8 * w, 8 * (1 - w))); }
       // Junto a la que rebota: agua que iba a cruzar y se aparta con ella.
       for (const [si, r, s] of [[u1, q.r1, 1], [u2, q.r2, -1]]) if (si) JUNTO.forEach(([dx, dy], i) => { const v = s > 0 ? S.reb : S.reb2, llega = suave(v / .4), x = mez(X + 2.0 + i * .22, X + .62 + dx, llega) + r.fuera * (1.7 + .25 * i); cuenta.pon([s * x, r.y + dy * (1 + r.fuera * .5), 1.65], .2); });
@@ -48,5 +48,5 @@ function abrir(K) {
     toma(n) { return { membrana: { c: [0, .1, .4], w: 16.6, h: 8.4, gir: 0, alz: 3, fov: 30, al: 1 }, choque: { c: [3.4, .4, 1], w: 7.2, h: 4, gir: 0, alz: 3, fov: 30, al: 1 }, choqueAdentro: { c: [-3.4, -.4, 1], w: 7.2, h: 4, gir: 0, alz: 3, fov: 30, al: 1 } }[n]; },
   };
 }
-return { abrir, N, X, contadas, avance, cruza, R_AGUA, R_SAL, R_AZ, ESC };
+return { abrir, N, X, contadas, avance, cruza, R_AGUA, R_SAL, R_AZ, ESC, ORILLA };
 });
