@@ -6,7 +6,7 @@ Pizarra: la cuenta que resume lo que ya se vio, dos como máximo. Mundo: estar e
 
 ## Hecha: El carrito de Rosa
 
-De unos cinco minutos y medio, la pizarra tiene menos de un tercio. Se comparó con la versión de pizarra usando dos oyentes simulados, uno por versión, con las mismas frases y las mismas preguntas:
+De unos cinco minutos, la pizarra ocupa la cuarta parte. Se comparó con la versión de pizarra usando dos oyentes simulados, uno por versión, con las mismas frases y las mismas preguntas:
 
 | | Pizarra | Fuera de la pizarra |
 | --- | --- | --- |
