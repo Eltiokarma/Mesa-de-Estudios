@@ -55,5 +55,14 @@ const co2 = n => K => {
 /** Las tres pelotas sueltas. chi: llegan las dos pequeñas. */
 const pelotas = K => { const O = K.malla(K.bola(13, 34), K.mate(ROJO, { brillo: .35 })), H = [0, 1].map(() => K.malla(K.bola(7.6, 28), K.mate(BLANCO, { brillo: .35, luz: .1 }))), g = K.grupo(O, ...H), franja = K.malla(new K.T.TorusGeometry(13.02, .5, 8, 48), K.mate('#f3b7a8')), f2 = H.map(h => { const q = K.malla(new K.T.TorusGeometry(7.62, .35, 8, 36), K.mate('#c9d3e0')); h.add(q); return q; }); void f2; O.add(franja);
   return { g, mueve(V, t) { O.position.set(0, 12 + .5 * Math.sin(t), 0); O.rotation.set(.4, V.saleP * 2 + .1 * Math.sin(t * .7), .3); H.forEach((h, i) => { const s = i ? 1 : -1, u = K.suave(V.chi); h.position.set(s * K.mez(26, 15, u), -20 + 10 * Math.sin(PI * u) + .4 * Math.sin(t + i), 2); h.rotation.set(.5, s * 3 * u, .4 * s); K.ver(h, K.lim(V.chi * 4, 0, 1)); }); } }; };
-return { globos, agua, co2, pelotas, rumbos, TETRA, CRUZ, PAREJAS, lim };
+/** La entrada de la feria: dos postes, el cartel y banderines. */
+const puerta = K => {
+  const { T } = K, g = new T.Group(), caja = (w, h, d, c, p, o) => K.malla(new T.BoxGeometry(w, h, d), K.mate(c, o), { p }), COL = ['#d8345f', '#f0a92c', '#1f9a8f', '#6b46b8', '#e4672f'];
+  for (const x of [-21, 21]) g.add(caja(3.6, 54, 3.6, '#a8743f', [x, -3, 0]), caja(6, 2.4, 6, '#8d6239', [x, -30, 0]), K.malla(K.bola(2.6), K.mate('#f0c25a', { brillo: .4 }), { p: [x, 26, 0] }));
+  g.add(caja(50, 17, 2.4, '#1c719c', [0, 17, 1]), caja(47.4, 14.4, .5, '#2a86b5', [0, 17, 2.1])); [['FERIA DE', 20.4], ['CIENCIAS', 13.4]].forEach(([t, y]) => { const q = K.letra(t, 5.4, '#ffffff'); q.position.set(0, y, 2.6); g.add(q); });
+  const fl = []; for (let i = 0; i < 9; i++) { const s = new T.Shape(); s.moveTo(-2.1, 0); s.lineTo(2.1, 0); s.lineTo(0, -5); s.lineTo(-2.1, 0); const x = -17.6 + i * 4.4, q = K.malla(new T.ShapeGeometry(s), K.mate(COL[i % 5], { doble: true, luz: .1 }), { p: [x, 7.2 - 3.4 * (1 - (x / 19) ** 2), .6] }); fl.push(q); g.add(q); }
+  g.add(caja(52, 1, 18, '#cdbfae', [0, -31.4, 2])); g.rotation.set(.08, -.22, 0);
+  return { g, mueve(V, t) { fl.forEach((q, i) => { q.rotation.x = .22 * Math.sin(t * 2 + i * .9); }); } };
+};
+return { puerta, globos, agua, co2, pelotas, rumbos, TETRA, CRUZ, PAREJAS, lim };
 });

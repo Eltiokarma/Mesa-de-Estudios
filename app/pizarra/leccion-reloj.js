@@ -11,7 +11,7 @@ const ESC = .32, YC = 39, CJ = { paso: J.paso, n: J.horas, esc: ESC, extra: G, h
 const FJ = { paso: J.paso, n: J.horas, esc: .255, extra: G, hueco: 1.2 }, FN = { paso: N.paso, n: N.horas, esc: .255, hueco: 1.2 }, caja = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
 const P = {
   boleto: T('bus: 2:15 p. m.', 106, 10, 'n', 8, centro),
-  dj: T('doña Justa', 36, B + 84, 'h', 7.4, centro), db: T('hora real', 110, B + 84, 'e', 7.4, centro), pap: T('se adelanta', 6, B + 9.2, 'o'), pap2: T('10 min por hora real', 55.6, B + 9.2, 'o'), suma: T('60 + [o:10] = [h:70 min]', 73, B + 19, 't', 7.6, centro),
+  dj: T('doña Justa', 36, B + 84, 'h', 7.4, centro), db: T('hora real', 110, B + 84, 'e', 7.4, centro), pap: T('se adelanta', 6, B + 9.2, 'o'), pap2: T('10 min por hora real', 56.6, B + 9.2, 'o'), suma: T('60 + [o:10] = [h:70 min]', 73, B + 19, 't', 7.6, centro),
   siete: T('7 × 60 = [h:420 min]', 38, C + 76, 't'), uno: T('[h:70 min] = [e:1 hora real]', 6, C + 18, 't'), seis: T('[h:420 ÷ 70] = [e:6 horas]', 38, C + 63, 't'), dos: T('8:00 + [e:6 h] = [e:2:00]', 6, C + 16, 't'), quedan: T('2:15 − [e:2:00] = 15 min', 6, C + 4, 'n'),
   marcadas: trazo(Array.from({ length: J.marcadas }, (_, i) => caja(6 + i * HORA * ESC + .8, C + 21.5, HORA * ESC - 1.6, 7)), 'm', 1.1), mal: T('7 × 10 = 70', 6, C + 9.4, 'v'), tacha: trazo([[[5, C + 19], [139, C + 29]], [[5, C + 29], [139, C + 19]]], 'v', 1.5, { encima: 1 }), bien: T('6 × [o:10] = [o:60 min]', 74, C + 9.4, 't', 7.2),
   dv: T('el vecino', 36, D + 84, 'h', 7.4, centro), db2: T('hora real', 110, D + 84, 'e', 7.4, centro), atras: T('se atrasa', 6, D + 9.2, 'o'), atras2: T('10 min por hora real', 49, D + 9.2, 'o'), resta: T('60 − [o:10] = [h:50 min]', 73, D + 19, 't', 7.6, centro),

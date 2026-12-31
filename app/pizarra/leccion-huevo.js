@@ -31,8 +31,8 @@ const segunda = i => [124 + SOLES[i][0] * 2.5, C + 56 + SOLES[i][1] * 2.5, 'q'],
 const P = {
   // Hoja 1: el frasco
   dfras: trazo(V => (V.sal1 > .1 ? [] : contorno(FX, FY, FR, FH)), 't', 1.2),
-  piel: texto('piel delgada', 84, 47, 't', 7.4), apiel: punta(81, 48, 58, 42, 't'), q1: texto('¿Alcanza?', 72, 62, 'v', 9.6), q2: texto('qué hay', 76, 46, 't', 7.6), q3: texto('cuánto se gasta', 76, 33, 't', 7.6),
-  carb: texto('carbonato', 88, 62, 'e', 7.6), calc: texto('de calcio', 88, 51.5, 'e', 7.6), acarb: punta(85, 62, 57, 46, 'e'), acid: texto('ácido', 88, 30, 'o', 7.6), acet: texto('acético', 88, 19.5, 'o', 7.6), aacid: punta(85, 28, 62.5, 27, 'o'),
+  piel: texto('piel delgada', 84, 47, 't', 7.4), apiel: punta(81, 48, 51, 40.5, 't'), q1: texto('¿Alcanza?', 72, 62, 'v', 9.6), q2: texto('qué hay', 76, 46, 't', 7.6), q3: texto('cuánto se gasta', 76, 33, 't', 7.6),
+  carb: texto('carbonato', 88, 62, 'e', 7.6), calc: texto('de calcio', 88, 51.5, 'e', 7.6), acarb: punta(85, 62, 50, 44, 'e'), acid: texto('ácido', 88, 30, 'o', 7.6), acet: texto('acético', 88, 19.5, 'o', 7.6), aacid: punta(85, 28, 55, 26.6, 'o'),
   gas: texto('dióxido de carbono', 68, 78, 'n', 7.2), sobra: texto('sobra 1 de 6', 70, 74, 'e', 8),
   // Hoja 2: la cáscara de cerca
   da: texto('ácido:', 104, B + 77, 'o', 7.4), da1: texto('da 1 H', 104, B + 66.5, 'o', 7.4), pi: texto('carbonato:', 104, B + 50, 'e', 7.4), pi2: texto('pide 2 H', 104, B + 39.5, 'e', 7.4),
@@ -44,7 +44,7 @@ const P = {
   doce: texto('pedían 12', 103, C + 80.5, 'o', 7.2), diez: texto('había 10', 103, C + 69, 'o', 7.2), reac: texto('reactivos', 24, C + 67.5, 't', 7.4), limi: texto('reactivo limitante', 8, C + 43.8, 'v', 7.4),
   // Hoja 4: el doble de vinagre
   ld: texto('carbonato:', 6, D + 79, 'e', 7.2), nd: cifra(V => queda2(V)[0], 53, D + 79, 'e'), lb: texto('ácido:', 6, D + 57, 'o', 7.2), nb: cifra(V => queda2(V)[1], 33, D + 57, 'o'), c2: M2.c, a2: M2.a,
-  gasta: texto('6 × 2 = 12', 66, D + 79, 'o', 7.2), resta: texto('20 − 12 = 8', 66, D + 57, 'o', 7.2), lim2: texto('limitante', 8, D + 66.5, 'v', 7.4),
+  gasta: texto('6 × 2 = 12', 66, D + 79, 'o', 7.2), resta: texto('20 − 12 = 8', 66, D + 57, 'o', 7.2), lim2: texto('limitante', 8, D + 68, 'v', 7.4),
   // Hoja 5: lo que queda
   ec1: texto('1', 62, F + 72, 'e', 7.6), ecc: texto('[e:CaCO₃] +', 69.5, F + 72, 't', 7.2), ec2: texto('2', 107, F + 72, 'o', 7.6), eca: texto('[o:CH₃COOH]', 114.5, F + 72, 't', 7.2),
   u1: texto('[e:6] y [o:10]:', 66, F + 53, 't', 7.2), u2: texto('limita el ácido', 66, F + 43, 'o', 7.2), w1: texto('[e:6] y [o:20]:', 66, F + 27, 't', 7.2), w2: texto('limita el carbonato', 66, F + 17, 'e', 7.2),

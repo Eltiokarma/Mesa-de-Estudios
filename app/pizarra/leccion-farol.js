@@ -37,7 +37,7 @@ const def = { quien: 'neri', mira: zona(0), w: 236, h: 700, magia: true, sitios:
 
 const RAPIDO = { rapidez: 1.7 }, MUY = { rapidez: 2.3 }, da = (c, r, k, g0 = 0, v = 360) => V => { const a = (g0 + v * k(V)) * Math.PI / 180; return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]; }, en = (c, dx = 0, dy = 0) => () => [c[0] + dx, c[1] + dy];
 const frases = {
-  po01: [DIBUJA('dfar', 'arma', 'papel', { lento: 4 })],
+  po01: [DIBUJA('dfar', 'faroles', 'papel', { lento: 5 })],
   po02: [MUEVE({ sa: 1 }, en(G1), 0, .8), GIRA({ gya: GY - 144, lua: .5 }, G1, da(G1, 30, V => (GY - V.gya) / 144, 20, 160), 'redondo', 1.5, { vuelta: 160, desde: 20 }), ESCRIBE('veinte', 'veinte', undefined, RAPIDO), MUEVE({ tria: 1 }, en(G1, 2, 10), 'lados', .5), ESCRIBE('cm', 'veinte#2', undefined, RAPIDO)],
   po03: [MUEVE({ sv: 1 }, en([VX, 47]), 'siete', .9, { dos: 1 }), ESCRIBE('metro', 'metro#2', 'centímetros'), MUEVE({ marca: 1 }, V => [vx(0), 24 + 44 * V.marca], 'cada', 1.3), ESCRIBE('cinco', 'cinco', undefined, RAPIDO)],
   po04: [RECORRE([[vx(0), 16], [vx(6), 16]], 'siete', 'varas'), MUEVE({ tria: 0 }, en(G1, 2, 10), 'comprar', .4), BORRA(['veinte'], undefined, MUY), ESCRIBE('cuantos', 'cuántos', undefined, RAPIDO)],

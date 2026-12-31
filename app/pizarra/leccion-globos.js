@@ -17,12 +17,13 @@ const P = {
   conH: T('con hidrógeno: 2', 82, B + 76, 'i', 7.4), resta: T('6 − 2 = 4', 82, B + 62, 'n', 7.4), lib: T('pares libres: 2', 82, B + 49, 'n', 7.4), total: T('en total: 4', 82, B + 35, 't', 7.8),
   angular: T('angular', 88, B + 50, 'v', 10),
   // El dióxido de carbono
-  lc: T('pares libres: 0', 84, CC + 70, 'n'), grupos: T('grupos: 2', 84, CC + 57, 'i'), lineal: T('lineal', 92, CC + 34, 'v', 10),
+  lc: T('pares libres: 0', 87, CC + 70, 'n'), grupos: T('grupos: 2', 87, CC + 57, 'i'), lineal: T('lineal', 92, CC + 34, 'v', 10),
   // Las dos, juntas
-  na: T('agua', 38, D + 37, 't', 7.2, centro), nd: T('dióxido de carbono', 107, D + 37, 't', 7.2, centro), que: T('[t:átomos unidos] + [n:pares libres]', 74, D + 28, 't', 7.2, centro), s1: T(`${AGUA.atomos} + [n:${AGUA.libres}] = ${AGUA.atomos + AGUA.libres}`, 38, D + 18.5, 't', 7.6, centro), s2: T(`${CO2.atomos} + [n:${CO2.libres}] = ${CO2.atomos + CO2.libres}`, 107, D + 18.5, 't', 7.6, centro), v1: T('doblada', 38, D + 9, 'v', 7.4, centro), v2: T('en línea recta', 107, D + 9, 'v', 7.4, centro),
+  na: T('agua', 38, D + 39.6, 't', 7.2, centro), nd: T('dióxido de carbono', 107, D + 39.6, 't', 7.2, centro), que: T('[t:átomos unidos] + [n:pares libres]', 74, D + 29.6, 't', 7.2, centro), s1: T(`${AGUA.atomos} + [n:${AGUA.libres}] = ${AGUA.atomos + AGUA.libres}`, 38, D + 19.2, 't', 7.6, centro), s2: T(`${CO2.atomos} + [n:${CO2.libres}] = ${CO2.atomos + CO2.libres}`, 107, D + 19.2, 't', 7.6, centro), v1: T('doblada', 38, D + 9, 'v', 7.4, centro), v2: T('en línea recta', 107, D + 9, 'v', 7.4, centro),
 };
 const obj = (x, y, sale, e, r, hace, z = 14) => ({ en: V => ({ x, y, e, z, sale: V[sale] }), caja: () => [x - r[0], y - r[1], x + r[0], y + r[1]], hace }), CASI = { gy: 0, gx: 0, mano: 0, fant: 0, recta: 0, codo: 0, par: 0, quieto: 0 };
 const objetos = {
+  puerta: obj(119, 54, 'pta', .98, [27, 33], Cosas.puerta, 8), puerta2: obj(119, CC + 54, 'pta2', .98, [27, 33], Cosas.puerta, 8),
   pelotas: obj(36, 44, 'saleP', 1, [34, 28], Cosas.pelotas, 9),
   globos: obj(40, B + 46, 'saleG', 1.18, [34, 34], Cosas.globos(), 13),
   agua: obj(40, B + 46, 'salea', 1.12, [34, 34], Cosas.agua('a'), 11),
@@ -32,14 +33,14 @@ const objetos = {
   agua2: obj(38, D + 68, 'saleb', .74, [24, 22], Cosas.agua('b'), 8), co22: obj(107, D + 67, 'saled', .74, [30, 14], Cosas.co2('d'), 8),
 };
 const def = { quien: 'bruna', mira: zona(0), w: 236, h: 550, magia: true, sitios: [[146, 128], [999, 246]], hay: [], piezas: P, objetos,
-  inicio: { saleP: 0, chi: 0, saleG: 0, n2: 1, n4: 0, sep: .12, sA: 0, sB: 0, gy: 0, gx: 0, mano: 0, fant: 0, recta: 0, codo: 0, par: 0, quieto: 0, salea: 0, ela: 0, liba: 0, hsa: 0, dudaa: 1, reca: 0, nuba: 0, hina: 0, hila: 0, gira: 0, saleO: 0, s2: 1, salec: 0, elc: 0, comc: 0, osc: 0, masc: 0, junc: 0, nubc: 0, dudac: 1, recc: 0, hilc: 0, girc: 0, saleD: 0, saleb: 1, saled: 1, hsb: 1, hilb: 1, elb: 1, libb: 1, nubb: 0, hinb: 0, girb: 30, osd: 1, hild: 1, recd: 1, eld: 0, nubd: 0 } };
+  inicio: { pta: 0, pta2: 1, saleP: 0, chi: 0, saleG: 0, n2: 1, n4: 0, sep: .12, sA: 0, sB: 0, gy: 0, gx: 0, mano: 0, fant: 0, recta: 0, codo: 0, par: 0, quieto: 0, salea: 0, ela: 0, liba: 0, hsa: 0, dudaa: 1, reca: 0, nuba: 0, hina: 0, hila: 0, gira: 0, saleO: 0, s2: 1, salec: 0, elc: 0, comc: 0, osc: 0, masc: 0, junc: 0, nubc: 0, dudac: 1, recc: 0, hilc: 0, girc: 0, saleD: 0, saleb: 1, saled: 1, hsb: 1, hilb: 1, elb: 1, libb: 1, nubb: 0, hinb: 0, girb: 30, osd: 1, hild: 1, recd: 1, eld: 0, nubd: 0 } };
 
 const en = (x, y) => () => [x, y], G0 = [40, B + 46], cerca = (dx, dy) => en(G0[0] + dx, G0[1] + dy), RAPIDO = { rapidez: 1.7 }, MUY = { rapidez: 2.3 };
 const parejas = (n, ancla) => MUEVE({ par: n, codo: 1 }, cerca([0, 0, 12, -12, -12, 12][n], [0, 0, 14, -14, 12, 14][n]), ancla, .3);
 const frases = {
-  gm01: [DIBUJA('dO', 'colgar', undefined, RAPIDO), DIBUJA('dH1', 'agua', undefined, RAPIDO), DIBUJA('dH2', undefined, undefined, RAPIDO), MUEVE({ saleP: 1 }, en(36, 56), 'hecha', .9)],
+  gm01: [MUEVE({ pta: 1 }, en(119, 58), 'feria', .8), DIBUJA('dO', 'colgar', undefined, RAPIDO), DIBUJA('dH1', 'agua', undefined, RAPIDO), DIBUJA('dH2', undefined, undefined, RAPIDO), MUEVE({ saleP: 1 }, en(36, 56), 'hecha', .9)],
   gm02: [ESCRIBE('ox', 'oxígeno', undefined, RAPIDO), TOCA([36, 52], 'centro', .5), MUEVE({ chi: 1 }, V => [62 - 11 * V.chi, 24], 'pequeñas', 1), ESCRIBE('hi', 'hidrógeno', undefined, RAPIDO)],
-  gm03: [DIBUJA('recta', 'tres', undefined, MUY), DIBUJA('dobla', 'molécula', undefined, MUY), ESCRIBE('duda', 'codo')],
+  gm03: [MUEVE({ pta: 0 }, en(119, 58), 0, .5), DIBUJA('recta', 'tres', undefined, MUY), DIBUJA('dobla', 'molécula', undefined, MUY), ESCRIBE('duda', 'codo')],
   gm04: [CAMARA(zona(B), 0, 1.1), MUEVE({ saleG: 1 }, cerca(0, 12), 'globos', .9), TOCA(G0, 'nudo', .4)],
   gm05: [MUEVE({ sep: 1 }, V => [G0[0] + 26 * Math.cos((66 - 66 * V.sep) * Math.PI / 180), G0[1] + 26 * Math.sin((66 - 66 * V.sep) * Math.PI / 180)], 'empuja', 1.5), MUEVE({ recta: 1 }, cerca(0, 0), 'Forman', .7), ESCRIBE('linea', 'línea', undefined, RAPIDO)],
   gm06: [MUEVE({ recta: 0 }, cerca(0, 0), 0, .3), BORRA(['linea'], undefined, MUY), MUEVE({ n4: 1, mano: 1 }, cerca(0, 18), 'arma', 1.4), TOCA([40, B + 76], 'arriba', .35), TOCA([40, B + 16], 'abajo', .35), RECORRE([[14, B + 40], [66, B + 40]], 'cada', 'costado'), ESCRIBE('asi', 'quedarán', undefined, RAPIDO)],
@@ -55,8 +56,8 @@ const frases = {
   gm16: [MUEVE({ dudaa: 0, nuba: 1, gira: 24 }, cerca(18, -12), 'dobla', 1), MUEVE({ hina: 1 }, V => [G0[0], G0[1] + 18 + 6 * V.hina], 'pares', 1.2)],
   gm17: [MUEVE({ reca: 1 }, V => [G0[0] + 20 + 6 * V.reca, G0[1] - 14 + 14 * V.reca], 'irían', 1.3), MUEVE({ reca: 0 }, V => [G0[0] + 26 - 6 * V.reca, G0[1] + 18], 'Pero', 1.2), RECORRE([[36, B + 66], [58, B + 34], [22, B + 34]], 'cuatro#2', 'recta#2')],
   gm19: [BORRA(['conH', 'resta', 'lib', 'total'], 0, MUY), MUEVE({ hila: 1, nuba: 0, hina: 0, ela: 0, gira: 0, saleO: 0 }, cerca(0, 26), 'pega', 1.4), RECORRE([[18, B + 28], [40, B + 36], [62, B + 28]], 'codo', undefined), ESCRIBE('angular', 'llama', undefined, RAPIDO)],
-  gm20: [CAMARA(zona(CC), 0, 1.1), MUEVE({ salec: 1 }, en(42, CC + 50), 'carbono', .8), MUEVE({ osc: .45 }, V => [80 - 14 * V.osc, CC + 34], 'dos', .7)],
-  gm21: [MUEVE({ elc: 1 }, V => [42 + 15 * Math.cos(6 * V.elc), CC + 50 + 15 * Math.sin(6 * V.elc)], 'tiene', .9), MUEVE({ osc: 1, comc: 1 }, V => [74 - 8 * V.osc, CC + 36], 'comparte', 1.5), ESCRIBE('lc', 'queda', undefined, RAPIDO)],
+  gm20: [CAMARA(zona(CC), 0, 1.1), RECORRE([[105, CC + 70], [133, CC + 70]], 'entrada', 'feria'), MUEVE({ salec: 1 }, en(42, CC + 50), 'carbono', .8), MUEVE({ osc: .45 }, V => [80 - 14 * V.osc, CC + 34], 'dos', .7)],
+  gm21: [MUEVE({ pta2: 0 }, en(119, CC + 58), 0, .5), MUEVE({ elc: 1 }, V => [42 + 15 * Math.cos(6 * V.elc), CC + 50 + 15 * Math.sin(6 * V.elc)], 'tiene', .9), MUEVE({ osc: 1, comc: 1 }, V => [74 - 8 * V.osc, CC + 36], 'comparte', 1.5), ESCRIBE('lc', 'queda', undefined, RAPIDO)],
   gm21b: [MUEVE({ masc: 1 }, V => [70 - 12 * V.masc, CC + 38], 'pone', 1.6), TOCA([56, CC + 40], 'pares#2', .4), MUEVE({ junc: 1, nubc: 1 }, V => [58, CC + 40], 'separan', 1.6), ESCRIBE('grupos', 'rodean', undefined, RAPIDO)],
   gm22: [], gm22a: [MUEVE({ dudac: 0, recc: 1 }, V => [70, CC + 40 + 10 * V.recc], 'línea', 1)], gm22b: [TOCA([42, CC + 48], 'carbono', .5)], gm22n: [TOCA([58, CC + 42], 'grupos', .4), TOCA([26, CC + 42], 'electrones', .4)],
   gm23: [MUEVE({ dudac: 0, recc: 1 }, V => [70, CC + 40 + 10 * V.recc], 'aparta', 1.3), MUEVE({ saleD: 1 }, en(42, CC + 16), 'dos#2', .8), ESCRIBE('lineal', undefined, undefined, RAPIDO)],
