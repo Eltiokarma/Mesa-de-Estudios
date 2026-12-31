@@ -19,7 +19,7 @@ const pon = (o, en, dura = .5, mas) => Object.assign({ en, dura, pon: o }, mas),
 const suelto = [pon({ corre: 1 }, 'mirala', .3), senala('membrana', 'cruza'), suelta()], sueltoNs = [pon({ corre: 1 }, 'soltamos', .3), senala('membrana', 'cruza'), suelta()];
 const adentro = [senala('conSal', 'dentro'), suelta()];
 const HACE = {
-  a1: [mira('alumno', 0), camara('conSal', 0, .01), senala('conSal', 'cebolla'), suelta('nadie', 'abre')],
+  a1: [mira('alumno', 0), camara('abre', 0, .01), senala('conSal', 'cebolla'), suelta('nadie', 'abre')],
   a2: [camara('platos', 0, 1.4), mira('alumno', 0, 'saluda'), senala('conSal', 'aqui'), senala('sinSal', 'dos'), suelta()],
   a3: [senala('conSal', 'uno'), pon({ rSal: 1 }, 'sal', .3), senala('sinSal', 'otro'), pon({ rSin: 1 }, 'otro', .3), suelta('fin', 'ofrece')],
   '~sal': [camara('conSal', 0, .8), pon({ echa: 1 }, .5, 2.3, { lineal: 1 }), mira('conSal', 0)],
