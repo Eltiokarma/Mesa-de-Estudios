@@ -1,11 +1,12 @@
 """Revisión del 31 dic 2026: tamaño de los pedidos, sesiones al cambiar la contraseña, bajas y borrado."""
 import io
 import json
+import os
 
 import pytest
 
 from app import crear_admin
-from app.modelos import Alumno, Auditoria, EstadoAlumno, Evento, Renovacion, Usuario
+from app.modelos import Alumno, Auditoria, EstadoAlumno, Evento, IntentoFallido, Renovacion, Usuario
 
 
 def renueva(e, d):
@@ -142,3 +143,35 @@ def test_tras_el_reinicio_el_equipo_viejo_no_cierra_la_sesion_nueva(e):
     nuevo = e.login(a["usuario"], clave).json()
     assert e.c.put("/api/contrasena", json={"actual": a["contrasena"], "nueva": "otra-mas"}, headers=e.h(viejo["acceso"])).status_code == 401
     assert renueva(e, viejo).status_code == 401 and renueva(e, nuevo).status_code == 200
+
+
+def test_muchos_intentos_a_la_vez_no_saltan_el_tope(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    from conftest import Entorno
+
+    from app.config import Config
+    url = os.environ.get("PRUEBAS_DATABASE_URL")
+    # Un archivo y no la memoria: en memoria SQLite usa una sola conexión y no se puede probar en paralelo.
+    e = Entorno(Config(database_url=f"sqlite:///{tmp_path / 'i.db'}")) if not url else Entorno()
+    e.colegio()
+    with ThreadPoolExecutor(12) as x:
+        estados = list(x.map(lambda i: e.login("admin1", f"mala{i}").status_code, range(24)))
+    assert estados.count(401) <= 5 and set(estados) <= {401, 429}
+
+
+def test_insistir_con_la_cuenta_cerrada_no_alarga_la_espera(e):
+    e.colegio()
+    assert [e.login("admin1", "mala").status_code for _ in range(8)] == [401] * 5 + [429] * 3
+    with e.db() as s:
+        assert s.query(IntentoFallido).count() == 5
+
+
+def test_un_aula_entera_que_se_equivoca_entra_igual(e):
+    """35 alumnos en una sola red, cada uno con dos errores antes de acertar."""
+    _, adm = e.colegio()
+    csv = "apellidos,nombres,dni,grado,seccion\n" + "".join(f"Quispe,Ana,{40000000 + i},5,A\n" for i in range(35))
+    creados = e.cargar(adm, csv).json()["creados"]
+    for _ in range(2):
+        assert {e.login(a["usuario"], "mal-escrita").status_code for a in creados} == {401}
+    assert {e.login(a["usuario"], a["contrasena"]).status_code for a in creados} == {200}

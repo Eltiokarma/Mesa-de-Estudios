@@ -50,21 +50,38 @@ def emitir(s: Session, c, u: Usuario) -> dict:
             "usuario": datos_usuario(s, u)}
 
 
+def _apartar_intento(s: Session, c, nombre: str) -> IntentoFallido:
+    """Anota el intento ANTES de comprobar la contraseña, y corta si con este ya son demasiados. Contar solo los fallos
+    ya guardados dejaba pasar muchos intentos mandados a la vez. Si la contraseña es buena, la fila se borra."""
+    fila = IntentoFallido(usuario=nombre, ip="")  # la IP se pone al fallar: entrar bien no gasta el cupo de la red
+    s.add(fila)
+    s.commit()
+    desde = ahora() - timedelta(minutes=c.intentos_ventana_min)
+    van = s.scalar(select(func.count()).select_from(IntentoFallido).where(
+        IntentoFallido.usuario == nombre, IntentoFallido.cuando >= desde))
+    if van > c.intentos_max:
+        s.delete(fila)  # insistir con la cuenta cerrada no alarga la espera
+        s.commit()
+        raise ErrorApi(429, "demasiados-intentos",
+                       f"Hubo muchos intentos fallidos. Espera {c.intentos_ventana_min} minutos o pide ayuda a tu profesor.")
+    s.commit()  # argon2 tarda 50 ms o más: no se calcula con una conexión del pool tomada
+    return fila
+
+
 @r.post("/login")
 def login(datos: Login, request: Request, s: Session = Depends(db), c=Depends(dep_cfg)):
     nombre, ip = datos.usuario.strip().lower(), ip_de(request)
     desde = ahora() - timedelta(minutes=c.intentos_ventana_min)
-    fallos_u = s.scalar(select(func.count()).select_from(IntentoFallido).where(
-        IntentoFallido.usuario == nombre, IntentoFallido.cuando >= desde))
     fallos_ip = s.scalar(select(func.count()).select_from(IntentoFallido).where(
         IntentoFallido.ip == ip, IntentoFallido.cuando >= desde))
-    if fallos_u >= c.intentos_max or fallos_ip >= c.intentos_ip_max:
+    if fallos_ip >= c.intentos_ip_max:
         raise ErrorApi(429, "demasiados-intentos",
-                       f"Hubo muchos intentos fallidos. Espera {c.intentos_ventana_min} minutos o pide ayuda a tu profesor.")
+                       f"Hubo muchos intentos fallidos en esta red. Espera {c.intentos_ventana_min} minutos o avisa a tu profesor.")
+    intento = _apartar_intento(s, c, nombre)
     u = s.scalar(select(Usuario).where(Usuario.usuario == nombre))
-    s.commit()  # argon2 tarda 50 ms o más: no se calcula con una conexión del pool tomada
+    s.commit()
     if not verificar_contrasena(u.hash if u else None, datos.contrasena) or not u.activo:
-        s.add(IntentoFallido(usuario=nombre, ip=ip))
+        s.execute(update(IntentoFallido).where(IntentoFallido.id == intento.id).values(ip=ip))
         s.execute(delete(IntentoFallido).where(IntentoFallido.cuando < ahora() - timedelta(days=1)))
         s.commit()
         raise ErrorApi(401, "credenciales", "El usuario o la contraseña no coinciden.")
@@ -115,16 +132,13 @@ def cambiar(datos: CambioContrasena, request: Request, s: Session = Depends(db),
             c=Depends(dep_cfg)):
     """Cierra las demás sesiones de la cuenta y devuelve tokens nuevos para esta: si alguien tenía la contraseña vieja
     o copió un token, deja de entrar."""
-    fallos = s.scalar(select(func.count()).select_from(IntentoFallido).where(
-        IntentoFallido.usuario == u.usuario, IntentoFallido.cuando >= ahora() - timedelta(minutes=c.intentos_ventana_min)))
-    if fallos >= c.intentos_max:
-        raise ErrorApi(429, "demasiados-intentos",
-                       f"Hubo muchos intentos fallidos. Espera {c.intentos_ventana_min} minutos.")
-    s.commit()
+    intento = _apartar_intento(s, c, u.usuario)
     if not verificar_contrasena(u.hash, datos.actual):
-        s.add(IntentoFallido(usuario=u.usuario, ip=ip_de(request)))
+        s.execute(update(IntentoFallido).where(IntentoFallido.id == intento.id).values(ip=ip_de(request)))
         s.commit()
         raise ErrorApi(400, "contrasena-actual", "La contraseña actual no coincide.")
+    s.execute(delete(IntentoFallido).where(IntentoFallido.id == intento.id))
+    s.commit()
     largo = LARGO_MINIMO.get(u.rol, 10)
     if len(datos.nueva) < largo:
         raise ErrorApi(400, "contrasena-corta", f"La contraseña nueva debe tener {largo} caracteres o más.")
