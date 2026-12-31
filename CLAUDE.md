@@ -55,6 +55,7 @@ nucleo/pizarra-viva.js, letra-de-mano.js, pizarra-vista.js  la pizarra viva: el 
 app/pizarra/                   las lecciones de pizarra que se abren desde el salón: indice.js (la lista), lector.js, escenario.js, leccion-*.js y voz/ (docs/pizarra-viva.md)
 docs/teoria-en-un-mundo.md     el personaje explica la teoría dentro de un lugar 3D (maqueta, parque, cascada); muestra en herramientas/teoria-mundos/, fuera de la app
 docs/formas-de-explicar.md      con qué se explica cada tramo: pizarra, dos pizarras, maqueta, mundo 3D, manos del alumno o pregunta; vale para todos los cursos
+docs/biologia.md               Biología, propuesta fuera del catálogo: qué piden los exámenes, cómo dividirla, el molde y lo que sigue; fuentes de la primera lección en docs/biologia-osmosis.md, código en herramientas/biologia/
 nucleo/repaso.js, app/repaso.js  cola de repaso (versión R): preguntas de generadores en días distintos y mezcladas; estado en est.repaso
 nucleo/datos-problema.js       separa las fórmulas del recuadro «Datos» de un problema: ocultas en el simulacro, plegadas en la práctica (docs/auditoria-respuestas.md)
 nucleo/papel-opciones.js       alternativas de los problemas de papel calculadas por el motor (docs/papel-opciones.md; molde: gases)
