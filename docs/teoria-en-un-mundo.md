@@ -81,9 +81,9 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 ## Cómo se revisa
 1. `node --test herramientas/teoria-mundos/*.test.js`: lo que dice coincide con el motor de la unidad, cada acción cae en una palabra que existe y ninguna respuesta corta el camino.
 2. Una hoja de cuadros de cada frase en los dos tamaños, y el recorrido entero en video.
-3. `node herramientas/teoria-mundos/armar.js <carpeta>` arma la página; `armar.js <carpeta> rosa <voz>` arma la de Rosa y `armar.js <carpeta> doble <voz>`, la del doble.
+3. La voz: `python3 herramientas/teoria-mundos/voz-a-guion.py <carpeta de la grabación> <reconocedor> energia` corta la grabación por frases, comprueba con un reconocedor que diga lo mismo que el guion y escribe `guion-energia-voz.js` (segundos y boca, va al repositorio) y el audio aparte. El audio no está aquí, porque el repositorio es público; se le pasa a `armar.js`.
+4. `node herramientas/teoria-mundos/armar.js <carpeta> energia <voz>` arma la página; `armar.js <carpeta> rosa <voz>` arma la de Rosa y `armar.js <carpeta> doble <voz>`, la del doble.
 
 ## Lo que falta
-- La voz de «El carrito sin motor». Hoy la boca y los tiempos salen del subtítulo (`app/pizarra/sin-voz.js`). «El carrito de Rosa» ya va con la voz grabada de Tilo; el audio no está en este repositorio, que es público, y se le pasa a `armar.js`.
 - Verla en un celular de verdad y con alumnos.
 - La página tiene su propio reproductor. Para entrar a la app hay que pasarla a la pestaña de teoría.

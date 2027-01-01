@@ -31,3 +31,11 @@ test('se puede seguir de oído: oraciones cortas, un término nuevo por frase y 
   for (const t of ['potencial', 'cinética', 'mecánica']) { const f = G.FRASES.find(q => q[3].includes(t)); assert.equal(['potencial', 'cinética', 'mecánica'].filter(q => f[3].includes(q) && !G.FRASES.slice(0, G.FRASES.indexOf(f)).some(r => r[3].includes(q))).length, 1, f[0]); }
   assert.ok(!/esto de aquí|como ves en la pantalla/i.test(todo)); const cierre = G.FRASES.filter(f => f[1] === 5).map(f => f[3]).join(' ').split(/\s+/).length; assert.ok(cierre <= 60, `el cierre tiene ${cierre} palabras`); dice('a4', '¿qué lo hace subir'); dice('f1', '¿qué lo hace subir');
 });
+test('la voz grabada dice el guion: una palabra con su tiempo por cada palabra escrita, en orden, y una boca que dura lo mismo', () => {
+  const T = require('./guion-energia-voz.js'); assert.deepEqual(Object.keys(T).sort(), G.FRASES.map(f => f[0]).sort()); assert.equal(L.conVoz, 1);
+  for (const [id, , , sub] of G.FRASES) {
+    const v = T[id], lim = t => t.toLowerCase().replace(/[^a-záéíóúüñ0-9]/g, ''), esc = sub.split(/\s+/).map(lim).filter(Boolean); assert.deepEqual(v.palabras.map(p => lim(p[0])), esc, id);
+    let a = 0; for (const [w, d, h] of v.palabras) { assert.ok(d >= a - .02 && h > d && h <= v.dur + .05, `${id}: ${w}`); a = d; } assert.ok(v.dur - a < 1.5, `${id}: cola larga`); cerca(v.boca.length, v.dur / .04, 1.5, id); assert.match(v.boca, /^[0-7]+$/);
+  }
+});
+test('ninguna escena se queda andando en silencio mucho después de la voz', () => recorre({}, (id, pl) => assert.ok(pl.dur - L.frases[id].dur < 3.2, `${id}: ${(pl.dur - L.frases[id].dur).toFixed(1)} s`)));
