@@ -6,7 +6,7 @@
 
 - Biología y Lenguaje ya no dicen solo «En preparación». El cartel colgado dice «Una lección de muestra», y su panel: «Lección de muestra, con Kaira. El resto del curso está en preparación.»
 - La lección se abre desde el curso, desde la lista «Cursos» o con el compañero. Al salir, el alumno vuelve al curso de donde vino.
-- Las dos van con subtítulos, sin voz. El huevo, los globos, el farol y el reloj llevan la voz que ya tenían.
+- «La cebolla y la sal» va con subtítulos. «Dos comas» ya tiene la voz de Iris, que se pasa aparte (`docs/leccion-dos-comas.md`); sin ella va con subtítulos. El huevo, los globos, el farol y el reloj llevan la voz que ya tenían.
 - **No cuentan en el avance.** Su curso no está en `catalogo.json`, así que no aparecen en la pizarra como un curso con porcentaje ni en Avance. Apenas el curso entre al catálogo, la lección pide un tema de verdad: lo cuida `app/pizarra/indice.test.js`.
 - En modo plano o sin 3D, las dos de muestra se leen en texto, con sus láminas y su práctica, y las otras cuatro vuelven a su versión de pizarra.
 
@@ -22,7 +22,7 @@
 
 Para sumar otra: una línea en `LECCIONES` (`a-la-app.js`), su entrada en `indice.js` y volver a armar.
 
-**Peso.** Nada baja al entrar al salón. Al abrir la primera llegan 81 KB comunes, comprimidos, y unos 30 KB por lección; «Dos comas» no usa lo común y pesa 49 KB. Los cuerpos de los personajes son los mismos del salón y no se vuelven a pedir.
+**Peso.** Nada baja al entrar al salón. Al abrir la primera llegan 81 KB comunes, comprimidos, y unos 30 KB por lección; «Dos comas» no usa lo común y pesa 59 KB. Los cuerpos de los personajes son los mismos del salón y no se vuelven a pedir.
 
 **El salón no se apaga del todo, se queda quieto.** Mientras la lección está abierta, el aula no dibuja. Hay un solo 3D trabajando, como con las demás lecciones.
 

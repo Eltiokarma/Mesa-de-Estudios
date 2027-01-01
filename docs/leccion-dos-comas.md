@@ -29,10 +29,24 @@ No hay pizarra. Lo único escrito es la nota, que es lo que se estudia.
 
 No cambió ninguna frase, pregunta ni ejercicio.
 
+## La voz de Iris
+
+1 ene 2027. Karma dijo «graba no ma». Es Nelly, una voz peruana de biblioteca (`34EkeMY6ezBFj41NQj1f`, Eleven v4 en Fal); no se clonó la voz de nadie.
+
+- **Las comas se oyen.** Al leer la nota con comas, Iris calla 0,25 s después de «cajas» y 0,32 s después de «vidrio». En las notas sin comas no hay ninguna pausa en ese lugar. La prueba lo cuida.
+- **Dice lo mismo que el guion.** Un reconocedor escuchó las 53 frases y entendió 908 de 912 palabras; las otras cuatro son maneras de escribir («2» por «dos») o una letra que se comió. Una frase se grabó otra vez porque «sin comas» sonaba a «cinco más».
+- **La escena va al paso de la voz.** La puerta deja pasar la caja con vidrio cuando Iris dice «la deja pasar» y aparta la otra cuando dice «la aparta». Después de las ideas que piden mirar, calla hasta un segundo (`AIRE`, en `leccion.js`).
+- **Con la voz apagada o sin el archivo**, corre el mismo reloj con los subtítulos.
+
+El audio no está en el repositorio, que es público; aquí van los segundos de cada palabra y la boca (`guion-voz.js`). Sus frases se llaman «comas-a1» porque las de Tilo también se llaman «a1» y todas comparten `window.VOZ3`. El salón ya sabe abrirla: le basta con `pizarra/voz/comas.js` y `"comas": "comas.js"` en `voces.json`. Falta que `herramientas/sala3d/vista.py` la busque: hoy solo recorre las lecciones de la pizarra.
+
+Para grabarla otra vez: `voz-a-guion.py` (el de la montaña rusa, rama `sala/fuera-de-la-pizarra`) saca los tiempos y `voz.js` los pone en su sitio.
+
 ## Archivos (`herramientas/letras-dos-comas/`)
 
 - `motor.js`: a quiénes alcanza una oración según sus dos comas. `casos.json` lo comprueba.
 - `faja.js`: cómo viaja cada caja, en metros y segundos.
+- `guion-voz.js`: los segundos de cada palabra de la grabación y la boca; no se edita a mano. `voz.js`: junta la grabación con la lección.
 - `guion.js`, `leccion.js`: qué dice Iris y qué pasa en cada frase; preguntas, ejercicios y cuaderno.
 - `mundo-deposito.js`, `escena.js`: el lugar, la cámara e Iris. `manos.js`: qué mano señala cada cosa. `app.js`, `index.html`, `estilos.css`: la página.
 - Del molde de los mundos usa `viaje.js`, `acciones.js` y `taller3d.js` (docs/teoria-en-un-mundo.md).
@@ -40,8 +54,8 @@ No cambió ninguna frase, pregunta ni ejercicio.
 ## Cómo se comprueba
 
 1. `node --test herramientas/letras-dos-comas/dos-comas.test.js`
-2. `node herramientas/letras-dos-comas/armar.js <carpeta>` arma la página.
-3. `node herramientas/letras-dos-comas/recorrer.js <carpeta>` la recorre apretando todos los botones (pide jsdom).
+2. `node herramientas/letras-dos-comas/armar.js <carpeta> [archivo de voz]` arma la página.
+3. `node herramientas/letras-dos-comas/recorrer.js <carpeta>` la recorre apretando todos los botones, con voz si la carpeta la trae (pide jsdom).
 4. `xvfb-run -a node herramientas/letras-dos-comas/grabar.js foto|video …` la dibuja sin navegador (pide gl y @napi-rs/canvas). Con `mide nada` dice cuándo Iris tapa una caja, la tabla o un letrero.
 5. `node herramientas/teoria-mundos/a-la-app.js` la vuelve a armar para el salón.
 
@@ -59,4 +73,4 @@ Un lector que no sabía el tema oyó solo el texto. Entendió la idea y resolvi�
 
 - Verla en un navegador y en un celular reales. Hasta ahora se dibujó con un WebGL por software y se recorrió sin pantalla.
 - Probarla con alumnos. El oyente fue una simulación.
-- La voz de Iris. Hoy va con subtítulos.
+- Que una persona escuche la voz. Hasta ahora la revisó un reconocedor, y las pausas se midieron.
