@@ -17,6 +17,8 @@ Cada curso es un lugar con sus muebles, y **cada unidad del catálogo es un obje
 
 **Los tres de números son parientes y no se confunden.** Comparten las naranjas: en Aritmética se cuentan, en Álgebra equilibran una caja cerrada. Aritmética y Álgebra comparten el mesón de carpintero; Razonamiento matemático y verbal, la mesa redonda. Pero Aritmética es lo que se cuenta y se vende, Álgebra lo que está escondido en una caja y Razonamiento matemático lo que se descubre jugando.
 
+Para sumar un curso entero: `docs/aula-mas-cursos.md`.
+
 ## Cuando crece un curso
 
 1. Escribe la función que arma el objeto y agrégala a `TEMAS` (o `FILAS`) con el identificador corto de la unidad. Cabe en 0,30 × 0,28 m.

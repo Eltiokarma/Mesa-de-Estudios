@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Arma la vista privada de la app en una carpeta (para una página privada, sin servidor): vista.py <salida> [carpeta de la voz].
+"""Arma la vista privada de la app en una carpeta (para una página privada, sin servidor): vista.py <salida> [carpeta de la voz …].
 Un paquete JSON con lo que pide la primera pantalla, otro con lo que pide una lección, los glosarios por curso, uno por cada cuatro
 temas (teoría, piezas, apertura, camino y práctica), las lecciones de pizarra y las imágenes sueltas. La voz grabada no está en el
-repositorio: si se da su carpeta (voz1.js a voz4.js), entra en la página."""
+repositorio: si se dan sus carpetas (voz1.js a voz4.js, de Tilo; <lección>.js, las demás), cada una va en su paquete y baja al abrir su lección."""
 import json, os, re, shutil, sys, glob
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); os.chdir(RAIZ)
 sal = sys.argv[1]; os.makedirs(sal, exist_ok=True)
@@ -46,11 +46,13 @@ for k in sorted({os.path.basename(f)[:-5] for f in glob.glob('app/personajes/*.j
     y = {f: 'base64,' + base64.b64encode(open(f, 'rb').read()).decode() if f.endswith('.bin') else open(f, encoding='utf8').read() for f in [f'app/personajes/{k}.json'] + sorted(glob.glob(f'app/personajes/{k}-*.bin'))}
     nombres.append('personaje-' + k); json.dump(y, open(f'{sal}/paquetes/personaje-{k}.json', 'w'), separators=(',', ':'))
     for f in y: donde.setdefault(f, []).append(len(nombres) - 1)
-# La grabación de Tilo, una lección por paquete, y la lista de cuáles tienen voz.
+# Las grabaciones, una lección por paquete, y la lista de cuáles tienen voz.
 if len(sys.argv) > 2:
-    VOZ = {'rosa': 'voz1.js', 'doble': 'voz2.js', 'rampa': 'voz3.js', 'nico': 'voz4.js'}; t = json.load(open(f'{sal}/paquetes/pizarra.json')); t['app/pizarra/voz/voces.json'] = json.dumps(VOZ); json.dump(t, open(f'{sal}/paquetes/pizarra.json', 'w'), ensure_ascii=False, separators=(',', ':'))
-    for k, v in VOZ.items():
-        f = f'app/pizarra/voz/{v}'; nombres.append('voz-' + k); json.dump({f: open(os.path.join(sys.argv[2], v), encoding='utf8').read()}, open(f'{sal}/paquetes/voz-{k}.json', 'w'), separators=(',', ':')); donde[f] = [len(nombres) - 1]
+    TILO = {'rosa': 'voz1.js', 'doble': 'voz2.js', 'rampa': 'voz3.js', 'nico': 'voz4.js'}; VOZ = {}
+    for k in (os.path.basename(f)[8:-3] for f in sorted(glob.glob('app/pizarra/leccion-*.js')) if not f.endswith('.test.js')):
+        v = TILO.get(k, k + '.js'); f = f'app/pizarra/voz/{v}'; de_ella = [c for c in (os.path.join(q, v) for q in sys.argv[2:]) if os.path.isfile(c)]
+        if de_ella: VOZ[k] = v; nombres.append('voz-' + k); json.dump({f: open(de_ella[0], encoding='utf8').read()}, open(f'{sal}/paquetes/voz-{k}.json', 'w'), separators=(',', ':')); donde[f] = [len(nombres) - 1]
+    t = json.load(open(f'{sal}/paquetes/pizarra.json')); t['app/pizarra/voz/voces.json'] = json.dumps(VOZ); json.dump(t, open(f'{sal}/paquetes/pizarra.json', 'w'), ensure_ascii=False, separators=(',', ':')); print('con voz:', ', '.join(VOZ))
 for f in glob.glob('app/pizarra/*.webp') + glob.glob('app/sala/**/*.webp', recursive=True) + glob.glob('app/sala/fuentes/*.woff2') + ['app/iconos/icono.svg']:
     os.makedirs(os.path.dirname(f'{sal}/{f}'), exist_ok=True); shutil.copy(f, f'{sal}/{f}')
 arr = ['/app/' + s if s[0] != '/' else s for s in re.findall(r'<script src="([^"]+)" defer', html) if s != 'config.js']

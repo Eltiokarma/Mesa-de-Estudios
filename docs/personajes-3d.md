@@ -25,12 +25,12 @@ Es 3D en los dos sitios para que el alumno reconozca al mismo personaje, para no
 
 | Malla | Triángulos | Para | Baja |
 | --- | --- | --- | --- |
-| 0 | 5 700 | a menos de 3 m | 39 KB |
-| 1 | 3 000 | hasta 6 m, y la lección | 20 KB |
-| 2 | 1 400 | hasta 11 m | 11 KB |
-| 3 | 520 | más lejos | 4 KB |
+| 0 | 14 250 | a menos de 3 m, y las lecciones con pizarra o en un mundo | 93 KB |
+| 1 | 5 100 | hasta 6 m, y el hueco de la lección | 36 KB |
+| 2 | 2 100 | hasta 11 m | 16 KB |
+| 3 | 780 | más lejos | 7 KB |
 
-Los ocho con todas sus mallas suman 582 KB. En el salón es una llamada de dibujo por personaje y una sola para todas las sombras.
+Cada archivo de `elenco/` pide lo suyo con `tope`, en veces lo de `TOPES` (`armar.js`). Los ocho con todas sus mallas suman 1 216 KB, pero nadie baja todo: la malla 0 llega solo del que está cerca. En el salón es una llamada de dibujo por personaje y una sola para todas las sombras.
 
 ## Carácter
 
@@ -81,6 +81,24 @@ También vuelan: `actor.vuela({ x, y, z, g, r }, { dura })` los lleva a cualquie
 - **Los ocho llevan un brazalete en la izquierda**, cada uno a su estilo (`C.brazalete`, en `cuerpo.js`). Lo llevan todos para que el alumno aprenda una sola regla: **el plumón escribe; el brazalete mueve**. Su luz se prende en la muñeca que mueve, sea esa o la otra (`ficha.brazalete`). En la malla 3, la de lejos, no va.
 - **Neri** es una nutria mujer: chaleco frambuesa ceñido (`#c43d62`, vuelta rosada), una cantuta en la oreja y pestañas. La cantuta rompe el contorno, así que en grises y de lejos no se confunde con Bruna. El respaldo SVG lleva lo mismo.
 - Las pestañas van prendidas del párpado: bajan con él y no tocan la ceja.
+
+## Cuarta pasada: la piel lisa
+
+1 ene 2027. Karma vio a Kaira muy poligonal; quedó lisa y pidió lo mismo para los ocho. Los rasgos, los colores y los gestos no cambian, salvo dos arreglos: la capa de Iris es más corta a los costados, para que el ruedo no asome por la manga, y la pulsera de Luma lleva las cuentas juntas.
+
+| Qué se veía | Ahora |
+| --- | --- |
+| Contorno con esquinas | 14 250 triángulos de cerca en vez de 5 700, con más peso en la cabeza (`peso`) y en los bordes de color (`linea`) |
+| Aristas alrededor de la ropa | `C.tornoLiso`: el perfil pasa por los mismos puntos, en curva |
+| Escalón en la muñeca y en el cuello | `C.conMano`: brazo y mano en una sola malla (Neri y Bruna). La cabeza y el tronco de Neri también son una sola piel |
+| Rayas finas con dientes | `C.raya`: dos cortes limpios, aunque la raya sea más delgada que la malla |
+| Reglas y aros con el filo mordido | Cantos redondeados y una malla más fina solo ahí (`paso`) |
+
+Kaira lleva 17 670 triángulos; con 14 250 los ocho se ven igual de lisos y bajan un quinto menos.
+
+**Los dos brazos.** Karma quiere que muevan y señalen con las dos manos. La piel aguanta los dos brazos señalando, abiertos, arriba, abajo y cruzados (lo revisa `nucleo/personaje.test.js`). Si una lección necesita el brazalete en la otra muñeca, `C.enLaOtra(B)` lo da hecho; todavía nadie lo lleva.
+
+Medido el 1 de enero en una computadora sin tarjeta de video: en la entrada del salón los ocho pasan de 10 900 a 17 500 triángulos, así que el salón sube de unos 70 000 a unos 77 000, con un tope de 88 000. En un curso hay hasta 10 200 en cuadro. El hueco de la lección pasa de 1,5 a 2,0 ms por cuadro a 72 px, y de 8,7 a 8,9 ms a 216 px. Falta un celular real.
 
 ## En la lección
 

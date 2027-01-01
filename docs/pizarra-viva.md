@@ -4,7 +4,7 @@
 
 Gerson: «es la mascota el director del contenido, ya no simplemente una figura 3D que se mueve y señala». La regla que sale de ahí: **nada aparece, cambia ni se borra en la pizarra si el compañero no lo hace**. El ejemplo sigue en dos dimensiones; quien lo escribe está en tres, en la misma escena.
 
-Hay once lecciones, al menos una por curso (`app/pizarra/indice.js`). Las cuatro primeras son las que Tilo ya tenía grabadas: «El carrito de Rosa», «Rosa, con el doble», «El cajón en la rampa» y «Las monedas de Nico». La rampa abrió el camino, porque pide lo que hace un profesor de pie frente a la clase: dibujar, cortar en partes, escribir la cuenta, tachar, borrar y mover algo con la mano.
+Hay quince lecciones, al menos una por curso (`app/pizarra/indice.js`). Las cuatro primeras son las que Tilo ya tenía grabadas: «El carrito de Rosa», «Rosa, con el doble», «El cajón en la rampa» y «Las monedas de Nico». La rampa abrió el camino, porque pide lo que hace un profesor de pie frente a la clase: dibujar, cortar en partes, escribir la cuenta, tachar, borrar y mover algo con la mano.
 
 ## Archivos
 
@@ -155,6 +155,15 @@ Lo rápido es el traslado, no la lectura: el dibujo queda quieto el mismo tiempo
 - **«Dos que se contradicen»** (Faro): primero prueba caso por caso y después muestra el camino corto. Qué letrero dice la verdad lo calcula la lección; no está escrito a mano.
 - **«El agua, átomo por átomo»:** el dibujo, la ecuación y el inventario comparten columnas. Un átomo que se va deja su silueta, para que «antes» se siga viendo; el que falta se dibuja como hueco.
 
+## La pizarra no obliga a recortar
+
+Decisión de Gerson, 31 de diciembre. Vale para todas las lecciones.
+
+- **No se recorta nada de «Las monedas de Nico» ni de «El carrito de Rosa».** Los cortes que se habían propuesto quedan descartados: «Con letras» y la regla en Nico; el peso, la normal y el piso liso en Rosa.
+- Si algo no entra o no se entiende, primero se busca otra forma de explicarlo: una segunda pizarra, un objeto, una animación en 3D. Solo se borra lo que confunde o satura.
+- El personaje no dicta para que el alumno copie en su cuaderno.
+- Lo que ya sale de la pizarra está en la sección que sigue. Entrar a un lugar en 3D se trabaja aparte; aquí se anota cuando esté.
+
 ## Sale de la pizarra
 
 Pedido de Karma (31 dic): «tienes que salir de la pizarra. Y esa es una regla». Lo que ocurre o tiene volumen se ve en 3D delante de la pizarra; en ella quedan solo las cuentas. `app/pizarra/objetos.js` pinta los objetos en el mismo lienzo y con la misma cámara que el compañero, y les pone su sombra sobre lo escrito.
@@ -194,7 +203,7 @@ Las piezas de cada lección están en `cosas-<lección>.js`:
 1. Dejar `app/pizarra/voz/<id>.js`, que llene `window.VOZ3['<frase>'] = '<mp3 en base64>'`. Si los tiempos cambian, también `window.GUION_PIZARRA['<id>'] = [frases]`.
 2. Agregar `"<id>": "<id>.js"` a `voces.json`.
 
-El audio de Tilo no está en el repositorio, que es público. La página privada lo toma de su carpeta: `python3 herramientas/sala3d/vista.py <salida> <carpeta de la voz>`.
+Ningún audio está en el repositorio, que es público. La página privada lo toma de sus carpetas: `python3 herramientas/sala3d/vista.py <salida> <carpeta de la voz> [otra carpeta …]`. Cada voz va en su propio paquete (`voz-<lección>.json`, de 1,2 a 3,1 MB) y baja al abrir su lección; la entrada no la carga. Hoy tienen voz ocho lecciones: las cuatro de Tilo, «El huevo de Milagros», «Los globos de Nilda», «El farol de Lucio» y «El reloj de doña Justa».
 
 **De un audio grabado a un guion:** `python3 herramientas/pizarra-viva/voz-a-guion.py <carpeta de los mp3> <modelo ASR> <salida> [lección]` escucha cada frase y escribe `app/pizarra/guion-<lección>.js` (texto, segundos de cada palabra y boca). La voz sale aparte, en la carpeta de salida, y no va al repositorio.
 
@@ -202,4 +211,4 @@ El audio de Tilo no está en el repositorio, que es público. La página privada
 
 ## Lo que falta
 
-Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Tilo tiene voz grabada; los otros siete van con subtítulos.
+Verla en un navegador y en un celular de verdad: hasta ahora se dibujó con un WebGL por software. Ocho lecciones tienen voz grabada; las otras siete van con subtítulos. Dónde vivirá el audio en la app de los alumnos lo decide Gerson.
