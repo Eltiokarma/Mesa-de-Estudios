@@ -18,20 +18,32 @@
 
 No hay pizarra. Lo único escrito es la nota, que es lo que se estudia.
 
+## Cómo se mueve Iris
+
+1 ene 2027. Karma pidió que los personajes floten por el ambiente y usen los dos brazos.
+
+- **Va a lo que nombra.** Vuela sobre la faja cuando habla de las cajas, sobre el camión cuando suben, al costado de la puerta cuando la explica y entre las dos comas cuando dice para qué sirven. El vuelo es el suyo de `nucleo/paseo.js`. Más de la mitad de la explicación la pasa fuera de su disco.
+- **Señala con las dos manos** donde la frase habla de dos cosas: las dos cajas con copa, los dos sacos mojados y, sobre todo, las dos comas. Un aro de luz se prende en la muñeca que trabaja. El libro cuelga de la cadera, como en la pizarra; su cuerpo no cambió.
+- **Se queda quieta en su disco** cuando el alumno contesta, mueve las comas o practica. Con movimiento reducido no viaja: aparece en el sitio.
+- **No tapa.** En PC se pone al costado o encima; en celular, debajo de la faja, donde solo hay piso. La luz más larga pasa por debajo del letrero para no cruzar las palabras.
+
+No cambió ninguna frase, pregunta ni ejercicio.
+
 ## Archivos (`herramientas/letras-dos-comas/`)
 
 - `motor.js`: a quiénes alcanza una oración según sus dos comas. `casos.json` lo comprueba.
 - `faja.js`: cómo viaja cada caja, en metros y segundos.
 - `guion.js`, `leccion.js`: qué dice Iris y qué pasa en cada frase; preguntas, ejercicios y cuaderno.
-- `mundo-deposito.js`, `escena.js`: el lugar, la cámara e Iris. `app.js`, `index.html`, `estilos.css`: la página.
-- Del molde de los mundos usa `viaje.js` y `taller3d.js` (docs/teoria-en-un-mundo.md).
+- `mundo-deposito.js`, `escena.js`: el lugar, la cámara e Iris. `manos.js`: qué mano señala cada cosa. `app.js`, `index.html`, `estilos.css`: la página.
+- Del molde de los mundos usa `viaje.js`, `acciones.js` y `taller3d.js` (docs/teoria-en-un-mundo.md).
 
 ## Cómo se comprueba
 
 1. `node --test herramientas/letras-dos-comas/dos-comas.test.js`
 2. `node herramientas/letras-dos-comas/armar.js <carpeta>` arma la página.
 3. `node herramientas/letras-dos-comas/recorrer.js <carpeta>` la recorre apretando todos los botones (pide jsdom).
-4. `xvfb-run -a node herramientas/letras-dos-comas/grabar.js foto|video …` la dibuja sin navegador (pide gl y @napi-rs/canvas).
+4. `xvfb-run -a node herramientas/letras-dos-comas/grabar.js foto|video …` la dibuja sin navegador (pide gl y @napi-rs/canvas). Con `mide nada` dice cuándo Iris tapa una caja, la tabla o un letrero.
+5. `node herramientas/teoria-mundos/a-la-app.js` la vuelve a armar para el salón.
 
 ## Lo que cambió el oyente en frío
 

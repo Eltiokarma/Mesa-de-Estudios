@@ -31,5 +31,22 @@ test('se puede seguir de oído', () => {
   assert.ok(!/fácil|obvio|simplemente|incorrect|equivocaste|truco|muy bien|excelente|recuerda que|—/i.test(todo + JSON.stringify(L.EJERCICIOS) + JSON.stringify(L.CUADERNO))); assert.ok(!/esto de aquí|como ves en la pantalla/i.test(todo));
   const cierre = G.FRASES.filter(f => f[1] === 4).map(f => f[3]).join(' ').split(/\s+/).length; assert.ok(cierre <= 60, `el cierre tiene ${cierre} palabras`); L.INICIA.forEach((id, i) => { if (id) assert.equal(L.frases[id].p, i); }); assert.equal(L.INICIA.length, L.partes.length);
 });
-const leer = f => require('fs').readFileSync(`${__dirname}/${f}`, 'utf8');
-test('la marca de cada coma va detrás de ella y no entra en las letras', () => { assert.match(leer('estilos.css'), /#papel \.coma\.luz\{background:/); assert.ok(!/\.coma[^{]*\{[^}]*(margin:-|box-shadow|border-radius:50%)/.test(leer('estilos.css').replace(/button\.coma[^}]*\}/g, ''))); assert.ok(!/g\.arc\(/.test(leer('grabar.js'))); });
+// ---------- Iris se mueve (docs/teoria-en-un-mundo.md) ----------
+const fs = require('fs'), lee = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8'), fuera = a => /^junto:/.test(a), lista = q => [].concat(q || []);
+test('Iris va a lo que nombra: viaja sin tirones, llega antes de callar y pasa fuera de su disco buena parte de la explicación', () => {
+  let viajes = 0, seg = 0, todo = 0; recorre({}, (id, pl) => { const l = pl.l.filter(a => a.tilo); assert.ok(l.length <= 2, `${id}: ${l.length} viajes en una frase`); for (const a of l) { viajes++; assert.ok(a.t1 - a.t0 >= 1.2, `${id}: va en ${(a.t1 - a.t0).toFixed(1)} s`); assert.ok(a.t1 <= pl.f.dur + .3, `${id}: sigue volando ${(a.t1 - pl.f.dur).toFixed(1)} s después de callar`); } l.slice(1).forEach((a, i) => assert.ok(a.t0 >= l[i].t1, `${id}: dos viajes a la vez`)); todo += pl.dur; if (pl.S0.tilo.a !== 'disco' || pl.S1.tilo.a !== 'disco') seg += pl.dur; });
+  assert.ok(viajes >= 20, `${viajes} viajes`); assert.ok(seg > .5 * todo, `solo ${Math.round(seg / todo * 100)} % del tiempo`);
+});
+test('cuando el alumno contesta, mueve las comas o practica, Iris ya está quieta en su disco y no señala nada', () => {
+  let S = Object.assign({}, L.inicio); const casa = q => { assert.equal(S.tilo.a, 'disco', q); assert.equal(S.tilo.u, 1, q); assert.equal(S.senala, null, q); }, va = id => { S = V.planear(Object.assign({}, S, { cara: L.frases[id].cara }), L.frases[id], L.HACE[id]).S1; };
+  for (const p of L.PASOS) { if (!p.d) casa(p.preg || 'la práctica'); for (const id of p.va ? Object.values(p.va) : p.juega !== undefined ? Object.values(L.CASOS[p.juega].respuestas) : []) for (const a of L.HACE[id]) assert.ok(!a.tilo, `${id}: se va mientras el alumno puede volver a probar`); buena(p).forEach(va); }
+});
+test('señala las dos comas a la vez, con una mano para cada una', () => {
+  const dos = Object.keys(L.HACE).filter(id => L.HACE[id].some(a => lista(a.senala).join() === 'coma1,coma2')); for (const id of ['c6', 'c8', 'c13', 'f2', 'f4']) { assert.ok(dos.includes(id), id); } for (const id of dos) assert.ok(/comas|[Qq]uita esa parte/.test(L.frases[id].sub), `${id} no habla de las dos comas`);
+  const s = lee('mundo-deposito.js'); for (const [id, l] of Object.entries(L.HACE)) for (const a of l) { const q = lista(a.senala); assert.ok(q.length <= 2, id); for (const n of [...q, ...lista(a.mira)]) if (n !== 'alumno') assert.match(s, new RegExp(`\\b${n}(:|')`), `${id}: ${n}`); if (a.tilo && fuera(a.tilo)) assert.match(s.match(/bulto\(n, S\)[^\n]*/)[0], new RegExp(`\\b${a.tilo.split(':')[1]}:`), `${id}: ${a.tilo}`); }
+});
+test('las dos manos son las mismas de la pizarra y de los mundos', () => {
+  const A = require('./manos.js'), B = require('../../nucleo/pizarra-magica.js'), P = require('../../nucleo/personaje.js'), f = JSON.parse(fs.readFileSync(`${__dirname}/../../app/personajes/iris.json`, 'utf8')), h = { I: f.j.braI, D: f.j.braD }; for (const q of [[[1, 2, 1]], [[-1, .2, 1]], [[-1, 1.4, 1], [1, 1.4, 1]], [[.6, .9, 1], [2.4, .9, 1]], [[-2, .1, .5], [-.9, .2, .5]]]) assert.deepEqual(A.reparte(q, h), B.reparte(q, h));
+  assert.deepEqual(A.libres(f, P).reposo, B.diestra(f).reposo); const malla = () => { const b = fs.readFileSync(`${__dirname}/../../app/personajes/iris-0.bin`); return P.abrir(Object.assign({}, f.niveles[0], { colores: f.colores }), new Uint8Array(b[0] === 31 ? require('zlib').gunzipSync(b) : b)); }; assert.deepEqual(A.libro(malla(), P), B.guarda(malla(), f));
+});
+test('la marca de cada coma va detrás de ella y no entra en las letras', () => { assert.match(lee('estilos.css'), /#papel \.coma\.luz\{background:/); assert.ok(!/\.coma[^{]*\{[^}]*(margin:-|box-shadow|border-radius:50%)/.test(lee('estilos.css').replace(/button\.coma[^}]*\}/g, ''))); assert.ok(!/g\.arc\(/.test(lee('grabar.js'))); });

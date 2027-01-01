@@ -16,14 +16,14 @@
   function pausar() { if (modo !== 'suena' && modo !== 'hueco') return; pausar.era = modo; modo = 'pausa'; if (E) E.hablar(null); mandos(); }
   function seguir() { if (modo !== 'pausa') return; modo = pausar.era; reloj.antes = ahora(); mandos(); }
   function repetir() { if (!ultima || corre) return; if (modo === 'quieto') { const f = pendiente, q = S; S = ultima.S0; return tocar([ultima.id], () => { S = q; if (f) f(); }); } S = ultima.S0; sigue(); }
-  const calma = s => (quieto ? Object.assign({}, s, { camara: { de: s.camara.a, a: s.camara.a, u: 1 } }) : s);
+  const calma = s => (quieto ? Object.assign({}, s, { camara: V.quieta(s.camara.a), tilo: V.quieta(s.tilo.a) }) : s);
   function cuadro(ms) {
     requestAnimationFrame(cuadro); if (!E || ms - previo < 14) return; const dt = lim((ms - previo) / 1000, 0, .1); previo = ms; let s = S, gestos = suelto; suelto = [];
     if (modo === 'suena') { const t = segundo(), e = V.en(plan, t); s = e.S; if (e.hecho > hechas) { gestos = plan.l.slice(hechas, e.hecho); hechas = e.hecho; } E.hablar(t < act.dur ? +(act.boca[Math.floor(t / .04)] || 0) : null); if (t >= plan.dur) { S = plan.S1; s = S; E.hablar(null); modo = 'hueco'; hueco = .45 / vel; reloj.antes = ahora(); } }
     else if (modo === 'hueco') { const a = ahora(); hueco -= a - reloj.antes; reloj.antes = a; if (hueco <= 0) { k++; sigue(); s = modo === 'suena' ? plan.S0 : S; } }
     else if (modo === 'pausa') s = pausar.era === 'hueco' ? S : V.en(plan, reloj.t).S;
     else if (corre) { corre(dt); s = S; }
-    acomoda(dt); papel(s); $('velo').style.opacity = s.corte > .01 ? s.corte : ''; E.pinta(calma(s), modo === 'pausa' ? 0 : dt, gestos); vigila(dt);
+    acomoda(dt); papel(s); $('velo').style.opacity = s.corte > .01 ? s.corte : ''; E.pinta(calma(s), modo === 'pausa' ? 0 : dt, gestos, modo === 'quieto' || modo === 'pausa'); vigila(dt);
   }
 
   // ---------- La nota ----------
@@ -74,10 +74,10 @@
   const FIG = { bus: '<rect x="3" y="7" width="26" height="15" rx="3"/><path d="M3 14h26M11 7v7M20 7v7"/><circle cx="10" cy="23" r="2.500"/><circle cx="22" cy="23" r="2.500"/>', polo: '<path d="M11 6l5 3 5-3 8 5-3 5-3-1v11H9V15l-3 1-3-5z"/>', carpeta: '<path d="M4 13h24M7 13v13M25 13v13M9 13l2-7h10l2 7"/>', persona: '<circle cx="16" cy="10" r="4.500"/><path d="M7 27c0-7 4-10 9-10s9 3 9 10z"/>', sol: '<circle cx="16" cy="16" r="6"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3M8 8l2 2M22 22l2 2M8 24l2-2M22 10l2-2"/>', calle: '<path d="M11 5L5 27h22L21 5zM16 8v4M16 15v4M16 22v3"/>', perro: '<path d="M6 13l3-6 4 3h7l5 4v4h-4l-1 8h-3v-6h-6v6H8v-9z"/>' };
   function figuras(e) { const r = M.lee({ antes: e.nota[0], que: e.nota[1], resto: e.nota[2], comas: e.comas.map(Boolean) }, e.cosas); return `<div class="figs" role="img" aria-label="La oración habla de ${r.van.length} de ${e.cosas.length}">${e.cosas.map((v, i) => `<svg viewBox="-3 -3 38 38" width="40" height="40" aria-hidden="true"><g fill="${v ? '#a9cdf0' : '#fff'}" stroke="#241c38" stroke-width="1.800" stroke-linejoin="round" stroke-linecap="round">${FIG[e.figura]}</g>${r.van.includes(i) ? '<rect x="-1.500" y="-1.500" width="35" height="35" rx="9" fill="none" stroke="#1c62a8" stroke-width="2.600"/>' : ''}</svg>`).join('')}</div><small>Con fondo celeste: ${e.cumple}. Con recuadro: ${e.cosas.length === 1 ? 'de quién habla' : 'de cuáles habla'} la oración.</small>`; }
   function practica(n, bien) {
-    document.body.classList.add('practica'); parte(5); calla(); corre = null; toca = null; ultima = null; S = Object.assign({}, S, { nota: 0, cuenta: -1, brilla: '', senala: null, mira: 'alumno', cara: 'curioso', camara: V.quieta('lugar') }); const e = L.EJERCICIOS[n]; if (!e) return fin(bien);
+    document.body.classList.add('practica'); parte(5); calla(); corre = null; toca = null; ultima = null; S = Object.assign({}, S, { nota: 0, cuenta: -1, brilla: '', senala: null, mira: 'alumno', cara: 'curioso', camara: V.quieta('lugar'), tilo: V.quieta('disco') }); const e = L.EJERCICIOS[n]; if (!e) return fin(bien);
     let primera = true, abierto = true; const ops = [...e.ops.map((o, i) => [i, o[0]]), ['n', 'No sé']]; panel(`<div class="ejer"><p class="cuenta">Ejercicio ${n + 1} de ${L.EJERCICIOS.length}</p><p class="texto">${e.texto}</p><p class="preg">${e.preg}</p><div class="ops larga">${ops.map(([i, t]) => `<button type="button" class="op${i === 'n' ? ' nose' : ''}" data-op="${i}">${t}</button>`).join('')}</div><div id="e-dice" aria-live="polite"></div></div>`); $('hoja').scrollTop = 0;
     for (const b of $('panel').querySelectorAll('.op')) b.onclick = () => {
-      if (!abierto) return; const i = b.dataset.op, si = +i === e.ok; suelto = [{ gesto: si ? 'asiente' : 'abre', lado: 'D' }]; S = Object.assign({}, S, { cara: si ? 'alegria' : 'piensa' });
+      if (!abierto) return; const i = b.dataset.op, si = +i === e.ok; suelto = [{ gesto: si ? 'asiente' : 'abre', lado: 'I' }]; S = Object.assign({}, S, { cara: si ? 'alegria' : 'piensa' });
       if (si || i === 'n') { abierto = false; if (si && primera) bien = [...bien, e.id]; const ok = $('panel').querySelector(`[data-op="${e.ok}"]`); ok.classList.add('correcta'); for (const x of $('panel').querySelectorAll('.op')) x.disabled = true; $('e-dice').innerHTML = `<p class="dice"><b>${si ? 'Sí' : 'Es esta'}: ${e.ops[e.ok][0].replace(/\.$/, '')}.</b> ${e.ops[e.ok][1]}</p>${figuras(e)}<div style="margin-top:14px">${btn('b-mas', n + 1 < L.EJERCICIOS.length ? 'Siguiente' : 'Terminar')}</div>`; $('b-mas').onclick = () => practica(n + 1, bien); $('b-mas').scrollIntoView({ block: 'nearest' }); }
       else { primera = false; b.classList.add('probada'); b.disabled = true; $('e-dice').innerHTML = `<p class="dice">${e.ops[i][1]} <b>Prueba con otra.</b></p>`; $('e-dice').scrollIntoView({ block: 'nearest' }); }
     };
