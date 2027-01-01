@@ -24,7 +24,7 @@ function abrir(K) {
   function vestir(V, abre) { const l = V.toFixed(4) + abre.toFixed(3); if (l === era) return; era = l; f = forma(V); const an = BOCA * suave(abre), en = i => (i <= n ? f[i] : [f[2 * n - i][0], -f[2 * n - i][1]]); for (let j = 0; j < Q; j++) { const c = an * 2 * n / Math.PI * 1, q = c + j * (2 * n - c) / (2 * n), i0 = Math.min(2 * n - 1, Math.floor(q)), z = q - i0, a = en(i0), b = en(i0 + 1), r = mez(a[0], b[0], z), h = mez(a[1], b[1], z), en2 = 1 - .16 * suave(abre * 1.1 - .1); for (let i = 0; i < U; i++) { const t = i / U * 2 * Math.PI, o = 1 + .05 * abre * Math.sin(t * 5) * Math.exp(-j / 7); pos.setXYZ(j * U + i, r * Math.cos(t) * en2 * o, r * Math.sin(t) * en2 * o, h * en2); } } pos.needsUpdate = true; g.computeVertexNormals(); }
   const bulle = (p, i, a) => [p[0] + Math.sin(reloj * 1.2 + i * 2.1) * a, p[1] + Math.sin(reloj * 1.5 + i * 1.3) * a, p[2] + Math.cos(reloj + i * 3.7) * a];
   return {
-    nombre: 'globulo', escena: esc, sol: null, letras, rot: [], apoyo: 1, delante: 1, tomas: ['globulo', 'frente'], sitios: [], luces: { sol: [.8, .68, .58], cielo: [.7, .58, .58], piso: [.4, .24, .26], borde: [.7, .5, .5], dir: [-.45, .7, .55] },
+    nombre: 'globulo', agua: 1, escena: esc, sol: null, letras, rot: [], apoyo: 1, delante: 1, tomas: ['globulo', 'frente'], sitios: [], luces: { sol: [.8, .68, .58], cielo: [.7, .58, .58], piso: [.4, .24, .26], borde: [.7, .5, .5], dir: [-.45, .7, .55] },
     mueve(S, t) {
       reloj += lim(t - antes, 0, .1); antes = t; const ab = S.abre; vestir(S.Vg, ab); cuerpo.rotation.set(.32 * S.ladeo, -.95 * S.ladeo + .05 * Math.sin(reloj * .7) * S.ladeo, 0); const r = f[n][0], h = Math.max(f[0][1], .75), pal = suave(ab * 1.4 - .3); mat.color.set(C.rojo).lerp(K.col('#f3d3cc'), pal); mat.emissive.set('#5a0f10').lerp(K.col('#7a4a44'), pal); mat.opacity = mez(.74, .45, pal);
       lej.visible = S.otros > .5; const sale = suave(ab * 1.2 - .15), rn = q => f[Math.min(n, Math.round(Math.asin(lim(Math.hypot(q[0], q[1]), 0, 1)) / (Math.PI / 2) * n))][1];
@@ -32,9 +32,10 @@ function abrir(K) {
       hb.limpia(); if (sale > 0) HB.forEach((p, i) => { const u = suave(sale * 1.7 - (i % 11) * .06), ex = 1 + u * 1.1; hb.pon([p[0] * r * .5 * ex, p[1] * r * .5 * ex, mez(h * .3, h + 1 + 5.4 * ((i * .618) % 1), u)], .17 * Math.min(1, u * 6)); }); hb.cierra();
       const k = M.osm(S.salG) / M.osm(M.D.suero); sal.limpia(); SUERO.forEach((p, i) => sal.pon(bulle(p, i, .16), .22 * lim(k * SUERO.length - i, 0, 1))); sal.cierra();
       agua.limpia(); const w = Math.abs(S.flujoG), v = S.flujoG > 0 ? -1 : 1; cuerpo.updateMatrixWorld(true); for (let i = 0; i < 46; i++) { if (i / 46 >= w) break; const a = i * 2.399, c = 1 - 2 * (i + .5) / 46, j = Math.acos(Math.abs(c)) / (Math.PI / 2) * n, q = f[Math.round(j)], u = (reloj * .6 + i * .618) % 1, z = mez(-.9, 2.1, u) * v, m = Math.hypot(q[0] / r, q[1] / h) || 1; E.set(q[0] * Math.cos(a) + q[0] / r / m * Math.cos(a) * z, q[0] * Math.sin(a) + q[0] / r / m * Math.sin(a) * z, Math.sign(c) * (q[1] + q[1] / h / m * z)).applyMatrix4(cuerpo.matrixWorld); agua.pon([E.x, E.y, E.z], .15 * Math.sin(Math.PI * u) ** .5); } agua.cierra();
-      this.rot = [[RT.g, S.rG, [0, r + .35, 0]], [RT.m, S.rGm, [0, -r - .35, 0]], [RT.p, S.rGp, [-4.8, -3.7, 0]], [RT.s, S.rGs, [0, -r - .4, 0]], [RT.e, S.rGe, [0, -r - .5, 0]]];
+      this.rot = [[RT.g, S.rG, [0, r + .35, 0]], [RT.m, S.rGm, [0, -r - .35, 0]], [RT.p, S.rGp, [4.7, 4, 0]], [RT.s, S.rGs, [0, -r - .4, 0]], [RT.e, S.rGe, [0, -r - .5, 0]]];
     },
     punto(m) { return { globulo: [0, 0, 1], borde: giro([-f[n][0] * .97, .3, 0]), adentro: giro([.6, .4, .3]), afuera: [-5.4, 2.2, 0], boca: [-3.4, -.4, 2.6], sal: SUERO[cual] }[m] || [0, 0, 0]; },
+    bulto(m) { const c = this.punto(m); return /^(globulo|borde|adentro|boca)$/.test(m) ? { c: [0, 0, 1], r: f[n][0], h: f[n][0] } : { c, r: .5, h: .5 }; },
     toma(m) { return { globulo: { c: [0, 0, 0], w: 13.5, h: 9.6, gir: 0, alz: 4, fov: 30, al: 1 }, frente: { c: [0, 0, 0], w: 9, h: 9.4, gir: 0, alz: 0, fov: 26 } }[m]; },
     lineas: () => [], clave: () => '',
   };

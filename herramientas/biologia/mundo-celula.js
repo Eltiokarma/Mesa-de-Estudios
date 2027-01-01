@@ -10,7 +10,7 @@ const { lim, mez } = P, suave = u => { u = lim(u, 0, 1); return u * u * (3 - 2 *
 const az = P.azarDe(71), sitioAzar = (a, b, c) => [(az() * 2 - 1) * a, (az() * 2 - 1) * b, (az() * 2 - 1) * c];
 /** Repartidos sin amontonarse: de varios candidatos, el que cae más lejos de los demás. */
 function reparte(n, a, b, c, ok = () => true) { const l = []; while (l.length < n) { let mejor = null, d = -1; for (let i = 0; i < 14; i++) { const p = sitioAzar(a, b, c); if (!ok(p)) continue; const q = l.reduce((m, r) => Math.min(m, Math.hypot(p[0] - r[0], (p[1] - r[1]) * 1.6, p[2] - r[2])), 99); if (q > d) { d = q; mejor = p; } } if (mejor) l.push(mejor); } return l; }
-const ADENTRO = reparte(N_DENTRO, .9, .84, .8), AFUERA = reparte(260, 19.5, 5.4, 2.4), POR_SAL = N_DENTRO / (P.volumen(L.a, L.b, L.c, L.n) * M.D.osmCebolla), VOL_AFUERA = 8 * 19.5 * 5.4 * 2.4;
+const ADENTRO = reparte(N_DENTRO, .9, .84, .8), CERCA2 = ADENTRO.reduce((m, p, i) => (i !== 3 && Math.abs(Math.hypot((p[0] - ADENTRO[3][0]) * 15, (p[1] - ADENTRO[3][1]) * 3) - 4.5) < Math.abs(Math.hypot((ADENTRO[m][0] - ADENTRO[3][0]) * 15, (ADENTRO[m][1] - ADENTRO[3][1]) * 3) - 4.5) ? i : m), 0) /* otra a mano, para señalar dos */, AFUERA = reparte(260, 19.5, 5.4, 2.4), POR_SAL = N_DENTRO / (P.volumen(L.a, L.b, L.c, L.n) * M.D.osmCebolla), VOL_AFUERA = 8 * 19.5 * 5.4 * 2.4;
 /** Cuántos puntos de sal hay repartidos en toda la caja para esa concentración: la misma escala que los de adentro. */
 const cuantaSal = S => Math.min(AFUERA.length, M.osm(S) * POR_SAL * VOL_AFUERA);
 /** La pared, el tejido y la bolsa de una célula, para el mundo y para la maqueta: así una es la otra a otra escala. */
@@ -36,7 +36,7 @@ function abrir(K, Lec) {
   let f = P.forma(1, L), reloj = 0, antes = 0;
   const bulle = (p, i, q, t) => [p[0] + Math.sin(t * 1.3 + i * 2.1) * q, p[1] + Math.sin(t * 1.7 + i * 1.3) * q, p[2] + Math.cos(t * 1.1 + i * 3.7) * q];
   const W = {
-    nombre: 'celula', escena: esc, sol: null, letras, rot: [], apoyo: 1, delante: 1, tomas: ['celula', 'capas', 'orilla', 'dibujo'], sitios: [], ESC, luces: { sol: [.75, .7, .6], cielo: [.6, .72, .75], piso: [.2, .36, .4], borde: [.5, .7, .75], dir: [-.45, .7, .55] },
+    nombre: 'celula', agua: 1, escena: esc, sol: null, letras, rot: [], apoyo: 1, delante: 1, tomas: ['celula', 'capas', 'orilla', 'dibujo'], sitios: [], ESC, luces: { sol: [.75, .7, .6], cielo: [.6, .72, .75], piso: [.2, .36, .4], borde: [.5, .7, .75], dir: [-.45, .7, .55] },
     get forma() { return f; },
     mueve(S, t) {
       reloj += lim(t - antes, 0, .1); antes = t; f = P.forma(S.V, L); const k = f.k; agua.pon(f, -.09); mem.pon(f, -.04); borde.pon(Object.assign({}, f, { a: f.a - .16, b: f.b - .16 })); gPared.scale.set(k, k, 1);
@@ -49,7 +49,9 @@ function abrir(K, Lec) {
       const pr = suave(S.prieta); empuja.visible = pr > .02; empuja.children[0].material.opacity = pr; empuja.children[0].scale.set(1, 1 + .04 * Math.sin(reloj * 4), 1); mPared.emissive.set('#26400f').lerp(K.col('#6b9a2a'), pr * .8);
       this.rot = [[R.pared, S.rPared, [-9, (L.b + GROSOR) * k + .5, L.c]], [R.mem, S.rMem, [4, -f.b * .97 - .35, f.c]], [R.part, S.rPart, [0, 0, f.c]], [R.sal, S.rSal, [8.5, 4.4, L.c]], [w > 0 ? R.entra : R.agua, S.rAgua, [-7.5, -L.b - 1.1, L.c]]];
     },
-    punto(n) { return { celula: [0, 0, L.c], agua: [-5, .4, f.c], particula: [ADENTRO[3][0] * f.a, ADENTRO[3][1] * f.b, f.c], pared: [-9, L.b + .2, L.c], membrana: [4, -f.b, f.c * .6], sal: [8.5, 4.6, 1], hueco: [-f.a - .4, 0, f.c * .5] }[n] || [0, 0, 0]; },
+    punto(n) { return { celula: [0, 0, L.c], agua: [-5, .4, f.c], particula: [ADENTRO[3][0] * f.a, ADENTRO[3][1] * f.b, f.c], pared: [-9, L.b + .2, L.c], membrana: [4, -f.b, f.c * .6], sal: [8.5, 4.6, 1], hueco: [-f.a - .4, 0, f.c * .5], huecoD: [f.a + .3, .6, f.c * .6], orilla: [f.a - .16, .3, 1.6], particula2: [ADENTRO[CERCA2][0] * f.a, ADENTRO[CERCA2][1] * f.b, f.c], paredDA: [12.4, L.b + .2, L.c], paredDB: [12.4, -L.b - .2, L.c], bajoI: [-9, -L.b - .4, L.c], bajoC: [1, -L.b - .4, L.c], membranaB: [7.6, -f.b, f.c * .6], paredB: [-6, L.b + .2, L.c], bajoM: [9.5, -L.b - .4, L.c] }[n] || [0, 0, 0]; },
+    /** Cuánto ocupa cada cosa, para que Kaira se ponga al lado y no encima. */
+    bulto(n) { const c = this.punto(n); return /^bajo/.test(n) ? { c, r: .1, h: .1 } : n === 'huecoD' || n === 'orilla' ? { c, r: .9, h: 1 } : n === 'membrana' ? { c, r: .6, h: .5 } : { c, r: .8, h: .8 }; },
     toma(n, S, alta) { return { celula: { c: [0, 0, 0], w: 35, h: 13, gir: 0, alz: 9, fov: 30, al: 1 }, capas: { c: [-7.2, 1.2, 1.5], w: 16.5, h: 8.6, gir: -16, alz: 12, fov: 30, al: 1 }, orilla: { c: [8.6, -1.6, 1.6], w: 15, h: 8, gir: 14, alz: 7, fov: 30, al: 1 }, dibujo: { c: [0, 0, 0], w: 37, h: 7.6, gir: 0, alz: 0, fov: 26 } }[n]; },
     /** Kaira entra (o sale) por aquí cuando el mundo que sigue nace dentro de este. */
     baja: () => K.pos(12.9, 0, 1.6, [0, 0, 0], .02),

@@ -50,6 +50,7 @@ Primero lo que más se pregunta, y dentro de eso lo que ya se puede armar con pi
 3. Motor, y casos calculados por otro camino.
 4. Guion, y dos lecturas en frío de alguien que solo oye el texto. Aquí la primera encontró una docena de tropiezos y 5 contradicciones; la segunda, 6, y resolvió los tres casos nuevos.
 5. Mundos: cada uno con su medida real, su `ancla` si nace dentro de otro, y su rótulo de escala: `corta`, de 26 letras o menos, siempre a la vista, y `larga`, que sale al tocarla y dice qué es real y qué es para enseñar.
+   El mundo que es agua lo dice con `agua: 1` y ahí Kaira nada (`kaira:agua` en `nucleo/paseo.js`); en el salón salta. Su sitio es la mesa en el salón y el disco en lo demás: antes de cada pregunta vuelve y se queda quieta. Señala con las dos manos solo donde se compara o se cuenta (los dos platos, adentro y afuera). Lo cuida `leccion-osmosis.test.js`.
 6. Fotos sin navegador con `herramientas/teoria-mundos/mirar.js`, y después un navegador de verdad.
 
 ## Personaje
