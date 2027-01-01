@@ -1,6 +1,8 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..', '..'), P = require('./indice.js'), cat = JSON.parse(fs.readFileSync(path.join(R, 'app/datos/catalogo.json'), 'utf8'));
 const DE = { fisica: 'Tilo', quimica: 'Bruna', aritmetica: 'Luma', algebra: 'Nox', geometria: 'Neri', trigonometria: 'Mara', 'razonamiento-matematico': 'Faro', 'razonamiento-verbal': 'Iris' };
+// Los cursos que todavía no están en el catálogo y ya tienen una lección de muestra.
+const MUESTRAS = { cebolla: ['biologia', 'Kaira'], comas: ['lenguaje', 'Iris'] };
 const lee = f => fs.readFileSync(path.join(R, f), 'utf8');
 
 test('los ocho cursos tienen su lección de pizarra y la da el compañero de ese curso', () => {
@@ -10,8 +12,18 @@ test('los ocho cursos tienen su lección de pizarra y la da el compañero de ese
 
 test('cada lección apunta a un tema que existe y todos sus archivos están', () => {
   const us = new Set(cat.cursos.flatMap(c => c.unidades.map(u => u.id)));
-  for (const q of P.LISTA) { assert.ok(us.has(q.unidad), `${q.id}: no existe ${q.unidad}`); for (const f of P.archivos(q.id)) assert.ok(fs.existsSync(path.join(R, f)), `${q.id}: falta ${f}`); }
+  for (const q of P.LISTA) { assert.ok(q.muestra || us.has(q.unidad), `${q.id}: no existe ${q.unidad}`); for (const f of [...P.archivos(q.id), ...P.archivos(q.id, true)]) assert.ok(fs.existsSync(path.join(R, f)), `${q.id}: falta ${f}`); }
   assert.deepEqual(P.archivos('no-existe'), []); assert.equal(P.por('no-existe'), null);
+});
+
+test('una lección de muestra es de un curso en preparación, dice quién la da y su tema todavía no existe: no cuenta en el avance', () => {
+  const { LISTA } = require('../sala/salones.js'), sitios = LISTA.flatMap(s => s.cursos), us = new Set(cat.cursos.flatMap(c => c.unidades.map(u => u.id))), cursos = new Set(cat.cursos.map(c => c.id));
+  assert.deepEqual(P.LISTA.filter(q => q.muestra).map(q => q.id).sort(), Object.keys(MUESTRAS).sort());
+  for (const [id, [curso, quien]] of Object.entries(MUESTRAS)) { const q = P.por(id); assert.equal(q.curso, curso); assert.equal(q.quien, quien); assert.ok(!cursos.has(curso), `${curso} ya está en el catálogo: dale su tema a la lección`); assert.ok(!us.has(q.unidad), id); assert.ok(q.pregunta.length > 10, id); assert.ok(sitios.includes(curso), curso); assert.equal(P.voz(id), null, 'va con subtítulos'); }
+});
+
+test('la lección que pasa en un mundo baja lo suyo y nada más: en la pizarra no se piden los mundos, ni al revés', () => {
+  for (const q of P.LISTA) { const m = P.archivos(q.id, true), z = P.archivos(q.id); if (q.muestra || q.mundo) { assert.ok(m.includes(`/app/mundos/${q.id}.js`), q.id); assert.ok(!m.some(f => /lector|escenario/.test(f)), q.id); } if (!q.muestra) assert.ok(!z.some(f => f.includes('mundos/')), q.id); }
 });
 
 test('la lista de voces solo nombra lecciones y archivos que existen: sin entrada, la lección va con subtítulos', () => {

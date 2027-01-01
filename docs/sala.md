@@ -14,7 +14,7 @@ Un salón de clases en 3D por donde se camina (25 dic 2026; reemplaza a las cart
 | Todo el salón | `#/cursos` | El aula desde arriba, sin techo, con el nombre de cada curso sobre su módulo | Cualquier módulo o su nombre |
 | Curso | `#/curso/<id>` | Su módulo: muebles, objetos y luz propios. Cada tema es un objeto | Un objeto, una rama, o anterior y siguiente |
 | Tema | `#/unidad/<id>` | La mesa del curso: el dibujo del tema de pie en la luz del proyector y sus ideas debajo (`Holo.tema`) | La idea que sigue, las estaciones, la prueba y el simulacro |
-| Pizarra | `#/pizarra/<id>` | El compañero del curso da su lección (docs/pizarra-viva.md) | Las respuestas, la pausa y la velocidad |
+| Pizarra | `#/pizarra/<id>` | El compañero del curso da su lección (docs/pizarra-viva.md), en la pizarra o dentro de un lugar (docs/leccion-en-el-salon.md) | Las respuestas, la pausa y la velocidad |
 | Dentro | `#/unidad/<id>/…` | La estación abierta (Ideas, Ejemplos, Laboratorio, Ejercicios, Glosario); el aula queda quieta detrás | |
 
 Las rutas son las de siempre: los enlaces y la recarga siguen funcionando.

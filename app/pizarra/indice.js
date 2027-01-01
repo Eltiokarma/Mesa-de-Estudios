@@ -8,6 +8,8 @@
 'use strict';
 const l = (id, curso, unidad, quien, nombre, corto, tema, mas = ['sin-voz']) => ({ id, curso, unidad: unidad.includes('.') ? unidad : `${curso}.${unidad}`, quien, nombre, corto, tema, mas });
 const TILO = ['mundo-carrito', 'guion-tilo'];
+// Las que salen de la pizarra y pasan en un lugar (app/mundos/<id>.js). Sin 3D, y en modo plano, se ven en la pizarra.
+const MUNDOS = ['huevo', 'globos', 'farol', 'reloj'];
 const LISTA = [
   l('rampa', 'fisica', 'trabajo-y-energia', 'Tilo', 'El cajón en la rampa', 'La rampa', 'Trabajo y energía', ['guion-tilo']),
   l('rosa', 'fisica', 'trabajo-y-energia', 'Tilo', 'El carrito de Rosa', 'Rosa', 'Trabajo y energía', TILO),
@@ -29,14 +31,16 @@ const LISTA = [
   Object.assign(l('cebolla', 'biologia', 'membrana-y-transporte', 'Kaira', 'La cebolla y la sal', 'La cebolla', 'Ósmosis', []), { muestra: true, pregunta: 'Le echas sal a la cebolla y al rato hay agua en el plato. ¿De dónde salió?' }),
   Object.assign(l('comas', 'lenguaje', 'oracion-adjetiva', 'Iris', 'Dos comas', 'Las comas', 'Explicativas y especificativas', []), { muestra: true, pregunta: 'Elena quiere mandar dos cajas y su nota manda seis. ¿Qué dicen las comas?' }),
 ];
+for (const q of LISTA) q.mundo = !!q.muestra || MUNDOS.includes(q.id);
 const COMUN = ['/nucleo/personaje.js', '/nucleo/personaje-guion.js', '/nucleo/letra-de-mano.js', '/nucleo/pizarra-viva.js', '/nucleo/pizarra-magica.js', '/nucleo/pizarra-vista.js', '/app/sala/aula-personajes.js', '/app/pizarra/kit.js'], FIN = ['/app/pizarra/escenario.js', '/app/pizarra/lector.js'];
 let voces = null, listas = {};
-const por = id => LISTA.find(q => q.id === id) || null, archivos = id => { const q = por(id); return q && q.muestra ? ['/app/mundos/abrir.js', `/app/mundos/${id}.js`] : q ? [...COMUN, ...q.mas.map(f => `/app/pizarra/${f}.js`), `/app/pizarra/leccion-${id}.js`, ...FIN] : []; };
+const por = id => LISTA.find(q => q.id === id) || null, archivos = (id, enMundo) => { const q = por(id); return q && (q.muestra || enMundo && q.mundo) ? ['/app/mundos/abrir.js', ...(id === 'comas' ? [] : ['/app/mundos/comun.js']), `/app/mundos/${id}.js`] : q ? [...COMUN, ...q.mas.map(f => `/app/pizarra/${f}.js`), `/app/pizarra/leccion-${id}.js`, ...FIN] : []; };
 const api = {
   LISTA, por, archivos, de: curso => LISTA.filter(q => q.curso === curso), del: unidad => LISTA.filter(q => q.unidad === unidad),
   voz: id => (listas[id] ? `/app/pizarra/voz/${listas[id]}` : null),
   /** Trae lo que la lección necesita, en orden. Si no se sabe qué tiene voz, va con subtítulos. */
-  traer: (id, script) => Promise.all([(por(id) || {}).muestra || voces || (voces = fetch('pizarra/voz/voces.json').then(r => (r.ok ? r.json() : {})).then(v => { listas = v || {}; }, () => { voces = null; })), ...archivos(id).map(script)]),
+  /** `enMundo`: la versión que pasa en un lugar, si la lección la tiene. */
+  traer: (id, script, enMundo) => Promise.all([(por(id) || {}).muestra || voces || (voces = fetch('pizarra/voz/voces.json').then(r => (r.ok ? r.json() : {})).then(v => { listas = v || {}; }, () => { voces = null; })), ...archivos(id, enMundo).map(script)]),
 };
 root.Pizarras = api; if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

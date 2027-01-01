@@ -1,6 +1,6 @@
 # «Dos comas»: la primera lección de letras
 
-31 dic 2026 · rama `claude/letras-y-sociales`. Es una muestra: no está en la app de los alumnos. Cuenta Iris, con el cuerpo que ya tiene.
+31 dic 2026 · rama `claude/letras-y-sociales`. Es una muestra: no está en la app de los alumnos. Desde el 1 ene 2027 se abre en el salón, solo en la rama (`docs/leccion-en-el-salon.md`). Cuenta Iris, con el cuerpo que ya tiene.
 
 **La idea:** con dos comas la nota habla de todas las cajas, porque «que tienen vidrio» solo añade un dato; sin comas habla de algunas, porque esa parte dice cuáles.
 

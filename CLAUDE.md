@@ -53,7 +53,8 @@ nucleo/personaje.js, app/personajes/  los ocho compañeros en 3D, para el aula y
 nucleo/personaje-guion.js  un compañero cuenta un guion grabado: boca, cara, mirada y señas (docs/personajes-guion.md)
 nucleo/pizarra-viva.js, letra-de-mano.js, pizarra-vista.js  la pizarra viva: el compañero escribe, dibuja, mueve y borra; nada aparece solo (docs/pizarra-viva.md)
 app/pizarra/                   las lecciones de pizarra que se abren desde el salón: indice.js (la lista), lector.js, escenario.js, leccion-*.js y voz/ (docs/pizarra-viva.md)
-docs/teoria-en-un-mundo.md     el personaje explica la teoría dentro de un lugar 3D (maqueta, parque, cascada); muestra en herramientas/teoria-mundos/, fuera de la app
+app/mundos/                    las lecciones que pasan en un lugar 3D, ya armadas: no se editan; salen de herramientas/teoria-mundos/a-la-app.js (docs/leccion-en-el-salon.md)
+docs/teoria-en-un-mundo.md     el personaje explica la teoría dentro de un lugar 3D (maqueta, parque, cascada); sus fuentes están en herramientas/teoria-mundos/
 docs/formas-de-explicar.md      con qué se explica cada tramo: pizarra, dos pizarras, maqueta, mundo 3D, manos del alumno o pregunta; vale para todos los cursos
 docs/biologia.md               Biología, propuesta fuera del catálogo: qué piden los exámenes, cómo dividirla, el molde y lo que sigue; fuentes de la primera lección en docs/biologia-osmosis.md, código en herramientas/biologia/
 docs/letras-y-sociales.md      el mapa de los cursos de letras: qué toma cada examen, en qué orden van, cómo se enseña cada uno y sus reglas de exactitud

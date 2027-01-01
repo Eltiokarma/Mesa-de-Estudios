@@ -1,6 +1,6 @@
 # Biología: el curso, su molde y lo que sigue
 
-31 dic 2026 · propuesta. Nada de esto está en el catálogo ni en la app de los alumnos. Lo decide Gerson.
+31 dic 2026 · propuesta. Nada de esto está en el catálogo ni en la app de los alumnos. Desde el 1 ene 2027 la primera lección se abre en el salón como muestra, solo en la rama (`docs/leccion-en-el-salon.md`). Lo decide Gerson.
 
 ## Cómo dividirlo
 

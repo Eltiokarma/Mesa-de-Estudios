@@ -154,25 +154,29 @@ function invita(quien, abre, curso) {
   invitado = quien; aula.invitar([{ nodo: n, personaje: quien, borde: 116 }]);
 }
 if (typeof addEventListener === 'function') addEventListener('keydown', ev => { if (String(ev.key).toLowerCase() !== 'e' || ev.altKey || ev.ctrlKey || ev.metaKey || !invitado || !aula || document.querySelector('dialog[open]') || (ev.target.closest && ev.target.closest('input,textarea,select,dialog'))) return; ev.preventDefault(); invita(invitado, true); });
+// Sin WebGL, las lecciones que pasan en un lugar se ven en la pizarra.
+const sin3D = () => !root.WebGLRenderingContext && !root.WebGL2RenderingContext;
 // La lección abierta: la cabecera y el fondo son los del salón; lo demás lo hace el lector de la pizarra.
 const estilo = u => document.querySelector(`link[data-u="${u}"]`) ? Promise.resolve() : new Promise(ya => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.u = u; l.onload = l.onerror = ya; l.href = u; document.head.append(l); });
 function vPizarra(x, q) {
   const c = x.cat.cursos.find(k => k.id === q.curso) || pendiente(x, q.curso), u = x.unidadPorId(q.unidad), aqui = location.hash; let lector = null, fuera = false;
-  cabecera({ padre: { h: `#/curso/${E(c.id)}`, n: c.nombre }, titulo: q.nombre, dato: q.muestra ? `${q.quien}, lección de muestra` : `${q.quien}, en la pizarra` }); consola([], '', 'Secciones'); e.consola.innerHTML = '';
+  cabecera({ padre: { h: `#/curso/${E(c.id)}`, n: c.nombre }, titulo: q.nombre, dato: q.muestra ? `${q.quien}, lección de muestra` : q.mundo && !plana() ? `Con ${q.quien}` : `${q.quien}, en la pizarra` }); consola([], '', 'Secciones'); e.consola.innerHTML = '';
   e.nivel('dentro'); e.curso(c.id); document.body.dataset.sala = 'pieza'; pieza = { soltar() { fuera = true; if (lector) lector.cerrar(); } };
   e.pasar(() => { e.piso.innerHTML = `<div class="mesa-p"><div><p class="vacio">${q.muestra ? 'Preparando la lección…' : 'Preparando la pizarra…'}</p></div></div>`; }); const caja = () => e.piso.querySelector('.mesa-p>div');
   const vista = id => { x.est.pizarras = Object.assign({}, x.est.pizarras, { [id]: new Date().toLocaleDateString('en-CA') }); x.guardar(); x.marcarDia(); };
-  Promise.all([q.muestra ? null : estilo('pizarra/pizarra.css'), Pizarras.traer(q.id, x.script), plana() ? null : x.tres().catch(() => null)]).then(() => {
+  const enMundo = q.muestra || q.mundo && !plana() && !sin3D();
+  Promise.all([enMundo ? null : estilo('pizarra/pizarra.css'), Pizarras.traer(q.id, x.script, enMundo), plana() ? null : x.tres().catch(() => null)]).then(async () => {
+    if (enMundo && Pizarras.voz(q.id)) await x.script(Pizarras.voz(q.id)).catch(() => { /* va con subtítulos */ });
     if (fuera || location.hash !== aqui || !caja()) return;
-    // Las que pasan dentro de un mundo traen su propio lector y van con subtítulos.
-    if (q.muestra) { lector = Mundos.abrir(caja(), q.id, { quieto: () => S.quieto(), sin3D: plana(), alTerminar: () => vista(q.id) }); return; } const ids = Pizarras.de(q.curso).map(z => z.id);
+    // Las que pasan en un lugar traen su propio lector.
+    if (enMundo) { const l = Pizarras.de(q.curso), z = l[l.indexOf(q) + 1]; lector = Mundos.abrir(caja(), q.id, { quieto: () => S.quieto(), sin3D: plana() || !root.THREE, alTerminar: () => vista(q.id), sigue: z ? { h: `#/pizarra/${z.id}`, t: `Siguiente: ${z.nombre}` } : u ? { h: `#/unidad/${E(u.id)}`, t: `Ir a ${u.nombre}` } : null }); return; } const ids = Pizarras.de(q.curso).map(z => z.id);
     // Las lecciones hermanas se traen recién al pasar a ellas; sus nombres salen del índice.
     lector = LectorPizarra.abrir(caja(), { id: q.id, ids, nombres: Pizarras.LISTA, base: 'pizarra/', personajes: 'personajes/', voz: Pizarras.voz, quieto: () => S.quieto(), enSala: true, alCambiar: id => { location.hash = `#/pizarra/${id}`; },
       alTerminar: vista, salir: u ? { h: `#/unidad/${E(u.id)}`, t: `Ir a ${esc(u.nombre)}` } : null });
   }).catch(err => { console.warn('Pizarra', err); if (!fuera && caja()) caja().innerHTML = '<p class="vacio">No se pudo cargar esta lección. Ábrela una vez con internet para tenerla sin conexión.</p>'; });
 }
 // Con la PC desocupada, lo que pide la lección del curso donde estás se trae antes de que la abras.
-const adelantar = id => { if (!conTeclado() || plana() || (navigator.connection || {}).saveData || typeof requestIdleCallback !== 'function') return; requestIdleCallback(() => { if (!e || e.el.dataset.salaCurso !== Pizarras.por(id).curso) return; estilo('pizarra/pizarra.css'); Pizarras.traer(id, ctx.script).catch(() => { /* se pedirá al abrirla */ }); }, { timeout: 4000 }); };
+const adelantar = id => { if (!conTeclado() || plana() || (navigator.connection || {}).saveData || typeof requestIdleCallback !== 'function') return; requestIdleCallback(() => { if (!e || e.el.dataset.salaCurso !== Pizarras.por(id).curso) return; const enMundo = Pizarras.por(id).mundo && !sin3D(); if (!enMundo) estilo('pizarra/pizarra.css'); Pizarras.traer(id, ctx.script, enMundo).catch(() => { /* se pedirá al abrirla */ }); }, { timeout: 4000 }); };
 // En la PC, lo que el puntero tiene encima dice a dónde lleva antes de tocarlo.
 function senalar(q, ev) {
   let n = e && e.el.querySelector('.sobre-s'); const falta = id => !!pendiente(ctx, id), nombre = id => (ctx.cat.cursos.find(c => c.id === id) || {}).nombre || Z.NOMBRES[id], aqui = e && e.el.dataset.nivel === 'curso' && e.el.dataset.salaCurso;

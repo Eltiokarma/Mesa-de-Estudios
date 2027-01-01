@@ -5,6 +5,7 @@
 ## Cómo quedó
 
 - **Dos salones gemelos y un patio.** Ciencias: los siete de siempre y Biología, con Kaira, en el sitio que dejó Razonamiento verbal. Letras: Razonamiento verbal y Lenguaje en un solo sitio, con Iris, y otros siete.
+- **Dos ya tienen una lección de muestra:** Biología, «La cebolla y la sal», y Lenguaje, «Dos comas» (`docs/leccion-en-el-salon.md`). Se abren desde su sitio y no cuentan en el avance.
 - **Nueve cursos en preparación:** Biología, Lenguaje, Literatura, Filosofía, Psicología, Historia, Geografía, Economía y Educación Cívica. Su sitio dice «En preparación», con cajas, una mesa plegable y un objeto grande. No muestran temas ni avance. No están en `catalogo.json`: viven en `app/sala/salones.js` y en `plano.json`. Apenas el catálogo trae el curso con unidades, deja de estar pendiente solo; y apenas existe `herramientas/aula3d/modulos/<curso>.py`, se hornea ese en vez del provisional (`modulos/pendiente.py`).
 - **Los dos salones son la misma malla.** Solo cambia la luz horneada (`aula-letras.webp` y `aula-letras-piso.webp`). El que se pisa está siempre en el origen; al cruzar se corre el patio, no el salón, así que las cuentas de la cámara y de los personajes son las mismas.
 - **Se cruza de tres maneras:** con el botón «Salón de letras», caminando hacia la puerta o eligiendo un curso en «Cursos». La primera vez se ve el patio de camino; después, solo las dos puertas. «Cursos» va directo, con un fundido. Con movimiento reducido, siempre es un fundido.
@@ -134,16 +135,18 @@ Los topes no cambian: 350 KB por curso de cerca, 135 KB de lejos, 32 000 triáng
 | | Antes, 8 cursos | Ciencias | Letras | Patio |
 | --- | --- | --- | --- | --- |
 | Baja al entrar | 1,75 MB | 1,79 MB | 1,41 MB | 0,43 MB, después |
-| Triángulos desde tu mesa, PC | 87 800 | 93 600 | 71 600 | 21 700 |
-| Triángulos desde tu mesa, celular | 87 000 | 89 200 | 71 500 | 24 300 |
+| Triángulos desde tu mesa, PC | 87 800 | 91 000 | 71 600 | 21 700 |
+| Triángulos desde tu mesa, celular | 87 000 | 86 600 | 71 500 | 24 300 |
 | Llamadas de dibujo | 65 | 66 | 57 | 17 |
 | Un cuadro a 1280 × 720, sin tarjeta de video | 77 ms | 77 ms | 69 ms | 33 ms |
 | Un cuadro a 390 × 780, sin tarjeta de video | 38 ms | 36 ms | 31 ms | 12 ms |
+
+El mismo día, los compañeros que están a más de 6 m pasaron a su cuerpo liviano un poco antes (`NIVELES` en `aula-personajes.js`): desde tu mesa son 91 000 triángulos en vez de 93 600, y mirando de cerca un curso, hasta 9 000 menos. Entre 4,6 y 6 m no se bajó, porque ahí sí se les notaban las caras planas. El resto de lo que se ve desde la mesa es el salón y los cursos, y eso ya va en su versión de lejos.
 
 Lo que sube en PC son los personajes de piel lisa (`docs/personajes-3d.md`), no los cursos nuevos: el salón de ciencias pesa lo mismo que antes con Biología en lugar de Razonamiento verbal. El tope a la vista pasa a 95 000 en PC, parado en tu mesa, y sigue en 90 000 en celular. Caminando puede llegar a 102 000 en PC; el cuadro tarda lo mismo.
 
 ## Lo que sigue
 
-1. Los cursos, de a uno: temas, primera lección y su módulo de verdad. Biología y Lenguaje ya tienen una lección de muestra en otra rama.
+1. Los cursos, de a uno: temas, primera lección y su módulo de verdad. Biología y Lenguaje ya tienen una lección de muestra en su sitio.
 2. Un compañero para cada curso de letras que todavía no tiene.
 3. Mirarlo en un celular de verdad: las cuentas de aquí son de una computadora sin tarjeta de video.
