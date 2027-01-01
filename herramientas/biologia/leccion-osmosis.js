@@ -34,7 +34,7 @@ const HACE = {
   b4: [senala('particula', 'puntos'), ve('bajoC', 'azucares', { lado: 'abajo', al: .32, dura: 1.8 }), senala(['particula', 'particula2'], 'disueltas'), pon({ rPart: 1 }, 'particulas', .3), suelta()],
   b5: [pon({ rPart: 0 }, 0, .2), camara('orilla', 0, 1.5), ve('bajoM', 0, { lado: 'abajo', al: .42, dura: 1.6 }), senala('membranaB', 'membrana'), pon({ rMem: 1 }, 'membrana', .3), suelta()],
   b6: [camara('capas', 0, 1.6), pon({ rMem: 0 }, 0, .2), ve('paredB', 0, { lado: 'D', al: .56, dura: 1.9 }), senala('paredB', 'pared'), pon({ rPared: 1 }, 'pared', .3), suelta()],
-  b7: [camara('celula', 0, 1.5), pon({ rPared: 0 }, 0, .2), pon({ sal: SAL }, 'sal', 2.6), ve('huecoD', 'sal', { lado: 'D', al: .5, dura: 1.9 }), pon({ rSalC: 1 }, 'disolvio', .3), senala('sal', 'disolvio'), senala('membrana', 'membrana'), suelta()],
+  b7: [camara('celula', 0, 1.5), pon({ rPared: 0 }, 0, .2), pon({ sal: SAL }, 'sal', 2.6), ve('huecoD', 'sal', { lado: 'D', al: .5, dura: 1.9 }), pon({ rSalC: 1 }, 'disolvio', .3), senala('sal', 'disolvio'), senala('membrana', 'no'), suelta()],
   b8: [pon({ rSalC: 0 }, 0, .2), pon({ flujo: -1 }, 0, .4), pon({ V: vol(SAL) }, 'despega', 4.6), senala('huecoD', 'despega'), pon({ rAgua: 1 }, 'perdiendo', .3), suelta(), pon({ flujo: 0 }, 'fin', .8)],
   b9: [pon({ rAgua: 0 }, 0, .2), camara('orilla', 0, 1.6), ve('orilla', 0, { lado: 'D', al: .56, dura: 1.6 }), senala('orilla', 'membrana'), suelta('muchisimo'), { en: 'muchisimo', mas: .4, camara: 'membrana', dura: 2.4 }, { en: 'muchisimo', mas: .6, tilo: 'disco', dura: 2.2 }, { en: 'muchisimo', mas: .6, mundo: 'membrana', modo: 'crece', dura: 2.2 }],
   c1: [senala('membrana', 'membrana'), pon({ rMe: 1 }, 'membrana', .3), ve('ladoI', 'izquierda', { lado: 'abajo', al: .36, dura: 1.9, mas: -.3 }), senala('adentro', 'interior'), pon({ rMe: 0 }, 'interior', .2), pon({ rAd: 1 }, 'interior', .3), ve('ladoD', 'derecha', { lado: 'abajo', al: .36, dura: 1.9, mas: -.5 }), senala('afuera', 'derecha'), pon({ rAf: 1 }, 'afuera', .3), suelta()],
@@ -49,7 +49,7 @@ const HACE = {
   c9: [mira('alumno', 0), camara('membrana', 0, 1.4), ve('ladoD', 0, { lado: 'abajo', al: .36, dura: 1.5 }), senala('membrana', 'membrana'), senala('afuera', 'lado'), suelta(), casa('fin', 1.3)],
   d1: [calla(), ya({ sal: 10, V: vol(10), flujo: 0 }), { en: 0, camara: 'celula', dura: 1.8 }, { en: 0, mundo: 'celula', modo: 'puerta', gesto: 'barre', dura: 1.8 }, senala('sal', 'sal'), pon({ rSalC: 1 }, 'afuera', .3), suelta('fin', 'ofrece'), pon({ rSalC: 0 }, 'fin', .2)],
   m1: [senala('huecoD', 'despego'), senala('sal', 'afuera'), suelta('fin', 'asiente')], m2: [senala('agua', 'lleno'), suelta('fin', 'celebra')],
-  d2: [pon({ sal: 0, V: vol(0), flujo: 0 }, 0, 1.2), ve('bajoC', 0, { lado: 'abajo', al: .32, dura: 1.7 }), senala(['particula', 'particula2'], 'particulas'), suelta('que', 'duda')],
+  d2: [pon({ sal: 0, V: vol(0), flujo: 0 }, 0, 1.2), ve('bajoC', 0, { lado: 'abajo', al: .32, dura: 1.7 }), senala(['particula', 'particula2'], 'particulas'), suelta('que#2', 'duda')],
   d3: [ve('huecoD', 0, { lado: 'D', al: .5, dura: 1.6 }), senala('paredDA', 'pared'), pon({ rPared: 1 }, 'pared', .3), senala(['paredDA', 'paredDB'], 'aprieta'), pon({ prieta: 1 }, 'aprieta', .7), suelta()],
   d4: [pon({ rPared: 0 }, 0, .2), mira('alumno', 0, 'abre'), senala('paredDA', 'apretar'), suelta(), casa('fin', 1.2)],
   e1: [ya(Object.assign(cero(LET), { w_dib: 1, mesa: 0, tab: 1, maq: 0 })), { en: 0, camara: 'tabla', dura: 1.7 }, { en: 0, tilo: 'tabla', dura: 1.7 }, { en: 0, mundo: 'salon', modo: 'marco', marco: 'izq', dura: 1.7 }, pon({ prieta: 0 }, 1.75, 0), senala('celula', 'celula'), escribe('p1', 'primera', 'afuera'), escribe('r1', 'hacia', 'agua'), suelta()],
@@ -63,7 +63,7 @@ const HACE = {
   e8: [calla(), mira('alumno', 0, 'abre'), pon({ salG: M.D.suero }, 'sal', 1.4), ya({ abre: 0, Vg: 1.0, otros: 1 }, 'nueve'), pon({ rGs: 1 }, 'nueve', .3), ve('sal', 'Lleva', { lado: 'abajo', al: .4, dura: 2 }), senala('sal', 'nueve'), suelta()],
   e9: [senala(['adentro', 'sal'], 'mismas'), senala('borde', 'entra'), suelta('fin', 'asiente'), casa('fin', 1.4)],
   f1: [calla({ rSal: 1, rSin: 1 }), ya(Object.assign(cero(LET), { w_dib: 0, tab: 0, mesa: 1, maq: 0 })), { en: 0, camara: 'mesaFin', dura: 1.7 }, { en: 0, tilo: 'mesa', dura: 1.7 }, { en: 0, mundo: 'salon', modo: 'puerta', gesto: 'barre', dura: 1.7 }, ve('conSal', 'charquito', { lado: 'arriba', al: .42, dura: 1.5 }), senala('charco', 'dentro'), suelta()],
-  f2: [senala('conSal', 'sal'), senala('charco', 'agua'), senala('conSal', 'ablando'), suelta()],
+  f2: [senala('conSal', 'sal'), senala('charco', 'agua'), senala('conSal', 'celulas'), suelta()],
   f3: [mira('alumno', 0, 'celebra'), mesa(0, 1.2)],
 };
 const FORMA = { M: ['a1', 'a2', 'a3', 'a4', 'a6', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9', 'c1', 'c2', 'c4', 'c5', 'c6', 'c6b', 'c7', 'c8', 'c9', 'd2', 'd3', 'd4', 'e4', 'e6', 'e7', 'e8', 'e9', 'f1', 'f2', 'f3'], V: ['b1'], P: ['e1', 'e2', 'e3'], A: ['d1', 'm1', 'm2'], Q: ['a5', 'qdentro', 'qsal', 'qaire', 'qns', 'c3', 'wigual', 'wpara', 'wsale', 'wns', 'e5', 'xrompe', 'xpara', 'xencoge', 'xns'] };
@@ -97,6 +97,6 @@ async function mundos(K, op, root) {
   return { salon, celula, membrana: root.MundoMembrana.abrir(K, L), globulo: root.MundoGlobulo.abrir(K, L) };
 }
 const api = { id: 'osmosis', unidad: 'biologia.membrana-y-transporte', titulo: 'La cebolla y la sal', tema: 'Ósmosis', quien: 'kaira', nombre: 'Kaira', partes: ['Dos platos', 'Dentro de la cebolla', 'En la membrana', 'En tus manos', 'Una célula sin pared', 'De vuelta al plato'],
-  enunciado: 'Le echas sal a la cebolla y al rato hay agua en el plato. <b>¿De dónde salió, si nadie se la puso?</b>', frases, HACE, FORMA, CARA, PASOS, INICIA, CASA, DESCUBRISTE, EXAMEN, ESCALA, PRACTICA, PIZARRA, MANOS, inicio, SAL, num, mundos, conVoz: 0, pasea: 1 };
+  enunciado: 'Le echas sal a la cebolla y al rato hay agua en el plato. <b>¿De dónde salió, si nadie se la puso?</b>', frases, HACE, FORMA, CARA, PASOS, INICIA, CASA, DESCUBRISTE, EXAMEN, ESCALA, PRACTICA, PIZARRA, MANOS, inicio, SAL, num, mundos, conVoz: 1, pasea: 1 };
 return api;
 });

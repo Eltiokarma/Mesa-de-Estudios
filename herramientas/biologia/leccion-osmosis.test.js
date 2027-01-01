@@ -50,3 +50,9 @@ test('Kaira va a donde está lo que explica, con las dos manos donde compara, y 
   assert.ok(viajes >= 20 && dos >= 6, `${viajes} viajes, ${dos} veces con las dos manos`); assert.ok(fuera > .4 * total, 'casi siempre está en su sitio');
   let S = L.inicio; for (const p of L.PASOS) { if (!p.d) assert.equal(S.tilo.a, casa[S.mundo.a], `espera en su sitio: ${p.preg || p.btn || 'las manos del alumno'}`); if (!p.d) assert.equal(S.senala, null); for (const id of p.d || (p.va ? [p.va[p.ok]] : p.mueve ? p.mueve.misiones.map(m => m.dice) : [])) S = sigue(S, id).S1; if (p.mueve) S = Object.assign({}, S, p.mueve.deja); }
 });
+test('la voz grabada dice el guion: una palabra con su tiempo por cada palabra escrita, en orden, y una boca que dura lo mismo', () => {
+  const G = require('./guion-osmosis.js'), T = require('./guion-osmosis-voz.js'), lim = t => t.toLowerCase().replace(/[^a-záéíóúüñ0-9]/g, ''); assert.deepEqual(Object.keys(T).sort(), G.FRASES.map(f => f[0]).sort()); assert.equal(L.conVoz, 1);
+  for (const [id, , , sub] of G.FRASES) { const v = T[id]; assert.deepEqual(v.palabras.map(p => lim(p[0])), sub.split(/\s+/).map(lim).filter(Boolean), id);
+    let a = 0; for (const [w, d, h] of v.palabras) { assert.ok(d >= a - .02 && h > d && h <= v.dur + .05, `${id}: ${w}`); a = d; } assert.ok(v.dur - a < 1.5, `${id}: cola larga`); assert.ok(Math.abs(v.boca.length - v.dur / .04) <= 1.5, id); assert.match(v.boca, /^[0-7]+$/); }
+});
+test('después de la voz no queda un silencio largo', () => { for (const id of Object.keys(L.frases)) { const f = L.frases[id], p = V.planear(L.inicio, f, L.HACE[id]); assert.ok(p.dur - f.dur + (f.aire || .45) < 2.6, `${id}: ${(p.dur - f.dur + (f.aire || .45)).toFixed(1)} s`); } });
