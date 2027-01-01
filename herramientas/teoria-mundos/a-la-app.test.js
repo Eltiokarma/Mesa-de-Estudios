@@ -22,3 +22,13 @@ test('las reglas de estilo de una lección no salen de su caja', () => {
 test('una lección solo recuerda la velocidad de lectura y no pide nada de afuera', () => {
   for (const id of A.TODO) { const t = fs.readFileSync(path.join(D, `${id}.js`), 'utf8'); for (const [, k] of t.matchAll(/localStorage\.setItem\(([^,]+),/g)) assert.match(k, /^'(dos-comas-vel|mundo-)'/, id); assert.ok(!/sessionStorage|indexedDB/.test(t), id); assert.ok(!/src\s*=\s*\\?["']https?:/.test(t), id); }
 });
+
+test('antes de empezar, cada lección dice su pregunta', () => {
+  for (const k of Object.keys(A.LECCIONES)) if (k !== 'comas') { const u = require('./armar.js').PAGINAS[k === 'cebolla' ? 'osmosis' : k].suyos.find(f => /leccion-/.test(f)), L = require(`./${u}.js`); assert.ok((L.enunciado || '').length > 30, k); }
+});
+
+test('dos lecciones pueden llamar igual a una frase: cada una habla solo con su voz', () => {
+  const M = path.join(__dirname, '../../app/'), abrir = fs.readFileSync(M + 'mundos/abrir.js', 'utf8'), sala = fs.readFileSync(M + 'sala/cascara.js', 'utf8'), ids = k => Object.keys(require(`./leccion-${k}.js`).frases);
+  assert.ok(ids('energia').some(id => ids('rosa-mundo').includes(id)), 'si ya no se repite ningún nombre, esta prueba sobra');
+  assert.match(abrir, /propio\.VOZ3 = op\.voz \|\| \{\}/); assert.match(sala, /Mundos\.abrir\(caja\(\), q\.id, \{ voz,/);
+});

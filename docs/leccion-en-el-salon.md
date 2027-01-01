@@ -2,13 +2,15 @@
 
 1 ene 2027. Gerson pidió: «Pon las dos lecciones». Son las de muestra de los cursos que todavía se preparan: «La cebolla y la sal», de Biología con Kaira (`docs/biologia.md`), y «Dos comas», de Lenguaje con Iris (`docs/leccion-dos-comas.md`). En la misma entrega se abren también en su mundo las cuatro que ya tenían una versión sin pizarra: el huevo, los globos, el farol y el reloj (`docs/teoria-en-un-mundo.md`).
 
+El mismo día se sumaron las cinco de Tilo que ya salían de la pizarra: la rampa, Rosa, Rosa con el doble, las monedas de Nico y una nueva, «El carrito sin motor» (la montaña rusa). Y Kaira e Iris recibieron su versión con movimiento.
+
 ## Qué ve el alumno
 
 - Biología y Lenguaje ya no dicen solo «En preparación». El cartel colgado dice «Una lección de muestra», y su panel: «Lección de muestra, con Kaira. El resto del curso está en preparación.»
 - La lección se abre desde el curso, desde la lista «Cursos» o con el compañero. Al salir, el alumno vuelve al curso de donde vino.
-- Las dos van con subtítulos, sin voz. El huevo, los globos, el farol y el reloj llevan la voz que ya tenían.
+- Las dos van con subtítulos, sin voz. Las demás llevan la voz que ya tenían; la montaña rusa, la que Tilo grabó el 1 de enero.
 - **No cuentan en el avance.** Su curso no está en `catalogo.json`, así que no aparecen en la pizarra como un curso con porcentaje ni en Avance. Apenas el curso entre al catálogo, la lección pide un tema de verdad: lo cuida `app/pizarra/indice.test.js`.
-- En modo plano o sin 3D, las dos de muestra se leen en texto, con sus láminas y su práctica, y las otras cuatro vuelven a su versión de pizarra.
+- En modo plano o sin 3D, las dos de muestra se leen en texto, con sus láminas y su práctica, y las demás vuelven a su versión de pizarra. «El carrito sin motor» no tiene versión de pizarra, así que también se lee en texto (`sinPizarra` en `indice.js`).
 
 ## Cómo está hecho
 
@@ -21,6 +23,8 @@
 **Si cambias una lección, el lector o sus estilos, corre `node herramientas/teoria-mundos/a-la-app.js`.** `a-la-app.test.js` falla mientras lo armado no esté al día.
 
 Para sumar otra: una línea en `LECCIONES` (`a-la-app.js`), su entrada en `indice.js` y volver a armar.
+
+**La voz de cada lección es solo suya.** Todas las grabaciones dejan sus frases en la misma lista (`VOZ3`), y dos lecciones pueden llamar igual a una: la «a1» de Rosa y la de la montaña rusa son distintas. El salón las trae de a una y a cada lección le entrega las suyas (`suVoz` en `cascara.js`). Sin eso, al volver a Rosa después de la montaña rusa, Tilo hablaría de otra cosa.
 
 **Peso.** Nada baja al entrar al salón. Al abrir la primera llegan 81 KB comunes, comprimidos, y unos 30 KB por lección; «Dos comas» no usa lo común y pesa 49 KB. Los cuerpos de los personajes son los mismos del salón y no se vuelven a pedir.
 

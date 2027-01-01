@@ -1,5 +1,5 @@
 /* Abre en el salón una lección que pasa dentro de un mundo (docs/leccion-en-el-salon.md). La lección llega armada en mundos/<id>.js y lo que comparten, en mundos/comun.js.
- *   Mundos.abrir(caja, id, { quieto(), sin3D, alTerminar(), sigue: { h, t } }) → { cerrar(), muestra }
+ *   Mundos.abrir(caja, id, { quieto(), sin3D, voz, alTerminar(), sigue: { h, t } }) → { cerrar(), muestra }
  * Sus guiones se escribieron para una página propia: aquí reciben una ventana y un documento que empiezan y terminan en la caja. Así no
  * tocan el resto de la app, y al salir se van con su reloj, sus teclas y su 3D. */
 (function (root) {
@@ -24,7 +24,7 @@ function abrir(caja, id, op = {}) {
   // Terminar es llegar al resumen: ahí la lección ofrece verla otra vez.
   let dicho = false; const ve = new MutationObserver(() => { if (!$('#b-otra')) return; if (!dicho) { dicho = true; if (op.alTerminar) op.alTerminar(); }
     if (op.sigue && !$('#m-sigue')) { const a = D.createElement('a'); a.id = 'm-sigue'; a.className = 'btn claro'; a.href = op.sigue.h; a.textContent = op.sigue.t; $('#b-otra').after(a); } }); ve.observe($('#panel'), { childList: true });
-  if (M.var) propio.LECCION_MUNDO = M.var;
+  if (M.var) propio.LECCION_MUNDO = M.var; propio.VOZ3 = op.voz || {};
   for (const f of M.guiones) root.MundosApp.guiones[f].call(ven, ven, ven, doc, undefined, ven, cuadro, luego, pide);
   // En modo plano lo eligió quien estudia: no es que su equipo no pueda.
   if (op.sin3D) { const n = $('#nota') || $('#aviso'), di = () => { if (/no pudo abrir/.test(n.textContent)) n.textContent = 'En modo plano la lección va en texto. Para verla en 3D, vuelve al aula en 3D.'; }; const v2 = new MutationObserver(di); v2.observe(n, { childList: true }); oidos.push(() => v2.disconnect()); di(); }

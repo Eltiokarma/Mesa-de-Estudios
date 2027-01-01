@@ -23,7 +23,7 @@ test('una lección de muestra es de un curso en preparación, dice quién la da 
 });
 
 test('la lección que pasa en un mundo baja lo suyo y nada más: en la pizarra no se piden los mundos, ni al revés', () => {
-  for (const q of P.LISTA) { const m = P.archivos(q.id, true), z = P.archivos(q.id); if (q.muestra || q.mundo) { assert.ok(m.includes(`/app/mundos/${q.id}.js`), q.id); assert.ok(!m.some(f => /lector|escenario/.test(f)), q.id); } if (!q.muestra) assert.ok(!z.some(f => f.includes('mundos/')), q.id); }
+  for (const q of P.LISTA) { const m = P.archivos(q.id, true), z = P.archivos(q.id); if (q.mundo) { assert.ok(m.includes(`/app/mundos/${q.id}.js`), q.id); assert.ok(!m.some(f => /lector|escenario/.test(f)), q.id); } if (!q.sinPizarra) assert.ok(!z.some(f => f.includes('mundos/')), q.id); }
 });
 
 test('la lista de voces solo nombra lecciones y archivos que existen: sin entrada, la lección va con subtítulos', () => {

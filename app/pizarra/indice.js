@@ -9,11 +9,12 @@
 const l = (id, curso, unidad, quien, nombre, corto, tema, mas = ['sin-voz']) => ({ id, curso, unidad: unidad.includes('.') ? unidad : `${curso}.${unidad}`, quien, nombre, corto, tema, mas });
 const TILO = ['mundo-carrito', 'guion-tilo'];
 // Las que salen de la pizarra y pasan en un lugar (app/mundos/<id>.js). Sin 3D, y en modo plano, se ven en la pizarra.
-const MUNDOS = ['huevo', 'globos', 'farol', 'reloj'];
+const MUNDOS = ['rosa', 'doble', 'rampa', 'nico', 'huevo', 'globos', 'farol', 'reloj'];
 const LISTA = [
   l('rampa', 'fisica', 'trabajo-y-energia', 'Tilo', 'El cajón en la rampa', 'La rampa', 'Trabajo y energía', ['guion-tilo']),
   l('rosa', 'fisica', 'trabajo-y-energia', 'Tilo', 'El carrito de Rosa', 'Rosa', 'Trabajo y energía', TILO),
   l('doble', 'fisica', 'trabajo-y-energia', 'Tilo', 'Rosa, con el doble', 'El doble', 'Trabajo y energía', TILO),
+  Object.assign(l('energia', 'fisica', 'trabajo-y-energia', 'Tilo', 'El carrito sin motor', 'La montaña rusa', 'Conservación de la energía', []), { sinPizarra: true }),
   l('nico', 'fisica', 'razonamiento-matematico.planteo-de-ecuaciones', 'Tilo', 'Las monedas de Nico', 'La combi', 'Planteo de ecuaciones', ['guion-tilo']),
   l('agua', 'quimica', 'reacciones-y-balance', 'Bruna', 'El agua, átomo por átomo', 'El agua', 'Balance de ecuaciones'),
   l('reflejo', 'algebra', 'inecuaciones', 'Nox', 'Cuando el orden se da la vuelta', 'El orden', 'Inecuaciones'),
@@ -31,10 +32,11 @@ const LISTA = [
   Object.assign(l('cebolla', 'biologia', 'membrana-y-transporte', 'Kaira', 'La cebolla y la sal', 'La cebolla', 'Ósmosis', []), { muestra: true, pregunta: 'Le echas sal a la cebolla y al rato hay agua en el plato. ¿De dónde salió?' }),
   Object.assign(l('comas', 'lenguaje', 'oracion-adjetiva', 'Iris', 'Dos comas', 'Las comas', 'Explicativas y especificativas', []), { muestra: true, pregunta: 'Elena quiere mandar dos cajas y su nota manda seis. ¿Qué dicen las comas?' }),
 ];
-for (const q of LISTA) q.mundo = !!q.muestra || MUNDOS.includes(q.id);
+// `sinPizarra`: no tiene versión de pizarra. En modo plano se lee en texto.
+for (const q of LISTA) { q.sinPizarra = !!(q.muestra || q.sinPizarra); q.mundo = q.sinPizarra || MUNDOS.includes(q.id); }
 const COMUN = ['/nucleo/personaje.js', '/nucleo/personaje-guion.js', '/nucleo/letra-de-mano.js', '/nucleo/pizarra-viva.js', '/nucleo/pizarra-magica.js', '/nucleo/pizarra-vista.js', '/app/sala/aula-personajes.js', '/app/pizarra/kit.js'], FIN = ['/app/pizarra/escenario.js', '/app/pizarra/lector.js'];
 let voces = null, listas = {};
-const por = id => LISTA.find(q => q.id === id) || null, archivos = (id, enMundo) => { const q = por(id); return q && (q.muestra || enMundo && q.mundo) ? ['/app/mundos/abrir.js', ...(id === 'comas' ? [] : ['/app/mundos/comun.js']), `/app/mundos/${id}.js`] : q ? [...COMUN, ...q.mas.map(f => `/app/pizarra/${f}.js`), `/app/pizarra/leccion-${id}.js`, ...FIN] : []; };
+const por = id => LISTA.find(q => q.id === id) || null, archivos = (id, enMundo) => { const q = por(id); return q && (q.sinPizarra || enMundo && q.mundo) ? ['/app/mundos/abrir.js', ...(id === 'comas' ? [] : ['/app/mundos/comun.js']), ...(q.mas.includes('guion-tilo') ? ['/app/pizarra/guion-tilo.js'] : []), `/app/mundos/${id}.js`] : q ? [...COMUN, ...q.mas.map(f => `/app/pizarra/${f}.js`), `/app/pizarra/leccion-${id}.js`, ...FIN] : []; };
 const api = {
   LISTA, por, archivos, de: curso => LISTA.filter(q => q.curso === curso), del: unidad => LISTA.filter(q => q.unidad === unidad),
   voz: id => (listas[id] ? `/app/pizarra/voz/${listas[id]}` : null),

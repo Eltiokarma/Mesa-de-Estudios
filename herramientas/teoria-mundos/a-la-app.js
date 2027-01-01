@@ -7,10 +7,13 @@
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '../..') + '/', H = 'herramientas/', lee = f => fs.readFileSync(R + f, 'utf8');
 const MAGIA = ['nucleo/letra-de-mano.js', 'nucleo/pizarra-viva.js', 'nucleo/pizarra-magica.js'];
 const TM = H + 'teoria-mundos/', DC = H + 'letras-dos-comas/', de = (base, l) => l.split(' ').map(f => `${base}${f}.js`);
+// El guion grabado de Tilo es de sus cuatro lecciones y ya es un archivo de la app: indice.js lo pide tal cual.
+const TILO = 'app/pizarra/guion-tilo.js';
 // Las que también tienen su versión en la pizarra: sus guiones los dice armar.js, el de la muestra.
-const P = require('./armar.js').PAGINAS, mundo = k => ({ pagina: TM + 'index.html', css: TM + 'estilos.css', var: P[k].var, guiones: [...MAGIA, ...P[k].antes, ...P[k].suyos.map(f => path.posix.join(TM, f + '.js')), ...de(TM, 'escenario app')] });
+const P = require('./armar.js').PAGINAS, mundo = k => ({ pagina: TM + 'index.html', css: TM + 'estilos.css', var: P[k].var, guiones: [...MAGIA, ...P[k].antes.filter(f => f !== TILO), ...P[k].suyos.map(f => path.posix.join(TM, f + '.js')), ...de(TM, 'escenario app')] });
 const LECCIONES = {
   cebolla: mundo('osmosis'),
+  energia: mundo('energia'), rosa: mundo('rosa'), doble: mundo('doble'), rampa: mundo('rampa'), nico: mundo('nico'),
   huevo: mundo('huevo'), globos: mundo('globos'), farol: mundo('farol'), reloj: mundo('reloj'),
   comas: { pagina: DC + 'index.html', css: DC + 'estilos.css', guiones: ['app/pizarra/sin-voz.js', ...de(TM, 'viaje acciones taller3d'), ...de(DC, 'guion motor faja leccion manos mundo-deposito escena app')] },
 };

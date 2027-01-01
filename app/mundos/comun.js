@@ -664,6 +664,29 @@ return { planear, en, quieta, suave };
 });
 
 };
+G["herramientas/teoria-mundos/acciones.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+/* Las palabras con que se escribe una lección de un mundo: poner un valor, escribir, señalar, entrar por la pizarra y volver.
+     AccionesMundo(piezas, inicio, mundo) → { pon, ya, escribe, mira, senala, suelta, calla, cero, entra, vuelve, ve, pisa, casa, mudas, LETRAS }
+     ve('farol', 'girar', { lado: 'I' })  se acerca flotando a un punto del mundo · pisa('mesa', …)  lo mismo, de pie · casa('fin')  vuelve a su disco, que es donde se queda quieto
+       Se mueve por una razón: ir a lo que toca mirar, mostrarlo desde el otro lado, darle sitio al alumno. Antes de una pregunta, siempre en casa.
+   Cada una arma acciones de viaje.js; aquí no hay nada de ninguna lección. */
+(function (root, fabrica) { const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.AccionesMundo = api; })(typeof self !== 'undefined' ? self : this, function () {
+'use strict';
+return function (piezas, inicio, mundo) {
+  const LETRAS = Object.keys(inicio).filter(k => /^(r[A-Z0-9]|r\dq|p\d|w\d)/.test(k)), cero = (l, mas) => Object.assign(Object.fromEntries(l.map(k => [k, 0])), mas), calla = (en = 0, mas) => ({ en, dura: .25, pon: cero(LETRAS, mas) });
+  const pon = (o, en, dura = .5, mas) => Object.assign({ en, dura, pon: o }, mas), ya = (o, en = 0) => pon(o, en, 0), escribe = (id, en, hasta, mas) => Object.assign({ en, lineal: 1, pon: { ['w_' + id]: 1 }, senala: 'pluma', mira: 'pluma' }, hasta === undefined ? { dura: .6 } : typeof hasta === 'number' ? { dura: hasta } : { hasta }, mas), mira = (q, en = 0, gesto) => Object.assign({ en, mira: q }, gesto ? { gesto } : {}), senala = (q, en) => ({ en, senala: q, mira: q }), suelta = (en = 'fin', gesto) => Object.assign({ en, senala: null, mira: 'alumno' }, gesto ? { gesto } : {});
+  /** lado: 'D', 'I', 'arriba' o 'abajo' (si falta, donde haya sitio) · al: qué parte del alto mide · r: cuánto ocupa la cosa · alto: más arriba o más abajo · dura: segundos · camina: va andando si los dos sitios están en el mismo piso. */
+  // Van lineales: el arranque y el frenado los pone cada uno en nucleo/paseo.js.
+  const sitio = (en, punto, o) => [en, punto, ...['lado', 'al', 'r', 'ry', 'alto', 'hacia', 'talla'].filter(k => o[k] !== undefined).map(k => `${k}=${o[k]}`)].join(':'), va = (tilo, en, o) => Object.assign({ en, tilo, dura: o.dura === undefined ? 1.3 : o.dura }, o.mas ? { mas: o.mas } : {}, o.hasta ? { hasta: o.hasta } : {}, { lineal: 1 }, o.camina ? { modo: 'camina' } : {}), ve = (punto, en = 0, o = {}) => va(sitio('junto', punto, o), en, o), pisa = (punto, en = 0, o = {}) => va(sitio('piso', punto, o), en, o), casa = (en = 'fin', dura = 1.2, mas) => va('disco', en, { dura, mas });
+  /** Por la pizarra hacia el mundo, o del mundo a la pizarra. */
+  const entra = (camara, marco, en = 0, dura = 1.7) => [{ en, camara, dura }, { en, tilo: 'disco', dura }, { en, mundo, modo: 'marco', marco, dura }], vuelve = (toma, marco, en = 0, dura = 1.6) => [ya(Object.assign(cero(Object.keys(piezas).map(k => 'w_' + k)), toma ? { estampa: { mundo, toma, marco }, w_dib: 1 } : { w_dib: 0 }), en), { en, camara: 'tabla', dura }, { en, tilo: 'tabla', dura }, { en, mundo: 'salon', modo: 'marco', marco, dura }];
+  /** Frases sin voz: { id: [segundos, parte, subtítulo] }. */
+  const mudas = l => Object.fromEntries(Object.entries(l).map(([id, [dur, p, sub = '']]) => [id, { id, dur, sub, palabras: [], boca: '', mudo: 1, aire: .1, p, cara: 'calma' }]));
+  return { pon, ya, escribe, mira, senala, suelta, calla, cero, entra, vuelve, ve, pisa, casa, mudas, LETRAS };
+};
+});
+
+};
 G["herramientas/teoria-mundos/taller3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
 /* Las piezas con que se arma cualquier mundo de la teoría: mallas juntas en una sola, cielo, niebla, árboles, la barra de energía,
    letreros que siempre se leen y la luz que sale de la mano. Recibe three.js y no sabe de lecciones. */
@@ -739,6 +762,9 @@ function abrir(T) {
     return { g, H, pon(y, k = 1, a) { const h = Math.max(.001, H * suave(k)); y = lim(y, 0, h); pot.scale.set(r, Math.max(.001, y), r); cin.scale.set(r, Math.max(.001, h - y), r); cin.position.y = y; cin.visible = h - y > .02; pot.visible = y > .02; funda.scale.set(r + .09, h, r + .09); tapa.position.y = h; aro.position.y = y; aro.visible = k > .98; rayas.visible = k > .98; g.visible = k > .01; brazo.visible = !!a && k > .98; if (a) { const d = v3(a[0] - g.position.x, 0, a[2] - g.position.z), l = d.length(); brazo.position.set(d.x / 2, y, d.z / 2); brazo.quaternion.setFromUnitVectors(v3(0, 1, 0), d.normalize()); brazo.scale.set(1, l, 1); } } };
   }
 
+  /** Una flecha de bulto: `pon(desde, hacia, largo, cuánto se ve)`. Crece desde su origen y la punta no se aplasta. */
+  function flecha(en, c, r = .034) { const g = new T.Group(), mt = new T.MeshPhongMaterial({ color: c, emissive: new T.Color(c).multiplyScalar(.4), shininess: 50, specular: '#777777', fog: false }), a = new T.Mesh(new T.CylinderGeometry(r, r, 1, 14), mt), b = new T.Mesh(new T.ConeGeometry(r * 2.7, 1, 18), mt); a.geometry.translate(0, .5, 0); g.add(a, b); en.add(g); const Y = v3(0, 1, 0); return { g, pon(p, d, l, k) { g.visible = k > .01 && l > .005; if (!g.visible) return; l *= suave(k); const h = Math.min(r * 5, l * .55); g.position.set(...p); g.quaternion.setFromUnitVectors(Y, v3(...d)); a.scale.set(1, Math.max(.001, l - h * .9), 1); b.scale.set(1, h, 1); b.position.y = l - h / 2; } }; }
+
   // ---------- Letreros ----------
   const LETRA = '"Archivo",system-ui,sans-serif';
   /** Un letrero de tamaño fijo en pantalla: `mide(px)` es su alto de letra. Líneas: [[texto, color, peso]…]. */
@@ -765,7 +791,7 @@ function abrir(T) {
       for (let i = 0; i <= n; i++) { const z = i / n, r = en(z), s = en(Math.min(1, z + .02)).sub(en(Math.max(0, z - .02))); q.copy(r).sub(o); w.copy(s).cross(q).normalize().multiplyScalar(dist(r) * u * gr); p.setXYZ(2 * i, r.x + w.x, r.y + w.y, r.z + w.z); p.setXYZ(2 * i + 1, r.x - w.x, r.y - w.y, r.z - w.z); const al = z > k * 1.02 ? 0 : .92; for (const j of [0, 1]) c.setXYZW(2 * i + j, kc.r, kc.g, kc.b, op.tinta ? al * .7 : al); } p.needsUpdate = c.needsUpdate = true;
       ch.forEach((s, i) => { const z = i === 0 ? 0 : i === 1 ? k : ((t * .55 + i / 5) % 1), r = en(Math.min(z, k)), px = i === 0 ? (op.tinta ? 18 : 30) : i === 1 ? (op.tinta ? 22 : 46 + 6 * Math.sin(t * 5)) : op.tinta ? 11 : 20; s.position.copy(r); s.scale.setScalar(dist(r) * u * px); s.material.opacity = z > k ? 0 : 1; }); void an; } };
   }
-  return { T, At, COLOR, v3, col, azar, semilla, pos, junta, mate, malla, caja, palo, bola, cono, entre, tubo, marco, riel, carrito, enRiel, cielo, niebla, bosque, nube, barra, letrero, escala, hilo, lim, suave, mez, uni, cruz };
+  return { T, At, COLOR, v3, col, azar, semilla, pos, junta, mate, malla, caja, palo, bola, cono, entre, tubo, marco, riel, carrito, enRiel, cielo, niebla, bosque, nube, barra, flecha, letrero, escala, hilo, lim, suave, mez, uni, cruz };
 }
 return { abrir, COLOR, lim, suave, mez };
 });
@@ -926,11 +952,14 @@ function abrir(op) {
   const deCamara = (v, q, e = ejes(q)) => e.o.clone().addScaledVector(e.f, v.d).addScaledVector(e.d, (v.x - q.dx * e.a) * e.t * v.d).addScaledVector(e.u, (v.y - q.dy) * e.t * v.d);
   const tamano = (al, d, e) => al * 2 * e.t * d / ALTO;
   /** La cosa a la que se acerca: { c: su centro, r: su medio ancho, h: su medio alto, piso: la altura de lo que la sostiene, o null si cuelga }. La da el mundo (`m.bulto`); si no, es el punto que se señala. */
-  const cosa = (n, m, S) => Object.assign({ c: m.punto(n, S), piso: null }, m.bulto && m.bulto(n, S));
+  const cosa = (n, m, S) => Object.assign({ c: m.punto(n, S), piso: null }, m.bulto && m.bulto(n, S, alta()));
   /** Al lado de una cosa: en el aire o de pie. Nunca más abajo que lo que la sostiene. */
   function alLado(L0, m, S, q) {
-    const e = ejes(q), bu = cosa(L0.punto, m, S), P = bu.c, c = enCamara(P, q, e), cel = alta(), al = (L0.al || .56) * (cel ? .62 : 1), ra = L0.r === undefined || cel && bu.r ? (bu.r ? bu.r / (e.t * c.d) : .18 * (cel ? .8 : 1)) : L0.r, r = [ra, bu.h ? bu.h / (e.t * c.d) : ra], v = Ps.junto({ x: c.x, y: c.y, r, al, a: e.a, lado: L0.lado, alto: L0.alto || 0, an: cel ? .26 : .3, pecho: cel ? 1.14 : .58 }), izq = v.x < c.x, g = q.gir + (v.lado === 'arriba' || v.lado === 'abajo' ? 0 : izq ? .42 : -.42);
-    v.d = c.d * (1 - .06 * (L0.en === 'junto')); let p = deCamara(v, q, e); const s = bu.piso, k = tamano(al, v.d, e), min = L0.en === 'piso' ? (s === null ? 0 : s) : s === null || cel ? -1e9 : s + .1 * k;
+    const e = ejes(q), bu = cosa(L0.punto, m, S), P = bu.c, c = enCamara(P, q, e), cel = alta(), al = (L0.al || .56) * (cel ? .62 : 1), ra = L0.r === undefined || cel && bu.r ? (bu.r ? bu.r / (e.t * c.d) : .18 * (cel ? .8 : 1)) : L0.r, r = [ra, bu.h ? bu.h / (e.t * c.d) : ra], pide = { x: c.x, y: c.y, r, al, a: e.a, lado: L0.lado, alto: L0.alto || 0, an: cel ? .26 : .3, pecho: cel ? 1.14 : .58 }, de = L0.lado === 'I' ? -1 : 1, v = Ps.junto(pide), va = pide.an * 2 * al, baja = cel && L0.lado !== 'arriba' && L0.lado !== 'abajo' && v.lado !== 'arriba' ? suave((r[0] + va + .05 - Math.max(0, e.a - .03 - va - de * c.x)) / va) : 0, izq = v.x < c.x, g = q.gir + (v.lado === 'arriba' || v.lado === 'abajo' ? 0 : izq ? .42 : -.42);
+    v.d = c.d * (1 - .06 * (L0.en === 'junto')); const s = bu.piso;
+    // En celular casi nunca cabe al costado: lo que le falta de sitio lo baja hacia el alumno, al piso libre de adelante. De a poco, para que no salte si la cosa avanza.
+    if (baja > 0) { const w = Ps.junto(Object.assign({}, pide, { lado: 'abajo', alto: pide.alto - .1 })), x = lim(c.x + de * (r[0] + va + .05), va + .03 - e.a, e.a - .03 - va); v.x = mez(x, w.x, baja * .6); v.y = mez(v.y, Math.min(v.y, w.y), baja); if (s !== null) { const en = z => deCamara({ x: v.x, y: v.y, d: z }, q, e).y - s - .1 * tamano(al, z, e), y1 = en(v.d), y0 = en(v.d * .5); if (y1 < 0 && y0 > y1) v.d = Math.max(v.d * .3, v.d - v.d * .5 * -y1 / (y0 - y1)); } }
+    let p = deCamara(v, q, e); const k = tamano(al, v.d, e), min = L0.en === 'piso' ? (s === null ? 0 : s) : s === null || cel ? -1e9 : s + .1 * k;
     // De pie, baja por la línea de la vista hasta lo que pisa; en el aire, sube si quedaría metido en la mesa.
     if (L0.en === 'piso') { p = v3(...P).addScaledVector(e.d, (v.x - c.x) * e.t * c.d).addScaledVector(v3(Math.sin(q.gir), 0, Math.cos(q.gir)), (L0.hacia || 0)); p.y = min; } else if (p.y < min) p.y = min;
     const vuelca = L0.en === 'piso' ? new T.Quaternion() : new T.Quaternion().setFromAxisAngle(e.d, -Math.max(0, q.alz - .42) * .95); return M4().compose(p, vuelca.multiply(new T.Quaternion().setFromAxisAngle(v3(0, 1, 0), g)), v3(1, 1, 1).multiplyScalar(L0.talla || k));
@@ -953,7 +982,7 @@ function abrir(op) {
       else {
         // Si la cámara ya se le fue encima o lo dejó de lado, parte de ahí y enseguida entra en cuadro: no pasa gigante delante del vidrio.
         { const z = suave(n.u * 5), al = Math.min(A0.al, Math.max(.62, B.al)), an = .3 * 2 * al; A0.al = mez(A0.al, al, z); A0.x = mez(A0.x, lim(A0.x, -e.a + an, e.a - an), z); A0.y = mez(A0.y, lim(A0.y, -1.05, Math.max(-1.05, .97 - 2 * al)), z); A0.d = mez(A0.d, Math.max(A0.d, B.d * .3), z); }
-        const u = n.u, w = Ps.paso(ficha.id || L.quien, u), al = mez(A0.al, B.al, w.s), h = 2 * al, lar = Math.min(3.2 * h, Math.hypot(B.x - A0.x, B.y - A0.y) + .12 * h), dx = B.x - A0.x, dy = B.y - A0.y, l = Math.hypot(dx, dy) || 1; V = { al, g: A0.g.clone().slerp(B.g, suave(w.s)) };
+        const u = n.u, w = Ps.paso((ficha.id || L.quien) + (m.agua ? ':agua' : ''), u), al = mez(A0.al, B.al, w.s), h = 2 * al, lar = Math.min(3.2 * h, Math.hypot(B.x - A0.x, B.y - A0.y) + .12 * h), dx = B.x - A0.x, dy = B.y - A0.y, l = Math.hypot(dx, dy) || 1; V = { al, g: A0.g.clone().slerp(B.g, suave(w.s)) };
         V.x = mez(A0.x, B.x, w.s) - dy / l * w.lado * lar; V.y = mez(A0.y, B.y, w.s) + w.sube * lar + dx / l * w.lado * lar; let d = A0.d * Math.pow(B.d / A0.d, w.s) * (1 - .5 * w.hondo);
         // Si la cosa queda al medio, da la vuelta por detrás: nunca cruza por delante.
         const Lq = Lb || La; if (Lq) { const Cm = cosa(Lq.punto, m, S), C = enCamara(Cm.c, q, e), x0 = A0.x - C.x, x1 = B.x - C.x; if (x0 * x1 < 0 && Math.abs(B.y - C.y) < 1.3) { const R = Math.max(Math.abs(x1), .3) * e.t * C.d, por = suave(1 - Math.abs(V.x - C.x) / Math.max(.25, Math.min(Math.abs(x0), Math.abs(x1)))), atras = C.d + R * 1.05; if (q.alz > .6) V.y = mez(V.y, Math.max(V.y, Math.min(.97 - 2 * V.al, C.y + (Cm.h || Cm.r || .2) / (e.t * C.d) + .04)), por); /* vista desde arriba, «detrás» quedaría fuera de cuadro: le pasa por encima */ else { d = mez(d, Math.max(d, atras), por); V.al = al * mez(1, mez(A0.d, B.d, w.s) / atras, por * (B.d / A0.d > .5 && B.d / A0.d < 2 ? 1 : 0)); c.detras = +(d > C.d * 1.02 && por > .02); c.tras = c.detras * por; } } }
@@ -992,7 +1021,7 @@ function abrir(op) {
   /** El plumón va en la derecha, y solo en la pizarra: apunta a donde escribe, un poco alzado para que se le vea entero. Si con esa mano mueve algo, lo recuesta sobre el antebrazo. */
   let escribe = false;
   function empuna(S, m) {
-    plumon.visible = !!m.tablero; if (!plumon.visible) return; const C = enHueso(palma('I'), 'manI'), suelto = enHueso([palma('I')[0], palma('I')[1] + .3, palma('I')[2] + 1], 'manI').sub(C).normalize(), w = mano.I, k = suave(w.k);
+    plumon.visible = !!m.tablero && !(m.tablero.g && !m.tablero.g.visible); /* sin pizarra a la vista, sin plumón */ if (!plumon.visible) return; const C = enHueso(palma('I'), 'manI'), suelto = enHueso([palma('I')[0], palma('I')[1] + .3, palma('I')[2] + 1], 'manI').sub(C).normalize(), w = mano.I, k = suave(w.k);
     if (k > 0 && w.p[0]) suelto.lerp(escribe ? v3(...w.p[0]).applyMatrix4(inv).sub(C).normalize().multiplyScalar(.8).add(v3(-.1, .5, .3)).normalize() : enHueso(ficha.j.antI, 'antI').sub(C).normalize(), k).normalize(); plumon.position.copy(C).addScaledVector(suelto, escribe ? .15 : .15 + .09 * k); plumon.quaternion.setFromUnitVectors(eje, suelto.negate()); const c = m.tablero.tinta(S); if (plumon.c !== c) plumon.tinta(plumon.c = c);
   }
   /** El brazalete presta su luz: un aro se prende en la muñeca que trabaja, sea la suya o la otra. Así se ve con cuál mueve. */
@@ -1170,23 +1199,30 @@ G["herramientas/teoria-mundos/app.js"] = function (window, self, document, modul
   const suyo = {}, descubriste = conSuyo => { const q = L.DESCUBRISTE, m = conSuyo ? L.PASOS.map(p => p.corta || p).filter(p => p.id && suyo[p.id] !== undefined).map(p => [p.preg, limpio(suyo[p.id]), !p.ok || suyo[p.id] === p.ops.find(o => o[0] === p.ok)[1]]) : []; return `<div class="cuaderno"><h2>${q.titulo}</h2>${m.length ? `<dl class="mio">${m.map(([a, b, bien]) => `<div><dt>${a}</dt><dd>Tú: ${b}${bien ? '' : ' <span class="chico">(antes de verlo)</span>'}</dd></div>`).join('')}</dl>` : ''}<dl>${q.lineas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${q.vale}</p></div>`; }, casa = () => (L.CASA ? `<div class="cuaderno casa"><h2>${L.CASA.titulo}</h2><ol>${L.CASA.pasos.map(t => `<li>${t}</li>`).join('')}</ol></div>` : '');
 
   // ---------- El camino ----------
-  let pendiente = null, corre = null; const buena = p => p.d || (p.va ? [p.va[p.ok]] : p.mueve ? p.mueve.misiones.map(m => m.dice) : p.busca ? [p.dice[p.busca]] : p.juega ? ['js'] : []);
+  let pendiente = null, corre = null; const buena = p => p.d || (p.va ? [p.va[p.ok]] : p.cuenta ? ['~haz', p.dice[p.cuenta]] : p.mueve ? p.mueve.misiones.map(m => m.dice) : p.dice ? [p.dice[p.busca]] : p.juega ? ['js'] : []);
   const valor = (s, v) => Object.assign({}, s, L.valor ? L.valor(v) : { l: v, vel: v, ej: 10 * v * v });
   const todo = (s, q, n) => Object.assign({}, s, { [q.clave]: n }, Object.fromEntries((q.con || []).map(k => [k, n])));
-  function antesDe(id) { let s = Object.assign({}, PRIMERO); for (const p of L.PASOS) { for (const q of buena(p)) { if (q === id) return s; if (q === 'js') s = Object.assign({}, s, L.juegaDesde); if (p.busca) s = valor(s, p.busca); s = alFinal(s, q); if (p.mueve) s = Object.assign({}, s, p.mueve.deja); } if (p.corta) s = todo(s, p.corta, p.corta.hasta); } return s; }
+  function antesDe(id) { let s = Object.assign({}, PRIMERO); for (const p of L.PASOS) { for (const q of buena(p)) { if (q === id) return s; if (q === 'js') s = Object.assign({}, s, L.juegaDesde); if (p.dice && !p.cuenta) s = valor(s, p.busca); s = alFinal(s, q); if (p.mueve) s = Object.assign({}, s, p.mueve.deja); } if (p.corta) s = todo(s, p.corta, p.corta.hasta); } return s; }
   function ir(p) { const id = L.INICIA[p], i = L.PASOS.findIndex(q => q.d && q.d.includes(id)); corta(); corre = null; pendiente = null; S = antesDe(id); E.olvida(); panel(''); $('mandos').hidden = false; const l = L.PASOS[i].d; tocar(l.slice(l.indexOf(id)), () => paso(i + 1)); }
   function paso(i) {
-    const q = L.PASOS[i], sig = () => paso(i + 1); corre = null; pendiente = null; if (!q) return fin(); if (q.d) { panel(''); return tocar(q.d, sig); } if (q.juega) return juega(q, sig); if (q.busca) return busca(q, sig); if (q.mueve) return mueve(q.mueve, sig); if (q.corta) return aparta(q.corta, sig); if (q.btn) return pausa(q, sig); if (q.propio) return propio(q, sig);
+    const q = L.PASOS[i], sig = () => paso(i + 1); corre = null; pendiente = null; if (!q) return fin(); if (q.d) { panel(''); return tocar(q.d, sig); } if (q.juega) return juega(q, sig); if (q.cuenta) return cuenta(q, sig); if (q.dice) return busca(q, sig); if (q.mueve) return mueve(q.mueve, sig); if (q.corta) return aparta(q.corta, sig); if (q.btn) return pausa(q, sig); if (q.propio) return propio(q, sig);
     const muestra = () => { $('sub').hidden = true; }; muestra(); pendiente = muestra; const larga = q.ops.some(o => o[1].length > 17); panel(`<p class="preg">${q.preg}</p><div class="ops${larga ? ' larga' : ''}">${q.ops.map(o => `<button type="button" class="op${/^ns?$/.test(o[0]) ? ' nose' : ''}" data-op="${o[0]}">${o[1]}</button>`).join('')}</div>`); const bs = [...$('panel').querySelectorAll('.op')];
     for (const b of bs) b.onclick = () => { corta(); pendiente = null; if (q.id) suyo[q.id] = b.textContent; for (const x of bs) x.disabled = true; b.classList.add('elegida'); tocar([q.va[b.dataset.op]], () => { panel(''); sig(); }); };
   }
   function pausa(q, sig) { const ver = () => { $('sub').hidden = true; panel(`<div class="fila">${btn('b-sig', q.btn)}${q.aparte ? btn('b-aparte', q.aparte[0], 1) : ''}</div>`); $('b-sig').onclick = () => { panel(''); pendiente = null; sig(); }; if (q.aparte) $('b-aparte').onclick = () => { const s = S; panel(''); pendiente = null; tocar(q.aparte[1], () => { S = s; ver(); pendiente = ver; }); }; }; ver(); pendiente = ver; }
-  /** El alumno mueve un valor y el mundo responde con él; Tilo comenta el que deja puesto. */
+  /** El alumno mueve un valor y el mundo responde con él; Tilo comenta el que deja puesto. Con `fijo`, nada corre: cada valor es una pose. */
   function busca(q, sig) {
     let v = q.van[0]; S = valor(S, v); const n = x => String(x).replace('.', ','), prob = [];
-    const ver = () => { panel(`<p class="preg">${q.preg}</p><div class="fila"><div class="alturas" role="group" aria-label="Valor">${q.van.map(a => `<button type="button" data-v="${a}" aria-pressed="${a === v}">${n(a)} ${q.unidad}</button>`).join('')}</div></div>`); for (const b of $('panel').querySelectorAll('[data-v]')) b.onclick = () => pon(+b.dataset.v); };
-    const pon = x => { v = x; if (!prob.includes(x)) prob.push(x); calla(); S = valor(S, v); for (const b of $('panel').querySelectorAll('[data-v]')) b.setAttribute('aria-pressed', String(+b.dataset.v === v)); const bien = v === q.busca; tocar([q.dice[v]], () => { if (bien) { S = Object.assign({}, S, quieto ? {} : { x }); corre = null; pendiente = null; suyo[q.id] = `probaste ${prob.map(n).join(', ')} ${q.unidad}, y era ${n(v)}`; panel(''); sig(); } }); };
-    let x = S.x; $('sub').hidden = true; ver(); pendiente = () => {}; corre = (dt, s) => { x += v * dt * vel * .8; if (x > 6.6) x = -.4; return Object.assign({}, s, quieto ? {} : { x, gira: 0 }); }; corre.siempre = true;
+    const ver = () => { panel(`<p class="preg">${q.preg}</p><div class="fila"><div class="alturas" role="group" aria-label="Valor">${q.van.map(a => `<button type="button" data-v="${a}" aria-pressed="${a === v}">${n(a)}${q.unidad === '°' ? '' : ' '}${q.unidad}</button>`).join('')}</div></div>`); for (const b of $('panel').querySelectorAll('[data-v]')) b.onclick = () => pon(+b.dataset.v); };
+    const pon = x => { v = x; if (!prob.includes(x)) prob.push(x); calla(); S = valor(S, v); for (const b of $('panel').querySelectorAll('[data-v]')) b.setAttribute('aria-pressed', String(+b.dataset.v === v)); const bien = v === q.busca; tocar([q.dice[v]], () => { if (bien) { S = Object.assign({}, S, quieto || q.fijo ? {} : { x }); corre = null; pendiente = null; suyo[q.id] = `probaste ${prob.map(n).join(', ')} ${q.unidad}, ${q.dejo || `y era ${n(v)}`}`.replace(' °', '°'); panel(''); sig(); } }); };
+    let x = S.x; $('sub').hidden = true; ver(); pendiente = () => {}; if (q.fijo) return; corre = (dt, s) => { x += v * dt * vel * .8; if (x > 6.6) x = -.4; return Object.assign({}, s, quieto ? {} : { x, gira: 0 }); }; corre.siempre = true;
+  }
+  /** El alumno apuesta cuántas veces hay que hacer algo, el mundo lo hace esa cantidad de veces y Tilo comenta lo que salió. */
+  function cuenta(q, sig) {
+    let v = q.desde; const prob = [];
+    const ver = () => { $('sub').hidden = true; panel(`<p class="preg">${q.preg}</p><div class="fila"><div class="alturas cuenta" role="group" aria-label="Cuántos"><button type="button" id="b-menos" aria-label="Uno menos">−</button><output id="cuantos" aria-live="polite"></output><button type="button" id="b-mas" aria-label="Uno más">+</button></div>${btn('b-haz', q.haz)}${btn('b-nose', 'No sé', 1)}</div>`); const pon = x => { v = Math.max(q.desde, Math.min(q.hasta, x)); $('cuantos').textContent = `${v} ${v === 1 ? q.uno : q.varios}`; $('b-menos').disabled = v === q.desde; $('b-mas').disabled = v === q.hasta; }; pon(v); $('b-menos').onclick = () => pon(v - 1); $('b-mas').onclick = () => pon(v + 1);
+      $('b-haz').onclick = () => { corta(); pendiente = null; const o = L.otro(v), bien = v === q.cuenta; L.HACE['~haz'] = o.hace; L.frases['~haz'].dur = o.dur; L.frases[q.otro].sub = o.sub; if (!prob.includes(v)) prob.push(v); suyo[q.id] = `probaste ${prob.join(', ')} ${q.varios}${bien ? `, y eran ${v}` : ''}`; panel(''); tocar(['~haz', q.dice[v] || q.otro], () => { if (bien) sig(); else { ver(); pendiente = ver; } }); }; $('b-nose').onclick = () => { corta(); pendiente = null; if (!prob.length) suyo[q.id] = 'No sé'; panel(''); tocar([q.nose], sig); }; };
+    ver(); pendiente = ver;
   }
   /** Aparta de a uno: cada toque es uno más, y se lee cuánto queda. Sigue cuando ya no sobra nada. */
   function aparta(q, sig) {
@@ -1239,29 +1275,6 @@ G["herramientas/teoria-mundos/app.js"] = function (window, self, document, modul
 })();
 
 };
-G["herramientas/teoria-mundos/acciones.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
-/* Las palabras con que se escribe una lección de un mundo: poner un valor, escribir, señalar, entrar por la pizarra y volver.
-     AccionesMundo(piezas, inicio, mundo) → { pon, ya, escribe, mira, senala, suelta, calla, cero, entra, vuelve, ve, pisa, casa, mudas, LETRAS }
-     ve('farol', 'girar', { lado: 'I' })  se acerca flotando a un punto del mundo · pisa('mesa', …)  lo mismo, de pie · casa('fin')  vuelve a su disco, que es donde se queda quieto
-       Se mueve por una razón: ir a lo que toca mirar, mostrarlo desde el otro lado, darle sitio al alumno. Antes de una pregunta, siempre en casa.
-   Cada una arma acciones de viaje.js; aquí no hay nada de ninguna lección. */
-(function (root, fabrica) { const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.AccionesMundo = api; })(typeof self !== 'undefined' ? self : this, function () {
-'use strict';
-return function (piezas, inicio, mundo) {
-  const LETRAS = Object.keys(inicio).filter(k => /^(r[A-Z0-9]|r\dq|p\d|w\d)/.test(k)), cero = (l, mas) => Object.assign(Object.fromEntries(l.map(k => [k, 0])), mas), calla = (en = 0, mas) => ({ en, dura: .25, pon: cero(LETRAS, mas) });
-  const pon = (o, en, dura = .5, mas) => Object.assign({ en, dura, pon: o }, mas), ya = (o, en = 0) => pon(o, en, 0), escribe = (id, en, hasta, mas) => Object.assign({ en, lineal: 1, pon: { ['w_' + id]: 1 }, senala: 'pluma', mira: 'pluma' }, hasta === undefined ? { dura: .6 } : typeof hasta === 'number' ? { dura: hasta } : { hasta }, mas), mira = (q, en = 0, gesto) => Object.assign({ en, mira: q }, gesto ? { gesto } : {}), senala = (q, en) => ({ en, senala: q, mira: q }), suelta = (en = 'fin', gesto) => Object.assign({ en, senala: null, mira: 'alumno' }, gesto ? { gesto } : {});
-  /** lado: 'D', 'I', 'arriba' o 'abajo' (si falta, donde haya sitio) · al: qué parte del alto mide · r: cuánto ocupa la cosa · alto: más arriba o más abajo · dura: segundos · camina: va andando si los dos sitios están en el mismo piso. */
-  // Van lineales: el arranque y el frenado los pone cada uno en nucleo/paseo.js.
-  const sitio = (en, punto, o) => [en, punto, ...['lado', 'al', 'r', 'ry', 'alto', 'hacia', 'talla'].filter(k => o[k] !== undefined).map(k => `${k}=${o[k]}`)].join(':'), va = (tilo, en, o) => Object.assign({ en, tilo, dura: o.dura === undefined ? 1.3 : o.dura }, o.mas ? { mas: o.mas } : {}, o.hasta ? { hasta: o.hasta } : {}, { lineal: 1 }, o.camina ? { modo: 'camina' } : {}), ve = (punto, en = 0, o = {}) => va(sitio('junto', punto, o), en, o), pisa = (punto, en = 0, o = {}) => va(sitio('piso', punto, o), en, o), casa = (en = 'fin', dura = 1.2, mas) => va('disco', en, { dura, mas });
-  /** Por la pizarra hacia el mundo, o del mundo a la pizarra. */
-  const entra = (camara, marco, en = 0, dura = 1.7) => [{ en, camara, dura }, { en, tilo: 'disco', dura }, { en, mundo, modo: 'marco', marco, dura }], vuelve = (toma, marco, en = 0, dura = 1.6) => [ya(Object.assign(cero(Object.keys(piezas).map(k => 'w_' + k)), toma ? { estampa: { mundo, toma, marco }, w_dib: 1 } : { w_dib: 0 }), en), { en, camara: 'tabla', dura }, { en, tilo: 'tabla', dura }, { en, mundo: 'salon', modo: 'marco', marco, dura }];
-  /** Frases sin voz: { id: [segundos, parte, subtítulo] }. */
-  const mudas = l => Object.fromEntries(Object.entries(l).map(([id, [dur, p, sub = '']]) => [id, { id, dur, sub, palabras: [], boca: '', mudo: 1, aire: .1, p, cara: 'calma' }]));
-  return { pon, ya, escribe, mira, senala, suelta, calla, cero, entra, vuelve, ve, pisa, casa, mudas, LETRAS };
-};
-});
-
-};
 G["herramientas/teoria-mundos/gente-3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
 /* Gente de la escena: quien empuja, quien espera. Son figuras, no compañeros: no hablan ni miran al alumno, para que él siga al que explica.
    Todo sale del estado: dónde pisa cada pie depende de cuánto avanzó, así que pausar o retroceder nunca los deja en el aire.
@@ -1307,6 +1320,26 @@ return { abrir, PASO };
 });
 
 };
+G["herramientas/teoria-mundos/mundo-pizarra.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+/* El salón con la pizarra de pie: aquí se escribe lo que ya se vio y por aquí se entra a otro lugar (escenario.js, «marco»).
+   Al lado va la mano del compañero; lo escrito nunca queda detrás de él. */
+(function (root, fabrica) { root.MundoPizarra = fabrica(root); if (typeof module === 'object' && module.exports) module.exports = root.MundoPizarra; })(typeof window !== 'undefined' ? window : globalThis, function (root) {
+'use strict';
+async function abrir(K, L, op) {
+  const T = K.T, { escena: esc, mat } = await root.Salon3D.abrir(K, op), Z = -25.35, tab = root.Pizarra3D.abrir(K, Object.assign({ patas: .5 }, L.PIZARRA)), W = L.PIZARRA.w / 100, H = L.PIZARRA.h / 100; esc.add(tab.g);
+  const luz = new T.HemisphereLight('#fff7ea', '#b59a78', 2.0), sol = new T.DirectionalLight('#ffedcf', 2.0); sol.position.set(-2, 5, -21); sol.target.position.set(0, 1, Z); esc.add(luz, sol, sol.target); let cx = 0, cy = 0, era = null;
+  const gira = alta => { if (alta === era) return; era = alta; cx = alta ? 0 : -.42; cy = alta ? 1.62 : 1.18; tab.g.position.set(cx, cy, Z); tab.g.updateMatrixWorld(true); }; gira(false);
+  return { nombre: 'salon', escena: esc, sol: null, letras: new T.Group(), rot: [], tablero: tab, gira, tomas: ['tabla'], sitios: ['tabla'], luces: { sol: [.8, .69, .52], cielo: [.6, .635, .7], piso: [.42, .3, .19], borde: [.44, .46, .52], dir: [-.62, .62, .48] },
+    mueve(S) { for (const m of mat) m.color.setScalar(.8); tab.pinta(S); },
+    punto(n, S) { if (n === 'pluma') return tab.punto(...tab.punta(S)); const p = L.PIZARRA.puntos && L.PIZARRA.puntos[n]; return tab.punto(...(p || [L.PIZARRA.w / 2, L.PIZARRA.h / 2])); },
+    toma(n, S, alta) { return n === 'tabla' ? { c: alta ? [0, cy - .28, Z] : [cx + .43, cy - .02, Z], w: alta ? W + .16 : W + 1.02, h: alta ? H + .75 : H + .2, gir: 0, alz: 0, fov: 30 } : undefined; },
+    sitio(n, S, alta) { return K.pos(alta ? .66 : cx + W / 2 + .4, 0, alta ? Z + .75 : Z + .28, [0, alta ? -.35 : -.3, 0], alta ? .8 : 1.22); },
+  };
+}
+return { abrir };
+});
+
+};
 G["herramientas/teoria-mundos/lugar-3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
 /* Lo que se repite de un lugar a otro: palabras pintadas, telas y maderas con su textura, casas, cerros y guirnaldas de focos y banderines.
    Recibe el taller (taller3d.js) y no sabe de lecciones.   Lugar3D.abrir(K) → { cartel, pinta, madera, estera, papel, casa, cerro, cordel, plano } */
@@ -1345,26 +1378,6 @@ function abrir(K) {
   return { cartel, pinta, madera, estera, papel, casa, cerro, cordel, plano, tono };
 }
 return { abrir, PI };
-});
-
-};
-G["herramientas/teoria-mundos/mundo-pizarra.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
-/* El salón con la pizarra de pie: aquí se escribe lo que ya se vio y por aquí se entra a otro lugar (escenario.js, «marco»).
-   Al lado va la mano del compañero; lo escrito nunca queda detrás de él. */
-(function (root, fabrica) { root.MundoPizarra = fabrica(root); if (typeof module === 'object' && module.exports) module.exports = root.MundoPizarra; })(typeof window !== 'undefined' ? window : globalThis, function (root) {
-'use strict';
-async function abrir(K, L, op) {
-  const T = K.T, { escena: esc, mat } = await root.Salon3D.abrir(K, op), Z = -25.35, tab = root.Pizarra3D.abrir(K, Object.assign({ patas: .5 }, L.PIZARRA)), W = L.PIZARRA.w / 100, H = L.PIZARRA.h / 100; esc.add(tab.g);
-  const luz = new T.HemisphereLight('#fff7ea', '#b59a78', 2.0), sol = new T.DirectionalLight('#ffedcf', 2.0); sol.position.set(-2, 5, -21); sol.target.position.set(0, 1, Z); esc.add(luz, sol, sol.target); let cx = 0, cy = 0, era = null;
-  const gira = alta => { if (alta === era) return; era = alta; cx = alta ? 0 : -.42; cy = alta ? 1.62 : 1.18; tab.g.position.set(cx, cy, Z); tab.g.updateMatrixWorld(true); }; gira(false);
-  return { nombre: 'salon', escena: esc, sol: null, letras: new T.Group(), rot: [], tablero: tab, gira, tomas: ['tabla'], sitios: ['tabla'], luces: { sol: [.8, .69, .52], cielo: [.6, .635, .7], piso: [.42, .3, .19], borde: [.44, .46, .52], dir: [-.62, .62, .48] },
-    mueve(S) { for (const m of mat) m.color.setScalar(.8); tab.pinta(S); },
-    punto(n, S) { if (n === 'pluma') return tab.punto(...tab.punta(S)); const p = L.PIZARRA.puntos && L.PIZARRA.puntos[n]; return tab.punto(...(p || [L.PIZARRA.w / 2, L.PIZARRA.h / 2])); },
-    toma(n, S, alta) { return n === 'tabla' ? { c: alta ? [0, cy - .28, Z] : [cx + .43, cy - .02, Z], w: alta ? W + .16 : W + 1.02, h: alta ? H + .75 : H + .2, gir: 0, alz: 0, fov: 30 } : undefined; },
-    sitio(n, S, alta) { return K.pos(alta ? .66 : cx + W / 2 + .4, 0, alta ? Z + .75 : Z + .28, [0, alta ? -.35 : -.3, 0], alta ? .8 : 1.22); },
-  };
-}
-return { abrir };
 });
 
 };

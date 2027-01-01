@@ -142,6 +142,8 @@ function usaTecla(k) {
   const g = /^(izq|der|arr|aba)$/.test(k) ? 'g' : 'c', s = sabidas(); if (!s.includes(g)) guardaSabidas(s + g); const n = e && e.el.querySelector('.teclas-s'); if (!n) return; n.querySelector(`[data-g="${g}"]`).classList.add('ya'); if (n.querySelectorAll('.ya').length > 1) n.remove();
 }
 // ---------- La lección de pizarra de cada compañero (app/pizarra/) ----------
+// Una lección pasa en un lugar o en la pizarra; sin 3D, casi todas en la pizarra. Se dice lo que es.
+const fueraDe = q => q.sinPizarra || q.mundo && !plana(), donde = q => (q.muestra ? `${q.quien}, lección de muestra` : fueraDe(q) ? `Con ${q.quien}` : `${q.quien}, en la pizarra`), con = q => `${fueraDe(q) ? 'Lección' : 'Pizarra'} con ${q.quien}`;
 // Sobre el del curso donde estás hay un cartel con su lección. Los demás lo muestran cuando los tocas o, andando suelto, cuando
 // llegas a su lado. Tocarlo a él con el cartel puesto abre la lección; con el teclado, la E.
 let invitado = null, enCurso = null, suCurso = null;      // suCurso: de qué curso es la lección del cartel, si su compañero da dos
@@ -150,7 +152,7 @@ const vistas = () => (ctx.est.pizarras || {}), suya = curso => { const l = root.
 function invita(quien, abre, curso) {
   if (!aula) return; if (quien !== invitado) suCurso = curso || null; const q = quien && suya(suCurso || cursoDe(quien)); if (!q) { invitado = null; return aula.invitar([]); }
   if (invitado === quien) { if (abre) location.hash = `#/pizarra/${q.id}`; return; }
-  const n = document.createElement('a'); n.className = 'cartel invita-s'; n.href = `#/pizarra/${q.id}`; n.dataset.salaCurso = q.curso; n.innerHTML = `<small>${esc(q.quien)}, ${q.muestra ? 'lección de muestra' : 'en la pizarra'}</small><b>${esc(q.nombre)}</b>${conTeclado() ? '<kbd aria-hidden="true">E</kbd>' : ''}`;
+  const n = document.createElement('a'); n.className = 'cartel invita-s'; n.href = `#/pizarra/${q.id}`; n.dataset.salaCurso = q.curso; n.innerHTML = `<small>${esc(donde(q))}</small><b>${esc(q.nombre)}</b>${conTeclado() ? '<kbd aria-hidden="true">E</kbd>' : ''}`;
   invitado = quien; aula.invitar([{ nodo: n, personaje: quien, borde: 116 }]);
 }
 if (typeof addEventListener === 'function') addEventListener('keydown', ev => { if (String(ev.key).toLowerCase() !== 'e' || ev.altKey || ev.ctrlKey || ev.metaKey || !invitado || !aula || document.querySelector('dialog[open]') || (ev.target.closest && ev.target.closest('input,textarea,select,dialog'))) return; ev.preventDefault(); invita(invitado, true); });
@@ -158,18 +160,23 @@ if (typeof addEventListener === 'function') addEventListener('keydown', ev => { 
 const sin3D = () => !root.WebGLRenderingContext && !root.WebGL2RenderingContext;
 // La lección abierta: la cabecera y el fondo son los del salón; lo demás lo hace el lector de la pizarra.
 const estilo = u => document.querySelector(`link[data-u="${u}"]`) ? Promise.resolve() : new Promise(ya => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.u = u; l.onload = l.onerror = ya; l.href = u; document.head.append(l); });
+// Cada grabación deja sus frases en la misma lista, y dos lecciones pueden llamar igual a una frase (la «a1» de Rosa y la de la montaña
+// rusa). Por eso se traen de a una, y cada lección se queda con las suyas.
+const voces = {}; let fila = Promise.resolve();
+const suVoz = (id, script) => { const u = Pizarras.voz(id); if (!u) return Promise.resolve(null);
+  return voces[id] || (voces[id] = fila = fila.then(async () => { const antes = root.VOZ3; root.VOZ3 = {}; try { await script(u); return root.VOZ3; } catch (err) { delete voces[id]; return null; /* va con subtítulos */ } finally { root.VOZ3 = antes; } })); };
 function vPizarra(x, q) {
   const c = x.cat.cursos.find(k => k.id === q.curso) || pendiente(x, q.curso), u = x.unidadPorId(q.unidad), aqui = location.hash; let lector = null, fuera = false;
-  cabecera({ padre: { h: `#/curso/${E(c.id)}`, n: c.nombre }, titulo: q.nombre, dato: q.muestra ? `${q.quien}, lección de muestra` : q.mundo && !plana() ? `Con ${q.quien}` : `${q.quien}, en la pizarra` }); consola([], '', 'Secciones'); e.consola.innerHTML = '';
+  cabecera({ padre: { h: `#/curso/${E(c.id)}`, n: c.nombre }, titulo: q.nombre, dato: donde(q) }); consola([], '', 'Secciones'); e.consola.innerHTML = '';
   e.nivel('dentro'); e.curso(c.id); document.body.dataset.sala = 'pieza'; pieza = { soltar() { fuera = true; if (lector) lector.cerrar(); } };
-  e.pasar(() => { e.piso.innerHTML = `<div class="mesa-p"><div><p class="vacio">${q.muestra ? 'Preparando la lección…' : 'Preparando la pizarra…'}</p></div></div>`; }); const caja = () => e.piso.querySelector('.mesa-p>div');
+  e.pasar(() => { e.piso.innerHTML = `<div class="mesa-p"><div><p class="vacio">${fueraDe(q) ? 'Preparando la lección…' : 'Preparando la pizarra…'}</p></div></div>`; }); const caja = () => e.piso.querySelector('.mesa-p>div');
   const vista = id => { x.est.pizarras = Object.assign({}, x.est.pizarras, { [id]: new Date().toLocaleDateString('en-CA') }); x.guardar(); x.marcarDia(); };
-  const enMundo = q.muestra || q.mundo && !plana() && !sin3D();
+  const enMundo = q.sinPizarra || q.mundo && !plana() && !sin3D();
   Promise.all([enMundo ? null : estilo('pizarra/pizarra.css'), Pizarras.traer(q.id, x.script, enMundo), plana() ? null : x.tres().catch(() => null)]).then(async () => {
-    if (enMundo && Pizarras.voz(q.id)) await x.script(Pizarras.voz(q.id)).catch(() => { /* va con subtítulos */ });
+    const voz = enMundo ? await suVoz(q.id, x.script) : null;
     if (fuera || location.hash !== aqui || !caja()) return;
     // Las que pasan en un lugar traen su propio lector.
-    if (enMundo) { const l = Pizarras.de(q.curso), z = l[l.indexOf(q) + 1]; lector = Mundos.abrir(caja(), q.id, { quieto: () => S.quieto(), sin3D: plana() || !root.THREE, alTerminar: () => vista(q.id), sigue: z ? { h: `#/pizarra/${z.id}`, t: `Siguiente: ${z.nombre}` } : u ? { h: `#/unidad/${E(u.id)}`, t: `Ir a ${u.nombre}` } : null }); return; } const ids = Pizarras.de(q.curso).map(z => z.id);
+    if (enMundo) { const l = Pizarras.de(q.curso), z = l[l.indexOf(q) + 1]; lector = Mundos.abrir(caja(), q.id, { voz, quieto: () => S.quieto(), sin3D: plana() || !root.THREE, alTerminar: () => vista(q.id), sigue: z ? { h: `#/pizarra/${z.id}`, t: `Siguiente: ${z.nombre}` } : u ? { h: `#/unidad/${E(u.id)}`, t: `Ir a ${u.nombre}` } : null }); return; } const ids = Pizarras.de(q.curso).filter(z => !z.sinPizarra).map(z => z.id);
     // Las lecciones hermanas se traen recién al pasar a ellas; sus nombres salen del índice.
     lector = LectorPizarra.abrir(caja(), { id: q.id, ids, nombres: Pizarras.LISTA, base: 'pizarra/', personajes: 'personajes/', voz: Pizarras.voz, quieto: () => S.quieto(), enSala: true, alCambiar: id => { location.hash = `#/pizarra/${id}`; },
       alTerminar: vista, salir: u ? { h: `#/unidad/${E(u.id)}`, t: `Ir a ${esc(u.nombre)}` } : null });
@@ -264,9 +271,9 @@ function vCurso(x, id) {
   const nombres = ids => ids.map(p => (x.unidadPorId(p) || {}).nombre).filter(Boolean).join(' y '), enCat = u => c.unidades.findIndex(q => q.id === u);
   cabecera({ padre: MESA, dato: `${plural(ns.length, 'tema', 'temas')}, ${Math.round(x.avance(c, x.est.uni) * 100)} % estudiado`, titulo: c.nombre });
   e.nivel('curso'); e.curso(c.id); const pz = suya(c.id), quien = root.AulaPersonajes && AulaPersonajes.DE[c.id];
-  if (plana()) { consola([], '', 'Secciones'); return { pintar() { e.piso.innerHTML = `<div class="llano">${pz ? `<h2>En la pizarra, con ${esc(pz.quien)}</h2><ul>${Pizarras.de(c.id).map(z => `<li><a href="#/pizarra/${z.id}"><span>${esc(z.nombre)}</span><small>${vistas()[z.id] ? 'Vista' : esc(z.tema)}</small></a></li>`).join('')}</ul>` : ''}${m.ramas.map(r => `<h2>${esc(r.nombre)}</h2>${filas(x, r.pisos.flat().map(n => [c, x.unidadPorId(n.id)]))}`).join('')}</div>`; }, enfocar: () => e.cab.querySelector('h1').focus({ preventScroll: true }) }; }
+  if (plana()) { consola([], '', 'Secciones'); return { pintar() { e.piso.innerHTML = `<div class="llano">${pz ? `<h2>Lecciones con ${esc(pz.quien)}</h2><ul>${Pizarras.de(c.id).map(z => `<li><a href="#/pizarra/${z.id}"><span>${esc(z.nombre)}</span><small>${vistas()[z.id] ? 'Vista' : esc(z.tema)}</small></a></li>`).join('')}</ul>` : ''}${m.ramas.map(r => `<h2>${esc(r.nombre)}</h2>${filas(x, r.pisos.flat().map(n => [c, x.unidadPorId(n.id)]))}`).join('')}</div>`; }, enfocar: () => e.cab.querySelector('h1').focus({ preventScroll: true }) }; }
   const ult = sessionStorage.getItem('ultima-unidad'), sig = m.siguiente && m.siguiente.id; let k = Math.max(0, ns.findIndex(n => n.id === (ns.some(q => q.id === ult) ? ult : sig))), cerca = false;
-  consola([], '', 'Temas', `<div class="ramas-s" role="group" aria-label="Ramas de ${esc(c.nombre)}"><button type="button" class="lista-s" data-lista aria-haspopup="dialog">${S.icono('lista')}Lista</button>${pz ? `<a class="lista-s" href="#/pizarra/${pz.id}">${S.icono('pizarra')}Pizarra con ${esc(pz.quien)}</a>` : ''}${Z.con(c.id) ? `<a class="lista-s" href="#/curso/${E(Z.con(c.id))}">${S.icono('girar')}${esc(Z.NOMBRES[Z.con(c.id)] || '')}<span class="sala-lector">, en el mismo sitio</span></a>` : ''}${m.ramas.map((r, i) => `<button type="button" data-rama="${i}">${esc(r.nombre)} · ${r.hechas}/${r.nodos.length}</button>`).join('')}</div>
+  consola([], '', 'Temas', `<div class="ramas-s" role="group" aria-label="Ramas de ${esc(c.nombre)}"><button type="button" class="lista-s" data-lista aria-haspopup="dialog">${S.icono('lista')}Lista</button>${pz ? `<a class="lista-s" href="#/pizarra/${pz.id}">${S.icono('pizarra')}${esc(con(pz))}</a>` : ''}${Z.con(c.id) ? `<a class="lista-s" href="#/curso/${E(Z.con(c.id))}">${S.icono('girar')}${esc(Z.NOMBRES[Z.con(c.id)] || '')}<span class="sala-lector">, en el mismo sitio</span></a>` : ''}${m.ramas.map((r, i) => `<button type="button" data-rama="${i}">${esc(r.nombre)} · ${r.hechas}/${r.nodos.length}</button>`).join('')}</div>
     <section class="muelle tema" aria-label="Tema elegido"><button type="button" class="s-btn s-red" data-paso="-1" aria-label="Tema anterior">${S.icono('antes')}</button><div class="tx"><p></p><h2></h2></div><button type="button" class="s-btn s-red" data-paso="1" aria-label="Tema siguiente">${S.icono('sigue')}</button><a class="s-btn pri" href="#"></a></section>`);
   const q = s => e.consola.querySelector(s), cartel = document.createElement('div'); cartel.className = 'cartel';
   const rotulos = () => { if (!aula) return; if (cerca) invita(null); else if (pz) invita(quien); const M = aula.modulo(c.id), pos = i => { const t = (M.temas || []).find(z => z.i === i); return t && [t.centro[0], t.centro[1] + (t.radio || 0.14) + 0.03, t.centro[2]]; };
@@ -302,7 +309,7 @@ function vUnidad(x, c, u) {
   consola(estaciones(u), '', 'Estaciones del tema'); e.nivel(enLuz() ? 'dentro' : 'unidad'); e.curso(c.id);
   const ideas = ids.length ? `<ol class="ideas-s">${ids.map((i, j) => `<li${hecha(i) ? ' class="hecha"' : ''}><a href="${base}/teoria/${E(i)}"${i === sigue ? ' aria-current="step"' : ''}><span class="n">${hecha(i) ? S.icono('hecho') : j + 1}</span><span>${esc(tit[i])}${hecha(i) ? '<span class="sala-lector"> (terminada)</span>' : ''}</span></a></li>`).join('')}</ol>` : '';
   const mas = `${u.apertura ? '<div class="intro-s" hidden><h2></h2><button type="button" class="s-btn">Leer la introducción</button></div>' : ''}
-        <div class="mas-s">${root.Pizarras ? Pizarras.del(u.id).slice(0, 1).map(z => `<a class="s-btn" href="#/pizarra/${z.id}">En la pizarra, con ${esc(z.quien)}</a>`).join('') : ''}${u.teoria ? `<a class="s-btn" href="${base}/entrada">Prueba del tema</a>` : ''}<a class="s-btn" href="${base}/examen">Simulacro</a><a class="s-btn" href="${base}/pregunta">Preguntar al profesor</a>
+        <div class="mas-s">${root.Pizarras ? Pizarras.del(u.id).slice(0, 1).map(z => `<a class="s-btn" href="#/pizarra/${z.id}">${esc(con(z))}</a>`).join('') : ''}${u.teoria ? `<a class="s-btn" href="${base}/entrada">Prueba del tema</a>` : ''}<a class="s-btn" href="${base}/examen">Simulacro</a><a class="s-btn" href="${base}/pregunta">Preguntar al profesor</a>
         <button type="button" class="s-btn" data-marcar aria-pressed="${marcada}">${S.icono(marcada ? 'hecho' : 'ejemplos')}<span>${marcada ? 'Estudiada' : 'Ya la estudié'}</span></button></div>`;
   const temas = `<p class="temas-s">${esc(u.temas.join(' · '))}</p>`, luz = enLuz();
   return { luz, pintar() {
