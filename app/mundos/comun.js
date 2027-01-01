@@ -1,7 +1,7 @@
 /* Lo arma herramientas/teoria-mundos/a-la-app.js: no se edita aquí. Lo abre app/mundos/abrir.js. */
 (function (M) {
 const G = M.guiones || (M.guiones = {});
-G["nucleo/letra-de-mano.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["nucleo/letra-de-mano.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /*
  * La letra de quien escribe en la pizarra: cada letra son trazos, en el orden y el sentido en que los hace una mano (docs/pizarra-viva.md).
  * No es una fuente: aquí no hay contornos que rellenar, sino el camino de la punta. Por eso se puede escribir de a poco.
@@ -59,7 +59,7 @@ return { escribe, curva, tiene: c => c === ' ' || !!L[c], letras: Object.keys(L)
 });
 
 };
-G["nucleo/pizarra-viva.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["nucleo/pizarra-viva.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /*
  * La pizarra viva (docs/pizarra-viva.md): nada aparece si el compañero no lo hace. Él escribe, dibuja, arrastra, borra y pregunta;
  * esto dice en qué segundo, por dónde va la punta y dónde tiene que pararse para no tapar lo que se lee.
@@ -345,7 +345,7 @@ return { planear, en, manera, porVer, donde, camara, ventana, cubierto, aparte, 
 });
 
 };
-G["nucleo/pizarra-magica.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["nucleo/pizarra-magica.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /*
  * La pizarra mágica (docs/pizarra-viva.md): el compañero se para al costado y no tapa nada. El brazalete desplaza y acerca la pizarra;
  * el plumón, siempre en la derecha, escribe de lejos. La cámara no se mueve: lo que se mueve es lo que está escrito.
@@ -582,7 +582,7 @@ return { PLANO, ESTILOS, diestra, guarda, ventana, entre, cuadro, dentro, luz, e
 });
 
 };
-G["app/pizarra/kit.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["app/pizarra/kit.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Lo que comparten las lecciones de la pizarra viva (docs/pizarra-viva.md): formas, textos, recortes de papel y las acciones de Tilo. Aquí solo hay datos y geometría. */
 (function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('../../nucleo/letra-de-mano.js') : root.LetraDeMano, n ? require('../../nucleo/pizarra-viva.js') : root.PizarraViva); if (n) module.exports = api; else root.KitPizarra = api; })(typeof self !== 'undefined' ? self : this, function (Letra, Pizarra) {
 'use strict';
@@ -629,7 +629,7 @@ return { suma, flecha, rayitas, cortes, arco, cota, texto, trazo, letras, ancho,
 });
 
 };
-G["herramientas/teoria-mundos/viaje.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/viaje.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* El guion de un mundo: qué cambia en cada frase y cuándo. Sin DOM ni dibujo. El estado es una lista de números y nombres, y sale entero
    de (frase, segundo): por eso se puede pausar, repetir una frase o saltar sin que nada quede a medias.
      Viaje.planear(S, frase, acciones) → plan { l, dur, S0, S1 }      Viaje.en(plan, t) → { S, hecho }
@@ -664,7 +664,7 @@ return { planear, en, quieta, suave };
 });
 
 };
-G["herramientas/teoria-mundos/acciones.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/acciones.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Las palabras con que se escribe una lección de un mundo: poner un valor, escribir, señalar, entrar por la pizarra y volver.
      AccionesMundo(piezas, inicio, mundo) → { pon, ya, escribe, mira, senala, suelta, calla, cero, entra, vuelve, ve, pisa, casa, mudas, LETRAS }
      ve('farol', 'girar', { lado: 'I' })  se acerca flotando a un punto del mundo · pisa('mesa', …)  lo mismo, de pie · casa('fin')  vuelve a su disco, que es donde se queda quieto
@@ -687,7 +687,7 @@ return function (piezas, inicio, mundo) {
 });
 
 };
-G["herramientas/teoria-mundos/taller3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/taller3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Las piezas con que se arma cualquier mundo de la teoría: mallas juntas en una sola, cielo, niebla, árboles, la barra de energía,
    letreros que siempre se leen y la luz que sale de la mano. Recibe three.js y no sabe de lecciones. */
 (function (root, fabrica) { const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.Taller3D = api; })(typeof self !== 'undefined' ? self : this, function () {
@@ -797,7 +797,7 @@ return { abrir, COLOR, lim, suave, mez };
 });
 
 };
-G["herramientas/teoria-mundos/salon-3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/salon-3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* El salón de Mesa en 3D (app/sala/aula, sin tocarlo), para cualquier lección que empiece o termine en él.
      Salon3D.abrir(K, { json, aula, Aula, Modulo }) → { escena, mat }      `mat`: sus materiales, para bajarle la luz */
 (function (root, fabrica) { root.Salon3D = fabrica(); if (typeof module === 'object' && module.exports) module.exports = root.Salon3D; })(typeof window !== 'undefined' ? window : globalThis, function () {
@@ -815,7 +815,7 @@ return { abrir };
 });
 
 };
-G["herramientas/teoria-mundos/pizarra-3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/pizarra-3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* La pizarra como un objeto más del lugar: se escribe en ella con la letra del compañero (nucleo/letra-de-mano.js) y puede abrirse como ventana.
      Pizarra3D.abrir(K, { w, h, piezas, marcos }) → { g, pinta(S), punta(S), punto(x, y), esquinas(marco), textura, dibujo(marco, trazos) }
    w, h y todo lo escrito van en centímetros, con la y hacia arriba. Las piezas son las de app/pizarra/kit.js: texto, trazo y granos.
@@ -865,7 +865,7 @@ return { abrir, pintor, TINTA };
 });
 
 };
-G["herramientas/teoria-mundos/escenario.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/escenario.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Quien pinta: los mundos, la cámara, Tilo y los dos traslados. Recibe el estado de viaje.js y no guarda nada de la lección.
      «crece»: la cámara baja hasta la maqueta y, desde el centro, se abre el mundo de verdad. Las dos pistas calzan porque son la misma a otra escala.
      «puerta»: Tilo barre con la mano derecha y de ahí se abre un círculo con el otro lugar.
@@ -1135,7 +1135,7 @@ root.Escenario3D = { abrir };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 };
-G["herramientas/teoria-mundos/app.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/app.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* La lección dentro de un mundo: un reloj, una cola de frases y las preguntas. Todo lo que se ve sale de (frase, segundo) con viaje.js.
    El reloj es la voz si la lección la trae (`conVoz` y window.VOZ3); si no, el del subtítulo. Qué lección: window.LECCION_MUNDO.
    Los pasos: { d } frases · { ops, va } pregunta · { busca } prueba un valor · { juega } suelta desde una altura · { btn, aparte } pausa · { propio } lo dice el alumno ·
@@ -1276,7 +1276,7 @@ G["herramientas/teoria-mundos/app.js"] = function (window, self, document, modul
 })();
 
 };
-G["herramientas/teoria-mundos/gente-3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/gente-3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Gente de la escena: quien empuja, quien espera. Son figuras, no compañeros: no hablan ni miran al alumno, para que él siga al que explica.
    Todo sale del estado: dónde pisa cada pie depende de cuánto avanzó, así que pausar o retroceder nunca los deja en el aire.
      Gente3D.abrir(K, { alto, falda, ropa, …}) → { g, pon({ x, z, giro, manos: [[x, y, z], [x, y, z]] | null, anda: metros, inclina, mira }) }
@@ -1321,7 +1321,7 @@ return { abrir, PASO };
 });
 
 };
-G["herramientas/teoria-mundos/mundo-pizarra.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/mundo-pizarra.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* El salón con la pizarra de pie: aquí se escribe lo que ya se vio y por aquí se entra a otro lugar (escenario.js, «marco»).
    Al lado va la mano del compañero; lo escrito nunca queda detrás de él. */
 (function (root, fabrica) { root.MundoPizarra = fabrica(root); if (typeof module === 'object' && module.exports) module.exports = root.MundoPizarra; })(typeof window !== 'undefined' ? window : globalThis, function (root) {
@@ -1341,7 +1341,7 @@ return { abrir };
 });
 
 };
-G["herramientas/teoria-mundos/lugar-3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/lugar-3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Lo que se repite de un lugar a otro: palabras pintadas, telas y maderas con su textura, casas, cerros y guirnaldas de focos y banderines.
    Recibe el taller (taller3d.js) y no sabe de lecciones.   Lugar3D.abrir(K) → { cartel, pinta, madera, estera, papel, casa, cerro, cordel, plano } */
 (function (root, fabrica) { const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.Lugar3D = api; })(typeof self !== 'undefined' ? self : this, function () {

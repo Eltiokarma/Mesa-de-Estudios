@@ -2,7 +2,7 @@
 (function (M) {
 const G = M.guiones || (M.guiones = {});
 M["comas"] = {"guiones":["herramientas/teoria-mundos/viaje.js","herramientas/teoria-mundos/acciones.js","herramientas/teoria-mundos/taller3d.js","herramientas/letras-dos-comas/guion.js","herramientas/letras-dos-comas/guion-voz.js","herramientas/letras-dos-comas/motor.js","herramientas/letras-dos-comas/faja.js","herramientas/letras-dos-comas/leccion.js","herramientas/letras-dos-comas/manos.js","herramientas/letras-dos-comas/mundo-deposito.js","herramientas/letras-dos-comas/escena.js","herramientas/letras-dos-comas/app.js"],"css":".mundo-l{color-scheme:light;--papel:#fffaf2;--tinta:#241c38;--gris:#5f5670;--linea:#dccdbb;--marca:#6b46b8;--marca-s:#efe6ff;--base:#cdb9a0;--ok:#17784f;--ok-s:#dff3e8;--pot:#a8124a;--cin:#0a6a96;--seg:env(safe-area-inset-bottom,0px)}\n.mundo-l *{box-sizing:border-box;min-width:0}\n.mundo-l{-webkit-text-size-adjust:100%;height:100%}\n.mundo-l{margin:0;height:100%;overflow:hidden;background:#eadcc4;color:var(--tinta);font:400 17px/1.4 Archivo,system-ui,sans-serif}\n.mundo-l button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}\n.mundo-l [hidden]{display:none!important}\n.mundo-l p,.mundo-l h1,.mundo-l h2{margin:0}\n.mundo-l #mundo{position:fixed;inset:0;width:100%;height:100%;display:block}\n.mundo-l #velo{position:fixed;inset:0;background:#eadcc4;opacity:1;pointer-events:none;transition:opacity .5s ease-out}\n.mundo-l.m-lista #velo{opacity:0}\n.mundo-l.m-corre #velo{transition:none}\n.mundo-l header{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top,0px));padding:8px 14px 6px;border-radius:16px;background:rgba(255,250,242,.94)}\n.mundo-l header>div{display:flex;gap:12px;justify-content:space-between;align-items:baseline}\n.mundo-l h1{font-size:16px;line-height:1.25;white-space:nowrap}\n.mundo-l #cual{font-size:14px;color:var(--gris);text-align:right}\n.mundo-l #partes{list-style:none;margin:2px 0 0;padding:0;display:flex;gap:4px}\n.mundo-l #partes li{flex:1 1 0}\n.mundo-l #partes button{display:block;width:100%;height:24px;padding:0;border:0;background:none}\n.mundo-l #partes i{display:block;height:6px;border-radius:3px;background:var(--linea)}\n.mundo-l #partes .hecho i{background:var(--marca)}\n.mundo-l #partes .aqui i{background:var(--marca);height:10px;border-radius:5px}\n.mundo-l #hoja{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(8px + var(--seg));border-radius:22px 22px 0 0;background:var(--papel);max-height:64cqh;overflow-y:auto}\n.mundo-l #sub{min-height:72px;display:flex;align-items:center;font-size:18px;line-height:1.36;text-wrap:pretty}\n.mundo-l #mandos{display:flex;gap:4px;margin-top:6px}\n.mundo-l #mandos button{flex:1 1 0;min-height:48px;background:none;border:0;border-radius:12px;padding:4px 0;font-size:13px;line-height:1.2}\n.mundo-l #mandos button:disabled{opacity:.45;cursor:default}\n.mundo-l #mandos svg{display:block;margin:0 auto 1px}\n.mundo-l #mandos b{display:block;font-size:16px;line-height:23px}\n.mundo-l #panel>*{margin:0 0 10px}\n.mundo-l .btn{display:block;width:100%;min-height:50px;border:2px solid var(--tinta);border-radius:999px;background:var(--marca);color:#fff;font-weight:700;padding:8px 18px;box-shadow:0 4px 0 var(--base)}\n.mundo-l .btn.claro{background:var(--papel);color:var(--tinta)}\n.mundo-l .btn:active,.mundo-l .op:active{transform:translateY(2px);box-shadow:0 2px 0 var(--base)}\n.mundo-l .btn:disabled{opacity:.6;cursor:default}\n.mundo-l .preg{font-weight:700;font-size:18px;line-height:1.32}\n.mundo-l .ops{display:grid;grid-template-columns:1fr 1fr;gap:8px 8px}\n.mundo-l .ops.larga{grid-template-columns:1fr}\n.mundo-l .op{min-height:48px;border:2px solid var(--linea);border-radius:14px;background:#fff;padding:6px 12px;font-weight:700;box-shadow:0 3px 0 var(--base)}\n.mundo-l .op.nose{font-weight:400}\n.mundo-l .op:disabled{color:var(--gris);box-shadow:none;cursor:default}\n.mundo-l .op.elegida{border:2px dashed var(--tinta);color:var(--tinta)}\n.mundo-l .op.correcta{border:2px solid var(--ok);background:var(--ok-s);color:var(--tinta)}\n.mundo-l .enun{font-size:17px}\n.mundo-l .chico{font-size:15px;color:var(--gris)}\n.mundo-l .cuaderno{border:2px solid var(--linea);border-radius:14px;padding:10px 14px;background:#fff}\n.mundo-l .cuaderno h2{font-size:16px}\n.mundo-l .cuaderno dl{margin:6px 0 0;display:grid;gap:6px}\n.mundo-l .cuaderno dt{font-size:15px;color:var(--gris)}\n.mundo-l .cuaderno dd{margin:0;font-weight:700}\n.mundo-l .cuaderno p{font-size:15px;margin-top:8px}\n.mundo-l #aviso{font-size:15px;color:var(--gris)}\n.mundo-l #aviso:empty{display:none}\n.mundo-l #aviso button{border:0;background:none;padding:0 2px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:#4b2fa8}\n.mundo-l :focus-visible{outline:3px solid var(--marca);outline-offset:2px}\n.mundo-l dialog{border:0;border-radius:20px;padding:18px 20px 24px;max-width:640px;width:calc(100% - 24px);max-height:86cqh;background:var(--papel);color:var(--tinta)}\n.mundo-l dialog::backdrop{background:rgba(20,30,28,.6)}\n.mundo-l dialog h2{font-size:22px;line-height:1.2;margin:0 60px 12px 0}\n.mundo-l dialog h3{font-size:17px;margin:18px 0 4px}\n.mundo-l dialog p{margin:0 0 6px;max-width:62ch}\n.mundo-l #t-cierra{float:right;min-height:44px;border:0;background:none;font-weight:700;color:#4b2fa8}\n@media (min-width:900px){\n  .mundo-l header{left:24px;right:auto;top:18px;width:430px;padding:10px 18px 8px}\n  .mundo-l h1{font-size:18px}\n  .mundo-l #hoja{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:min(860px,calc(100cqw - 48px));border-radius:22px;padding:14px 20px 10px;display:grid;grid-template-columns:1fr auto;column-gap:18px;align-items:center;max-height:56cqh}\n  .mundo-l #sub{min-height:56px;font-size:21px}\n  .mundo-l #panel{grid-column:1/-1;order:3}\n  .mundo-l #panel:empty{display:none}\n  .mundo-l #aviso{grid-column:1/-1;order:4}\n  .mundo-l #mandos{margin:0}\n  .mundo-l #mandos button{min-width:76px;font-size:14px}\n  .mundo-l .ops,.mundo-l .ops.larga{grid-template-columns:repeat(4,1fr)}\n  .mundo-l .btn{width:auto;min-width:280px;margin-inline:auto!important}\n  .mundo-l .cuaderno dl{grid-template-columns:1fr 1fr}\n}\n\n.mundo-l #papel{position:fixed;left:12px;top:78px;max-width:calc(100cqw - 24px);padding:10px 14px 12px;border-radius:6px;background:#fffdf6;border:1px solid #dccdbb;box-shadow:3px 4px 0 rgba(60,40,20,.2);font-weight:700;font-size:19px;line-height:1.5;transition:opacity .35s ease-out}\n.mundo-l #papel .que{color:#1c62a8;border-radius:5px;transition:opacity .5s ease-out}\n.mundo-l #papel .que.luz{background:#dcebfa}\n.mundo-l #papel .fuera{display:none}\n.mundo-l #papel .coma{display:inline-block;width:.38em;text-align:left;padding-left:1px;color:#9a5b00;font-size:1.3em;line-height:1;border-radius:4px}\n.mundo-l #papel .coma.luz{background:#ffe39a}\n.mundo-l #papel .coma.no.luz{background:#efe8da}\n.mundo-l #papel .coma.no{color:transparent}\n.mundo-l #papel button.coma{width:36px;height:40px;margin:-6px 1px;padding:0;text-align:center;border:2px dashed #b98a2e;border-radius:10px;background:#fff3d0;font-weight:700;line-height:1;vertical-align:middle;padding-bottom:12px}\n.mundo-l #papel button.coma.no{background:#fff}\n.mundo-l #papel button.coma:not(.no){border-style:solid}\n.mundo-l #papel output{position:absolute;right:10px;bottom:-22px;padding:3px 14px 4px;border-radius:999px;background:var(--tinta);color:#fff;font-size:16px;line-height:1.35;white-space:nowrap}\n.mundo-l #papel output:empty{display:none}\n.mundo-l .ejer .texto{font-size:17px;margin:4px 0 8px;max-width:62ch}\n.mundo-l .ejer .cuenta{font-size:14px;color:var(--gris)}\n.mundo-l .op{text-align:left;font-weight:400;line-height:1.3}\n.mundo-l .op.probada{border:2px dashed var(--gris);background:#f6f0e6;box-shadow:none}\n.mundo-l .dice{border-left:4px solid #1c62a8;padding:2px 0 2px 12px;margin:10px 0!important;max-width:62ch}\n.mundo-l .dice b{display:block}\n.mundo-l .figs{display:flex;flex-wrap:wrap;gap:6px 10px;margin:8px 0 0}\n.mundo-l .figs svg{display:block}\n.mundo-l .figs+small{display:block;font-size:14px;color:var(--gris);margin-top:4px}\n.mundo-l .cuaderno .prueba{font-weight:700;font-size:16px}\n@media (min-width:900px){\n  .mundo-l #papel{left:470px;top:18px;max-width:calc(100cqw - 500px);padding:12px 28px 14px;font-size:27px}\n  .mundo-l #papel button.coma{width:44px;height:46px}\n  .mundo-l #papel output{font-size:19px;bottom:-26px}\n  .mundo-l .op{text-align:center}\n  .mundo-l.m-practica #hoja{left:auto;right:24px;transform:none;bottom:24px;top:100px;width:min(620px,52cqw);max-height:none;height:auto;display:block;padding:20px 24px}\n  .mundo-l.m-practica .op{text-align:left}\n  .mundo-l.m-practica .ops{grid-template-columns:1fr}\n  .mundo-l.m-practica .btn{margin-inline:0!important;min-width:220px}\n  .mundo-l.m-practica #mandos{display:none}\n}\n@media (prefers-reduced-motion:reduce){.mundo-l #velo,.mundo-l #papel,.mundo-l #papel .que{transition:none}}","html":"<canvas id=\"mundo\" role=\"img\" aria-label=\"Un depósito con una faja, seis cajas y un camión. Iris, una lechuza con un libro, explica a un lado\"></canvas>\n<i id=\"velo\" aria-hidden=\"true\"></i>\n<header id=\"cab\"><div><h1 id=\"titulo\"></h1><p id=\"cual\"></p></div><ol id=\"partes\" aria-label=\"Partes de la lección\"></ol></header>\n<div id=\"papel\" role=\"group\" aria-label=\"La nota de Elena\" hidden></div>\n<main id=\"hoja\">\n  <p id=\"sub\" aria-live=\"polite\" hidden></p>\n  <section id=\"panel\" aria-label=\"Tu turno\"></section>\n  <p id=\"aviso\" role=\"status\"></p>\n  <div id=\"mandos\" role=\"group\" aria-label=\"Controles\" hidden><button type=\"button\" id=\"b-pausa\"></button><button type=\"button\" id=\"b-frase\"></button><button type=\"button\" id=\"b-vel\"></button><button type=\"button\" id=\"b-voz\" hidden></button><button type=\"button\" id=\"b-texto\"></button></div>\n</main>\n<dialog id=\"texto\" aria-labelledby=\"t-tit\"><button type=\"button\" id=\"t-cierra\">Cerrar</button><h2 id=\"t-tit\">El texto de la lección</h2><div id=\"t-cuerpo\"></div></dialog>"};
-G["herramientas/teoria-mundos/viaje.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/viaje.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* El guion de un mundo: qué cambia en cada frase y cuándo. Sin DOM ni dibujo. El estado es una lista de números y nombres, y sale entero
    de (frase, segundo): por eso se puede pausar, repetir una frase o saltar sin que nada quede a medias.
      Viaje.planear(S, frase, acciones) → plan { l, dur, S0, S1 }      Viaje.en(plan, t) → { S, hecho }
@@ -37,7 +37,7 @@ return { planear, en, quieta, suave };
 });
 
 };
-G["herramientas/teoria-mundos/acciones.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/acciones.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Las palabras con que se escribe una lección de un mundo: poner un valor, escribir, señalar, entrar por la pizarra y volver.
      AccionesMundo(piezas, inicio, mundo) → { pon, ya, escribe, mira, senala, suelta, calla, cero, entra, vuelve, ve, pisa, casa, mudas, LETRAS }
      ve('farol', 'girar', { lado: 'I' })  se acerca flotando a un punto del mundo · pisa('mesa', …)  lo mismo, de pie · casa('fin')  vuelve a su disco, que es donde se queda quieto
@@ -60,7 +60,7 @@ return function (piezas, inicio, mundo) {
 });
 
 };
-G["herramientas/teoria-mundos/taller3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/teoria-mundos/taller3d.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Las piezas con que se arma cualquier mundo de la teoría: mallas juntas en una sola, cielo, niebla, árboles, la barra de energía,
    letreros que siempre se leen y la luz que sale de la mano. Recibe three.js y no sabe de lecciones. */
 (function (root, fabrica) { const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.Taller3D = api; })(typeof self !== 'undefined' ? self : this, function () {
@@ -170,7 +170,7 @@ return { abrir, COLOR, lim, suave, mez };
 });
 
 };
-G["herramientas/letras-dos-comas/guion.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/letras-dos-comas/guion.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* «Dos comas»: lo que dice Iris. [id, parte, cara, texto]. Lo que se ve en cada frase está en leccion.js.
    Idea: con dos comas la nota habla de todas las cajas, porque esa parte solo añade un dato; sin comas habla de algunas, porque esa parte dice cuáles. */
 (function (root, fabrica) { const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.GuionComas = api; })(typeof self !== 'undefined' ? self : this, function () {
@@ -235,7 +235,7 @@ return { PARTES, FRASES };
 });
 
 };
-G["herramientas/letras-dos-comas/guion-voz.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/letras-dos-comas/guion-voz.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 // Lo arma herramientas/teoria-mundos/voz-a-guion.py con la grabación: no se edita a mano. La voz no vive aquí (docs/pizarra-viva.md, «Dónde va la voz»).
 (function (root, api) { if (typeof module === 'object' && module.exports) module.exports = api; else (root.TIEMPOS_VOZ = root.TIEMPOS_VOZ || {})['comas'] = api; })(typeof self !== 'undefined' ? self : this, {
 "a1": {"dur":6.95,"palabras":[["Hola",0.06,0.3],["soy",0.7,0.86],["Iris",0.94,1.34],["Estamos",1.86,2.14],["en",2.22,2.3],["un",2.34,2.38],["depósito",2.5,3.02],["y",3.46,3.5],["Elena",3.58,3.98],["tiene",4.06,4.3],["que",4.38,4.46],["mandar",4.58,4.78],["hoy",4.86,5.1],["dos",5.26,5.42],["de",5.5,5.58],["estas",5.7,5.98],["seis",6.06,6.22],["cajas",6.38,6.78]],"boca":"004472266000000006433663377733066600000000000636021466637676667310466337700666000000000663377337722667037736663666177276666643366667446607366636002666663366666062260020066000"},
@@ -294,7 +294,7 @@ G["herramientas/letras-dos-comas/guion-voz.js"] = function (window, self, docume
 });
 
 };
-G["herramientas/letras-dos-comas/motor.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/letras-dos-comas/motor.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* A quiénes alcanza una oración con «que», según sus dos comas. Es la regla, sin dibujo ni palabras de Iris.
    Nota: { antes: 'Las cajas', que: 'que tienen vidrio', resto: 'suben al camión', comas: [sí/no, sí/no] }
    Cosas: una lista de sí/no: si cada una cumple lo que dice la parte con «que».
@@ -317,7 +317,7 @@ return { tipo, escrita, sinQue, lee, siguenLosMismos };
 });
 
 };
-G["herramientas/letras-dos-comas/faja.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/letras-dos-comas/faja.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Cómo viaja cada bulto por la faja, en metros y segundos. Sin dibujo. Quién va lo dice motor.js; aquí solo pasa.
    viaje(cuántos, van) → { fin, en(t) → { cosas: [{ x, y, z }], v, compuerta: 0 cerrada a 1 abierta, empuja, luz } }
      van = todos: corren de largo, y se quedan todos en el camión. van = algunos: la puerta los revisa uno por uno; el que no pasa va a la mesa de al lado.
@@ -358,7 +358,7 @@ return { M, viaje, resto, cola, sitio, lado };
 });
 
 };
-G["herramientas/letras-dos-comas/leccion.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/letras-dos-comas/leccion.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* «Dos comas»: qué pasa en cada frase, qué se pregunta, qué se practica y qué queda en el cuaderno.
    Las palabras de Iris están en guion.js; a quiénes alcanza cada nota lo decide motor.js, y cómo viajan, faja.js. */
 (function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./guion.js') : root.GuionComas, n ? require('./motor.js') : root.MotorComas, n ? require('./faja.js') : root.Faja, n ? require('./guion-voz.js') : (root.TIEMPOS_VOZ || {}).comas, n ? require('../teoria-mundos/viaje.js') : root.Viaje, n ? require('../teoria-mundos/acciones.js') : root.AccionesMundo); if (n) module.exports = api; else root.LeccionComas = api; })(typeof self !== 'undefined' ? self : this, function (G, M, F, Voz, V, A) {
@@ -464,7 +464,7 @@ return { id: 'dos-comas', curso: 'lenguaje', titulo: 'Dos comas', tema: 'La part
 });
 
 };
-G["herramientas/letras-dos-comas/manos.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/letras-dos-comas/manos.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Las dos manos de Iris: cuál lleva cada cosa y qué hace con el libro. Solo cuentas, sin dibujo.
    Es lo mismo que usan la pizarra y los mundos (nucleo/pizarra-magica.js, `reparte`, `guarda` y `diestra`). Va aparte porque esta lección no usa
    pizarra, y cargarla entera pesaría más que la lección. dos-comas.test.js compara las dos: si allá cambia, aquí avisa.
@@ -495,7 +495,7 @@ return { reparte, libres, libro };
 });
 
 };
-G["herramientas/letras-dos-comas/mundo-deposito.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/letras-dos-comas/mundo-deposito.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* El depósito: la faja, la puerta con las palabras de la nota, el camión y el patio. Metros; y arriba; la faja va hacia +x y se mira desde +z.
    Adentro hay sombra y afuera sol: el camión espera donde empieza la luz. Un azul para las palabras con «que» y oro para las comas; nada más los usa. */
 (function (root, fabrica) { root.MundoDeposito = fabrica(); if (typeof module === 'object' && module.exports) module.exports = root.MundoDeposito; })(typeof window !== 'undefined' ? window : globalThis, function () {
@@ -603,7 +603,7 @@ return { abrir };
 });
 
 };
-G["herramientas/letras-dos-comas/escena.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/letras-dos-comas/escena.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Quien pinta «Dos comas»: el depósito, la cámara e Iris. Recibe el estado de viaje.js y no guarda nada de la lección. Es el escenario de herramientas/teoria-mundos, con un solo mundo.
    Iris escucha y pregunta desde su disco, abajo a la izquierda. Cuando explica, va volando a lo que nombra y se queda al lado, sin taparlo (docs/teoria-en-un-mundo.md); el vuelo es
    el suyo de nucleo/paseo.js. Señala con la mano que le queda más cerca, y con las dos si son dos cosas (manos.js). Su cuerpo es el de la app y aquí no se toca: solo cuelga el libro de la cadera.
@@ -703,7 +703,7 @@ root.EscenaComas = { abrir };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 };
-G["herramientas/letras-dos-comas/app.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {
+G["herramientas/letras-dos-comas/app.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* «Dos comas» en la página: un reloj, una cola de frases, la nota que se toca, las preguntas y los ejercicios. Sale del lector de herramientas/teoria-mundos.
    El reloj es la voz de Iris, si la página la trae (window.VOZ3, docs/pizarra-viva.md, «Dónde va la voz»); si no, corre solo con los mismos tiempos y van los subtítulos. Todo lo que se ve sale de (frase, segundo) con viaje.js. */
 (function () {

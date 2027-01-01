@@ -42,7 +42,7 @@ const api = {
   voz: id => (listas[id] ? `/app/pizarra/voz/${listas[id]}` : null),
   /** Trae lo que la lección necesita, en orden. Si no se sabe qué tiene voz, va con subtítulos. */
   /** `enMundo`: la versión que pasa en un lugar, si la lección la tiene. */
-  traer: (id, script, enMundo) => Promise.all([(por(id) || {}).muestra || voces || (voces = fetch('pizarra/voz/voces.json').then(r => (r.ok ? r.json() : {})).then(v => { listas = v || {}; }, () => { voces = null; })), ...archivos(id, enMundo).map(script)]),
+  traer: (id, script, enMundo) => Promise.all([voces || (voces = fetch('pizarra/voz/voces.json').then(r => (r.ok ? r.json() : {})).then(v => { listas = v || {}; }, () => { voces = null; })), ...archivos(id, enMundo).map(script)]),
 };
 root.Pizarras = api; if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

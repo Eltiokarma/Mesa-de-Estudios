@@ -51,7 +51,7 @@ for f in sorted(glob.glob('app/mundos/*.js')):
     nombres.append('mundo-' + os.path.basename(f)[:-3]); json.dump({f: open(f, encoding='utf8').read()}, open(f'{sal}/paquetes/{nombres[-1]}.json', 'w'), ensure_ascii=False, separators=(',', ':')); donde[f] = [len(nombres) - 1]
 # Las grabaciones, una lección por paquete, y la lista de cuáles tienen voz.
 if len(sys.argv) > 2:
-    TILO = {'rosa': 'voz1.js', 'doble': 'voz2.js', 'rampa': 'voz3.js', 'nico': 'voz4.js', 'energia': 'voz-energia.js'}; VOZ = {}
+    TILO = {'rosa': 'voz1.js', 'doble': 'voz2.js', 'rampa': 'voz3.js', 'nico': 'voz4.js', 'energia': 'voz-energia.js', 'cebolla': 'voz-osmosis.js'}; VOZ = {}
     for k in sorted({os.path.basename(f)[8:-3] for f in glob.glob('app/pizarra/leccion-*.js') if not f.endswith('.test.js')} | {os.path.basename(f)[:-3] for f in glob.glob('app/mundos/*.js')}):
         v = TILO.get(k, k + '.js'); f = f'app/pizarra/voz/{v}'; de_ella = [c for c in (os.path.join(q, v) for q in sys.argv[2:]) if os.path.isfile(c)]
         if de_ella: VOZ[k] = v; nombres.append('voz-' + k); json.dump({f: open(de_ella[0], encoding='utf8').read()}, open(f'{sal}/paquetes/voz-{k}.json', 'w'), separators=(',', ':')); donde[f] = [len(nombres) - 1]

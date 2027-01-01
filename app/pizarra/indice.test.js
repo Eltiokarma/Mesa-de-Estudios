@@ -19,7 +19,7 @@ test('cada lección apunta a un tema que existe y todos sus archivos están', ()
 test('una lección de muestra es de un curso en preparación, dice quién la da y su tema todavía no existe: no cuenta en el avance', () => {
   const { LISTA } = require('../sala/salones.js'), sitios = LISTA.flatMap(s => s.cursos), us = new Set(cat.cursos.flatMap(c => c.unidades.map(u => u.id))), cursos = new Set(cat.cursos.map(c => c.id));
   assert.deepEqual(P.LISTA.filter(q => q.muestra).map(q => q.id).sort(), Object.keys(MUESTRAS).sort());
-  for (const [id, [curso, quien]] of Object.entries(MUESTRAS)) { const q = P.por(id); assert.equal(q.curso, curso); assert.equal(q.quien, quien); assert.ok(!cursos.has(curso), `${curso} ya está en el catálogo: dale su tema a la lección`); assert.ok(!us.has(q.unidad), id); assert.ok(q.pregunta.length > 10, id); assert.ok(sitios.includes(curso), curso); assert.equal(P.voz(id), null, 'va con subtítulos'); }
+  for (const [id, [curso, quien]] of Object.entries(MUESTRAS)) { const q = P.por(id); assert.equal(q.curso, curso); assert.equal(q.quien, quien); assert.ok(!cursos.has(curso), `${curso} ya está en el catálogo: dale su tema a la lección`); assert.ok(!us.has(q.unidad), id); assert.ok(q.pregunta.length > 10, id); assert.ok(sitios.includes(curso), curso); }
 });
 
 test('la lección que pasa en un mundo baja lo suyo y nada más: en la pizarra no se piden los mundos, ni al revés', () => {

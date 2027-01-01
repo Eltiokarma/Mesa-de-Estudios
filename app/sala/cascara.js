@@ -173,7 +173,7 @@ function vPizarra(x, q) {
   const vista = id => { x.est.pizarras = Object.assign({}, x.est.pizarras, { [id]: new Date().toLocaleDateString('en-CA') }); x.guardar(); x.marcarDia(); };
   const enMundo = q.sinPizarra || q.mundo && !plana() && !sin3D();
   Promise.all([enMundo ? null : estilo('pizarra/pizarra.css'), Pizarras.traer(q.id, x.script, enMundo), plana() ? null : x.tres().catch(() => null)]).then(async () => {
-    const voz = enMundo ? await suVoz(q.id, x.script) : null;
+    const voz = enMundo && !plana() && root.THREE ? await suVoz(q.id, x.script) : null;      // en texto no hace falta
     if (fuera || location.hash !== aqui || !caja()) return;
     // Las que pasan en un lugar traen su propio lector.
     if (enMundo) { const l = Pizarras.de(q.curso), z = l[l.indexOf(q) + 1]; lector = Mundos.abrir(caja(), q.id, { voz, quieto: () => S.quieto(), sin3D: plana() || !root.THREE, alTerminar: () => vista(q.id), sigue: z ? { h: `#/pizarra/${z.id}`, t: `Siguiente: ${z.nombre}` } : u ? { h: `#/unidad/${E(u.id)}`, t: `Ir a ${u.nombre}` } : null }); return; } const ids = Pizarras.de(q.curso).filter(z => !z.sinPizarra).map(z => z.id);

@@ -30,5 +30,11 @@ test('antes de empezar, cada lección dice su pregunta', () => {
 test('dos lecciones pueden llamar igual a una frase: cada una habla solo con su voz', () => {
   const M = path.join(__dirname, '../../app/'), abrir = fs.readFileSync(M + 'mundos/abrir.js', 'utf8'), sala = fs.readFileSync(M + 'sala/cascara.js', 'utf8'), ids = k => Object.keys(require(`./leccion-${k}.js`).frases);
   assert.ok(ids('energia').some(id => ids('rosa-mundo').includes(id)), 'si ya no se repite ningún nombre, esta prueba sobra');
+  assert.match(abrir, /for \(const a of sonando\.splice\(0\)\) a\.pause\(\)/, 'al salir a media frase, se calla');
   assert.match(abrir, /propio\.VOZ3 = op\.voz \|\| \{\}/); assert.match(sala, /Mundos\.abrir\(caja\(\), q\.id, \{ voz,/);
+});
+
+test('ninguna grabación entra al repositorio, que es público', () => {
+  for (const id of A.TODO) assert.ok(!/SUQz[A-Za-z0-9+/]{200}/.test(fs.readFileSync(path.join(D, `${id}.js`), 'utf8')), id);
+  assert.deepEqual(fs.readdirSync(path.join(D, '../pizarra/voz')).filter(f => f !== 'voces.json' && !/\.md$/.test(f)), []);
 });

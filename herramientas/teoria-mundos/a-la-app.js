@@ -25,7 +25,7 @@ function estilo(css) {
 }
 /** De la página queda el cuerpo, sin los guiones. */
 const cuerpo = html => /<body>([\s\S]*)<\/body>/.exec(html)[1].replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '').trim();
-const guion = f => `G[${JSON.stringify(f)}] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia) {\n${lee(f).replace(/(['"`])app\/(sala|personajes|pizarra)\//g, '$1$2/').replace(/(^|[^.\w])(innerWidth|innerHeight)\b/g, '$1window.$2').replace(/(document\.body\.classList\.\w+\(')/g, '$1m-')}\n};\n`;
+const guion = f => `G[${JSON.stringify(f)}] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {\n${lee(f).replace(/(['"`])app\/(sala|personajes|pizarra)\//g, '$1$2/').replace(/(^|[^.\w])(innerWidth|innerHeight)\b/g, '$1window.$2').replace(/(document\.body\.classList\.\w+\(')/g, '$1m-')}\n};\n`;
 // Lo que piden tres lecciones o más va aparte, en comun.js, y baja una sola vez. «Dos comas» usa tan poco de eso que lo lleva consigo.
 const SUELTAS = ['comas'], veces = {}; for (const [k, q] of Object.entries(LECCIONES)) if (!SUELTAS.includes(k)) for (const f of q.guiones) veces[f] = (veces[f] || 0) + 1;
 const comunes = Object.keys(veces).filter(f => veces[f] > 2), CAB = '/* Lo arma herramientas/teoria-mundos/a-la-app.js: no se edita aquí. Lo abre app/mundos/abrir.js. */\n(function (M) {\nconst G = M.guiones || (M.guiones = {});\n', PIE = '})(window.MundosApp || (window.MundosApp = {}));\n';
