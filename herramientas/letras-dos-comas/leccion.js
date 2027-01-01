@@ -14,7 +14,7 @@ const van = (k, a, b) => M.lee(nota(k, a, b), CASOS[k].cosas).van, fin = (k, v) 
 const inicio = { camara: V.quieta('lugar'), caso: 0, c1: 1, c2: 1, quitada: 0, letrero: 0, viaje: '11', t: 0, nota: 0, brilla: '', cuenta: -1, rDice: 0, rNo: 0, rEsp: 0, rExp: 0, corte: 0, tilo: V.quieta('disco'), cara: 'calma', mira: 'alumno', senala: null };
 const corre = (k, v, o = {}) => ({ en: o.en === undefined ? 0 : o.en, mas: o.mas || 0, dura: fin(k, v) / (o.ritmo || 1), lineal: 1, pon: { t: fin(k, v) } });
 /** La puerta revisa al paso de la voz: la caja con vidrio pasa cuando Iris dice «la deja pasar» y la que no tiene se aparta cuando dice «la aparta». Las demás, más rápido. */
-const revisa = v => [{ en: .1, hasta: 'tiene', t: 2 }, { hasta: 'deja', t: 2.63 }, { hasta: 'pasar', t: 3.4 }, { hasta: 'no', t: 3.72 }, { hasta: 'la#4', t: 4.2 }, { dura: 3.4, t: fin(0, v), curva: z => z * (1 + z) / 2 }].map(({ t, ...a }) => Object.assign({ lineal: 1, pon: { t } }, a));
+const revisa = v => [{ en: .1, hasta: 'tiene', t: 2 }, { hasta: 'deja', t: 2.63 }, { hasta: 'pasar', t: 3.4 }, { hasta: 'no', t: 3.72 }, { hasta: 'la#4', t: 4.1 }, { dura: 3.4, t: fin(0, v), curva: z => z * (1 + z) / 2 }].map(({ t, ...a }) => Object.assign({ lineal: 1, pon: { t } }, a));
 /** Un corte: la pantalla se cubre, cambia lo que haya que cambiar y se descubre. */
 const corte = (en, pon, cam) => [{ en, pon: { corte: 1 }, dura: .32 }, { en, mas: .34, pon, dura: 0 }, ...(cam ? [{ en, mas: .34, camara: cam, dura: 0 }] : []), { en, mas: .42, pon: { corte: 0 }, dura: .4 }];
 /* Iris se mueve por una razón: ir a lo que toca mirar o mostrarlo desde el otro lado. Antes de una pregunta, de un juego o de la práctica vuelve a su disco y ahí se queda (docs/teoria-en-un-mundo.md). */
@@ -23,7 +23,7 @@ const sobreCola = (en, dura) => ve('cola', en, { lado: 'arriba', al: .38, dura }
 const HACE = {
   a1: [{ en: 0, mira: 'alumno', gesto: 'saluda', lado: 'I' }, { en: .4, camara: 'todo', dura: 3 }, { en: 'dos', gesto: 'abre' }, sobreCola('Estamos', 2.4), { en: 'dos', mira: 'cola' }, { en: 'fin', mira: 'alumno' }],
   a2: [{ en: 0, camara: 'cola', dura: 1.6 }, { en: 'dos', mira: 'copa' }, { en: 'copa', senala: VIDRIO, mira: VIDRIO }, { en: 'fin', senala: null, mira: 'alumno' }],
-  a3: [{ en: 0, camara: 'todo', dura: 1.8 }, { en: 'faja', senala: 'faja', mira: 'faja' }, sobreCamion('que', 2), { en: 'camion', senala: 'camion', mira: 'camion' }, { en: 'Supon', senala: null, mira: 'alumno', gesto: 'abre' }, casa('Supon', 1.8)],
+  a3: [{ en: 0, camara: 'todo', dura: 1.8 }, { en: 'faja', senala: 'faja', mira: 'faja' }, sobreCamion('que', 1.8), { en: 'camion', senala: 'camion', mira: 'camion' }, { en: 'Supon', senala: null, mira: 'alumno', gesto: 'abre' }, casa('Supon', 1.8)],
   a4: [{ en: 0, pon: { nota: 1 }, dura: .5 }, { en: 0, mira: 'nota' }, { en: 'Lleva', pon: { brilla: 'comas' }, dura: 0 }, { en: 'Lleva', mira: 'alumno', gesto: 'abre' }],
   a5: [{ en: 0, pon: { brilla: '' }, dura: 0 }, { en: 0, mira: 'faja' }, { en: 'cuantas', mira: 'alumno', gesto: 'espera', lado: 'I' }],
   aa: [{ en: 0, mira: 'alumno', gesto: 'abre' }], ab: [{ en: 0, mira: 'alumno', gesto: 'asiente' }], ac: [{ en: 0, mira: 'alumno', gesto: 'abre' }], an: [{ en: 0, mira: 'alumno', gesto: 'asiente' }],
