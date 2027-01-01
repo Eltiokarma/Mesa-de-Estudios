@@ -32,3 +32,16 @@ test('Bruna cuenta átomo por átomo y enfrenta las palmas como una balanza', ()
     assert.deepEqual(sube, [1, 2]); assert.ok(alto[1] > .04, `con 2 y 1, la mano de «antes» baja: ${alto[1]}`); assert.ok(Math.abs(alto[0]) < .02, `con 2 y 2 quedan parejas: ${alto[0]}`); assert.equal(S.V.dO, 2); }
 });
 test('la cuenta sale igual si se salta a la mitad o se repite', () => { const D = AG.def, S = { V: Object.assign({}, D.inicio), u: {}, c: D.mira }, p = V.planear(D, S, G.c1, AG.frases.c1, { vista: 'pc' }), r = p.l[0], a = V.en(p, r.t0 + (r.t1 - r.t0) * .6), b = V.en(p, r.t0 + (r.t1 - r.t0) * .6); assert.deepEqual(a.S, b.S); assert.equal(a.S.V.aH, 1); assert.equal(p.S1.V.aH, 2); });
+
+// ---------- Las dos manos: valen para los ocho, en la pizarra y en los mundos 3D (docs/pizarra-viva.md) ----------
+const OCHO = ['tilo', 'bruna', 'neri', 'iris', 'mara', 'luma', 'nox', 'faro'].map(n => M.diestra(JSON.parse(fs.readFileSync(path.join(__dirname, `../app/personajes/${n}.json`), 'utf8'))));
+const cruza = (a, b, c, d) => { const g = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); return g(a, b, c) * g(a, b, d) < 0 && g(c, d, a) * g(c, d, b) < 0; };
+const hombros = f => ({ I: f.j.braI, D: f.j.braD }), LEJOS = [-2.4, -1.2, -.7, .7, 1.2, 2.4], ALTO = [.1, .5, .9, 1.4];
+test('una cosa la lleva el brazo que le queda más cerca, y la luz no le cruza la cabeza ni el pecho', () => { for (const f of OCHO) for (const x of LEJOS) for (const y of ALTO) { const q = [x, y, 0], { r, b } = M.reparte([q], hombros(f)), l = x < 0 ? 'I' : 'D', m = b[l]; assert.deepEqual(r, [l], `${f.id} ${x} ${y}`); for (let z = 0; z <= 1; z += .05) { const c = M.camino(m, q, z, .7, 'onda'); assert.ok(Math.abs(c[0]) >= Math.abs(m[0]) - .01 && Math.abs(c[0]) > .15, `${f.id} ${x} ${y}: la luz pasa por encima de él`); } } });
+test('no cambia de mano por una diferencia chica', () => { const h = hombros(OCHO[2]); assert.deepEqual(M.reparte([[.02, .5, 0]], h, ['I']).r, ['I']); assert.deepEqual(M.reparte([[-.02, .5, 0]], h, ['D']).r, ['D']); });
+test('con dos, tres o cuatro cosas trabajan las dos manos, ninguna lleva más de dos y las líneas de una no cruzan las de la otra', () => {
+  for (const f of OCHO) for (const n of [2, 3, 4]) for (let k = 0; k < 60; k++) {
+    const az = i => { const v = Math.sin((k * 7 + i * 13 + n) * 12.9898) * 43758.5453; return v - Math.floor(v); }, lado = [-1, 1, 0][k % 3], qs = Array.from({ length: n }, (_, i) => [lado ? lado * (.9 + 1.6 * az(i)) : (i % 2 ? 1 : -1) * (.5 + 1.6 * az(i)), .1 + 1.2 * az(i + 9), 0]), { r, b, gira } = M.reparte(qs, hombros(f)), de = l => r.filter(x => x === l).length;
+    assert.ok(de('I') && de('D') && de('I') <= 2 && de('D') <= 2, `${f.id} ${n}: ${r}`); assert.equal(gira, lado); qs.forEach((p, i) => qs.forEach((q, j) => { if (r[i] === 'I' && r[j] === 'D') assert.ok(!cruza(b.I, p, b.D, q), `${f.id} ${n}: se cruzan ${JSON.stringify(qs)}`); }));
+  }
+});

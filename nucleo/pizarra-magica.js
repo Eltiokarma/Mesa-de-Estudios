@@ -58,6 +58,24 @@ function guarda(m, f) {
   for (let i = 0; i < m.n; i++) if (es(i)) { va[i] = 1; m.pos[3 * i] = -m.pos[3 * i] - .035; m.pos[3 * i + 1] += .03; m.pos[3 * i + 2] -= .02; m.nor[3 * i] *= -1; for (let k = 0; k < 4; k++) m.hue[4 * i + k] = Cuerpo.N.cadera; }
   for (let i = 0; i + 2 < m.ix.length; i += 3) if (va[m.ix[i]]) { const t = m.ix[i + 1]; m.ix[i + 1] = m.ix[i + 2]; m.ix[i + 2] = t; } return m;
 }
+// ---------- Las dos manos: las usan la pizarra y los mundos 3D ----------
+/* Cada cosa va con la mano que le queda más cerca; si son dos o más trabajan las dos, y con cuatro cada una lleva dos. Todo en los metros de él, de frente: 'I' es el lado de x negativa. */
+/** Dónde queda la muñeca para llevar algo hacia q desde el hombro h. Hacia su lado se estira; si cruza por delante va corta, y si apunta alto se abre, para no taparse la cara. */
+function brazo(l, h, q, r = .28) { const s = l === 'I' ? -1 : 1, dx = q[0] - h[0], dy = q[1] - h[1], n = hypot(dx, dy) || 1, c = s * dx / n, y = lim(dy / n, -.55, .8), x = mez(c > 0 ? max(c, .3) : .42 * c, .62, suave((y - .2) / .4)), w = hypot(x, y, .42); return [h[0] + s * r * x / w, h[1] + r * y / w - (y < 0 ? 0 : .02), h[2] + r * .42 / w]; }
+/** Qué mano lleva cada cosa y dónde se pone: los puntos → { r: ['I', 'D', …], b: { I, D }, gira }. Prueba los repartos y se queda con el de líneas que no se cruzan y son más cortas.
+    `antes`: el de hace un rato; no cambia de mano por una diferencia chica. Si son varias y todas quedan al mismo lado, se voltea hacia allá (`gira`, −1 o 1): la mano de ese lado va alta, y la otra, baja y delante del pecho. */
+const cruzan = (a, b, c, d) => { const g = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); return g(a, b, c) * g(a, b, d) < 0 && g(c, d, a) * g(c, d, b) < 0; };
+function reparte(qs, h, antes = []) {
+  const n = qs.length, xs = qs.map(q => q[0]), gira = n > 1 ? (max(...xs) < .12 ? -1 : min(...xs) > -.12 ? 1 : 0) : 0, cerca = gira < 0 ? 'I' : 'D'; let r = [], b = { I: null, D: null }, menos = Infinity;
+  const pone = (l, qs) => { const m = brazo(l, h[l], [0, 1].map(i => qs.reduce((a, q) => a + q[i], 0) / qs.length)), o = h[cerca]; return !gira ? m : l === cerca ? [m[0], max(m[1] + .03, o[1] + .05), m[2]] : [gira * .07, o[1] - .17, o[2] + .27]; };
+  for (let k = 0; n && k < 1 << n; k++) {
+    const p = qs.map((_, i) => 'ID'[k >> i & 1]), de = l => qs.filter((_, i) => p[i] === l), A = de('I'), B = de('D'); if (n > 1 && (!A.length || !B.length) || A.length > 2 || B.length > 2) continue; const c = { I: A.length ? pone('I', A) : null, D: B.length ? pone('D', B) : null }; let t = 0;
+    qs.forEach((q, i) => { const m = c[p[i]]; t += hypot(q[0] - m[0], q[1] - m[1]) - (antes[i] === p[i] ? .05 : 0); }); for (const q of A) for (const w of B) if (cruzan(c.I, q, c.D, w)) t += 9; if (t < menos - 1e-9) { menos = t; r = p; b = c; }
+  } return { r, b, gira };
+}
+/** La luz va derecho de la mano a la cosa, con la manera de cada quien en chico: Bruna recta, Neri en onda, Faro con un quiebre, los demás apenas en arco. `k`: con varias a la vez, más chico, para que no se enreden. */
+const zig = z => (z < .3 ? z / .3 : z < .62 ? 1 - (z - .3) / .16 : z < .9 ? -1 + (z - .62) / .19 : .47 * (1 - (z - .9) / .1));
+function camino(a, b, z, t, luz, k = 1) { const L = hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), s = sin(PI * z), y = luz === 'recta' ? 0 : luz === 'quiebra' ? zig(z) * min(L * .04, .13) : luz === 'onda' ? s * (min(L * .025, .1) + sin(z * 3 * PI - t * 5) * min(L * .022, .07)) : s * min(L * .05, .2); return [mez(a[0], b[0], z), mez(a[1], b[1], z) + y * k, mez(a[2], b[2], z)]; }
 const LARGO = .285;                            // hasta dónde llega el brazo, sin estirarse del todo
 function director(actor, def, op = {}) {
   const E = ESTILOS[def.quien] || ESTILOS.tilo, corre = Viva.manera(def).corre, quieto = () => !!op.quieto && !!op.quieto(), mundo = op.mundo, vista = () => (op.vista ? op.vista() : 'pc'), pl = () => PLANO[vista()];
@@ -190,5 +208,5 @@ function director(actor, def, op = {}) {
     ponte(x, h, ya) { pisa(PUBLICO, ya); }, mira,
   };
 }
-return { PLANO, ESTILOS, diestra, guarda, ventana, entre, cuadro, dentro, luz, enTabla, zona, director };
+return { PLANO, ESTILOS, diestra, guarda, ventana, entre, cuadro, dentro, luz, enTabla, zona, director, brazo, reparte, camino };
 });
