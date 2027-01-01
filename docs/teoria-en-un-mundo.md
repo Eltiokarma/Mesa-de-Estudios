@@ -73,6 +73,10 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 - **Antes de una pregunta o de que el alumno use sus manos, en casa y quieto.** Lo cuida `probar-mundo.js`. Entre pregunta y pregunta se queda donde estaba, sin mecerse.
 - El lado se elige por los letreros: si «3 que suben» va a la derecha, él va a la izquierda. `node mirar.js mide <página> nada` recorre la lección sin pintar y dice en qué segundo tapa un letrero o la cosa, o se sale.
 - Con `pasea: 1` en la lección, las pruebas piden además que pase fuera del disco buena parte del tiempo.
+- En un celular casi nunca cabe al costado. `escenario.js` baja al compañero, de a poco, al piso libre de adelante; `bulto(q, S, alta)` recibe si es celular, para que el mundo agrande la cosa cuando su letrero va al lado.
+- `bulto` cuenta también la flecha y el letrero de la cosa, mientras se ven: si crecen, él se corre.
+- Las dos manos dicen una relación, no adornan: las dos partes de la barra en «se repartió», la salida y el carrito en «la misma altura», la gota y el carrito antes de preguntar cuál llega más rápido. Si la luz de una cruza un letrero, se señala el borde y no el centro.
+- Las cinco de Tilo (`rosa`, `doble`, `rampa`, `nico`, `energia`) ya van así. La montaña rusa no usa `acciones.js`: escribe el mismo sitio a mano con `junto(punto, en, dura, 'lado=D:al=.42')`.
 
 **7. Cada magnitud con su medida.** La altura va en metros, en una cota de tinta. La energía va en partes de la barra («3 de 4 partes»), nunca en metros: un rótulo «15 metros, energía potencial» enseña que la energía se mide en metros. Y lo que se dice igual se ve igual: si dos cosas bajan 20 metros, salen y llegan a la misma altura en la pantalla, a la misma distancia de la cámara.
 
