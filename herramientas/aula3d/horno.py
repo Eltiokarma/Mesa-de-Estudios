@@ -1,6 +1,6 @@
 """El horno del aula: arma una pieza en Blender, le hornea la luz de Cycles en una textura y la exporta liviana.
 
-    python horno.py <curso|aula|mesa> <carpeta> [--lado 1024] [--muestras 96] [--rapido] [--foto]
+    python horno.py <aula|aula-letras|patio|mesa> <carpeta> [--lado 1024] [--muestras 96] [--rapido] [--foto]
 
 Entrada:  modulos/<nombre>.py con una función armar(k). k son las piezas de base (kit.py). Medidas en metros, z arriba,
           origen en el piso, al centro de la planta del módulo; el pasillo queda hacia -y y la pared hacia +y.
@@ -12,6 +12,7 @@ import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 import kit, plano
 
+PATIO = False
 def limpiar():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -40,12 +41,35 @@ def unir(objs):
     bpy.context.view_layer.objects.active = nuevos[0]; bpy.ops.object.join(); return bpy.context.object, piezas
 
 def desplegar(o, lado):
+    """Un material que empieza con «cielo» está lejos y es liso: se encoge mientras se reparte la textura, para que no se la lleve toda."""
+    me = o.data; li = [i for i, m in enumerate(me.materials) if m and m.name.startswith('cielo')] if PATIO else []; co = None
+    if li: co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); q = co.reshape(-1, 3).copy(); v = {x for p in me.polygons if p.material_index in li for x in p.vertices}; v = list(v); q[v] *= .035; me.vertices.foreach_set('co', q.ravel()); me.update()
+    repartir(o, lado)
+    if li: me.vertices.foreach_set('co', co); me.update()
+def repartir(o, lado):
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
     while o.data.uv_layers: o.data.uv_layers.remove(o.data.uv_layers[0])
     o.data.uv_layers.new(name='luz'); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=0, area_weight=0.2, scale_to_bounds=False)
     bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale(); bpy.ops.uv.pack_islands(rotate=True, margin_method='FRACTION', margin=1.5 / lado, shape_method='AABB')
     bpy.ops.object.mode_set(mode='OBJECT')
+
+def como_el_gemelo(o, base):
+    """Los dos salones comparten malla: el segundo usa las uv del primero (base.bin), triángulo por triángulo, y así solo baja su luz."""
+    f = json.load(open(base + '.json')); b = open(base + '.bin', 'rb').read(); n = f['v']; q = np.frombuffer(b, '<u2', n * 3).reshape(-1, 3).astype(int); w = np.frombuffer(b, '<u2', n * 2, n * 6).reshape(-1, 2) / 65535
+    ix = np.frombuffer(b, '<u2' if f['corto'] else '<u4', f['i'], n * 10).astype(int).copy()
+    for p in f['partes']: ix[p['i0']:p['i0'] + p['i']] += p['v0']
+    def clave(t):      # las tres esquinas, desde la menor y sin cambiar el sentido
+        k = min(range(3), key=lambda i: t[i]); return (t[k], t[(k + 1) % 3], t[(k + 2) % 3]), k
+    mapa = {}
+    for t in ix.reshape(-1, 3): c, k = clave([tuple(q[v]) for v in t]); mapa.setdefault(c, []).append([w[t[(k + j) % 3]] for j in range(3)])
+    me = o.data; me.calc_loop_triangles(); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); P = np.stack([co[:, 0], co[:, 2], -co[:, 1]], 1); Q = np.round((P - P.min(0)) / f['esc']).astype(int); uv = me.uv_layers[0].data; faltan = 0
+    for t in me.loop_triangles:
+        c, k = clave([tuple(Q[v]) for v in t.vertices]); r = mapa.get(c)
+        if not r: faltan += 1; continue
+        e = r.pop(0) if len(r) > 1 else r[0]
+        for j in range(3): uv[t.loops[(k + j) % 3]].uv = e[j]
+    assert not faltan, f'{faltan} triángulos no están en {base}: los salones ya no son gemelos'
 
 def curva(x):
     """Curva de película suave (Hable reducida): las luces no se queman y los medios conservan su color."""
@@ -106,15 +130,17 @@ def hornear_piso(o, a):
     # Las rayas de la cancha van a 4 mm del piso: si dieran sombra, lo dejarían negro debajo y se les vería un borde sucio.
     for q in bpy.context.scene.objects:
         if q.type == 'MESH' and any(m and m.name.startswith('raya') and not m.name.startswith('raya-c') for m in q.data.materials): q.visible_shadow = q.visible_diffuse = q.visible_glossy = False
-    lado = max(512, a.lado // 2); f = alisar(hornear(o, lado, None, lado * 2)); from PIL import Image
+    lado = max(512, a.lado // 2); an, al = (lado * 2, lado) if o['piso'] == 2 else (lado, lado * 2); f = alisar(hornear(o, an, None, al));      # el patio es ancho; el salón, largo
+    from PIL import Image
     Image.fromarray((np.clip(curva(f[::-1, :, :3]), 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(a.sal, a.que + '-piso.webp'), quality=82, method=6)
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument('que'); p.add_argument('sal'); p.add_argument('--lado', type=int, default=1024); p.add_argument('--muestras', type=int, default=96); p.add_argument('--rapido', action='store_true'); p.add_argument('--solo-piso', action='store_true'); p.add_argument('--sin-piso', action='store_true'); p.add_argument('--foto', action='store_true'); p.add_argument('--ojo', help='x,y,z,ax,ay,az,campo vertical'); p.add_argument('--ancho', type=int, default=900); p.add_argument('--altof', type=int, default=900)
     a = p.parse_args(sys.argv[1:]); os.makedirs(a.sal, exist_ok=True); t0 = time.time()
     if a.rapido: a.lado, a.muestras = 512, 16
-    limpiar(); s = escena(a.muestras); m = importlib.import_module(f'modulos.{a.que}')
-    m.armar(kit); objs = list(s.objects); suyos = [o for o in objs if o.type not in ('LIGHT', 'CAMERA')]
+    global PATIO; PATIO = a.que == 'patio'
+    limpiar(); s = escena(a.muestras); aula = a.que.startswith('aula'); m = importlib.import_module('modulos.' + ('aula' if aula else a.que))
+    m.armar(kit, *([plano.salon_de(a.que)] if aula else [])); objs = list(s.objects); suyos = [o for o in objs if o.type not in ('LIGHT', 'CAMERA')]
     cam = plano.ambiente(kit, a.que)          # el salón alrededor: su piso, su pared y sus luces, para que la luz sea la del aula
     if a.foto:
         s.camera = cam; s.render.resolution_x, s.render.resolution_y = a.ancho, a.altof
@@ -123,7 +149,9 @@ def main():
     piso = [q for q in suyos if q.get('piso')]; suyos = [q for q in suyos if not q.get('piso')]
     if piso and not a.sin_piso: hornear_piso(piso[0], a)
     if a.solo_piso: return
-    o, piezas = unir(suyos); desplegar(o, a.lado); t1 = time.time(); f = hornear(o, a.lado, cam); t2 = time.time(); np.save('/tmp/crudo.npy', f) if a.rapido else 0; f = alisar(f); base = os.path.join(a.sal, a.que)
+    o, piezas = unir(suyos); desplegar(o, a.lado); gemelo = a.que == 'aula-letras'
+    if gemelo: como_el_gemelo(o, os.path.join(a.sal, 'aula') if os.path.exists(os.path.join(a.sal, 'aula.bin')) else os.path.join(AQUI, '../../app/sala/aula/aula'))
+    t1 = time.time(); f = hornear(o, a.lado, cam); t2 = time.time(); np.save('/tmp/crudo.npy', f) if a.rapido else 0; f = alisar(f); base = os.path.join(a.sal, a.que)
     nt, nv = exportar(o, piezas, curva(f[..., :3]), base); kb = lambda x: round(os.path.getsize(base + x) / 1024)
     print(json.dumps({'que': a.que, 'triangulos': nt, 'vertices': nv, 'bin_kb': kb('.bin'), 'webp_kb': kb('.webp'), 'piezas': [q['n'] for q in piezas if q['n']], 'armar_s': round(t1 - t0), 'hornear_s': round(t2 - t1), 'total_s': round(time.time() - t0)}, ensure_ascii=False))
 if __name__ == '__main__': main()

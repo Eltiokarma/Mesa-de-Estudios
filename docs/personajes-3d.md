@@ -119,6 +119,28 @@ Kaira lleva 17 670 triángulos; con 14 250 los ocho se ven igual de lisos y baja
 
 Medido el 1 de enero en una computadora sin tarjeta de video: en la entrada del salón los ocho pasan de 10 900 a 17 500 triángulos, así que el salón sube de unos 70 000 a unos 77 000, con un tope de 88 000. En un curso hay hasta 10 200 en cuadro. El hueco de la lección pasa de 1,5 a 2,0 ms por cuadro a 72 px, y de 8,7 a 8,9 ms a 216 px. Falta un celular real.
 
+## En los dos salones
+
+Cada salón tiene a los suyos: ocho en ciencias, con Kaira en Biología, e Iris en letras, que atiende Razonamiento verbal y Lenguaje desde el mismo sitio. En letras, si tu última lección es de ciencias, te acompaña ella.
+
+**Nadie vive clavado en su puesto** (`app/sala/aula-personajes.js`, con las maneras de ir de `nucleo/paseo.js`):
+
+| Cuándo | Qué pasa |
+| --- | --- |
+| Entras a un curso | Su compañero viene hacia ti flotando, saluda y vuelve a su sitio en unos cuatro segundos |
+| Te quedas mirando | Cambia de sitio, a pie o flotando, y desde ahí muestra lo suyo o te atiende |
+| Tocas un tema | Vuelve a su puesto, donde no tapa nada, y lo señala. Mientras dure, no pasea |
+| Estás en tu mesa o caminando | Los demás pasean de a uno o dos entre los que ves: van a otro sitio suyo o visitan al vecino y se saludan |
+| Sales al patio | El de tu mesa sale contigo y va un poco adelante; al entrar a un salón, vuelve a su puesto |
+| Abres una lección o resuelves | Todo queda quieto |
+| Pasan 75 s sin que toques nada (30 en un celular) | Cada uno vuelve a lo suyo y el salón deja de dibujarse: no gasta batería |
+
+- **Dónde pueden pararse** lo mide `herramientas/personajes3d/sitios.js` y va en `sitios.json`: el sitio de siempre y, en `mas`, hasta cuatro más por curso y por pantalla, con su altura de vuelo. Todos cumplen lo mismo: piso libre, dentro del cuadro y sin tapar un tema ni el proyector.
+- **Los de lejos cuestan menos.** El que pasea mueve todo el cuerpo; los que esperan respiran a diez cuadros por segundo. En un celular pasea uno a la vez.
+- Con movimiento reducido no viaja nadie.
+- En un celular se cambia antes a la malla liviana: ahí se ven más chicos.
+- **Cambiar un modelo** es cambiar sus cinco archivos de `app/personajes/` (`armar.js <id>`); si cambió de ancho o de alto, además `sitios.js`.
+
 ## En la lección
 
 `mascota.json` trae `"cuerpo": "<id>"`. Primero se pinta el SVG de siempre; cuando el navegador está libre llega el 3D y lo reemplaza. Si algo falla, queda el SVG. `data-expresion` (E0 a E9, ya lo pone `app/teoria.js`) manda sobre la cara; la pose es la de siempre. Pinta a 30 cuadros mientras reacciona, de dos a tres segundos, y se apaga. Para volver al SVG basta con borrar `cuerpo`.

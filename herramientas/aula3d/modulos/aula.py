@@ -10,8 +10,10 @@ class como:
     def __enter__(s): import bpy; s.a = set(bpy.data.objects)
     def __exit__(s, *_):
         import bpy
-        for o in set(bpy.data.objects) - s.a: o['pieza'] = s.n; o['eje'] = (0, 0, 0)
-def armar(k):
+        for o in set(bpy.data.objects) - s.a:
+            if 'pieza' not in o: o['pieza'] = s.n; o['eje'] = (0, 0, 0)
+def armar(k, salon='ciencias'):
+    """Los dos salones son gemelos: la misma malla. Cambian el color de los banderines y la sombra de lo que tiene adentro cada uno."""
     random.seed(5)
     crema = k.mat('crema', 'f6eddc', 0, .85); zoc = k.mat('zocalo', '78aba7', 0, .6); lista = k.madera('lista', 'c18a54', '94653a', 2, .45); techo = k.mat('techo', 'f2e9d8', 0, .9); viga = k.madera('viga', 'd3a874', 'ab7f50', 1.2, .55)
     hierro = k.mat('hierro', '3a3532', .6, .45); la = k.LATON()
@@ -32,7 +34,11 @@ def armar(k):
     def frente(y, s):
         yy = y + s * .05; k.caja((W, .1, 1.25), (0, yy, .625), zoc, 0); k.caja((W, .1, H - 1.25), (0, yy, (H + 1.25) / 2), crema, 0); k.caja((W, .06, .1), (0, y - s * .02, 1.3), lista, .01)
     frente(L, 1)
-    with como('sur'): frente(0, -1); puerta(k, lista, la)
+    def sur():      # el muro de la entrada, con su hueco: la puerta se abre de verdad (las hojas son piezas aparte)
+        v = 1.05; a = (W / 2 - v); z = 2.55
+        for s in (-1, 1): x = s * (v + a / 2); k.caja((a, .1, 1.25), (x, -.05, .625), zoc, 0); k.caja((a, .1, z - 1.25), (x, -.05, (z + 1.25) / 2), crema, 0); k.caja((a, .06, .1), (x, .02, 1.3), lista, .01)
+        k.caja((W, .1, H - z), (0, -.05, (H + z) / 2), crema, 0)
+    with como('sur'): sur(); puerta(k, lista, la)
     with como('techo'):
         # Techo a dos aguas con tijerales a la vista.
         alto = 1.5; ang = math.atan2(alto, h)
@@ -49,7 +55,7 @@ def armar(k):
         camp = k.mat('campana', '3f7378', .2, .4, barniz=.4)
         for y in (3.6, 8.2, 13.6, 19, 24.4):
             k.vara((0, y, H + .6), (0, y, 4.05), .012, hierro, 5); k.torno([(.05, .3), (.09, .28), (.13, .18), (.36, .02), (.38, 0), (.34, .0), (.1, .16), (.04, .2)], camp, (0, y, 3.75), 20); k.esf(.085, (0, y, 3.82), k.mat('foco-apagado', 'f7f1e4', emi=.5), 12)
-        reflectores(k, hierro)
+        reflectores(k, hierro, salon)
         # Guirnaldas: el color dice qué curso viene; de cada lado, el del curso que está debajo, y papel crema al centro.
         for n, y in enumerate((5.9, 10.9, 16.3, 21.7, 26.6)):
             y2 = y + (1.2 if n % 2 else -1.2); N = 17; pts = []
@@ -61,7 +67,7 @@ def armar(k):
                 if i % 2: k.esf(.045, (a, b, c - .07), k.mat('chispa', 'fff0cf', emi=.9), 8)
                 else:
                     import bpy
-                    me = bpy.data.meshes.new('band'); me.from_pydata([(a - .17, b, c - .01), (a + .17, b, c - .01), (a, b, c - .4), (a - .17, b + .012, c - .01), (a + .17, b + .012, c - .01), (a, b + .012, c - .4)], [], [(0, 2, 1), (3, 4, 5)]); o = bpy.data.objects.new('band', me); bpy.context.scene.collection.objects.link(o); q = 'efe2c8' if abs(a) < 2.6 or n > 3 or i % 4 == 0 else P.PALETA[P.ORDEN['o' if a < 0 else 'e'][n]]['acento']; k.pon(o, k.mat('b' + q, q, 0, .8), 0, False)
+                    me = bpy.data.meshes.new('band'); me.from_pydata([(a - .17, b, c - .01), (a + .17, b, c - .01), (a, b, c - .4), (a - .17, b + .012, c - .01), (a + .17, b + .012, c - .01), (a, b + .012, c - .4)], [], [(0, 2, 1), (3, 4, 5)]); o = bpy.data.objects.new('band', me); bpy.context.scene.collection.objects.link(o); q = 'efe2c8' if abs(a) < 2.6 or n > 3 or i % 4 == 0 else P.PALETA[P.SALONES[salon]['o' if a < 0 else 'e'][n][0]]['acento']; k.pon(o, k.mat('b' + q, q, 0, .8), 0, False)
     pizarra(k, lista, hierro); lineas(k); trastos(k, lista, hierro)
 def cielo(k):
     import bpy
@@ -82,10 +88,10 @@ def pizarra(k, lista, hierro):
     for a, l in ((R(-60), .13), (R(48), .2)): k.caja((.02, .01, l), (l / 2 * sin(a), y - .1, 3.95 + l / 2 * cos(a)), hierro, 0, (0, a, 0))
 def puerta(k, lista, la):
     m = k.madera('puerta', '9c5f34', '6a3b1c', 1.4, .45)
-    for s in (-1, 1):
-        k.caja((1.0, .07, 2.5), (s * .52, .05, 1.25), m, .01)
-        for z in (.7, 1.75): k.caja((.7, .03, .75), (s * .52, .095, z), lista, .03)
-        k.esf(.045, (s * .1, .14, 1.1), la, 10)
+    for s in (-1, 1):      # cada hoja gira sobre su bisagra, hacia adentro
+        h_ = [k.caja((1.035, .07, 2.54), (s * .5225, .0, 1.275), m, 0), k.esf(.045, (s * .1, .09, 1.12), la, 10), k.esf(.045, (s * .1, -.09, 1.12), la, 10)]
+        h_ += [k.caja((.7, .03, .75), (s * .52, y, z), lista, .03) for z in (.72, 1.77) for y in (-.045, .045)]
+        for o in h_: o['pieza'] = 'hoja-' + ('i' if s < 0 else 'd'); o['eje'] = (s * 1.02, 0, 0)
     for x in (-1.12, 1.12): k.caja((.14, .14, 2.66), (x, .06, 1.33), lista, .015)
     k.caja((2.38, .14, .14), (0, .06, 2.62), lista, .015)
     # Percheros y una banca a cada lado de la entrada.
@@ -161,9 +167,9 @@ def afuera(k, paños, paso):
                 elif an > .5: c = y + an * .5; plancha(k, q(w(c - .07, 2.8 + al, 1), w(c - .08, 2.8 + al + .13, 1), w(c - .03, 2.8 + al + .18, 1), w(c + .03, 2.8 + al + .18, 1), w(c + .08, 2.8 + al + .13, 1), w(c + .07, 2.8 + al, 1)), m)
                 if al > .22 and r.random() < .6: f = y + an * r.uniform(.2, .7); plancha(k, q(w(f, 2.8 + al - .14, 2), w(f, 2.8 + al - .06, 2), w(f + .06, 2.8 + al - .06, 2), w(f + .06, 2.8 + al - .14, 2)), foco)
                 y += an + r.choice((0, 0, .06))
-def reflectores(k, hierro):
+def reflectores(k, hierro, salon):
     """El foco de cada curso, a la vista: el claro que hay en el módulo sale de aquí (luz.py)."""
     import luz
-    for c in P.PALETA:
+    for c in P.puestos(salon):
         a, b = k.Vector(P.al_mundo(c, luz.FOCO[0])), k.Vector(P.al_mundo(c, luz.FOCO[1])); d = (b - a).normalized(); q = d.to_track_quat('Z', 'Y').to_euler()
         k.vara(a - d * .2, (a.x, a.y, H + .55), .012, hierro, 5); k.cil(.075, .24, a - d * .15, hierro, q, 0, r2=.1, v=14); k.cil(.085, .006, a - d * .024, k.mat('foco', 'fff3dc', emi=4), q, v=14)

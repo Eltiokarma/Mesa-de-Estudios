@@ -1,5 +1,7 @@
 # Los ocho módulos del aula (25 dic 2026)
 
+> Desde el 1 ene 2027 hay nueve sitios más, «En preparación»: los hace `modulos/pendiente.py`, en una sola malla de hasta 6 000 triángulos, sin temas. Un `modulos/<curso>.py` los reemplaza solo. Ver `docs/aula-mas-cursos.md`.
+
 Cada curso es un lugar con sus muebles, y **cada unidad del catálogo es un objeto de ese lugar**. Todo sale de código propio (`herramientas/aula3d/modulos/<curso>.py`, Blender por `pip install bpy`): no hay modelos ni texturas de archivo. Las medidas, los sitios y la luz son los de `docs/aula-plano.md`.
 
 ## Qué lugar es cada uno

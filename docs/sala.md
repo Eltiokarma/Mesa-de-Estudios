@@ -8,7 +8,9 @@ Un salón de clases en 3D por donde se camina (25 dic 2026; reemplaza a las cart
 
 | Lugar | Ruta | Qué se ve | Qué se toca |
 | --- | --- | --- | --- |
-| Tu mesa | `#/inicio` | Tu escritorio a la entrada, con el dibujo de tu última lección hecho de luz, y el salón adelante | «Continuar» y un acceso directo a cada curso |
+| Tu mesa | `#/inicio` | Tu escritorio a la entrada, con el dibujo de tu última lección hecho de luz, y el salón adelante | «Continuar», un acceso directo a cada curso de ese salón y el botón del otro |
+| El patio | sin ruta: se pasa caminando | Las dos puertas, el campanario y el cielo | Cualquiera de las dos puertas |
+| Un curso en preparación | `#/curso/<curso>` | Su sitio a medio armar y el aviso «Todavía no tiene lecciones» | «Ver otros cursos» |
 | Todo el salón | `#/cursos` | El aula desde arriba, sin techo, con el nombre de cada curso sobre su módulo | Cualquier módulo o su nombre |
 | Curso | `#/curso/<id>` | Su módulo: muebles, objetos y luz propios. Cada tema es un objeto | Un objeto, una rama, o anterior y siguiente |
 | Tema | `#/unidad/<id>` | La mesa del curso: el dibujo del tema de pie en la luz del proyector y sus ideas debajo (`Holo.tema`) | La idea que sigue, las estaciones, la prueba y el simulacro |
@@ -115,7 +117,7 @@ Desde el 25 dic es el aspecto del modo plano (`html[data-pantalla="plana"]`) y d
 
 ## Imágenes y vista previa
 
-- El salón y la mesa: `python3 herramientas/aula3d/horno.py <aula|mesa> <carpeta>` (`aula` con `--lado 2048`); los cursos, `horno_modulo.py <curso> <carpeta> --muestras 36`. Lo que sale se copia a `app/sala/aula/`. Si cambia una luz (`luz.py`), se hornea todo.
+- El salón y la mesa: `python3 herramientas/aula3d/horno.py <aula|aula-letras|patio|mesa> <carpeta>` (de `aula-letras` solo se copian los `.webp`: la malla es la misma); los cursos, `horno_modulo.py <curso> <carpeta> --muestras 36`. Lo que sale se copia a `app/sala/aula/`. Si cambia una luz (`luz.py`), se hornea todo.
 - Para mirar antes de hornear: `luz.py`. Para ver lo que pinta la app, con sus triángulos y llamadas: `correr.js`. La auditoría de la sala: `docs/auditoria-sala.md`.
 - Las dos fotos del salón que se ven mientras carga: `sh herramientas/aula3d/portadas.sh`. Se rehacen cuando cambia el horneado.
 - Los objetos de la repisa de Avance: `herramientas/sala3d/objetos.py` y `empacar.sh`.

@@ -31,7 +31,8 @@ Sala.icono = k => `<svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true">${IC
 Sala.escenario = (raiz, op = {}) => {
   if (!raiz.querySelector(':scope > .sala')) {
     raiz.classList.add('sala-raiz');
-    raiz.innerHTML = `<div class="sala-cielo"></div>
+    let salon = ''; try { salon = localStorage.getItem('sala-salon') === 'letras' ? ' data-salon="letras"' : ''; } catch { /* sin almacenamiento */ }
+    raiz.innerHTML = `<div class="sala-cielo"${salon}></div>
       <div class="sala"><header class="sala-cab"></header><div class="sala-piso"></div><nav class="consola" aria-label="Navegación"></nav>
       <p class="sala-lector" role="status"></p></div>`;
   }

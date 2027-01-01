@@ -121,7 +121,8 @@ function aplicarSala() {
   if (on) { raiz.dataset.interfaz = 'sala'; raiz.dataset.theme = 'light';
     if (!document.getElementById('css-sala')) document.head.append(Object.assign(document.createElement('link'), { id: 'css-sala', rel: 'stylesheet', href: 'sala/sala.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/estaciones.css' }), Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'sala/holo.css' })); 
     // El salón pide sus archivos en cadena (la cáscara, el 3D, la malla y recién la imagen). Avisados desde ya, bajan juntos.
-    if (raiz.dataset.aula === 'viva') for (const [as, l] of [['script', ['vendor/three/three-mesa.min.js']], ['fetch', ['plano.json', 'aula.json', 'aula.bin', 'mesa.json', 'mesa.bin'].map(f => 'sala/aula/' + f)], ['image', ['aula.webp', 'mesa.webp', 'aula-piso.webp', 'loseta.webp'].map(f => 'sala/aula/' + f)]])
+    let su = 'aula'; try { if (localStorage.getItem('sala-salon') === 'letras') su = 'aula-letras'; } catch { /* sin almacenamiento */ }      // la luz del salón donde estuvo la última vez
+    if (raiz.dataset.aula === 'viva') for (const [as, l] of [['script', ['vendor/three/three-mesa.min.js']], ['fetch', ['plano.json', 'aula.json', 'aula.bin', 'mesa.json', 'mesa.bin'].map(f => 'sala/aula/' + f)], ['image', [su + '.webp', 'mesa.webp', su + '-piso.webp', 'loseta.webp'].map(f => 'sala/aula/' + f)]])
       for (const f of l) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as }, as === 'fetch' ? { crossOrigin: 'anonymous' } : {}, { href: f })); }
   else { delete raiz.dataset.interfaz; if (window.SalaApp) SalaApp.apagar(); }
   if (on !== antes && cat) setTimeout(render);
@@ -1413,7 +1414,7 @@ async function vPapel(id) {
 // cargan sus scripts al entrar a su ruta. Todos están en la CASCARA de sw.js, así que sin conexión salen de la caché.
 const MODULOS = {
   // Interfaz de sala (docs/sala.md): solo se carga si está encendida.
-  sala: ['/app/pizarra/indice.js', '/app/sala/sala.js', '/nucleo/personaje.js', '/app/sala/aula-personajes.js', '/app/sala/aula.js', '/app/sala/aula-modulo.js', '/app/sala/mesa3d-sala.js', '/app/sala/holo.js', '/app/sala/holo-escenas.js', '/app/sala/holo-taller.js', '/app/sala/holo-objetos.js', '/app/sala/holo-sala.js', '/app/sala/holo-cuento.js', '/app/sala/estaciones.js', '/app/sala/cascara.js'],
+  sala: ['/app/pizarra/indice.js', '/app/sala/sala.js', '/nucleo/personaje.js', '/nucleo/paseo.js', '/app/sala/salones.js', '/app/sala/aula-personajes.js', '/app/sala/aula.js', '/app/sala/aula-modulo.js', '/app/sala/mesa3d-sala.js', '/app/sala/holo.js', '/app/sala/holo-escenas.js', '/app/sala/holo-taller.js', '/app/sala/holo-objetos.js', '/app/sala/holo-sala.js', '/app/sala/holo-cuento.js', '/app/sala/estaciones.js', '/app/sala/cascara.js'],
   prueba: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/app/prueba.js'],
   practica: ['/nucleo/azar.js', '/nucleo/predicciones.js', '/nucleo/convencion.js', '/app/practica.js'],
   lectura: ['/nucleo/azar.js', '/nucleo/pruebas.js', '/nucleo/lectura.js', '/app/prueba.js', '/app/lectura.js'],

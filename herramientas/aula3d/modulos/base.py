@@ -232,7 +232,7 @@ def mesa_curso(estilo, x=-1.15, y=-1.0, h=.90, w=1.0, d=.74):
 
 def unidades(curso):
     """[(id corto, rama)] en el orden del catálogo: de aquí sale el número de cada tema."""
-    c = next(c for c in json.load(open(os.path.join(RAIZ, 'app', 'datos', 'catalogo.json')))['cursos'] if c['id'] == curso); r = {u: k for k, x in enumerate(c['ramas']) for u in x['unidades']}
+    c = next((c for c in json.load(open(os.path.join(RAIZ, 'app', 'datos', 'catalogo.json')))['cursos'] if c['id'] == curso), {'ramas': [], 'unidades': []}); r = {u: k for k, x in enumerate(c['ramas']) for u in x['unidades']}
     return [(u['id'].split('.')[1], r[u['id']]) for u in c['unidades']]
 def orden(curso):
     """id corto → número de la unidad en el catálogo."""

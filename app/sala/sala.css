@@ -26,7 +26,15 @@
 [data-sala-curso="geometria"]{--luz:#a82a50;--luz-tinta:#ffffff;--cuarto:#fbedef}
 [data-sala-curso="trigonometria"]{--luz:#a23c12;--luz-tinta:#ffffff;--cuarto:#fbefe7}
 [data-sala-curso="razonamiento-matematico"]{--luz:#635900;--luz-tinta:#ffffff;--cuarto:#f6f3de}
-[data-sala-curso="razonamiento-verbal"]{--luz:#0a6468;--luz-tinta:#ffffff;--cuarto:#e7f4f4}
+[data-sala-curso="razonamiento-verbal"],[data-sala-curso="lenguaje"]{--luz:#0a6468;--luz-tinta:#ffffff;--cuarto:#e7f4f4}
+[data-sala-curso="biologia"]{--luz:#0b5f73;--luz-tinta:#ffffff;--cuarto:#e6f3f7}
+[data-sala-curso="literatura"]{--luz:#9a2f3d;--luz-tinta:#ffffff;--cuarto:#fbecec}
+[data-sala-curso="filosofia"]{--luz:#5043c4;--luz-tinta:#ffffff;--cuarto:#f0eefa}
+[data-sala-curso="psicologia"]{--luz:#8f2f77;--luz-tinta:#ffffff;--cuarto:#faecf6}
+[data-sala-curso="historia"]{--luz:#95440f;--luz-tinta:#ffffff;--cuarto:#fbf0e6}
+[data-sala-curso="geografia"]{--luz:#25673a;--luz-tinta:#ffffff;--cuarto:#eaf5ec}
+[data-sala-curso="economia"]{--luz:#675500;--luz-tinta:#ffffff;--cuarto:#f8f3dd}
+[data-sala-curso="educacion-civica"]{--luz:#1b5cab;--luz-tinta:#ffffff;--cuarto:#eaf2fa}
 
 /* ---------- Escenario ---------- */
 .sala{position:fixed;inset:0;z-index:2;overflow:hidden;color:var(--s-tinta);font:16px/1.45 var(--s-letra);color-scheme:light;
@@ -37,7 +45,8 @@
 .sala button{font:inherit;color:inherit;cursor:pointer}
 .sala :focus-visible{outline:2px solid var(--s-tinta);outline-offset:3px;border-radius:var(--s-r1)}
 .sala-cielo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#e9dcc6 url(aula/portada.webp) center/cover no-repeat}
-@media (orientation:portrait){.sala-cielo{background-image:url(aula/portada-v.webp)}}
+.sala-cielo[data-salon="letras"]{background-image:url(aula/portada-letras.webp)}
+@media (orientation:portrait){.sala-cielo{background-image:url(aula/portada-v.webp)}.sala-cielo[data-salon="letras"]{background-image:url(aula/portada-letras-v.webp)}}
 
 /* ---------- El aula: un lienzo 3D que acompaña a todas las pantallas ---------- */
 .aula,.aula-lienzo{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -87,6 +96,20 @@ html:not([data-quieto]) .holo-mesa .relieve{animation:mece 7s ease-in-out infini
 .atajos i{width:10px;height:10px;border-radius:50%;background:var(--luz)}
 .atajos a:hover{background:var(--s-panel-2)}
 @media (min-width:1100px){.atajos{-webkit-mask:none;mask:none}}
+/* Un curso en preparación: borde a rayas y sin el punto de su color, para que no parezca que ya se puede estudiar. Lo dice también con palabras. */
+.atajos a.falta{background:rgba(var(--s-velo),.86);border:1.5px dashed var(--s-filo-2);font-weight:400;color:var(--s-tinta-2)}
+.atajos .falta-t{flex:none;align-self:center;padding:4px 2px 4px 8px;border-radius:6px;font-size:14px;color:var(--s-tinta);text-shadow:0 0 6px rgba(var(--s-velo),1),0 0 12px rgba(var(--s-velo),1)}
+a.cartel.falta{border-style:dashed;border-color:var(--s-filo-2);font-weight:400}
+/* Cruzar al otro salón: una puerta, no un curso. */
+.cruza-s{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:12px;border:1px solid var(--s-filo-2);background:var(--s-panel-2);font-size:14px;font-weight:700;white-space:nowrap}
+.cruza-s:hover{background:var(--s-hueco)}.cruza-s svg{width:20px;height:20px}
+.puertas-s{justify-content:safe center}.puertas-s .cruza-s{min-height:48px;padding:0 20px 0 16px;font-size:16px}
+.muelle.falta-m{border:1.5px dashed var(--s-filo-2)}.muelle.falta-m p{margin-top:2px}
+@media (max-width:559px){.muelle.falta-m{flex-direction:column;align-items:stretch;padding:12px 16px}}
+.prepara-s{position:absolute;left:50%;top:84px;translate:-50% 0;z-index:9;max-width:calc(100% - 32px);margin:0;padding:10px 18px;border-radius:12px;background:var(--s-tinta);color:#fffaf2;font-size:15px;line-height:1.3;text-align:center;pointer-events:none}
+.falta-h{margin-block:12px 8px;font-size:16px;font-weight:400;color:var(--s-tinta-2)}
+.llano li a.falta{border:1.5px dashed var(--s-filo-2);color:var(--s-tinta-2);min-height:48px;grid-template-columns:1fr}
+.falta-p{max-width:560px;margin:24px auto 0;padding:20px;border:1.5px dashed var(--s-filo-2);border-radius:var(--s-r3);background:var(--s-panel)}.falta-p h2{margin-top:0}
 
 /* ---------- Modo plano: lo mismo, en listas ---------- */
 html[data-aula="plana"] .sala-cielo::after{background:rgba(var(--s-velo),.9)}
@@ -251,6 +274,10 @@ html[data-aula="plana"] .sala-cielo::after{background:rgba(var(--s-velo),.9)}
 .sala-hoja li a:hover,.sala-hoja li a:focus-visible{background:var(--s-panel-2)}
 .sala-hoja li small{color:var(--s-tinta-2);font-size:14px}
 /* «Cursos»: el plano del salón. */
+.sala-hoja .salon-h{margin:18px 4px 8px;font-size:17px}.sala-hoja .fila-s+.salon-h{margin-top:14px}
+.sala-hoja .faltan-s{margin:0 0 12px}.sala-hoja .faltan-s p{margin:4px 4px 6px;font-size:14px;color:var(--s-tinta-2)}
+.sala-hoja .faltan-s ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.sala-hoja .faltan-s li{margin:0;border:0}
+.sala-hoja .faltan-s a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px dashed var(--s-filo-2);border-radius:var(--s-r2);background:none;font-size:15px;color:var(--s-tinta-2);text-decoration:none}.sala-hoja .faltan-s a[aria-current]{border-style:solid;color:var(--s-tinta);font-weight:700}
 .sala-hoja .cursos-p{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
 .sala-hoja .cursos-p a{display:flex;gap:10px;min-height:80px;padding:8px;border:1px solid var(--s-filo);background:var(--cuarto)}
 .sala-hoja .cursos-p img{width:clamp(48px,15vw,64px);height:auto;aspect-ratio:1;object-fit:contain;flex:none}

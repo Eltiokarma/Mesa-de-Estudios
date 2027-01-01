@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-import horno, kit, plano
+import horno, kit, plano, modulos
 from modulos import base
 from modulos.base import limpiar, unidades, MOV, bmesh
 
@@ -88,7 +88,7 @@ def camaras_ramas(temas, m):
     """Una vista por rama, armada para un celular vertical (66° de alto, unos 37° de ancho): de frente a sus objetos y tan cerca como quepan, entre 1,45 y 2,7 m.
     MIRA(x, y) del módulo dice hacia dónde da el frente en ese punto (por defecto, al pasillo). Ejes de three.js."""
     r = []
-    for k in range(max(t['rama'] for t in temas) + 1):
+    for k in range(max((t['rama'] for t in temas), default=-1) + 1):
         T = [t for t in temas if t['rama'] == k]; a = np.min([np.array(t['centro']) - np.array(t['medida']) / 2 for t in T], 0); b = np.max([np.array(t['centro']) + np.array(t['medida']) / 2 for t in T], 0); c = np.mean([t['centro'] for t in T], 0)
         x, y = getattr(m, 'MIRA', lambda x, y: (0, -1))(float(c[0]), float(-c[2])); l = math.hypot(x, y); d = np.array([x / l, 0, -y / l]); lado = np.array([d[2], 0, -d[0]])
         q = [abs(float(np.dot(np.array(t['centro']) - c, lado))) + .17 for t in T]; dist = min(2.7, max(1.45, max(q) / math.tan(math.radians(18)), (b[1] - a[1]) / 2 / math.tan(math.radians(22)))); sube = getattr(m, 'SUBE', .32)
@@ -157,12 +157,15 @@ if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('curso'); a.add_argument('sal'); a.add_argument('--lado', type=int, default=1024); a.add_argument('--muestras', type=int, default=128); a.add_argument('--solo-lejos', action='store_true'); a.add_argument('--rapido', action='store_true'); a.add_argument('--camaras', action='store_true'); q = a.parse_args(); os.makedirs(q.sal, exist_ok=True)
     if q.rapido: q.muestras = 24
     if q.camaras:      # solo rehace las vistas, sin hornear
-        m = importlib.import_module('modulos.' + q.curso.replace('-', '_')); f = os.path.join(q.sal, q.curso + '.json'); d = json.load(open(f)); d['camaras']['ramas'] = camaras_ramas(d['temas'], m); json.dump(d, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); sys.exit()
-    limpiar(); t0 = time.time(); m = importlib.import_module('modulos.' + q.curso.replace('-', '_')); m.armar(); s = horno.escena(q.muestras); s.render.compositor_device = s.render.compositor_denoise_device = 'CPU'; objs = [o for o in s.objects if o.type == 'MESH']; objs, vid = apartar_vidrio(objs)
-    o, antes = juntar(objs); lj = o.copy(); lj.data = o.data.copy(); s.collection.objects.link(lj); lj.hide_render = True; t1 = time.time(); cam = plano.ambiente(kit, q.curso); ap = getattr(m, 'APARTAR', {}); base_ = os.path.join(q.sal, q.curso)
+        m = modulos.de(q.curso); f = os.path.join(q.sal, q.curso + '.json'); d = json.load(open(f)); d['camaras']['ramas'] = camaras_ramas(d['temas'], m); json.dump(d, open(f, 'w'), ensure_ascii=False, separators=(',', ':')); sys.exit()
+    limpiar(); t0 = time.time(); m = modulos.de(q.curso); m.armar(); s = horno.escena(q.muestras); s.render.compositor_device = s.render.compositor_denoise_device = 'CPU'; objs = [o for o in s.objects if o.type == 'MESH']; objs, vid = apartar_vidrio(objs)
+    o, antes = juntar(objs); (aligerar(o, m.TOPE), None) if getattr(m, 'PENDIENTE', False) else None; lj = o.copy(); lj.data = o.data.copy(); s.collection.objects.link(lj); lj.hide_render = True; t1 = time.time(); cam = plano.ambiente(kit, q.curso); ap = getattr(m, 'APARTAR', {}); base_ = os.path.join(q.sal, q.curso)
     def hornea(o, lado, muestras, f, calidad, v):
         s.cycles.samples = muestras; desplegar(o, lado, getattr(m, 'DETALLE', 1.7)); mover_partes(o, ap, 1); foto = horno.alisar(horno.hornear(o, lado, cam)); mover_partes(o, ap, -1); return malla(o, v, f, horno.curva(foto[..., :3]), calidad)
     t2 = time.time(); ficha, de_tema = (None, None) if q.solo_lejos else hornea(o, q.lado, q.muestras, base_, 78, vid); t3 = time.time()
+    if getattr(m, 'PENDIENTE', False):      # un sitio provisional lleva una sola malla, liviana, y ningún tema
+        cv = lambda d: {'de': a_three(d[0]), 'a': a_three(d[1])}; f = {'v': 2, **ficha, 'pendiente': True, 'partes': [], 'temas': [], 'camaras': {'curso': cv(getattr(m, 'CURSO', ((0, -4.6, 1.6), (0, .4, 1.15)))), 'ramas': []}}
+        json.dump(f, open(base_ + '.json', 'w'), ensure_ascii=False, separators=(',', ':')); print(q.curso, 'pendiente', ficha['indices'] // 3, 'triángulos', [round(os.path.getsize(base_ + x) / 1024) for x in ('.bin', '.webp')], 'KB', round(time.time() - t0), 's'); sys.exit()
     # El de lejos se hornea aparte, con sus propias caras: así su textura no se estira.
     o.hide_render = True; lj.hide_render = False; aligerar(lj, plano.tope_lejos(q.curso) - (0 if vid is None else len(vid[0]) // 3)); lejos, _ = hornea(lj, 512, max(24, q.muestras // 2), base_ + '-lejos', 66, vid)
     if q.solo_lejos: d = json.load(open(base_ + '.json')); d['lejos'] = lejos; json.dump(d, open(base_ + '.json', 'w'), ensure_ascii=False, separators=(',', ':')); print(q.curso, lejos['indices'] // 3); sys.exit()

@@ -76,6 +76,7 @@
       },
       /** cerca(true): la malla y la textura finas, que bajan la primera vez que hacen falta. cerca(false): vuelve a la liviana. */
       async cerca(si = true) {
+        if (!f.lejos) return;      // un sitio «En preparación» trae una sola malla, ya liviana
         pide = si; if (!si) fallo = false; if (si && !hay.fina && !trae && !fallo) { trae = datos(false).then(q => { hay.fina = { g: armar(q), t: tex(q.i), f }; }, () => { fallo = true; }); await trae; trae = null; } else if (trae) return;
         const v = pide && hay.fina || hay.lejos || hay.fina; if (v.f === ficha) return; ficha = v.f; cerca = v === hay.fina; v.g.forEach((g, k) => { mallas[k].geometry = g; }); mallas[0].material.map = v.t; if (op.pedir) op.pedir();
       },

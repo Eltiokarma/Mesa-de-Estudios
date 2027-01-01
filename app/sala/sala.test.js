@@ -11,9 +11,14 @@ const v = n => css.match(new RegExp(`${n}:(#[0-9a-f]{6})`))[1];
 
 test('las tintas pasan AA sobre todas las superficies y la luz de cada curso sirve de botón y de texto', () => {
   for (const s of ['--s-panel', '--s-panel-2', '--s-hueco']) for (const t of ['--s-tinta', '--s-tinta-2', '--s-tinta-3']) assert.ok(contraste(v(t), v(s)) >= 4.5, `${t} sobre ${s}: ${contraste(v(t), v(s)).toFixed(2)}`);
-  const cursos = [...css.matchAll(/data-sala-curso="([^"]+)"\]\{--luz:(#\w{6});--luz-tinta:(#\w{6})/g)];
-  assert.equal(cursos.length, 8);
+  const cursos = [...css.matchAll(/((?:\[data-sala-curso="[^"]+"\],?)+)\{--luz:(#\w{6});--luz-tinta:(#\w{6})/g)].flatMap(([, q, luz, tinta]) => [...q.matchAll(/="([^"]+)"/g)].map(m => [0, m[1], luz, tinta]));
+  assert.deepEqual(cursos.map(c => c[1]).sort(), require('./salones.js').LISTA.flatMap(s => s.cursos).sort());
   for (const [, id, luz, tinta] of cursos) { assert.ok(contraste(luz, tinta) >= 6, id); for (const s of ['--s-panel', '--s-panel-2', '--s-hueco']) assert.ok(contraste(luz, v(s)) >= 4.5, `${id} sobre ${s}`); }
+});
+test('los dos salones están en la lista, en el mapa y en la página de un curso que todavía no tiene lecciones', () => {
+  const c = fs.readFileSync(path.join(__dirname, 'cascara.js'), 'utf8'), app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8'), sala = app.match(/sala: \[(.*)\]/)[1];
+  assert.ok(sala.indexOf('salones.js') >= 0 && sala.indexOf('salones.js') < sala.indexOf('cascara.js') && sala.indexOf('salones.js') < sala.indexOf('sala/aula.js'), 'salones.js va antes');
+  assert.match(c, /Todavía no tiene lecciones/); assert.match(c, /class="cruza-s"/); assert.match(c, /class="salon-h/); assert.ok(fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8').includes("'/app/sala/salones.js'"));
 });
 test('el papel, las teclas y sus estados se leen: AA en cada par de texto', () => {
   const est = fs.readFileSync(path.join(__dirname, 'estaciones.css'), 'utf8'), papel = '#fdf8ef';

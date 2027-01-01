@@ -4,7 +4,7 @@
 """
 import sys, os, argparse, importlib, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import kit, plano; from modulos import base; from modulos.base import *
+import kit, plano, modulos; from modulos import base; from modulos.base import *
 VISTAS = {'curso': ((0, -4.6, 1.6), (0, .4, 1.15), 28), 'izq': ((-4.2, -4.6, 2.0), (0, 0, 1.05), 32), 'der': ((4.2, -4.6, 2.0), (0, 0, 1.05), 32), 'lejos': ((3.6, -11, 1.7), (0, 0, 1.2), 40)}
 def peso():
     t = collections.Counter(); por = collections.Counter()
@@ -14,7 +14,7 @@ def peso():
     return por, t
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('curso'); a.add_argument('salida'); a.add_argument('--vista', default='curso,izq'); a.add_argument('--lado', type=int, default=900); a.add_argument('--muestras', type=int, default=20); a.add_argument('--solo-peso', action='store_true'); q = a.parse_args()
-    limpiar(); m = importlib.import_module('modulos.' + q.curso.replace('-', '_')); m.armar(); por, t = peso(); N = len(unidades(q.curso)); s = bpy.context.scene
+    limpiar(); m = modulos.de(q.curso); m.armar(); por, t = peso(); N = len(unidades(q.curso)); s = bpy.context.scene
     print('triángulos', sum(por.values()), 'mueble', por['mueble'], 'temas', len(por) - 1, 'de', N, 'faltan', [i for i in range(N) if 'tema %d' % i not in por]); print('por tema', {k: v for k, v in por.most_common(8)}); print('por material', dict(t.most_common(8)))
     ys = [(o.matrix_world @ Vector(c)) for o in s.objects if o.type == 'MESH' for c in o.bound_box]; print('caja', [round(f(v[i] for v in ys), 2) for f in (min, max) for i in range(3)])
     if q.solo_peso: sys.exit()

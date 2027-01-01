@@ -1,13 +1,25 @@
 # De ocho a 17 cursos: qué se toca y cómo se reparte el aula
 
-31 dic 2026 · **propuesta, nada de esto está construido.** Gerson pidió sumar Biología (con botánica y anatomía), Lenguaje, Literatura, Historia, Economía, Filosofía y Psicología. El mapa de los exámenes propone además Geografía y Educación Cívica: esas dos, y el aula nueva, **esperan su decisión**. Lámina: `interfaz-3d/aula/aula-con-17-cursos.jpg`, en los archivos del proyecto (la de quince es `aula-con-quince-cursos.jpg`).
+31 dic 2026, plan · **1 ene 2027, construido.** Gerson dijo sí a los 17 cursos. Esta página es el plan y, en «Cómo quedó», lo que se hizo y en qué se apartó.
+
+## Cómo quedó
+
+- **Dos salones gemelos y un patio.** Ciencias: los siete de siempre y Biología, con Kaira, en el sitio que dejó Razonamiento verbal. Letras: Razonamiento verbal y Lenguaje en un solo sitio, con Iris, y otros siete.
+- **Nueve cursos en preparación:** Biología, Lenguaje, Literatura, Filosofía, Psicología, Historia, Geografía, Economía y Educación Cívica. Su sitio dice «En preparación», con cajas, una mesa plegable y un objeto grande. No muestran temas ni avance. No están en `catalogo.json`: viven en `app/sala/salones.js` y en `plano.json`. Apenas el catálogo trae el curso con unidades, deja de estar pendiente solo; y apenas existe `herramientas/aula3d/modulos/<curso>.py`, se hornea ese en vez del provisional (`modulos/pendiente.py`).
+- **Los dos salones son la misma malla.** Solo cambia la luz horneada (`aula-letras.webp` y `aula-letras-piso.webp`). El que se pisa está siempre en el origen; al cruzar se corre el patio, no el salón, así que las cuentas de la cámara y de los personajes son las mismas.
+- **Se cruza de tres maneras:** con el botón «Salón de letras», caminando hacia la puerta o eligiendo un curso en «Cursos». La primera vez se ve el patio de camino; después, solo las dos puertas. «Cursos» va directo, con un fundido. Con movimiento reducido, siempre es un fundido.
+- **El sitio de Iris da la vuelta.** Al elegir el otro curso, el piso gira 180° y muestra su cara. Se recuerda la última.
+- **Qué baja y cuándo:** primero tu salón entero; un segundo y medio después, el patio; el otro salón, recién al pedirlo o al salir. Con ahorro de datos, el patio también espera a que lo pidan.
+
+`plano.json` guarda `salones` (nombre y orden), `entre` (15,6 m de puerta a puerta) y `modulos`, plano como antes, con `salon` y, si comparte sitio, `con`. Se mantuvo plano, y no un sitio con su lista, para no tocar a quien ya lee `modulos[curso]`.
+
+**En qué se apartó del plan.** El salón de letras abrió con un curso, no con tres: Gerson lo quiere armado ya, y los demás dicen a la vista que están en preparación. El patio pesa más de lo previsto (ver «Cuánto pesa»).
 
 ## En corto
 
 - **Dos salones y un patio.** El de hoy queda para ciencias, con Biología en el sitio de Razonamiento verbal. El nuevo, gemelo, es de letras y sociedad.
 - **Son 16 sitios para 17 cursos.** Lenguaje y Razonamiento verbal comparten el de Iris, que da los dos. No queda ninguno libre. Con 15 cursos, sin Geografía ni Cívica, no hace falta compartir y sobra uno.
 - **Entrar pesa lo mismo que hoy** (1,4 MB): solo baja el salón al que entras. El otro baja mientras cruzas el patio.
-- **Antes de cualquier curso nuevo falta una pieza:** el sitio provisional. Hoy, un curso que está en el catálogo y no en `plano.json` rompe la cámara al entrar (`app/sala/aula.js`, funciones `sitio` y `local`) y hace fallar `aula-modulo.test.js`.
 
 ## Por qué no alargar el salón
 
@@ -43,7 +55,6 @@ Lenguaje tendría unas 14 unidades y Razonamiento verbal ya tiene 18: **32 objet
 
 - El letrero dice los dos nombres. Al tocarlo, o al entrar por «Cursos», el estante gira y muestra el curso elegido; Iris se queda y cambia de lección. Con movimiento reducido, las caras cambian con un fundido.
 - **De lejos** es una sola malla, la de la última cara que viste: no suma nada al entrar. **De cerca** baja solo la cara elegida, unos 206 KB, igual que cualquier curso.
-- En el código, `plano.json` deja de ser un curso por sitio: cada sitio lleva `cursos: [...]`, y `aula.js` busca el sitio de un curso en vez de leer `modulos[curso]`. Son dos fichas `.json` y dos horneados sobre el mismo mueble.
 - El tono es el mismo para los dos, porque es el mismo lugar. Los distingue el nombre.
 
 ## Si Biología se divide en dos cursos
@@ -79,7 +90,7 @@ El patio puede ser un jardín de adorno en cualquiera de los tres casos. **Con e
 
 | Qué | Dónde |
 | --- | --- |
-| Fila, lado y paleta (mampara, madera, acento y luz) | `herramientas/aula3d/plano.py`: `ORDEN`, `PALETA` y `PERSONAJE`; escribe `plano.json` |
+| Salón, fila, lado y paleta (mampara, madera, acento y luz) | `herramientas/aula3d/plano.py`: `SALONES`, `PALETA` y `PERSONAJE`; escribe `plano.json`. Lo mismo, en corto, en `app/sala/salones.js` |
 | Letrero colgante | Nada: `app/sala/aula.js` lo dibuja con el nombre del catálogo y la luz de la paleta. Se mira que entre en una línea |
 | Muebles y un objeto por unidad | `herramientas/aula3d/modulos/<curso>.py`. Primero, qué lugar es (la tabla de `docs/aula-modulos.md`); de lejos se reconoce por una sola cosa grande |
 | Lo que alguien dejó en la mesa | `modulos/base.py`, función `dejado` |
@@ -118,17 +129,21 @@ Promedio de los ocho de hoy, y entre paréntesis el más liviano y el más pesad
 
 Los topes no cambian: 350 KB por curso de cerca, 135 KB de lejos, 32 000 triángulos, y 88 000 a la vista. El salón vacío de letras puede usar la misma malla que el de ciencias, así que solo suma sus texturas: unos 0,3 MB.
 
-## Qué cambia en el código
+**Medido al construir** con `herramientas/aula3d/correr.js`, los personajes incluidos:
 
-1. **Sitio provisional.** Un curso sin módulo recibe una mesa plegable, cajas y su letrero, con sus unidades en lista. Así un curso puede entrar a la app antes de tener su lugar terminado.
-2. **`plano.json` por salón y por sitio:** `{ salones: { ciencias, letras }, patio }`, y cada sitio con su lista de cursos. `aula.js` toma los del salón donde estás y suelta el otro al cruzar.
-3. **El patio:** liviano (hasta 15 000 triángulos y 250 KB), con cielo de verdad. Desde ahí se ve la puerta de cada salón, no su interior.
-4. **La cola de carga:** primero tu salón; el otro, recién al salir al patio o al elegir un curso suyo.
-5. **Las pruebas** que hoy dan por hecho un curso por sitio pasan a contar por salón y por sitio. `aula-personajes.js` acepta que un compañero tenga dos cursos (`DE` es de uno a uno).
+| | Antes, 8 cursos | Ciencias | Letras | Patio |
+| --- | --- | --- | --- | --- |
+| Baja al entrar | 1,75 MB | 1,79 MB | 1,41 MB | 0,43 MB, después |
+| Triángulos desde tu mesa, PC | 87 800 | 93 600 | 71 600 | 21 700 |
+| Triángulos desde tu mesa, celular | 87 000 | 89 200 | 71 500 | 24 300 |
+| Llamadas de dibujo | 65 | 66 | 57 | 17 |
+| Un cuadro a 1280 × 720, sin tarjeta de video | 77 ms | 77 ms | 69 ms | 33 ms |
+| Un cuadro a 390 × 780, sin tarjeta de video | 38 ms | 36 ms | 31 ms | 12 ms |
 
-## Orden propuesto
+Lo que sube en PC son los personajes de piel lisa (`docs/personajes-3d.md`), no los cursos nuevos: el salón de ciencias pesa lo mismo que antes con Biología en lugar de Razonamiento verbal. El tope a la vista pasa a 95 000 en PC, parado en tu mesa, y sigue en 90 000 en celular. Caminando puede llegar a 102 000 en PC; el cuadro tarda lo mismo.
 
-1. El sitio provisional. Es chico y destraba a Biología y a letras.
-2. Lo que Gerson decida: 15 o 17 cursos, y si Biología toma el sitio de Razonamiento verbal.
-3. El segundo salón y el patio, con el estante de Iris (Razonamiento verbal y Lenguaje, que va primero en el mapa). Un salón nuevo con siete sitios vacíos se vería abandonado: no se abre hasta tener al menos tres cursos.
-4. Los demás, de a uno, cada uno con su compañero y su primera lección.
+## Lo que sigue
+
+1. Los cursos, de a uno: temas, primera lección y su módulo de verdad. Biología y Lenguaje ya tienen una lección de muestra en otra rama.
+2. Un compañero para cada curso de letras que todavía no tiene.
+3. Mirarlo en un celular de verdad: las cuentas de aquí son de una computadora sin tarjeta de video.

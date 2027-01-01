@@ -8,8 +8,16 @@ const S = root.Sala, esc = S.esc, E = encodeURIComponent;
 let e = null, aula = null, abriendo = null, antes = null, pieza = null, borrador = [], alTocar = null, alLlegar = null;
 const caja = () => { let x = document.getElementById('sala'); if (!x) { x = document.createElement('div'); x.id = 'sala'; document.body.insertBefore(x, document.body.firstChild); } return x; };
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+// ---------- Los dos salones (salones.js) ----------
+const Z = root.Salones, PUERTA = '<path d="M5 21V4.5L14 3v18z"/><path d="M14 5h5v16h-5M3 21h18M10.6 12v.6"/>', puertaIc = () => `<svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true">${PUERTA}</svg>`;
+const conLecciones = x => x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length), pendiente = (x, id) => Z.pendientes(x.cat).find(c => c.id === id) || null;
+// Los cursos de un salón en el orden en que se ven al entrar: los que ya se pueden estudiar y los que están en preparación.
+const delSalon = (x, s) => { const cs = conLecciones(x), pe = Z.pendientes(x.cat), q = Z.LISTA.find(z => z.id === s).cursos; return { hay: q.map(id => cs.find(c => c.id === id)).filter(Boolean), falta: q.map(id => pe.find(c => c.id === id)).filter(Boolean) }; };
+const dejado = () => { try { return localStorage.getItem('sala-salon'); } catch { return null; } }, anota = s => { const c = document.querySelector('.sala-cielo'); if (c) c.dataset.salon = s; try { localStorage.setItem('sala-salon', s); } catch { /* sin almacenamiento */ } };
+let alSalon = null, estoy = null;      // estoy: { salon, afuera }, lo que dice el aula
+const salonAhora = x => (estoy ? estoy.salon : (l => (l && Z.de(l.c.id)) || (Z.LISTA.some(s => s.id === dejado()) ? dejado() : Z.LISTA[0].id))(leccion(x)));
 const plana = () => document.documentElement.dataset.aula === 'plana';
-const limpiar = () => { alTocar = alLlegar = null; if (aula) { aula.letreros([]); aula.invitar([]); aula.quieta(false); } if (pieza && pieza.soltar) pieza.soltar(); pieza = null; borrador.forEach(f => f()); borrador = []; };
+const limpiar = () => { alTocar = alLlegar = alSalon = null; avisoSalon(null); if (aula) { aula.letreros([]); aula.invitar([]); aula.quieta(false); } if (pieza && pieza.soltar) pieza.soltar(); pieza = null; borrador.forEach(f => f()); borrador = []; };
 
 const PRINCIPAL = [{ id: 'sala', href: '#/inicio', icono: 'sala', texto: 'Mesa' },
   { id: 'progreso', href: '#/progreso', icono: 'avance', texto: 'Avance' }, { id: 'perfil', href: '#/perfil', icono: 'perfil', texto: 'Perfil' }];
@@ -98,16 +106,27 @@ let espera = null, casa = null;
 // ---------- El aula: se abre una vez y acompaña a todas las pantallas ----------
 function abrirAula(x) {
   if (plana() || aula || abriendo) return abriendo;
-  const cursos = x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length);
+  const cursos = conLecciones(x), cr = decodeURIComponent((/^#\/curso\/([^/]+)/.exec(location.hash) || [])[1] || ''), deRuta = Z.de(cr || (x.cursoDeRuta && (x.cursoDeRuta() || {}).id) || ''); estoy = null;
   return (abriendo = x.tres().then(() => Aula.abrir(e.cielo, {
-    cursos: cursos.map(c => ({ id: c.id, nombre: c.nombre, unidades: c.unidades.map(u => ({ id: u.id, nombre: u.nombre, rama: u.rama })) })),
-    hayLeccion: () => !!leccion(ctx), leccion: () => { const l = leccion(ctx); return l ? l.c.id : null; }, pizarra: (g, w, h) => tiza(ctx, g, w, h),
-    tocar: q => { if (alTocar && alTocar(q)) return; if (q.tipo === 'personaje') invita(q.personaje, true); else if (q.tipo === 'modulo') location.hash = `#/curso/${E(q.curso)}`; else if (q.tipo === 'mesa') location.hash = '#/inicio'; else if (q.tipo === 'pizarra') location.hash = '#/progreso'; else if (q.tipo === 'piso') aula.ir({ tipo: 'libre', x: q.x, z: q.z }); },
+    cursos: cursos.map(c => ({ id: c.id, nombre: c.nombre, unidades: c.unidades.map(u => ({ id: u.id, nombre: u.nombre, rama: u.rama })) })), salon: deRuta || salonAhora(x),
+    salonEs: (salon, afuera) => { const k = estoy; estoy = { salon, afuera }; if (!k || k.salon !== salon) anota(salon); if (alSalon) alSalon(); }, preparando: (s, fallo) => avisoSalon(s, fallo),
+    hayLeccion: () => !!leccion(ctx), leccion: () => { const l = leccion(ctx); return l ? l.c.id : null; }, pizarra: (g, w, h, s) => tiza(ctx, g, w, h, s),
+    tocar: q => { if (alTocar && alTocar(q)) return; if (q.tipo === 'personaje') invita(q.personaje, true); else if (q.tipo === 'modulo') location.hash = `#/curso/${E(q.curso)}`; else if (q.tipo === 'mesa') location.hash = '#/inicio'; else if (q.tipo === 'pizarra') location.hash = '#/progreso'; else if (q.tipo === 'puerta') pasarA(q.salon); else if (q.tipo === 'piso') aula.ir({ tipo: 'libre', x: q.x, z: q.z }); },
     sobre: (q, ev) => senalar(q, ev), tecla: k => usaTecla(k), junto: id => invita(id || enCurso),
     lugar: d => { if (alLlegar) alLlegar(d); }, modulo: id => { if (alLlegar) alLlegar({ tipo: 'modulo', curso: id }); },
     lenta: () => { if (!(ctx.est.prefs || {}).aula) { ctx.aula('plana', true); } },
   })).then(a => { aula = a; abriendo = null; e.el.dataset.lista = '1'; const z = espera; espera = null; if (z) irAula(z.d, Object.assign({ golpe: true }, z.op)); if (alLlegar) alLlegar({ tipo: 'lista' }); return a; })
     .catch(err => { abriendo = null; console.warn('Aula', err); ctx.aula('plana', true); }));
+}
+// Pasar al otro salón caminando; sin `s`, salir al patio. Si la pantalla es otra, primero se vuelve a tu mesa.
+function pasarA(s) {
+  const d = s ? { tipo: 'mesa', salon: s } : { tipo: 'patio' }; if (!aula || !e) return; const va = () => { casa = s ? { tipo: 'mesa' } : casa; aula.margen(e.cab.offsetHeight, e.consola.offsetHeight); if (!s) aula.pedirPatio().then(() => aula && aula.ir(d), () => avisoSalon(null, 'patio')); else aula.ir(d, { puerta: true }); };
+  if (norma(location.hash) === '#/inicio') return va(); location.hash = '#/inicio'; setTimeout(va, 420);
+}
+// Mientras baja el otro salón se dice, sin tapar nada. Si no hay red, también.
+function avisoSalon(s, fallo) {
+  let n = e && e.el.querySelector('.prepara-s'); if (!s && !fallo) { if (n) n.remove(); return; } if (!e) return; if (!n) { n = document.createElement('p'); n.className = 'prepara-s'; n.setAttribute('role', 'status'); e.el.querySelector('.sala').append(n); }
+  const q = s || fallo, t = q === 'patio' ? 'el patio' : `el ${Z.nombre(q).toLowerCase()}`; n.classList.toggle('falla', !s); n.textContent = s ? `Preparando ${t}…` : `No se pudo traer ${t}. Revisa tu conexión y vuelve a intentarlo.`; if (!s) setTimeout(() => n.remove(), 5000);
 }
 // En la PC, las teclas para moverse se ven junto a tu mesa hasta que las uses: cada grupo se marca al probarlo y, con los dos, se va.
 const conTeclado = () => matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches, sabidas = () => { try { return localStorage.getItem('sala-teclas') || ''; } catch { return ''; } };
@@ -151,18 +170,19 @@ function vPizarra(x, q) {
 const adelantar = id => { if (!conTeclado() || plana() || (navigator.connection || {}).saveData || typeof requestIdleCallback !== 'function') return; requestIdleCallback(() => { if (!e || e.el.dataset.salaCurso !== Pizarras.por(id).curso) return; estilo('pizarra/pizarra.css'); Pizarras.traer(id, ctx.script).catch(() => { /* se pedirá al abrirla */ }); }, { timeout: 4000 }); };
 // En la PC, lo que el puntero tiene encima dice a dónde lleva antes de tocarlo.
 function senalar(q, ev) {
-  let n = e && e.el.querySelector('.sobre-s'); const nombre = id => (ctx.cat.cursos.find(c => c.id === id) || {}).nombre, aqui = e && e.el.dataset.nivel === 'curso' && e.el.dataset.salaCurso;
-  const t = !q ? '' : q.tipo === 'modulo' ? (q.curso === aqui ? '' : `Entrar a ${nombre(q.curso)}`) : q.tipo === 'tema' ? (ctx.cat.cursos.find(c => c.id === q.curso).unidades[q.tema] || {}).nombre || '' : q.tipo === 'mesa' && e.el.dataset.nivel !== 'sala' ? 'Volver a tu mesa' : q.tipo === 'pizarra' ? 'Ver tu avance' : q.tipo === 'personaje' && invitado !== q.personaje && suya(q.curso) ? `Hablar con ${suya(q.curso).quien}` : '';
+  let n = e && e.el.querySelector('.sobre-s'); const falta = id => !!pendiente(ctx, id), nombre = id => (ctx.cat.cursos.find(c => c.id === id) || {}).nombre || Z.NOMBRES[id], aqui = e && e.el.dataset.nivel === 'curso' && e.el.dataset.salaCurso;
+  const t = !q ? '' : q.tipo === 'modulo' ? (q.curso === aqui ? '' : falta(q.curso) ? `${nombre(q.curso)}, en preparación` : `Entrar a ${nombre(q.curso)}`) : q.tipo === 'puerta' ? (q.salon ? `Entrar al ${Z.nombre(q.salon).toLowerCase()}` : 'Salir al patio') : q.tipo === 'tema' ? (ctx.cat.cursos.find(c => c.id === q.curso).unidades[q.tema] || {}).nombre || '' : q.tipo === 'mesa' && e.el.dataset.nivel !== 'sala' ? 'Volver a tu mesa' : q.tipo === 'pizarra' ? 'Ver tu avance' : q.tipo === 'personaje' && invitado !== q.personaje && suya(q.curso) ? `Hablar con ${suya(q.curso).quien}` : '';
   if (!t) { if (n) n.remove(); return; } if (!n) { n = document.createElement('div'); n.className = 'cartel sobre-s'; n.setAttribute('aria-hidden', 'true'); e.cielo.append(n); }
   n.textContent = t; n.style.transform = `translate(${ev.clientX}px,${ev.clientY - 18}px) translate(-50%,-100%)`;
 }
-function cerrarAula() { if (aula) aula.soltar(); aula = null; abriendo = null; if (e) delete e.el.dataset.lista; }
-// La pizarra del fondo lleva tu avance escrito con tiza.
-function tiza(x, g, w, h) {
-  const cs = x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length), L = 'Archivo,system-ui,sans-serif'; g.clearRect(0, 0, w, h); g.textBaseline = 'middle'; g.fillStyle = 'rgba(247,243,232,.94)'; g.font = `700 30px ${L}`; g.fillText('Tu avance', 26, 32);
+function cerrarAula() { if (aula) aula.soltar(); aula = null; abriendo = null; estoy = null; if (e) delete e.el.dataset.lista; }
+// La pizarra del fondo lleva tu avance escrito con tiza: el de los cursos de ese salón. Los que no tienen lecciones lo dicen.
+function tiza(x, g, w, h, salon = Z.LISTA[0].id) {
+  const q = delSalon(x, salon), cs = [...q.hay, ...q.falta], L = 'Archivo,system-ui,sans-serif', filas = Math.ceil(cs.length / 2), paso = Math.min(48, 196 / filas); g.clearRect(0, 0, w, h); g.textBaseline = 'middle'; g.fillStyle = 'rgba(247,243,232,.94)'; g.font = `700 30px ${L}`; g.fillText('Tu avance', 26, 32);
   g.textAlign = 'right'; g.font = `400 20px ${L}`; g.fillText(plural(x.racha(), 'día seguido', 'días seguidos'), w - 26, 32); g.textAlign = 'left'; g.fillStyle = 'rgba(247,243,232,.5)'; g.fillRect(26, 56, w - 52, 2);
-  cs.forEach((c, i) => { const a = x.avance(c, x.est.uni), X = 26 + (i % 2) * (w / 2), y = 86 + Math.floor(i / 2) * 48, W = w / 2 - 356; g.fillStyle = 'rgba(247,243,232,.92)'; g.font = `400 21px ${L}`; g.fillText(c.nombre, X, y, 238); g.strokeStyle = 'rgba(247,243,232,.55)'; g.lineWidth = 2; g.strokeRect(X + 246, y - 8, W, 16);
-    g.fillStyle = '#' + ({ fisica: 'b9b4ff', quimica: '93dcb8', algebra: '9ccbff', aritmetica: 'f5c56f', geometria: 'ffb3bd', trigonometria: 'ffb58a', 'razonamiento-matematico': 'e8dc7a', 'razonamiento-verbal': '86dbe0' }[c.id] || 'f4eee6'); if (a > 0) g.fillRect(X + 248, y - 6, Math.max(4, (W - 4) * a), 12); g.fillText(`${Math.round(a * 100)} %`, X + 256 + W, y, 56); });
+  cs.forEach((c, i) => { const X = 26 + (i % 2) * (w / 2), y = 86 + Math.floor(i / 2) * paso, W = w / 2 - 356, luz = '#' + (Z.LUZ[c.id] || 'f4eee6'); g.font = `400 21px ${L}`; g.fillStyle = c.pendiente ? 'rgba(247,243,232,.72)' : 'rgba(247,243,232,.92)'; g.fillText(c.nombre, X, y, 238);
+    if (c.pendiente) { g.fillStyle = 'rgba(247,243,232,.72)'; g.font = `400 18px ${L}`; g.fillText('en preparación', X + 246, y); return; }
+    const a = x.avance(c, x.est.uni); g.strokeStyle = 'rgba(247,243,232,.55)'; g.lineWidth = 2; g.strokeRect(X + 246, y - 8, W, 16); g.fillStyle = luz; if (a > 0) g.fillRect(X + 248, y - 6, Math.max(4, (W - 4) * a), 12); g.fillText(`${Math.round(a * 100)} %`, X + 256 + W, y, 56); });
 }
 
 // ---------- Tu mesa y el salón ----------
@@ -178,32 +198,50 @@ function vSala(x, todo) {
   const cs = x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length), l = leccion(x), nuevo = !l && !Object.keys(x.est.vistas || {}).length && !cs.some(c => x.avance(c, x.est.uni) > 0);
   // El equipo pide menos movimiento y nadie eligió en Perfil: se respeta, se avisa una vez y se puede cambiar aquí mismo.
   const avisa = !plana() && S.quieto() && !(x.est.prefs || {}).movimiento, pct = c => Math.round(x.avance(c, x.est.uni) * 100);
-  cabecera({ padre: todo ? MESA : null, dato: todo ? 'Toca un curso para entrar' : x.est.nombre ? `Hola, ${x.est.nombre}` : '', titulo: todo ? 'Todo el salón' : nuevo ? 'Elige tu primer curso' : 'Tu mesa de estudios',
+  const sal = salonAhora(x);
+  cabecera({ padre: todo ? MESA : null, dato: todo ? 'Toca un curso para entrar' : x.est.nombre ? `Hola, ${x.est.nombre}` : '', titulo: todo ? Z.nombre(sal) : nuevo ? 'Elige tu primer curso' : 'Tu mesa de estudios',
     extra: todo || nuevo ? '' : `<span class="sala-racha" title="Días seguidos de estudio"><svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.5 1 2 1.5 2C11 8 10.5 5.5 12 3z"/></svg>${x.racha()}<span class="sala-lector"> ${x.racha() === 1 ? 'día seguido' : 'días seguidos'}</span></span>` });
   const calma = avisa ? '<section class="calma" aria-label="Movimiento"><div><h2>La cámara está quieta</h2><p>Tu equipo pide reducir el movimiento, así que las pantallas cambian con un fundido. Si quieres caminar por el salón, actívalo aquí.</p></div><button type="button" class="s-btn pri" data-mover="si">Activar movimiento</button><button type="button" class="s-btn" data-mover="no">Dejarlo así</button></section>' : '';
   let sabe = plana(); try { sabe = sabe || !!localStorage.getItem('sala-pista'); } catch { /* sin almacenamiento */ }
   const pista = sabe || avisa || conTeclado() ? '' : '<p class="pista-s">Arrastra para mirar y toca un curso para entrar</p>';
   const pend = `${x.salidas().map(z => `<a class="sala-seguir" href="${esc(z.href)}"><b>Prueba de salida de ${esc(z.nombre)}</b></a>`).join('')}${x.repaso() ? `<a class="sala-seguir" href="#/repaso"><span>Repaso de hoy:</span><b>${plural(x.repaso(), 'pregunta', 'preguntas')}</b></a>` : ''}`;
   const lec = l && !todo ? `<section class="muelle" data-sala-curso="${esc(l.c.id)}" aria-label="Tu lección"><div class="tx"><p>${esc([l.c.nombre, l.que].filter(Boolean).join(' · '))}</p><h2>${esc(l.u.nombre)}</h2></div><a class="s-btn pri" href="${esc(l.hash)}">Continuar</a></section>` : '';
-  const atajos = `<nav class="atajos" aria-label="Ir directo a un curso">${cs.map(c => `<a href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}"><i aria-hidden="true"></i>${esc(c.nombre)}<span class="sala-lector">, ${pct(c)} % estudiado</span></a>`).join('')}</nav>`;
-  consola(PRINCIPAL, 'sala', 'Secciones', `${pista}${calma}<div class="pendientes">${pend}</div>${lec}${plana() || todo ? '' : atajos}`);
+  // Los atajos son los del salón donde estás; el último botón cruza al otro. En el patio, solo las dos puertas.
+  const cruce = (s, t) => `<button type="button" class="cruza-s" data-salon="${s}">${puertaIc()}<span>${t}</span></button>`;
+  const atajos = () => { const s = salonAhora(x), q = delSalon(x, s), o = Z.otro(s); if (todo) return `<div class="atajos puertas-s" role="group" aria-label="Salones">${cruce(o, `Ver el ${Z.nombre(o).toLowerCase()}`)}</div>`;
+    if (estoy && estoy.afuera) return `<div class="atajos puertas-s" role="group" aria-label="Salones">${Z.LISTA.map(z => cruce(z.id, z.nombre)).join('')}</div>`;
+    return `<nav class="atajos" aria-label="Ir directo a un curso del ${esc(Z.nombre(s).toLowerCase())}">${q.hay.map(c => `<a href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}"><i aria-hidden="true"></i>${esc(c.nombre)}<span class="sala-lector">, ${pct(c)} % estudiado</span></a>`).join('')}${cruce(o, Z.nombre(o))}${q.falta.length ? `<span class="falta-t" aria-hidden="true">En preparación</span>${q.falta.map(c => `<a class="falta" href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}">${esc(c.nombre)}<span class="sala-lector">, en preparación</span></a>`).join('')}` : ''}</nav>`; };
+  consola(PRINCIPAL, 'sala', 'Secciones', `${pista}${calma}<div class="pendientes">${pend}</div>${lec}${plana() ? '' : atajos()}`);
+  if (!plana()) { let visto = ''; const tocar = ev => { const b = ev.target.closest('[data-salon]'); if (!b) return; if (todo) { irAula(casa = { tipo: 'alto', salon: b.dataset.salon }); casa = { tipo: 'alto' }; } else pasarA(b.dataset.salon); }; e.consola.addEventListener('click', tocar); borrador.push(() => e && e.consola.removeEventListener('click', tocar));
+    alSalon = () => { const k = JSON.stringify(estoy), n = e.consola.querySelector('.atajos'); if (k === visto || !n) return; visto = k; const foco = n.contains(document.activeElement); n.outerHTML = atajos(); const fu = estoy && estoy.afuera && !todo, h1 = e.cab.querySelector('h1'), t = todo ? Z.nombre(salonAhora(x)) : fu ? 'El patio' : nuevo ? 'Elige tu primer curso' : 'Tu mesa de estudios'; e.cab.querySelector('.ruta').textContent = todo ? 'Toca un curso para entrar' : fu ? 'Elige a qué salón entrar' : Z.nombre(salonAhora(x)); if (h1.textContent !== t) { h1.textContent = t; e.decir(`${t}${fu || todo ? '' : `, ${Z.nombre(salonAhora(x))}`}`); } if (todo && aula) aula.letreros(nombresDe()); if (foco) h1.focus({ preventScroll: true }); }; }
   e.nivel(todo ? 'salon' : 'sala'); e.curso('');
   e.consola.querySelectorAll('[data-mover]').forEach(b => b.addEventListener('click', () => {
     const si = b.dataset.mover === 'si'; x.mover(b.dataset.mover); b.closest('.calma').remove();
     e.decir(`${si ? 'Movimiento completo' : 'Movimiento reducido'}. Se cambia en Perfil.`); e.cab.querySelector('h1').focus({ preventScroll: true }); if (si && aula) { aula.ir({ tipo: 'alto' }, { golpe: true }); aula.ir({ tipo: 'mesa' }, { dura: 2600 }); }
   }));
   const pi = e.consola.querySelector('.pista-s'); if (pi) { const quitar = () => { e.cielo.removeEventListener('pointerdown', quitar); pi.remove(); try { localStorage.setItem('sala-pista', '1'); } catch { /* sin almacenamiento */ } }; e.cielo.addEventListener('pointerdown', quitar); borrador.push(() => e && e.cielo.removeEventListener('pointerdown', quitar)); }
+  // Desde lo alto, un nombre por sitio; los que están en preparación, con su borde a rayas.
+  const nombresDe = () => { const q = delSalon(x, aula.salon), v = new Set(); return [...q.hay, ...q.falta].filter(c => { const m = aula.plano.modulos[c.id], k = m && m.sitio.join(); if (!m || v.has(k)) return false; v.add(k); return true; }).map(c => { const n = document.createElement('a'), o = Z.con(c.id); n.className = `cartel${c.pendiente ? ' falta' : ''}`; n.href = `#/curso/${E(c.id)}`; n.dataset.salaCurso = c.id; n.textContent = o ? `${c.nombre} y ${Z.NOMBRES[o] || o}` : c.nombre; if (c.pendiente) n.title = 'En preparación'; return { nodo: n, curso: c.id, borde: 50, p: [0, 2.5, 0] }; }); };
   return { pintar() {
     if (plana()) {
-      e.piso.innerHTML = `<div class="llano"><h2>Tus cursos</h2><ul class="cursos-l">${cs.map(c => `<li><a href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}"><img src="${quieta(c.id)}" alt="" width="72" height="72" loading="lazy"><span><b>${esc(c.nombre)}</b><small>${plural(x.unidadesDe(c, x.est.uni).length, 'tema', 'temas')} · ${pct(c)} %</small><i class="barrita" style="--va:${pct(c)}%"></i></span></a></li>`).join('')}</ul><p class="volver3d"><button type="button" class="s-btn" data-aula3d>Ver el aula en 3D</button></p></div>`;
+      const fila = c => `<li><a href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}"><img src="${quieta(c.id)}" alt="" width="72" height="72" loading="lazy"><span><b>${esc(c.nombre)}</b><small>${plural(x.unidadesDe(c, x.est.uni).length, 'tema', 'temas')} · ${pct(c)} %</small><i class="barrita" style="--va:${pct(c)}%"></i></span></a></li>`;
+      e.piso.innerHTML = `<div class="llano">${Z.LISTA.map(z => { const q = delSalon(x, z.id); return `<h2>${esc(z.nombre)}</h2>${q.hay.length ? `<ul class="cursos-l">${q.hay.map(fila).join('')}</ul>` : ''}${q.falta.length ? `<h3 class="falta-h">En preparación</h3><ul class="faltan-l">${q.falta.map(c => `<li><a class="falta" href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}"><span>${esc(c.nombre)}</span></a></li>`).join('')}</ul>` : ''}`; }).join('')}<p class="volver3d"><button type="button" class="s-btn" data-aula3d>Ver el aula en 3D</button></p></div>`;
       e.piso.querySelector('[data-aula3d]').onclick = () => x.aula(''); return;
     }
     e.piso.innerHTML = '<div class="paso-libre"></div>'; if (!todo) teclas();
     // Sobre el proyector de tu mesa: el dibujo del tema que dejaste, hecho de luz.
-    const nombresDe = () => cs.filter(c => aula.plano.modulos[c.id]).map(c => { const n = document.createElement('a'); n.className = 'cartel'; n.href = `#/curso/${E(c.id)}`; n.dataset.salaCurso = c.id; n.textContent = c.nombre; return { nodo: n, curso: c.id, borde: 50, p: [0, 2.5, 0] }; });
     const poner = () => { if (!aula) return; if (todo) return aula.letreros(nombresDe()); const n = document.createElement('div'); n.className = 'holo-mesa'; n.dataset.salaCurso = l ? l.c.id : ''; if (l) { n.innerHTML = S.relieve(x.dibujo(l.c, l.u), 7, 4); aula.letreros([{ nodo: n, p: [aula.plano.mesa[0], 0.98, -aula.plano.mesa[1]] }]); } };
     alLlegar = d => { if (d.tipo === 'lista') { poner(); if (l) x.dibujos(l.c).then(poner); } }; if (aula) { poner(); if (l) x.dibujos(l.c).then(() => { if (aula && location.hash.replace(/^#\/?$/, '#/inicio') === '#/inicio') poner(); }); aula.pizarra(); }
   }, enfocar: () => e.cab.querySelector('h1').focus({ preventScroll: true }) };
+}
+
+// ---------- Un curso en preparación: su sitio está, sus lecciones no. Solo se dice eso ----------
+function vPendiente(x, c) {
+  const o = Z.con(c.id), h = o && conLecciones(x).find(k => k.id === o), quien = root.AulaPersonajes && AulaPersonajes.DE[c.id], n = quien === 'kaira' ? 'Kaira ya está en su sitio. ' : '';
+  cabecera({ padre: MESA, dato: 'En preparación', titulo: c.nombre }); e.nivel('curso'); e.curso(c.id); enCurso = null;
+  const texto = `<p>${h ? `Comparte sitio con ${esc(h.nombre)}, que sí puedes estudiar.` : `${n}Cuando haya lecciones, las vas a encontrar en este mismo lugar.`}</p>`, boton = h ? `<a class="s-btn pri" href="#/curso/${E(h.id)}">Ir a ${esc(h.nombre)}</a>` : `<button type="button" class="s-btn" data-otros aria-haspopup="dialog">Ver otros cursos</button>`;
+  consola([], '', 'Secciones', plana() ? '' : `<section class="muelle falta-m" aria-label="En preparación"><div class="tx"><h2>Todavía no tiene lecciones</h2>${texto}</div>${boton}</section>`); if (plana()) e.consola.innerHTML = '';
+  return { pintar() { e.piso.innerHTML = plana() ? `<div class="llano"><div class="falta-p"><h2>Todavía no tiene lecciones</h2>${texto}${boton}</div></div>` : '<div class="paso-libre"></div>'; for (const z of [e.piso, e.consola]) { const b = z.querySelector('[data-otros]'); if (b) b.onclick = cursos; } }, enfocar: () => e.cab.querySelector('h1').focus({ preventScroll: true }) };
 }
 
 // ---------- Curso: su módulo. Cada tema es un objeto del módulo; se camina de rama en rama ----------
@@ -214,7 +252,7 @@ function vCurso(x, id) {
   e.nivel('curso'); e.curso(c.id); const pz = suya(c.id), quien = root.AulaPersonajes && AulaPersonajes.DE[c.id];
   if (plana()) { consola([], '', 'Secciones'); return { pintar() { e.piso.innerHTML = `<div class="llano">${pz ? `<h2>En la pizarra, con ${esc(pz.quien)}</h2><ul>${Pizarras.de(c.id).map(z => `<li><a href="#/pizarra/${z.id}"><span>${esc(z.nombre)}</span><small>${vistas()[z.id] ? 'Vista' : esc(z.tema)}</small></a></li>`).join('')}</ul>` : ''}${m.ramas.map(r => `<h2>${esc(r.nombre)}</h2>${filas(x, r.pisos.flat().map(n => [c, x.unidadPorId(n.id)]))}`).join('')}</div>`; }, enfocar: () => e.cab.querySelector('h1').focus({ preventScroll: true }) }; }
   const ult = sessionStorage.getItem('ultima-unidad'), sig = m.siguiente && m.siguiente.id; let k = Math.max(0, ns.findIndex(n => n.id === (ns.some(q => q.id === ult) ? ult : sig))), cerca = false;
-  consola([], '', 'Temas', `<div class="ramas-s" role="group" aria-label="Ramas de ${esc(c.nombre)}"><button type="button" class="lista-s" data-lista aria-haspopup="dialog">${S.icono('lista')}Lista</button>${pz ? `<a class="lista-s" href="#/pizarra/${pz.id}">${S.icono('pizarra')}Pizarra con ${esc(pz.quien)}</a>` : ''}${m.ramas.map((r, i) => `<button type="button" data-rama="${i}">${esc(r.nombre)} · ${r.hechas}/${r.nodos.length}</button>`).join('')}</div>
+  consola([], '', 'Temas', `<div class="ramas-s" role="group" aria-label="Ramas de ${esc(c.nombre)}"><button type="button" class="lista-s" data-lista aria-haspopup="dialog">${S.icono('lista')}Lista</button>${pz ? `<a class="lista-s" href="#/pizarra/${pz.id}">${S.icono('pizarra')}Pizarra con ${esc(pz.quien)}</a>` : ''}${Z.con(c.id) ? `<a class="lista-s" href="#/curso/${E(Z.con(c.id))}">${S.icono('girar')}${esc(Z.NOMBRES[Z.con(c.id)] || '')}<span class="sala-lector">, en el mismo sitio</span></a>` : ''}${m.ramas.map((r, i) => `<button type="button" data-rama="${i}">${esc(r.nombre)} · ${r.hechas}/${r.nodos.length}</button>`).join('')}</div>
     <section class="muelle tema" aria-label="Tema elegido"><button type="button" class="s-btn s-red" data-paso="-1" aria-label="Tema anterior">${S.icono('antes')}</button><div class="tx"><p></p><h2></h2></div><button type="button" class="s-btn s-red" data-paso="1" aria-label="Tema siguiente">${S.icono('sigue')}</button><a class="s-btn pri" href="#"></a></section>`);
   const q = s => e.consola.querySelector(s), cartel = document.createElement('div'); cartel.className = 'cartel';
   const rotulos = () => { if (!aula) return; if (cerca) invita(null); else if (pz) invita(quien); const M = aula.modulo(c.id), pos = i => { const t = (M.temas || []).find(z => z.i === i); return t && [t.centro[0], t.centro[1] + (t.radio || 0.14) + 0.03, t.centro[2]]; };
@@ -282,15 +320,16 @@ function lista() {
   const x = ctx, c = x.cat.cursos.find(k => k.id === e.el.dataset.salaCurso); if (!c) return cursos();
   hoja(`Temas de ${c.nombre}`).querySelector('.cuerpo').innerHTML = x.mapa(c).ramas.map(r => `<h3>${esc(r.nombre)}</h3>${filas(x, r.pisos.flat().map(n => [c, x.unidadPorId(n.id)]))}`).join('');
 }
-// «Cursos»: el plano del salón. Los cursos van como están en el aula (pared de la izquierda, pared de la derecha), con tu sitio marcado,
-// y arriba se busca un tema por su nombre.
+// «Cursos»: los dos salones, primero el tuyo. Los cursos van como están en el aula (pared de la izquierda, pared de la derecha), con tu sitio
+// marcado, y arriba se busca un tema por su nombre.
 function cursos() {
   const x = ctx, d = hoja('Cursos', true), q = d.querySelector('input'), cuerpo = d.querySelector('.cuerpo'), aqui = e.el.dataset.salaCurso || '', nivel = e.el.dataset.nivel, l = leccion(x);
   const todas = x.cat.cursos.flatMap(c => c.unidades.map(u => ({ c, u, n: llano(u.nombre), t: llano([u.nombre, ...(u.temas || []), ...Object.values((u.teoria && u.teoria.titulos) || {})].join(' ')) })));
-  const sitio = c => { const m = aula && aula.plano.modulos[c.id]; return m ? m.sitio : null; }, cs = x.cat.cursos.filter(c => x.unidadesDe(c, x.est.uni).length);
-  if (cs.every(sitio)) cs.sort((a, b) => Math.round((sitio(b)[1] - sitio(a)[1]) / 2) || sitio(a)[0] - sitio(b)[0]);
+  // Cada salón con los suyos, en el orden en que se ven al entrar. Los que están en preparación van aparte, con su nombre y nada más.
+  const uno = c => `<li><a href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}"${c.id === aqui ? ' aria-current="true"' : ''}><img src="${quieta(c.id)}" alt="" width="64" height="64"><span><b>${esc(c.nombre)}</b><small>${c.id === aqui ? 'Estás aquí' : `${Math.round(x.avance(c, x.est.uni) * 100)} % estudiado`}</small></span></a></li>`;
+  const orden = Z.LISTA.slice().sort((a, b) => (b.id === salonAhora(x)) - (a.id === salonAhora(x))), grupo = z => { const g = delSalon(x, z.id); return `<h3 class="salon-h">${esc(z.nombre)}</h3>${g.hay.length ? `<ul class="cursos-p">${g.hay.map(uno).join('')}</ul>` : ''}${g.falta.length ? `<div class="faltan-s"><p>En preparación</p><ul>${g.falta.map(c => `<li><a class="falta" href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}"${c.id === aqui ? ' aria-current="true"' : ''}>${esc(c.nombre)}</a></li>`).join('')}</ul></div>` : ''}`; };
   const plano = () => `${l && location.hash !== l.hash ? `<a class="fila-s seguir" data-sala-curso="${esc(l.c.id)}" href="${esc(l.hash)}">${S.icono('ideas')}<span><b>Seguir tu lección</b><small>${esc(l.u.nombre)}</small></span></a>` : ''}
-    <ul class="cursos-p">${cs.map(c => `<li><a href="#/curso/${E(c.id)}" data-sala-curso="${esc(c.id)}"${c.id === aqui ? ' aria-current="true"' : ''}><img src="${quieta(c.id)}" alt="" width="64" height="64"><span><b>${esc(c.nombre)}</b><small>${c.id === aqui ? 'Estás aquí' : `${Math.round(x.avance(c, x.est.uni) * 100)} % estudiado`}</small></span></a></li>`).join('')}</ul>
+    ${orden.map(grupo).join('')}
     <a class="fila-s" href="#/inicio"${nivel === 'sala' ? ' aria-current="true"' : ''}>${S.icono('sala')}<span><b>Tu mesa</b><small>${nivel === 'sala' ? 'Estás aquí' : 'La entrada: tu lección, tu avance y tu perfil'}</small></span></a>
     ${plana() ? '' : `<a class="fila-s" href="#/cursos">${S.icono('salon')}<span><b>Ver el salón desde arriba</b></span></a>`}
     <h3>Tu día</h3><ul><li><a href="#/cierre"><span>Terminar por hoy</span></a></li><li><a href="#/otro"><span>Otro alumno en esta PC</span></a></li></ul>`;
@@ -329,16 +368,18 @@ function vista(x, ruta, partes, clasica) {
     addEventListener('scroll', () => { if (e) e.cab.style.setProperty('--sube', `${-Math.min(root.scrollY, 100)}px`); }, { passive: true }); }
   const id = decodeURIComponent(partes[0] || ''), sub = partes.slice(1).map(decodeURIComponent).join('/');
   const c = ruta === 'curso' ? x.cat.cursos.find(k => k.id === id) : ruta === 'unidad' ? x.cursoDeUnidad(id) : null, u = c && ruta === 'unidad' ? x.unidadPorId(id) : null;
+  const falta = ruta === 'curso' && !c ? pendiente(x, id) : null;
   limpiar(); invitado = null; e.cab.style.removeProperty('--sube'); let nivel, v = null; const pz = ruta === 'pizarra' && root.Pizarras && Pizarras.por(id);
   if (ruta === 'inicio' || ruta === 'cursos') { nivel = 'sala'; v = () => vSala(x, ruta === 'cursos' && !plana()); }
   else if (ruta === 'curso' && c) { nivel = 'curso'; v = () => vCurso(x, id); }
+  else if (falta) { nivel = 'curso'; v = () => vPendiente(x, falta); }
   else if (u && !sub && x.estado(c, id).abierta) { nivel = 'unidad'; v = () => vUnidad(x, c, u); }
   else nivel = 'dentro';
   const primera = antes === null; antes = nivel; if (!Rumbo.pila) Rumbo.iniciar(norma(location.hash)); if (plana()) cerrarAula(); else abrirAula(x);
   document.body.dataset.sala = nivel;
   if (v) {
     x.$app.innerHTML = ''; const y = v(); if (!y.luz && root.Holo && Holo.apagar) Holo.apagar(); if (y.luz) { document.body.dataset.sala = 'dentro'; y.pintar(); } else e.pasar(y.pintar);
-    casa = nivel === 'sala' ? { tipo: ruta === 'cursos' ? 'alto' : 'mesa' } : { tipo: nivel === 'curso' ? 'curso' : 'holo', curso: c.id }; irAula(casa); if (nivel === 'unidad') alLlegar = quedarse;
+    casa = nivel === 'sala' ? { tipo: ruta === 'cursos' ? 'alto' : 'mesa' } : { tipo: nivel === 'curso' ? 'curso' : 'holo', curso: (c || falta || {}).id }; irAula(casa); if (nivel === 'unidad') alLlegar = quedarse;
     if (!primera) y.enfocar(); else if (ruta === 'inicio' || !ruta) llegar(); return true;
   }
   if (pz) { vPizarra(x, pz); casa = null; irAula({ tipo: 'curso', curso: pz.curso }); alLlegar = d => { if (aula && !aula.viajando && (d.tipo === 'curso' || d.tipo === 'lista')) aula.quieta(true); }; if (aula && !aula.viajando) alLlegar({ tipo: 'curso' }); if (!primera) e.cab.querySelector('h1').focus({ preventScroll: true }); return true; }

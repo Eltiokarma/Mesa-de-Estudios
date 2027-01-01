@@ -1,6 +1,6 @@
 # El plano del aula (versión 2, de día, 26 dic 2026)
 
-Lo que comparten el salón, los ocho módulos y el holograma. La fuente es `herramientas/aula3d/plano.py`; `python3 herramientas/aula3d/plano.py` escribe `app/sala/aula/plano.json`, que lee la app.
+Lo que comparten los dos salones, el patio, los módulos y el holograma. La fuente es `herramientas/aula3d/plano.py`; `python3 herramientas/aula3d/plano.py` escribe `app/sala/aula/plano.json`, que lee la app.
 
 ## Medidas y ejes
 
@@ -11,18 +11,20 @@ Lo que comparten el salón, los ocho módulos y el holograma. La fuente es `herr
 
 ## Sitios
 
-Dos hileras de cuatro. Cada módulo mira al pasillo y 20° hacia la puerta, para que se vea al entrar.
+Dos salones gemelos, cada uno con dos hileras de cuatro. Cada módulo mira al pasillo y 20° hacia la puerta, para que se vea al entrar.
 
-| Fila (distancia a la puerta) | Oeste (izquierda) | Este (derecha) |
-| --- | --- | --- |
-| 8,2 m | Aritmética | Geometría |
-| 13,6 m | Álgebra | Trigonometría |
-| 19,0 m | Razonamiento matemático | Física |
-| 24,4 m | Razonamiento verbal | Química |
+| Fila (distancia a la puerta) | Ciencias, oeste (izquierda) | Ciencias, este (derecha) | Letras, oeste | Letras, este |
+| --- | --- | --- | --- | --- |
+| 8,2 m | Aritmética | Geometría | Razonamiento verbal y Lenguaje | *Historia* |
+| 13,6 m | Álgebra | Trigonometría | *Literatura* | *Geografía* |
+| 19,0 m | Razonamiento matemático | Física | *Filosofía* | *Economía* |
+| 24,4 m | *Biología* | Química | *Psicología* | *Educación Cívica* |
 
-La izquierda va de los números al razonamiento; la derecha, de las figuras a las ciencias. Los vecinos son parientes. La mesa del alumno está a 3,6 m de la puerta, al centro.
+En cursiva, los que están en preparación; Lenguaje también. Las medidas son las mismas en los dos: cada salón tiene su origen en su propia puerta, y de una puerta a la otra hay 15,6 m de patio (`entre`).
 
-Con más de ocho cursos: `docs/aula-mas-cursos.md` (propuesta, sin construir).
+En ciencias, la izquierda va de los números al razonamiento y la derecha, de las figuras a las ciencias. Los vecinos son parientes. La mesa del alumno está a 3,6 m de la puerta, al centro.
+
+El reparto de los 17 cursos, el patio y cómo se cruza: `docs/aula-mas-cursos.md`.
 
 ## Paleta
 
@@ -32,12 +34,14 @@ Es de día, a media tarde. El sol entra por las ventanas del oeste, a 30° de al
 | --- | --- | --- | --- | --- | --- |
 | Aritmética | `#a8541f` | roble `#c99a5f` | `#f2b13c` | `#f5c56f` | mesón de carpintero con Álgebra |
 | Álgebra | `#1f4f86` | roble `#c99a5f` | `#4f9be8` | `#9ccbff` | mesón con Aritmética |
-| Razonamiento matemático | `#6e6a1c` | `#b98a52` | `#d9cf3f` | `#e8dc7a` | repisa con Razonamiento verbal |
-| Razonamiento verbal | `#12595c` | nogal `#7d5233` | `#37b7bd` | `#86dbe0` | repisa con Razonamiento matemático |
+| Razonamiento matemático | `#6e6a1c` | `#b98a52` | `#d9cf3f` | `#e8dc7a` | |
+| Razonamiento verbal | `#12595c` | nogal `#7d5233` | `#37b7bd` | `#86dbe0` | el sitio con Lenguaje, que lleva el mismo color |
 | Geometría | `#99405a` | haya `#d9b98c` | `#ee7f95` | `#ffb3bd` | mesa de dibujo y latón con Trigonometría |
 | Trigonometría | `#a84a2a` | haya `#d9b98c` | `#f08a52` | `#ffb58a` | mesa de dibujo y latón con Geometría |
 | Física | `#3f3a8a` | tablero negro `#3a3530` y acero | `#8f86f0` | `#b9b4ff` | mesa de laboratorio con Química |
 | Química | `#1c6146` | tablero negro `#3a3530` y acero | `#45c48f` | `#93dcb8` | mesa de laboratorio con Física |
+
+Los otros nueve están en `PALETA`, en `plano.py`. Con 17 cursos no hay 17 tonos que se distingan: cada uno es distinto de los otros de su salón y siempre va con su nombre.
 
 El color del curso vive en el mueble y en su lámpara; nunca entra a un dibujo que enseña (regla 4 de `CLAUDE.md`).
 
@@ -46,12 +50,12 @@ El color del curso vive en el mueble y en su lámpara; nunca entra a un dibujo q
 - Se acepta el formato propuesto por quien los hace: `<curso>.json` (partes móviles, sitios de temas, cámaras), `<curso>.bin` (malla cuantizada) y `<curso>.webp` (color con luz horneada); una llamada de dibujo, más una si hay vidrio. Van en `app/sala/aula/`.
 - Cargador `app/sala/aula-modulo.js`: `Modulo.cargar(curso) → Promise<{ grupo, temas: [{ i, centro, radio }], resaltar(i | -1), mover(t) }>`. `i` es el orden de la unidad en el catálogo. `mover(t)` recibe segundos y solo se llama si hay movimiento permitido y el módulo está cerca. `grupo` viene en ejes locales: el salón lo pone en su sitio.
 - **Tope por módulo: 32 000 triángulos y 350 KB en total** (`.bin` 200 y `.webp` de 1024 px 150). De lejos, `<curso>-lejos.bin` y `-lejos.webp`: 8 000 triángulos y 135 KB en la primera fila, que se mira desde la mesa; 5 200 en la segunda y 4 200 en las dos del fondo.
-- **Tope a la vista: 80 000 triángulos y 100 llamadas de dibujo** en el salón entero.
-- **Carga.** Al entrar baja el salón y los ocho módulos en su versión de lejos (el alumno ve el aula completa); la fina baja al visitar un curso, o a menos de 7 m si se anda suelto. Solo un curso a la vez se dibuja fino. Total de la primera pantalla: 2,5 MB como máximo; queda en caché para usarse sin conexión.
+- **Tope a la vista: 80 000 triángulos y 100 llamadas de dibujo** en cada salón, sin los personajes; con ellos, 95 000 en PC y 90 000 en celular. El patio, 20 000.
+- **Carga.** Al entrar baja tu salón con sus módulos en su versión de lejos (el alumno ve el aula completa); la fina baja al visitar un curso, o a menos de 7 m si se anda suelto. Solo un curso a la vez se dibuja fino. Total de la primera pantalla: 2,5 MB como máximo; queda en caché para usarse sin conexión.
 - Cada tema del catálogo es un objeto propio del módulo, agrupado por rama, con un volumen de toque de radio 0,14 m o más. Tiene que poder señalarse con el dedo desde la vista cercana: separación entre centros de 0,30 m o más.
 - **Mesa del curso:** tablero a 0,90 m, con sitio libre para el proyector en `(−1,15; 0,92; 1,00)` local, en ejes de la app. Medio metro de radio libre alrededor y nada encima hasta 2 m. El disco del proyector lo pone el salón, igual en todos.
 - **Cámaras** (en el `.json`, ejes locales): `curso` = `{ de, a }`, la vista completa desde unos 4,6 m; `ramas` = una `{ de, a }` por rama, a 1,3–2 m de sus objetos. Se arman para una pantalla vertical de 360 × 780 con 66° de campo vertical; en PC el salón las abre solo.
-- **Luz:** la misma para todos. `luz.mundo(kit, curso)` pone el salón entero alrededor, con los otros siete cursos, las lámparas y la cámara del horneado; `horno.curva(x)` pasa de luz lineal a color final. Metal y vidrio se hornean vistos desde la cámara `curso` (`bake.view_from = 'ACTIVE_CAMERA'`).
+- **Luz:** la misma para todos. `luz.mundo(kit, curso)` pone el salón entero alrededor, con los otros cursos de ese salón, las lámparas y la cámara del horneado; `horno.curva(x)` pasa de luz lineal a color final. Metal y vidrio se hornean vistos desde la cámara `curso` (`bake.view_from = 'ACTIVE_CAMERA'`).
 
 ## Personajes
 

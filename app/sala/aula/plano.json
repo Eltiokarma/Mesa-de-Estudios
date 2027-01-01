@@ -16,27 +16,84 @@
   -1.0,
   0.92
  ],
- "orden": {
-  "o": [
-   "aritmetica",
-   "algebra",
-   "razonamiento-matematico",
-   "razonamiento-verbal"
-  ],
-  "e": [
-   "geometria",
-   "trigonometria",
-   "fisica",
-   "quimica"
-  ]
- },
  "personaje": [
   1.45,
   4.1,
   0
  ],
+ "entre": 15.6,
+ "salones": {
+  "ciencias": {
+   "nombre": "Salón de ciencias",
+   "orden": {
+    "o": [
+     [
+      "aritmetica"
+     ],
+     [
+      "algebra"
+     ],
+     [
+      "razonamiento-matematico"
+     ],
+     [
+      "biologia"
+     ]
+    ],
+    "e": [
+     [
+      "geometria"
+     ],
+     [
+      "trigonometria"
+     ],
+     [
+      "fisica"
+     ],
+     [
+      "quimica"
+     ]
+    ]
+   }
+  },
+  "letras": {
+   "nombre": "Salón de letras",
+   "orden": {
+    "o": [
+     [
+      "razonamiento-verbal",
+      "lenguaje"
+     ],
+     [
+      "literatura"
+     ],
+     [
+      "filosofia"
+     ],
+     [
+      "psicologia"
+     ]
+    ],
+    "e": [
+     [
+      "historia"
+     ],
+     [
+      "geografia"
+     ],
+     [
+      "economia"
+     ],
+     [
+      "educacion-civica"
+     ]
+    ]
+   }
+  }
+ },
  "modulos": {
   "aritmetica": {
+   "salon": "ciencias",
    "sitio": [
     -4.2,
     8.2,
@@ -53,6 +110,7 @@
    "luz": "f5c56f"
   },
   "algebra": {
+   "salon": "ciencias",
    "sitio": [
     -4.2,
     13.6,
@@ -69,6 +127,7 @@
    "luz": "9ccbff"
   },
   "razonamiento-matematico": {
+   "salon": "ciencias",
    "sitio": [
     -4.2,
     19.0,
@@ -84,23 +143,26 @@
    "acento": "d9cf3f",
    "luz": "e8dc7a"
   },
-  "razonamiento-verbal": {
+  "biologia": {
+   "salon": "ciencias",
    "sitio": [
     -4.2,
     24.4,
     70
    ],
    "personaje": [
-    -2.0,
-    24.88,
-    50.0
+    -1.97,
+    24.97,
+    48.5
    ],
-   "fondo": "12595c",
-   "madera": "7d5233",
-   "acento": "37b7bd",
-   "luz": "86dbe0"
+   "nombre": "Biología",
+   "fondo": "0f5d6e",
+   "madera": "b98a52",
+   "acento": "2fb4cc",
+   "luz": "8fe0ee"
   },
   "geometria": {
+   "salon": "ciencias",
    "sitio": [
     4.2,
     8.2,
@@ -117,6 +179,7 @@
    "luz": "ffb3bd"
   },
   "trigonometria": {
+   "salon": "ciencias",
    "sitio": [
     4.2,
     13.6,
@@ -133,6 +196,7 @@
    "luz": "ffb58a"
   },
   "fisica": {
+   "salon": "ciencias",
    "sitio": [
     4.2,
     19.0,
@@ -149,6 +213,7 @@
    "luz": "b9b4ff"
   },
   "quimica": {
+   "salon": "ciencias",
    "sitio": [
     4.2,
     24.4,
@@ -163,6 +228,133 @@
    "madera": "3a3530",
    "acento": "45c48f",
    "luz": "93dcb8"
+  },
+  "razonamiento-verbal": {
+   "salon": "letras",
+   "sitio": [
+    -4.2,
+    8.2,
+    70
+   ],
+   "con": [
+    "lenguaje"
+   ],
+   "personaje": [
+    -2.0,
+    8.68,
+    50.0
+   ],
+   "fondo": "12595c",
+   "madera": "7d5233",
+   "acento": "37b7bd",
+   "luz": "86dbe0"
+  },
+  "lenguaje": {
+   "salon": "letras",
+   "sitio": [
+    -4.2,
+    8.2,
+    70
+   ],
+   "con": [
+    "razonamiento-verbal"
+   ],
+   "nombre": "Lenguaje",
+   "fondo": "12595c",
+   "madera": "7d5233",
+   "acento": "37b7bd",
+   "luz": "86dbe0"
+  },
+  "literatura": {
+   "salon": "letras",
+   "sitio": [
+    -4.2,
+    13.6,
+    70
+   ],
+   "nombre": "Literatura",
+   "fondo": "8e2f3b",
+   "madera": "8a5a36",
+   "acento": "e2616f",
+   "luz": "ffb0b4"
+  },
+  "filosofia": {
+   "salon": "letras",
+   "sitio": [
+    -4.2,
+    19.0,
+    70
+   ],
+   "nombre": "Filosofía",
+   "fondo": "3f3a8a",
+   "madera": "b98a52",
+   "acento": "8f86f0",
+   "luz": "b9b4ff"
+  },
+  "psicologia": {
+   "salon": "letras",
+   "sitio": [
+    -4.2,
+    24.4,
+    70
+   ],
+   "nombre": "Psicología",
+   "fondo": "87316f",
+   "madera": "d9b98c",
+   "acento": "da70bd",
+   "luz": "f5b3e0"
+  },
+  "historia": {
+   "salon": "letras",
+   "sitio": [
+    4.2,
+    8.2,
+    -70
+   ],
+   "nombre": "Historia",
+   "fondo": "9a4a1c",
+   "madera": "8a5a36",
+   "acento": "ea8a3e",
+   "luz": "ffbf8a"
+  },
+  "geografia": {
+   "salon": "letras",
+   "sitio": [
+    4.2,
+    13.6,
+    -70
+   ],
+   "nombre": "Geografía",
+   "fondo": "2b6238",
+   "madera": "d9b98c",
+   "acento": "57b868",
+   "luz": "a4e0a6"
+  },
+  "economia": {
+   "salon": "letras",
+   "sitio": [
+    4.2,
+    19.0,
+    -70
+   ],
+   "nombre": "Economía",
+   "fondo": "6b5a10",
+   "madera": "c99a5f",
+   "acento": "d9b530",
+   "luz": "efd77a"
+  },
+  "educacion-civica": {
+   "salon": "letras",
+   "sitio": [
+    4.2,
+    24.4,
+    -70
+   ],
+   "nombre": "Educación Cívica",
+   "fondo": "1f4f86",
+   "madera": "d9b98c",
+   "acento": "4f9be8",
+   "luz": "9ccbff"
   }
  }
 }
