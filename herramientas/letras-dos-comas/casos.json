@@ -1,0 +1,10 @@
+[
+  { "nota": ["Las cajas", "que tienen vidrio", "suben al camión"], "comas": [1, 1], "cosas": [0, 1, 0, 0, 1, 0], "tipo": "explicativa", "van": [0, 1, 2, 3, 4, 5], "cierta": false, "escrita": "Las cajas, que tienen vidrio, suben al camión." },
+  { "nota": ["Las cajas", "que tienen vidrio", "suben al camión"], "comas": [0, 0], "cosas": [0, 1, 0, 0, 1, 0], "tipo": "especificativa", "van": [1, 4], "cierta": null, "escrita": "Las cajas que tienen vidrio suben al camión." },
+  { "nota": ["Las cajas", "que tienen vidrio", "suben al camión"], "comas": [1, 0], "cosas": [0, 1, 0, 0, 1, 0], "tipo": "sin-cerrar", "van": null, "cierta": null, "escrita": "Las cajas, que tienen vidrio suben al camión." },
+  { "nota": ["Las cajas", "que tienen vidrio", "suben al camión"], "comas": [0, 1], "cosas": [0, 1, 0, 0, 1, 0], "tipo": "separa-sujeto", "van": null, "cierta": null, "escrita": "Las cajas que tienen vidrio, suben al camión." },
+  { "nota": ["Los sacos", "que están mojados", "salen al patio"], "comas": [1, 1], "cosas": [0, 0, 1, 0, 1], "tipo": "explicativa", "van": [0, 1, 2, 3, 4], "cierta": false, "escrita": "Los sacos, que están mojados, salen al patio." },
+  { "nota": ["Los sacos", "que están mojados", "salen al patio"], "comas": [0, 0], "cosas": [0, 0, 1, 0, 1], "tipo": "especificativa", "van": [2, 4], "cierta": null, "escrita": "Los sacos que están mojados salen al patio." },
+  { "nota": ["Los sacos", "que son de papa", "salen al patio"], "comas": [1, 1], "cosas": [1, 1, 1, 1, 1], "tipo": "explicativa", "van": [0, 1, 2, 3, 4], "cierta": true, "escrita": "Los sacos, que son de papa, salen al patio." },
+  { "nota": ["Las carpetas", "que son nuevas", "llegaron ayer"], "comas": [1, 1], "cosas": [1, 1, 1], "tipo": "explicativa", "van": [0, 1, 2], "cierta": true, "escrita": "Las carpetas, que son nuevas, llegaron ayer." }
+]
