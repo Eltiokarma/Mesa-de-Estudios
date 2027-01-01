@@ -8,7 +8,7 @@ El mismo día se sumaron las cinco de Tilo que ya salían de la pizarra: la ramp
 
 - Biología y Lenguaje ya no dicen solo «En preparación». El cartel colgado dice «Una lección de muestra», y su panel: «Lección de muestra, con Kaira. El resto del curso está en preparación.»
 - La lección se abre desde el curso, desde la lista «Cursos» o con el compañero. Al salir, el alumno vuelve al curso de donde vino.
-- Kaira e Iris van con subtítulos: Karma no aprobó su primera grabación (1 ene 2027) y se graban de nuevo. El salón ya sabe cargar las dos: cuando lleguen, se pasan a `vista.py` las carpetas con `voz-osmosis.js` y `comas.js`, y se traen sus segundos nuevos (`guion-osmosis-voz.js` y `guion-voz.js`). Las demás que pasan en un lugar ya tienen voz. El audio no está en el repositorio, que es público: se pasa aparte, y sin él la lección va con subtítulos.
+- Las once que pasan en un lugar tienen voz grabada. Kaira e Iris hablan con las que eligió Karma el 1 de enero («Kaira 3 e Iris 3»), después de rechazar las primeras; `vista.py` las toma de las carpetas con `voz-osmosis.js` y `comas.js`. El audio no está en el repositorio, que es público: se pasa aparte, y sin él la lección va con subtítulos.
 - **No cuentan en el avance.** Su curso no está en `catalogo.json`, así que no aparecen en la pizarra como un curso con porcentaje ni en Avance. Apenas el curso entre al catálogo, la lección pide un tema de verdad: lo cuida `app/pizarra/indice.test.js`.
 - En modo plano o sin 3D, las dos de muestra se leen en texto, con sus láminas y su práctica, y las demás vuelven a su versión de pizarra. «El carrito sin motor» no tiene versión de pizarra, así que también se lee en texto (`sinPizarra` en `indice.js`).
 
@@ -26,7 +26,7 @@ Para sumar otra: una línea en `LECCIONES` (`a-la-app.js`), su entrada en `indic
 
 **La voz de cada lección es solo suya.** Todas las grabaciones dejan sus frases en la misma lista (`VOZ3`), y dos lecciones pueden llamar igual a una: la «a1» de Rosa y la de la montaña rusa son distintas. El salón las trae de a una y a cada lección le entrega las suyas (`suVoz` en `cascara.js`). Sin eso, al volver a Rosa después de la montaña rusa, Tilo hablaría de otra cosa. Si el alumno sale a media frase, la voz se calla (`abrir.js`), y en modo plano no baja.
 
-**Peso.** Nada baja al entrar al salón. Al abrir la primera llegan 82 KB comunes, comprimidos, y entre 19 y 43 KB por lección; las cuatro de Tilo que tienen pizarra piden además su guion grabado (`guion-tilo.js`), una sola vez. «Dos comas» no usa lo común y pesa 60 KB. Los cuerpos de los personajes son los mismos del salón y no se vuelven a pedir.
+**Peso.** Nada baja al entrar al salón. Al abrir la primera llegan 82 KB comunes, comprimidos, y entre 19 y 43 KB por lección; las cuatro de Tilo que tienen pizarra piden además su guion grabado (`guion-tilo.js`), una sola vez. «Dos comas» no usa lo común y pesa 59 KB. Los cuerpos de los personajes son los mismos del salón y no se vuelven a pedir.
 
 **El salón no se apaga del todo, se queda quieto.** Mientras la lección está abierta, el aula no dibuja. Hay un solo 3D trabajando, como con las demás lecciones.
 
