@@ -8,7 +8,7 @@ El mismo día se sumaron las cinco de Tilo que ya salían de la pizarra: la ramp
 
 - Biología y Lenguaje ya no dicen solo «En preparación». El cartel colgado dice «Una lección de muestra», y su panel: «Lección de muestra, con Kaira. El resto del curso está en preparación.»
 - La lección se abre desde el curso, desde la lista «Cursos» o con el compañero. Al salir, el alumno vuelve al curso de donde vino.
-- Todas las que pasan en un lugar tienen voz grabada. Las de Kaira, Iris y la montaña rusa son del 1 de enero. El audio no está en el repositorio, que es público: se pasa aparte, y sin él la lección va con subtítulos.
+- Kaira e Iris van con subtítulos: Karma no aprobó su primera grabación (1 ene 2027) y se graban de nuevo. El salón ya sabe cargar las dos: cuando lleguen, se pasan a `vista.py` las carpetas con `voz-osmosis.js` y `comas.js`, y se traen sus segundos nuevos (`guion-osmosis-voz.js` y `guion-voz.js`). Las demás que pasan en un lugar ya tienen voz. El audio no está en el repositorio, que es público: se pasa aparte, y sin él la lección va con subtítulos.
 - **No cuentan en el avance.** Su curso no está en `catalogo.json`, así que no aparecen en la pizarra como un curso con porcentaje ni en Avance. Apenas el curso entre al catálogo, la lección pide un tema de verdad: lo cuida `app/pizarra/indice.test.js`.
 - En modo plano o sin 3D, las dos de muestra se leen en texto, con sus láminas y su práctica, y las demás vuelven a su versión de pizarra. «El carrito sin motor» no tiene versión de pizarra, así que también se lee en texto (`sinPizarra` en `indice.js`).
 

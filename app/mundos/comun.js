@@ -1148,7 +1148,7 @@ G["herramientas/teoria-mundos/app.js"] = function (window, self, document, modul
   const VEL = [.75, 1, 1.25];
 
   // ---------- La voz ----------
-  const VOZ = window.VOZ3 || {}, audio = L.conVoz && window.Audio ? new Audio() : null, urls = new Map(); let sinAudio = !audio;
+  const VOZ = window.VOZ3 || {}, audio = L.conVoz && window.Audio && Object.keys(VOZ).length ? new Audio() : null, urls = new Map(); let sinAudio = !audio;
   function fuente(id) { if (!VOZ[id]) return null; if (!urls.has(id)) { const b = atob(VOZ[id]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); urls.set(id, URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' }))); } return urls.get(id); }
   function fallo() { sinAudio = true; if (reloj.audio) reloj = { t: audio.currentTime || 0, antes: ahora(), audio: false }; $('nota').textContent = 'No se pudo abrir la voz. La lección sigue con los subtítulos.'; }
   if (audio) { audio.preload = 'auto'; audio.addEventListener('error', () => { if (modo === 'suena' && reloj.audio) fallo(); }); }
