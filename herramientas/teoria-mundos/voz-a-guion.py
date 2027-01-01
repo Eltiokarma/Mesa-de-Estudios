@@ -1,6 +1,6 @@
 # De la grabación de una lección en 3D saca su guion con tiempos. No graba ni manda el audio a ningún lado.
 #   python3 herramientas/teoria-mundos/voz-a-guion.py <carpeta de la grabación> <carpeta del reconocedor> <lección>
-# La carpeta trae frases.json ([{id, p, cara, sub, voz}]: lo que se lee y lo que se dice), pedidos.json ([{ids, texto}]) y, por pedido, crudo/gN.mp3
+# La carpeta trae frases.json ([{id, p, cara, sub, voz}]: lo que se lee y lo que se dice), pedidos.json ([{ids, texto, usa}]: una toma repetida va al final y «usa» dice cuáles de sus frases reemplazan) y, por pedido, crudo/gN.mp3
 # con crudo/gN.json: los segundos de cada letra que devuelve el servicio de voz. Escribe:
 #   guion-<lección>-voz.js    segundos de cada palabra, boca cada 40 ms y duración (va en el repositorio)
 #   <carpeta>/voz-<lección>.js  la voz, frase por frase, en base64 (NO va: el repositorio es público)
@@ -40,6 +40,7 @@ for n, g in enumerate(G):
     corte = [0] + [calla(int((B[p[1] - 2] - .05) * SR), int((A[q[0]] + .35) * SR)) for p, q in zip(ini, ini[1:])] + [len(x)]
     for h, (i, (a, b)) in enumerate(zip(g['ids'], ini)):
         # Del primer al último sonido de la frase, con un aire corto a cada lado. La primera de un pedido no arrastra el respiro de la marca de tono.
+        if i not in g.get('usa', g['ids']): continue
         f = F[i]; d0, d1 = corte[h], corte[h + 1]; z = np.flatnonzero(en[d0:d1] > um); s0 = max(d0, d0 + z[0] - int(.06 * SR)); s1 = min(d1, d0 + z[-1] + int(.14 * SR)); y = np.clip(x[s0:s1].copy(), -.84, .84); m = int(.012 * SR); y[:m] *= np.linspace(0, 1, m); y[-m:] *= np.linspace(1, 0, m)
         de = s0 / SR; N = int(np.ceil(len(y) / PASO)); boca = ['0'] * N; rms = np.array([np.sqrt(np.mean(y[q * PASO:(q + 1) * PASO] ** 2) + 1e-12) for q in range(N)]); piso = max(.3 * um, .09 * np.percentile(rms, 95))
         for q in range(a, b):
