@@ -46,6 +46,9 @@ for k in sorted({os.path.basename(f)[:-5] for f in glob.glob('app/personajes/*.j
     y = {f: 'base64,' + base64.b64encode(open(f, 'rb').read()).decode() if f.endswith('.bin') else open(f, encoding='utf8').read() for f in [f'app/personajes/{k}.json'] + sorted(glob.glob(f'app/personajes/{k}-*.bin'))}
     nombres.append('personaje-' + k); json.dump(y, open(f'{sal}/paquetes/personaje-{k}.json', 'w'), separators=(',', ':'))
     for f in y: donde.setdefault(f, []).append(len(nombres) - 1)
+# Las lecciones que pasan dentro de un mundo, cada una en lo suyo: bajan recién al abrirlas.
+for f in sorted(glob.glob('app/mundos/*.js')):
+    nombres.append('mundo-' + os.path.basename(f)[:-3]); json.dump({f: open(f, encoding='utf8').read()}, open(f'{sal}/paquetes/{nombres[-1]}.json', 'w'), ensure_ascii=False, separators=(',', ':')); donde[f] = [len(nombres) - 1]
 # Las grabaciones, una lección por paquete, y la lista de cuáles tienen voz.
 if len(sys.argv) > 2:
     TILO = {'rosa': 'voz1.js', 'doble': 'voz2.js', 'rampa': 'voz3.js', 'nico': 'voz4.js'}; VOZ = {}

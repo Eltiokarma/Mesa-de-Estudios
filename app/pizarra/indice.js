@@ -1,6 +1,8 @@
 /* Las lecciones de pizarra: quién da cada una, en qué curso vive, de qué tema es y qué hay que traer para abrirla (docs/pizarra-viva.md).
  * Es lo único que carga el salón; el lector, el 3D de la lección y su contenido llegan recién al abrir una.
  *   Pizarras.de(curso) · Pizarras.del(unidad) · Pizarras.por(id) · Pizarras.traer(id, script) → Promise · Pizarras.voz(id) → archivo o null
+ * Las de muestra (`muestra`) son de un curso que todavía está en preparación, y pasan dentro de un mundo: todo lo suyo viene en
+ * mundos/<id>.js (docs/leccion-en-el-salon.md). No cuentan en el avance de ningún curso.
  * La voz: pizarra/voz/voces.json dice qué lecciones tienen grabación ({ "rosa": "rosa.js" }). Sin entrada, la lección va con subtítulos. */
 (function (root) {
 'use strict';
@@ -23,15 +25,18 @@ const LISTA = [
   l('globos', 'quimica', 'geometria-molecular', 'Bruna', 'Los globos de Nilda', 'Los globos', 'Geometría molecular', ['objetos', 'cosas-globos', 'guion-globos']),
   l('farol', 'geometria', 'poliedros', 'Neri', 'El farol de Lucio', 'El farol', 'Poliedros', ['objetos', 'cosas-farol', 'guion-farol']),
   l('reloj', 'razonamiento-matematico', 'cronometria-y-calendarios', 'Faro', 'El reloj de doña Justa', 'El reloj', 'Relojes y calendarios', ['objetos', 'cosas-reloj', 'guion-reloj']),
+  // De muestra: su curso todavía no está en el catálogo
+  Object.assign(l('cebolla', 'biologia', 'membrana-y-transporte', 'Kaira', 'La cebolla y la sal', 'La cebolla', 'Ósmosis', []), { muestra: true, pregunta: 'Le echas sal a la cebolla y al rato hay agua en el plato. ¿De dónde salió?' }),
+  Object.assign(l('comas', 'lenguaje', 'oracion-adjetiva', 'Iris', 'Dos comas', 'Las comas', 'Explicativas y especificativas', []), { muestra: true, pregunta: 'Elena quiere mandar dos cajas y su nota manda seis. ¿Qué dicen las comas?' }),
 ];
 const COMUN = ['/nucleo/personaje.js', '/nucleo/personaje-guion.js', '/nucleo/letra-de-mano.js', '/nucleo/pizarra-viva.js', '/nucleo/pizarra-magica.js', '/nucleo/pizarra-vista.js', '/app/sala/aula-personajes.js', '/app/pizarra/kit.js'], FIN = ['/app/pizarra/escenario.js', '/app/pizarra/lector.js'];
 let voces = null, listas = {};
-const por = id => LISTA.find(q => q.id === id) || null, archivos = id => { const q = por(id); return q ? [...COMUN, ...q.mas.map(f => `/app/pizarra/${f}.js`), `/app/pizarra/leccion-${id}.js`, ...FIN] : []; };
+const por = id => LISTA.find(q => q.id === id) || null, archivos = id => { const q = por(id); return q && q.muestra ? ['/app/mundos/abrir.js', `/app/mundos/${id}.js`] : q ? [...COMUN, ...q.mas.map(f => `/app/pizarra/${f}.js`), `/app/pizarra/leccion-${id}.js`, ...FIN] : []; };
 const api = {
   LISTA, por, archivos, de: curso => LISTA.filter(q => q.curso === curso), del: unidad => LISTA.filter(q => q.unidad === unidad),
   voz: id => (listas[id] ? `/app/pizarra/voz/${listas[id]}` : null),
   /** Trae lo que la lección necesita, en orden. Si no se sabe qué tiene voz, va con subtítulos. */
-  traer: (id, script) => Promise.all([voces || (voces = fetch('pizarra/voz/voces.json').then(r => (r.ok ? r.json() : {})).then(v => { listas = v || {}; }, () => { voces = null; })), ...archivos(id).map(script)]),
+  traer: (id, script) => Promise.all([(por(id) || {}).muestra || voces || (voces = fetch('pizarra/voz/voces.json').then(r => (r.ok ? r.json() : {})).then(v => { listas = v || {}; }, () => { voces = null; })), ...archivos(id).map(script)]),
 };
 root.Pizarras = api; if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

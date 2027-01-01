@@ -102,10 +102,11 @@ Aula.gemela = (T, m, im) => {
 // ---------- Letreros y pizarra: se dibujan aquí para que el texto salga nítido ----------
 const lienzo = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
 const LETRA = '"Archivo","Archivo Fallback",system-ui,sans-serif';
-// `q` es lo que se cuelga: [{ nombre, pendiente }], uno o, si dos cursos comparten sitio, dos. El que no tiene lecciones lo dice ahí mismo.
+// `q` es lo que se cuelga: [{ nombre, pendiente }], uno o, si dos cursos comparten sitio, dos. El que está en preparación lo dice ahí mismo, y si ya tiene una lección de muestra, también.
+const comoVa = c => (c.pendiente && root.Pizarras && Pizarras.de(c.id).length ? 'una lección de muestra' : 'en preparación');
 function letrero(T, q, p) {
   const W = 1024, H = 256, dos = q.length > 1, n0 = q[0].nombre, pal = n0.split(' '), falta = !dos && q[0].pendiente;
-  const lin = dos ? q.slice().sort((a, b) => !!a.pendiente - !!b.pendiente).map(c => ({ t: c.nombre + (c.pendiente ? ', en preparación' : ''), k: c.pendiente ? 0.66 : 1, luz: c.pendiente })) : [...(n0.length > 16 && pal.length > 1 && !falta ? [pal[0], pal.slice(1).join(' ')] : [n0]).map(t => ({ t, k: 1 })), ...(falta ? [{ t: 'En preparación', k: 0.5, luz: true }] : [])];
+  const lin = dos ? q.slice().sort((a, b) => !!a.pendiente - !!b.pendiente).map(c => ({ t: c.nombre + (c.pendiente ? `, ${comoVa(c)}` : ''), k: c.pendiente ? 0.66 : 1, luz: c.pendiente })) : [...(n0.length > 16 && pal.length > 1 && !falta ? [pal[0], pal.slice(1).join(' ')] : [n0]).map(t => ({ t, k: 1 })), ...(falta ? [{ t: comoVa(q[0]).replace(/^./, s => s.toUpperCase()), k: 0.5, luz: true }] : [])];
   const c = lienzo(W, H, (g, w, h) => {
     g.fillStyle = '#' + p.fondo; g.fillRect(0, 0, w, h); const d = g.createLinearGradient(0, 0, 0, h); d.addColorStop(0, 'rgba(255,248,232,.16)'); d.addColorStop(1, 'rgba(20,8,0,.14)'); g.fillStyle = d; g.fillRect(0, 0, w, h);
     g.strokeStyle = '#' + p.luz; g.lineWidth = 7; if (falta && g.setLineDash) g.setLineDash([30, 20]); g.strokeRect(17, 17, w - 34, h - 34); g.textAlign = 'center'; g.textBaseline = 'middle';
