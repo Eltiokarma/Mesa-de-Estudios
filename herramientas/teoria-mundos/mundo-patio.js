@@ -115,7 +115,7 @@ function abrir(K, L, Ge) {
     /** Cuánto ocupa cada cosa, con su letrero: a su lado se pone el compañero (escenario.js). */
     bulto(q, S, alta) {
       const o = caja3(S), c = (x, y, r, h, z = .2) => ({ c: [x, y, z], r, h, piso: 0 }), filas = Math.ceil(((S.g1 > .5) + (S.g2 > .5)) * NETO / 4) * Q * S.cubos;
-      if (q === 'rampa') return c(1.3, .7, .95, .5); if (q === 'abajo') return c(1.95 + .12 * S.rV0, .5, .42 + (alta ? .3 : .1) * S.rV0 + .2 * S.r5, .4); if (q === 'fuerza') return c(o[0] + .1 + .45 * S.N, o[1] + .05, .55 + .5 * S.N + (alta && S.rJ > 0 ? .25 : 0), .5); if (/^(cajon|cubos)$/.test(q)) return c(o[0] + .05 + .5 * S.rQ, o[1] + filas / 2, .38 + (alta ? 1.1 : .55) * S.rQ, .3 + filas / 2);
+      if (q === 'rampa') return c(1.3, .7, .95, .5); if (q === 'abajo') return c(1.95 + .12 * S.rV0, .5, .42 + (alta ? .3 : .1) * S.rV0 + .2 * S.r5, .4); if (q === 'fuerza') return c(o[0] + .1 + .45 * S.N, o[1] + .05 - (alta ? .4 * S.rJ : 0), .55 + .5 * S.N + (alta ? 1.1 * S.rJ : 0), .5); if (/^(cajon|cubos)$/.test(q)) return c(o[0] + .05 + .5 * S.rQ, o[1] + filas / 2, .38 + (alta ? 1.1 : .55) * S.rQ, .3 + filas / 2);
       if (q === 'tri') return c(TRI[0] + .35, TRI[1] - (alta ? .6 : .35), .75, alta ? .9 : .6); if (/^k\d$/.test(q)) return c(VIT[0] + (q[1] - 1) * 1.45, .55, .8, .5, VIT[2]);
     },
     toma(q, S, alta) { const o = caja3(S); return {

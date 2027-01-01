@@ -50,12 +50,13 @@ function ruta(quien, A, B, u) {
 }
 /* ---------- Al lado de la cosa, sin taparla ----------
    En la pantalla, con el alto útil de −1 a 1 y el ancho de −a a a. (x, y): la cosa; r: cuánto ocupa, [medio ancho, medio alto]; al: qué parte del alto mide él; an: su medio ancho, en altos suyos.
+   pecho: a qué altura de su cuerpo le queda la cosa; con más de 1 se para más abajo que ella.
    lado: 'D' o 'I' (si no se dice, donde haya más sitio), 'arriba' o 'abajo'. alto: cuánto sube sobre lo normal. techo y piso: hasta dónde llega. Devuelve dónde van sus pies. */
-function junto({ x, y, r = [.16, .16], al = .5, an = .32, a = 1.6, lado, alto = 0, techo = .97, piso = -.97, aire = .05 }) {
+function junto({ x, y, r = [.16, .16], al = .5, an = .32, a = 1.6, lado, alto = 0, techo = .97, piso = -.97, aire = .05, pecho = .58 }) {
   const h = 2 * al, w = an * h, cabe = l => (l === 'D' ? a - .03 - (x + r[0] + aire + 2 * w) : x - r[0] - aire - 2 * w + a - .03);
   let l = lado || (cabe('D') >= cabe('I') ? 'D' : 'I'); if ((l === 'D' || l === 'I') && cabe(l) < -.35 * w) { const o = l === 'D' ? 'I' : 'D'; l = cabe(o) >= -.35 * w && !lado ? o : y - r[1] - aire - h >= piso - .12 ? 'abajo' : l; }
   // El pecho queda a la altura de la cosa: así la mano llega de costado y no tiene que pasar por delante de su cara.
-  let X = l === 'D' ? x + r[0] + aire + w : l === 'I' ? x - r[0] - aire - w : x + (lado === 'I' ? -1 : 1) * r[0] * .6, Y = l === 'arriba' ? y + r[1] + aire : l === 'abajo' ? y - r[1] - aire - h : y - h * .58; Y += alto;
+  let X = l === 'D' ? x + r[0] + aire + w : l === 'I' ? x - r[0] - aire - w : x + (lado === 'I' ? -1 : 1) * r[0] * .6, Y = l === 'arriba' ? y + r[1] + aire : l === 'abajo' ? y - r[1] - aire - h : y - h * pecho; Y += alto;
   X = lim(X, -a + .03 + w, a - .03 - w); Y = lim(Y, piso, max(piso, techo - h)); return { x: X, y: Y, lado: l };
 }
 return { MANERA, paso, ruta, dura, junto, medio, suave };
