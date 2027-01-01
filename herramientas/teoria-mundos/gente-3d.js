@@ -30,7 +30,7 @@ function abrir(K, o) {
   const pon = (m, M4) => { m.matrix.copy(M4); m.matrixWorldNeedsUpdate = true; }, GR = Math.PI / 180;
   /** Dónde está cada pie cuando el cuerpo ya avanzó `d` metros: planta, se queda, y recién después pasa. */
   function pie(d, j) { const q = d / PASO + (j ? .5 : 0), n = Math.floor(q), f = q - n, base = (n - (j ? .5 : 0)) * PASO; if (f < .56) return { x: base + PASO * .28, y: 0, a: f > .4 ? (f - .4) * 110 : 0 }; const u = (f - .56) / .44, w = u * u * (3 - 2 * u); return { x: base + PASO * (.28 + w), y: Math.sin(Math.PI * u) * H * .045, a: 18 * (1 - u) - 16 * u * (1 - u) * 2 }; }
-  return { g, H, hom, pon(q) {
+  return { g, H, hom, manos: mb.map(m => m[2]), pon(q) {
     g.position.set(q.x, 0, q.z || 0); g.rotation.y = q.giro || 0; const inc = q.inclina || 0, d = q.anda || 0, quieto = q.anda === undefined || q.quieta, baja = quieto ? 0 : (1 - Math.cos(d / PASO * 4 * Math.PI)) * H * .004 + H * .012, C = [-H * .02 - inc * H * .1, cad - baja, 0];
     tr.position.set(...C); tr.rotation.z = -inc; cab.rotation.z = inc * .75 + (q.cabeza || 0); fal.position.set(C[0], C[1] + H * .012, 0); fal.rotation.z = -inc * .25 + (quieto ? 0 : Math.sin(d / PASO * 2 * Math.PI) * .035);
     const c = Math.cos(-inc), s = Math.sin(-inc), en = (x, y, z) => [C[0] + x * c - y * s, C[1] + x * s + y * c, z];

@@ -8,8 +8,8 @@ void GUION;
 
 test('hay ocho compañeros, uno por curso, con cuatro mallas dentro del tope', () => {
   assert.equal(IDS.length, 8); let total = 0;
-  for (const id of IDS) { const n = F[id].niveles; assert.equal(n.length, 4, id); [6000, 3000, 1400, 520].forEach((t, k) => assert.ok(n[k].i / 3 <= t, `${id} nivel ${k}: ${n[k].i / 3}`)); const kb = [0, 1, 2, 3].reduce((s, k) => s + fs.statSync(path.join(D, `${id}-${k}.bin`)).size, 0) / 1024; assert.ok(kb < 90, `${id}: ${kb} KB`); total += kb; }
-  assert.ok(total < 600, 'los ocho, con todo: ' + total);
+  for (const id of IDS) { const n = F[id].niveles; assert.equal(n.length, 4, id); [14300, 5100, 2100, 780].forEach((t, k) => assert.ok(n[k].i / 3 <= t, `${id} nivel ${k}: ${n[k].i / 3}`)); const kb = [0, 1, 2, 3].reduce((s, k) => s + fs.statSync(path.join(D, `${id}-${k}.bin`)).size, 0) / 1024; assert.ok(kb < 170, `${id}: ${kb} KB`); total += kb; }
+  assert.ok(total < 1260, 'los ocho, con todo: ' + total);
 });
 test('cada malla abre bien: índices en rango, pesos completos, huesos que existen', () => {
   for (const id of IDS) for (const k of [0, 1, 2, 3]) { const m = malla(id, k, F[id]); for (const i of m.ix) if (i >= m.n) assert.fail(id + ' índice'); for (let i = 0; i < m.n; i++) { let s = 0; for (let j = 0; j < 4; j++) { s += m.pes[4 * i + j]; if (m.pes[4 * i + j] && m.hue[4 * i + j] >= P.NB) assert.fail(id + ' hueso'); } if (s !== 255) assert.fail(`${id} nivel ${k}: pesos ${s}`); } assert.ok(Math.min(...m.pos.filter((v, i) => i % 3 === 1)) > -.02, id + ' se hunde en el piso'); }
@@ -25,6 +25,12 @@ test('ninguna cara regaña: el lado de adentro de la ceja nunca baja del reposo'
 const huesos = (E, id) => { const I = E.info, J = F[id].j, r = {}; for (const l of ['I', 'D']) { r['pierna' + l] = dist(I['rod' + l], I['pie' + l]) - dist(J['can' + l], J['pie' + l]); } return r; };
 test('nada se estira: piernas y brazos conservan su largo en todas las poses', () => {
   for (const id of IDS) for (const g of [...Object.keys(P.GESTOS), 'propio']) { const a = P.actor(F[id], { semilla: 5 }); a.asentar(.6); a.gesto(g); for (let t = 0; t < 2; t += .033) { a.paso(.033); for (const [n, d] of Object.entries(huesos(a, id))) assert.ok(Math.abs(d) < .004, `${id} ${g} ${n} ${d}`); const b = dist(a.info.hombro.D, a.info.mano.D), J = F[id].j, mx = dist(J.braD, J.antD) + dist(J.antD, J.manD); assert.ok(b <= mx + 1e-3, `${id} ${g} brazo`); } }
+});
+// Una lección puede mover dos cosas a la vez: los dos brazos señalan, se abren y se cruzan, y ninguna arista de la piel se estira de más.
+test('con los dos brazos en acción la piel no se rompe', () => {
+  const POSES = { señalan: [.55, .5, .6], abiertos: [.93, .25, .25], arriba: [.3, .92, .2], abajo: [.5, -.6, .6], cruzados: [-.35, .05, .85] };
+  for (const id of IDS) { const m = malla(id, 0, F[id]); for (const [n, [x, y, z]] of Object.entries(POSES)) { const a = P.actor(Object.assign({}, F[id], { gestos: Object.assign({}, F[id].gestos, { dos: [[0, { aDx: x, aDy: y, aDz: z, aIx: -x, aIy: y, aIz: z, dD: 1, dI: 1 }]] }) }), { semilla: 5 }); a.asentar(.6); a.gesto('dos', { sostiene: true }); a.asentar(.8); const q = L.mover(m, a).P; let peor = 0;
+    for (let t = 0; t < m.m; t += 3) for (let k = 0; k < 3; k++) { const i = m.ix[t + k], j = m.ix[t + (k + 1) % 3]; if (m.boca[i] || m.boca[j]) continue; peor = Math.max(peor, Math.hypot(q[3 * i] - q[3 * j], q[3 * i + 1] - q[3 * j + 1], q[3 * i + 2] - q[3 * j + 2]) - Math.hypot(m.pos[3 * i] - m.pos[3 * j], m.pos[3 * i + 1] - m.pos[3 * j + 1], m.pos[3 * i + 2] - m.pos[3 * j + 2])); } assert.ok(peor < .02, `${id}, brazos ${n}: una arista crece ${(peor * 100).toFixed(1)} cm`); } }
 });
 test('todo gesto termina y vuelve al reposo; «espera», «señala», «acompaña» y «ayuda» se sostienen', () => {
   for (const id of IDS) for (const g of ['saluda', 'celebra', 'hito', 'propio', 'asiente']) { const a = P.actor(F[id], { semilla: 5 }); a.asentar(1); const p0 = a.pose; a.gesto(g); for (let t = 0; t < 6.5; t += .033) a.paso(.033); const p1 = a.pose; for (const k of ['aDx', 'aDy', 'aDz', 'aIy', 'pi', 'cy']) assert.ok(Math.abs(p1[k] - p0[k]) < (k[0] === 'p' ? 1.5 : .12), `${id} ${g} ${k}: ${p0[k]} → ${p1[k]}`); }
