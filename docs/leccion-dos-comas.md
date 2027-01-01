@@ -31,14 +31,15 @@ No cambió ninguna frase, pregunta ni ejercicio.
 
 ## La voz de Iris
 
-1 ene 2027. Karma dijo «graba no ma». Es Nelly, una voz peruana de biblioteca (`34EkeMY6ezBFj41NQj1f`, Eleven v4 en Fal); no se clonó la voz de nadie.
+1 ene 2027. Es Marlene, una voz mexicana de biblioteca (`JYyJjNPfmNJdaby8LdZs`, Eleven v4 en Fal), que Karma eligió entre tres muestras: la quería dulce y de 25 a 35 años. La primera, Nelly, le sonó a señora. No se clonó la voz de nadie. Ajustes de la muestra: marcas `[softly]` y `[warmly]`, `stability` 0,35.
 
-- **Las comas se oyen.** Al leer la nota con comas, Iris calla 0,25 s después de «cajas» y 0,32 s después de «vidrio». En las notas sin comas no hay ninguna pausa en ese lugar. La prueba lo cuida.
-- **Dice lo mismo que el guion.** Un reconocedor escuchó las 53 frases y entendió 908 de 912 palabras; las otras cuatro son maneras de escribir («2» por «dos») o una letra que se comió. Una frase se grabó otra vez porque «sin comas» sonaba a «cinco más».
+- **Las comas se oyen.** Al leer la nota con comas, Iris calla 0,61 s después de «cajas» y 0,50 s después de «vidrio». En las notas sin comas no hay ninguna pausa en ese lugar. La prueba lo cuida.
+- **El tono no cambia en el camino.** Cada frase se midió contra la muestra (altura, melodía y paso). Diez que salieron más graves o planas se grabaron otra vez.
+- **Dice lo mismo que el guion.** Un reconocedor escuchó las 53 frases: lo que no calza son nombres («Helena») o palabras que partió en dos.
 - **La escena va al paso de la voz.** La puerta deja pasar la caja con vidrio cuando Iris dice «la deja pasar» y aparta la otra cuando dice «la aparta». Después de las ideas que piden mirar, calla hasta un segundo (`AIRE`, en `leccion.js`).
 - **Con la voz apagada o sin el archivo**, corre el mismo reloj con los subtítulos.
 
-El audio no está en el repositorio, que es público; aquí van los segundos de cada palabra y la boca (`guion-voz.js`). Sus frases se llaman «comas-a1» porque las de Tilo también se llaman «a1» y todas comparten `window.VOZ3`. El salón ya sabe abrirla: le basta con `pizarra/voz/comas.js` y `"comas": "comas.js"` en `voces.json`. Falta que `herramientas/sala3d/vista.py` la busque: hoy solo recorre las lecciones de la pizarra.
+El audio no está en el repositorio, que es público; aquí van los segundos de cada palabra y la boca (`guion-voz.js`). Sus frases se llaman «comas-a1» porque las de Tilo también se llaman «a1» y todas comparten `window.VOZ3`. Para llevarla al salón se pasa a `herramientas/sala3d/vista.py` la carpeta donde está `comas.js`; la versión de `sala/dos-lecciones` ya la busca.
 
 Para grabarla otra vez: `voz-a-guion.py` (el de la montaña rusa, rama `sala/fuera-de-la-pizarra`) saca los tiempos y `voz.js` los pone en su sitio.
 
