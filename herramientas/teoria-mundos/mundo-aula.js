@@ -24,7 +24,9 @@ async function abrir(K, L, parque, op) {
       for (const m of mat) m.color.setScalar(.36 + .64 * S.luz); const h0 = L.alturaDe(S.h).h0; techo.visible = S.techo > .01; techo.position.y = h0 + 1.7; techo.scale.set(Math.max(.01, S.techo), 1, 1); techo.position.x = 36 * (1 - Math.max(.01, S.techo));
       for (const s of Object.values(hechos)) s.visible = false; const p0 = R.en(L.sale(S.h)).p; this.rot = [[rLoma, S.rLoma, al([94, 18.5, -2])]]; if (S.maqueta > .9 && S.modo === 'viaje' && (S.techo > .02 || S.rElige > .02)) this.rot.push([metros(S.h), Math.max(S.techo, S.rElige || 0), al(S.h < 7.5 ? [p0[0] - 5, p0[1] + 3.5, p0[2]] : [p0[0] - 1, p0[1] + 6, p0[2]])]);
     },
-    punto(n) { const p = R.en(q.s).p; return { carro: al([p[0], p[1] + 2.6, p[2]]), loma: al([94, 16.5, -2]), salida: al([p[0] - 10, p[1] + 1.7, p[2]]), maqueta: al([66, 8, 0]) }[n] || al(p); },
+    punto(n, S) { const p = R.en(q.s).p, ini = R.en(L.sale(S.h)).p; return { carro: al([p[0], p[1] + 2.6, p[2]]), loma: al([94, 16.5, -2]), salida: al([ini[0] - 1, ini[1] + 2.6, ini[2]]), suelo: al([p[0], 1, p[2] + 2]), medio: al([66, 16, 0]), valle: al([R.en(R.valle).p[0] + 9, 13, 0]), maqueta: al([66, 8, 0]) }[n] || al(p); },
+    /** Cuánto ocupa cada cosa: junto a ella se pone Tilo (escenario.js). */
+    bulto: n => (n === 'carro' ? { r: .05, h: .07 } : n === 'medio' || n === 'valle' ? { r: .02, h: .02 } : null),
     toma(n, S, alta) { return { aula: { c: [alta ? .1 : .1, alta ? .72 : .78, -25.1], w: 1.5, h: 1.62, gir: 0, alz: 4, fov: 30 }, maqueta: { c: [alta ? 0 : .24, alta ? .62 : .7, -24.8], w: alta ? 1.62 : 1.95, h: alta ? 1.5 : 1.2, gir: 0, alz: alta ? 14 : 10, fov: 30 } }[n]; },
     /** Detrás de la maqueta y a un lado: ve lo mismo que el alumno y lo alcanza con la derecha. */
     pie: alta => K.pos(alta ? .34 : .82, 0, -25.2, [0, -.12, 0]),

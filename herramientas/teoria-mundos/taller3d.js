@@ -72,6 +72,9 @@ function abrir(T) {
     return { g, H, pon(y, k = 1, a) { const h = Math.max(.001, H * suave(k)); y = lim(y, 0, h); pot.scale.set(r, Math.max(.001, y), r); cin.scale.set(r, Math.max(.001, h - y), r); cin.position.y = y; cin.visible = h - y > .02; pot.visible = y > .02; funda.scale.set(r + .09, h, r + .09); tapa.position.y = h; aro.position.y = y; aro.visible = k > .98; rayas.visible = k > .98; g.visible = k > .01; brazo.visible = !!a && k > .98; if (a) { const d = v3(a[0] - g.position.x, 0, a[2] - g.position.z), l = d.length(); brazo.position.set(d.x / 2, y, d.z / 2); brazo.quaternion.setFromUnitVectors(v3(0, 1, 0), d.normalize()); brazo.scale.set(1, l, 1); } } };
   }
 
+  /** Una flecha de bulto: `pon(desde, hacia, largo, cuánto se ve)`. Crece desde su origen y la punta no se aplasta. */
+  function flecha(en, c, r = .034) { const g = new T.Group(), mt = new T.MeshPhongMaterial({ color: c, emissive: new T.Color(c).multiplyScalar(.4), shininess: 50, specular: '#777777', fog: false }), a = new T.Mesh(new T.CylinderGeometry(r, r, 1, 14), mt), b = new T.Mesh(new T.ConeGeometry(r * 2.7, 1, 18), mt); a.geometry.translate(0, .5, 0); g.add(a, b); en.add(g); const Y = v3(0, 1, 0); return { g, pon(p, d, l, k) { g.visible = k > .01 && l > .005; if (!g.visible) return; l *= suave(k); const h = Math.min(r * 5, l * .55); g.position.set(...p); g.quaternion.setFromUnitVectors(Y, v3(...d)); a.scale.set(1, Math.max(.001, l - h * .9), 1); b.scale.set(1, h, 1); b.position.y = l - h / 2; } }; }
+
   // ---------- Letreros ----------
   const LETRA = '"Archivo",system-ui,sans-serif';
   /** Un letrero de tamaño fijo en pantalla: `mide(px)` es su alto de letra. Líneas: [[texto, color, peso]…]. */
@@ -98,7 +101,7 @@ function abrir(T) {
       for (let i = 0; i <= n; i++) { const z = i / n, r = en(z), s = en(Math.min(1, z + .02)).sub(en(Math.max(0, z - .02))); q.copy(r).sub(o); w.copy(s).cross(q).normalize().multiplyScalar(dist(r) * u * gr); p.setXYZ(2 * i, r.x + w.x, r.y + w.y, r.z + w.z); p.setXYZ(2 * i + 1, r.x - w.x, r.y - w.y, r.z - w.z); const al = z > k * 1.02 ? 0 : .92; for (const j of [0, 1]) c.setXYZW(2 * i + j, kc.r, kc.g, kc.b, op.tinta ? al * .7 : al); } p.needsUpdate = c.needsUpdate = true;
       ch.forEach((s, i) => { const z = i === 0 ? 0 : i === 1 ? k : ((t * .55 + i / 5) % 1), r = en(Math.min(z, k)), px = i === 0 ? (op.tinta ? 18 : 30) : i === 1 ? (op.tinta ? 22 : 46 + 6 * Math.sin(t * 5)) : op.tinta ? 11 : 20; s.position.copy(r); s.scale.setScalar(dist(r) * u * px); s.material.opacity = z > k ? 0 : 1; }); void an; } };
   }
-  return { T, At, COLOR, v3, col, azar, semilla, pos, junta, mate, malla, caja, palo, bola, cono, entre, tubo, marco, riel, carrito, enRiel, cielo, niebla, bosque, nube, barra, letrero, escala, hilo, lim, suave, mez, uni, cruz };
+  return { T, At, COLOR, v3, col, azar, semilla, pos, junta, mate, malla, caja, palo, bola, cono, entre, tubo, marco, riel, carrito, enRiel, cielo, niebla, bosque, nube, barra, flecha, letrero, escala, hilo, lim, suave, mez, uni, cruz };
 }
 return { abrir, COLOR, lim, suave, mez };
 });

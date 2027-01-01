@@ -35,7 +35,9 @@ function abrir(K, L, P) {
     mueve(S, t) { const dt = Math.min(.1, Math.max(0, t - antes)); antes = t; tiempo.value += dt * (1 - S.hielo); a = L.gota.en(S.tg); b = L.curvas.en(S.tc); G.position.set(GX, a.y + .72, GZ); const es = 1 + a.v * .012; G.scale.set(1 / Math.sqrt(es), es, 1 / Math.sqrt(es)); K.enRiel(col, C, b.s, .3); for (const m of niveles) { m.visible = S.bDos > .02; m.material.opacity = .9 * S.bDos; }
       const p = C.en(b.s).p; bG.pon(a.y, S.bDos, [GX, 0, GZ]); bC.pon(b.alto, S.bDos); for (const q of bruma) { const z = (tiempo.value * q.v + q.f) % 1; q.s.position.set(q.x * 1 + (q.x - GX) * z, .3 + z * 3.2, 1.6 + z * 2.6); q.s.scale.setScalar(2 + z * 4.4); q.s.material.opacity = .5 * Math.sin(Math.PI * Math.min(1, z * 1.1)); }
       this.rot = [[rG, S.rG, [GX, 3.4, GZ]], [rC, S.rC, [X + p[0] + 1.7, p[1] + 1.3, Z + p[2]]], [b1, S.rBajan, [GX - .4, 13.4, GZ]], [b2, S.rBajan, [X + .8, 7.6, Z + 4]]]; },
-    punto(n) { const p = C.en(b.s).p; return { gota: [GX, a.y + .7, GZ + .6], carroC: [X + p[0], p[1] + 1, Z + p[2]], agua: [GX, 13, 1], curvas: [X, 8.6, Z + 4] }[n] || [0, 10, 0]; },
+    punto(n) { const p = C.en(b.s).p; return { gota: [GX, a.y + .7, GZ + .6], carroC: [X + p[0], p[1] + 1, Z + p[2]], agua: [GX, 13, 1], alta: [GX, 19.6, 1.4], altaC: [X, 20.4, Z - 2], poza: [GX, .8, 4.6], entre: [1.1, 11, 3], bCarro: [X + 7, 9, BZ], curvas: [X, 8.6, Z + 4] }[n] || [0, 10, 0]; },
+    /** Cuánto ocupa cada cosa: a su lado se pone Tilo (escenario.js). */
+    bulto: (n, S, alta) => (n === 'curvas' ? { c: [X, 10, Z], r: 5.4, h: 8, piso: 0 } : n === 'bCarro' ? { c: [X + 7, alta ? 4 : 8, BZ], r: alta ? 4 : .9, h: 2, piso: 0 } : n === 'entre' ? { r: .1, h: .1 } : null),
     toma(n, S, alta) { return { cascada: { c: [1.6, alta ? 10.2 : 9.3, 5], w: 25.6, h: alta ? 23 : 29.5, gir: 0, alz: 4, fov: 30, al: 1 } }[n]; } };
 }
 return { abrir };

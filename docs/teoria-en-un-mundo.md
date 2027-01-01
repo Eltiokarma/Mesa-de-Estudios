@@ -73,6 +73,10 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 - **Antes de una pregunta o de que el alumno use sus manos, en casa y quieto.** Lo cuida `probar-mundo.js`. Entre pregunta y pregunta se queda donde estaba, sin mecerse.
 - El lado se elige por los letreros: si «3 que suben» va a la derecha, él va a la izquierda. `node mirar.js mide <página> nada` recorre la lección sin pintar y dice en qué segundo tapa un letrero o la cosa, o se sale.
 - Con `pasea: 1` en la lección, las pruebas piden además que pase fuera del disco buena parte del tiempo.
+- En un celular casi nunca cabe al costado. `escenario.js` baja al compañero, de a poco, al piso libre de adelante; `bulto(q, S, alta)` recibe si es celular, para que el mundo agrande la cosa cuando su letrero va al lado.
+- `bulto` cuenta también la flecha y el letrero de la cosa, mientras se ven: si crecen, él se corre.
+- Las dos manos dicen una relación, no adornan: las dos partes de la barra en «se repartió», la salida y el carrito en «la misma altura», la gota y el carrito antes de preguntar cuál llega más rápido. Si la luz de una cruza un letrero, se señala el borde y no el centro.
+- Las cinco de Tilo (`rosa`, `doble`, `rampa`, `nico`, `energia`) ya van así. La montaña rusa no usa `acciones.js`: escribe el mismo sitio a mano con `junto(punto, en, dura, 'lado=D:al=.42')`.
 
 **7. Cada magnitud con su medida.** La altura va en metros, en una cota de tinta. La energía va en partes de la barra («3 de 4 partes»), nunca en metros: un rótulo «15 metros, energía potencial» enseña que la energía se mide en metros. Y lo que se dice igual se ve igual: si dos cosas bajan 20 metros, salen y llegan a la misma altura en la pantalla, a la misma distancia de la cámara.
 
@@ -93,10 +97,10 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 ## Cómo se revisa
 1. `node --test herramientas/teoria-mundos/*.test.js`: lo que dice coincide con el motor de la unidad, cada acción cae en una palabra que existe y ninguna respuesta corta el camino.
 2. Una hoja de cuadros de cada frase en los dos tamaños, y el recorrido entero en video.
-3. `node herramientas/teoria-mundos/armar.js <carpeta>` arma la página; `armar.js <carpeta> rosa <voz>` arma la de Rosa `armar.js <carpeta> doble <voz>`, la del doble, y `reloj`, `farol`, `globos` o `huevo` en su lugar, las de Faro, Neri y Bruna. Las pruebas comunes a cualquier lección de un mundo están en `probar-mundo.js`, y lo que se repite de un lugar a otro (telas, maderas, casas, cordeles), en `lugar-3d.js`.
-4. `node herramientas/teoria-mundos/mirar.js` saca fotos y video con la voz de la página armada, sin navegador.
+3. La voz: `python3 herramientas/teoria-mundos/voz-a-guion.py <carpeta de la grabación> <reconocedor> energia` corta la grabación por frases, comprueba con un reconocedor que diga lo mismo que el guion y escribe `guion-energia-voz.js` (segundos y boca, va al repositorio) y el audio aparte. El audio no está aquí, porque el repositorio es público; se le pasa a `armar.js`.
+4. `node herramientas/teoria-mundos/armar.js <carpeta> energia <voz>` arma la página; con `rosa`, `doble`, `rampa` o `nico` arma las otras de Tilo, y con `reloj`, `farol`, `globos` o `huevo`, las de Faro, Neri y Bruna. Las pruebas comunes a cualquier lección de un mundo están en `probar-mundo.js`, y lo que se repite de un lugar a otro (telas, maderas, casas, cordeles), en `lugar-3d.js`.
+5. `node herramientas/teoria-mundos/mirar.js` saca fotos y video con la voz de la página armada, sin navegador.
 
 ## Lo que falta
-- La voz de «El carrito sin motor». Hoy la boca y los tiempos salen del subtítulo (`app/pizarra/sin-voz.js`). «El carrito de Rosa» ya va con la voz grabada de Tilo; el audio no está en este repositorio, que es público, y se le pasa a `armar.js`.
 - Verla en un celular de verdad y con alumnos.
 - La página tiene su propio reproductor. Para entrar a la app hay que pasarla a la pestaña de teoría.

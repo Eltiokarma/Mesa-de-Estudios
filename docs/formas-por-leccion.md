@@ -23,16 +23,18 @@ Los dos se trabaron en lo mismo, y ya se corrigió con letreros, sin tocar la vo
 ## Las otras tres con la voz de Tilo ya grabada
 
 ### El cajón en la rampa (39 frases, 4 min 14 s)
+**Hecha el 31 dic 2026** (`leccion-rampa-mundo.js`, `mundo-patio.js`): están las 39 frases. Empieza ya dentro del patio, y la pizarra se usa dos veces, solo para las cuentas.
 | Tramo | Forma | Qué se ve |
 | --- | --- | --- |
-| k1 a k3, l1, l2 | Pizarra que se abre, y mundo | Tilo dibuja el camión y la rampa; se entra al patio de descarga y el cajón resbala |
-| l3 a l3d, l5c | Maqueta | La rampa cortada en cinco tablones iguales; las tres flechas salen del cajón y arman un triángulo al lado de la rampa |
+| k1 a k3, l1, l2 | Mundo | Llega el camión, sale la rampa y Beto suelta el cajón; uno transparente se adelanta y muestra los 2 m y cuánto baja |
+| l3 a l3d, l5c | Mundo | La rampa cortada en cinco tablones iguales. Las tres flechas se quedan en el cajón, con el peso hacia abajo; una copia arma un triángulo sobre una lámina, que voltea entera y despacio hasta tener la forma de la rampa. Los cuadrados de 9 y 16 junto al de 25 |
 | l4, l5, l5b | Pizarra | Primera cuenta: 0,6 y 0,8, junto al triángulo que ya se vio |
-| l5d a l7 | Manos | El alumno aplana la rampa y mira crecer la flecha que aprieta |
+| l5d a l7 | Manos | El alumno aplana la rampa (37°, 25°, 12°, 0°) y mira crecer la flecha que aprieta. Sube el pie, no baja la punta: así la flecha del peso siempre cabe |
 | l8 y sus respuestas | Mundo, con pregunta | La flecha que aprieta se parte en cuatro, como en Rosa se partió en diez |
 | m1 a m4 | Mundo | Dos metros de rampa: entran 12 cubos y caen 4 en cada uno |
 | n1 a nns | Pizarra | Segunda cuenta: 160 y un cuadrado de 4 por 4 |
-| p1 a p4 | Maqueta | Tres rampas juntas, plano, bajada y subida, con el mismo cajón |
+| p1, p2 | Mundo | El cajón baja de verdad y llega a 4 m/s; después lo suben |
+| p3 a p4 | Maqueta | Tres rampas juntas, plano, bajada y subida, con el mismo cajón |
 
 ### Rosa, con el doble (32 frases, 2 min 25 s)
 **Hecha el 31 dic 2026** (`leccion-doble-mundo.js`): están las 32 frases y se va una sola vez a la pizarra, para i5 y j1 juntas.
@@ -46,14 +48,18 @@ Los dos se trabaron en lo mismo, y ya se corrigió con letreros, sin tocar la vo
 | j4 a j6 | Mundo | Los dos carritos salen a la vez: el cargado queda atrás |
 
 ### Las monedas de Nico (39 frases, 4 min 42 s)
+**Hecha el 31 dic 2026** (`leccion-nico-mundo.js`, `mundo-combi.js`): están las 39 frases y se va una sola vez a la pizarra, para el sistema de ecuaciones.
 | Tramo | Forma | Qué se ve |
 | --- | --- | --- |
-| u1 a v2 | Pizarra que se abre, y mundo | Se entra a la combi vacía, de noche, con las monedas en la mano de Nico |
-| w1 a w4 | Mundo | Los 20 asientos se llenan de adultos y las monedas se apilan hasta 20 soles |
-| x1 a xb | Manos | El alumno cambia pasajeros uno por uno y la pila baja medio sol cada vez |
-| y1 a y5 | Pizarra | Las dos ecuaciones, cada letra con el color de su pasajero |
-| z2 a z1d | Mundo | Se recorre otra vez la combi, ya resuelta |
-| ci0 a ci6 | Manos | La boletería del circo, con otra suma y sin ayuda |
+| u1 a u4 | Mundo | Llega la combi vacía y cerrada, al anochecer, y abre su puerta corrediza; recién entonces se le corta ese costado y se ven los 20 que viajaron, en gris, y el dueño le pregunta a Nico |
+| v1 a v2, w4 | Maqueta | Un adulto y un escolar sobre pedestales, cada uno con su moneda; con S/ 5 y vuelto, contar monedas no sirve |
+| w1 a w3 | Mundo | Los 20 se vuelven adultos y las monedas llenan la regla hasta S/ 20; una marca en S/ 14 deja ver que sobran 6 |
+| x1 a x3, y la apuesta | Manos | El alumno dice cuántos cambios faltan y la combi los hace: en cada uno un adulto se vuelve escolar y cae medio sol |
+| x4 a xb | Mundo | Se cuentan los 12 cambios; las 12 monedas caídas calzan de a dos en cada sol que sobraba |
+| y1, y2 | Mundo | Las letras a y e cuelgan de los pasajeros de su color |
+| y3 a y5 | Pizarra | Las dos ecuaciones, cada letra con el color de su pasajero |
+| z2 a z1d | Mundo y maqueta | Nico le responde al dueño, y se repite el camino con los mismos objetos |
+| ci0 a ci6 | Mundo, con pregunta | La boletería del circo: otra suma, sin ayuda, y ahora cada cambio agrega 2 soles |
 
 ## Hecha: El reloj de doña Justa, con Faro (27 frases, 3 min 41 s de voz)
 De las cuatro lecciones de la muestra (huevo, globos, farol y reloj) es la que más gana saliendo: ya pasa en un lugar, y contar pedazos se puede hacer caminando sobre ellos. Karma vio la plaza el 31 de diciembre y pidió lo mismo para las otras tres; están abajo. Están las 27 frases (`leccion-reloj-mundo.js`, `mundo-plaza.js`).
@@ -86,9 +92,9 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 | Los conectores (Iris) | Un camino que sigue derecho o dobla según el conector | Poner el conector y ver adónde lleva | La oración terminada |
 
 ## En qué orden
-1. **La rampa:** el paso de la pizarra y las flechas ya existen; falta el patio.
-2. **Nico:** falta la combi por dentro.
-3. Las de los demás compañeros, cuando tengan voz.
+Las cuatro con la voz de Tilo ya están. Siguen:
+
+1. Las de los demás compañeros, cuando tengan voz.
 
 ## Hecha: El farol de Lucio, con Neri (29 frases)
 Ocurre en el patio del colegio, la tarde antes del paseo de faroles (`leccion-farol-mundo.js`, `mundo-faroles.js`, `solidos-3d.js`). Neri viaja en curva, y en po05 da la vuelta entera al farol para mostrar que contar con el dedo falla.
