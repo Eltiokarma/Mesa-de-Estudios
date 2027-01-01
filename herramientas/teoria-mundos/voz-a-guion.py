@@ -11,7 +11,8 @@ ENT, ASR, LEC = sys.argv[1:4]; SR = 24000; AQUI = os.path.dirname(os.path.abspat
 R = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=ASR + '/encoder.int8.onnx', decoder=ASR + '/decoder.int8.onnx', joiner=ASR + '/joiner.int8.onnx', tokens=ASR + '/tokens.txt', model_type='nemo_transducer', num_threads=4)
 norm = lambda w: re.sub(r'[^a-z0-9~]', '', ''.join(c for c in unicodedata.normalize('NFD', w.lower().replace('ñ', 'n~')) if unicodedata.category(c) != 'Mn'))
 NUM = {'5': 'cinco', '10': 'diez', '15': 'quince', '20': 'veinte', '1': 'una', '3': 'tres', '4': 'cuatro'}
-leer = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, dtype='f').copy()
+# Algunos pedidos traen un zumbido grave, por debajo de cualquier voz: se corta en 80 Hz.
+leer = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-af', 'highpass=f=80,highpass=f=80', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout, dtype='f').copy()
 def oir(x):
     s = R.create_stream(); s.accept_waveform(SR, np.concatenate([np.zeros(int(.2 * SR), 'f'), x, np.zeros(int(.3 * SR), 'f')])); R.decode_stream(s); return [NUM.get(norm(w), norm(w)) for w in s.result.text.split() if norm(w)]
 def sonoridad(x):
@@ -33,8 +34,9 @@ for n, g in enumerate(G):
     txt = ''.join(C); x = x * 10 ** ((-16.6 - sonoridad(x)) / 20); en = np.convolve(np.abs(x), np.ones(480) / 480, 'same'); um = max(.003, .03 * np.percentile(np.abs(x), 99.5)); ini, k = [], 0
     for i in g['ids']: k = txt.index(F[i]['voz'], k); ini.append((k, k + len(F[i]['voz']))); k = ini[-1][1]
     # Entre dos frases se corta en medio del silencio más largo: las letras del servicio a veces adelantan o atrasan el párrafo que sigue.
+    # Si ahí nunca baja del umbral (un pedido con ruido de fondo), vale como silencio lo que está cerca de su punto más bajo.
     def calla(d, h):
-        r = np.flatnonzero(np.diff(np.concatenate([[0], (en[d:h] < um).astype(int), [0]]))).reshape(-1, 2); p, q = max(r, key=lambda v: v[1] - v[0]); return d + (p + q) // 2
+        r = np.flatnonzero(np.diff(np.concatenate([[0], (en[d:h] < max(um, 1.6 * en[d:h].min())).astype(int), [0]]))).reshape(-1, 2); p, q = max(r, key=lambda v: v[1] - v[0]); return d + (p + q) // 2
     corte = [0] + [calla(int((B[p[1] - 2] - .05) * SR), int((A[q[0]] + .35) * SR)) for p, q in zip(ini, ini[1:])] + [len(x)]
     for h, (i, (a, b)) in enumerate(zip(g['ids'], ini)):
         # Del primer al último sonido de la frase, con un aire corto a cada lado. La primera de un pedido no arrastra el respiro de la marca de tono.

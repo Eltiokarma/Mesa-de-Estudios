@@ -59,7 +59,16 @@ Hay tres candidatos en 3D (`herramientas/personajes3d/candidatos/`), todavía fu
 
 ## Qué se probó y qué no
 
-Se probó en simulación: la lección entera, con respuestas buenas y malas, en pantalla de computadora y de celular, pintada con WebGL por software. **Falta** verla en un navegador de verdad, medir si va fluida en un celular modesto y darla a un alumno. No tiene voz: los tiempos salen del subtítulo.
+Se probó en simulación: la lección entera, con respuestas buenas y malas, en pantalla de computadora y de celular, pintada con WebGL por software. **Falta** verla en un navegador de verdad, medir si va fluida en un celular modesto y darla a un alumno. Nadie ha oído la voz todavía con oído humano: la revisó un reconocedor.
+
+## La voz de Kaira
+
+Ya está grabada entera (55 frases). Es Gabriela, una voz peruana de la biblioteca de ElevenLabs: joven, cálida y algo ronca. No es clonada. **El audio no está en este repositorio, que es público**; aquí solo van los segundos de cada palabra y la boca (`guion-osmosis-voz.js`).
+
+1. `python3 herramientas/teoria-mundos/voz-a-guion.py <carpeta de la grabación> <reconocedor> osmosis` corta la grabación por frases, comprueba que diga lo mismo que el guion y escribe los tiempos y el audio. Los tiempos salen en `herramientas/teoria-mundos/`; se mueven a `herramientas/biologia/`.
+2. `node herramientas/teoria-mundos/armar.js <carpeta> osmosis <audio>` arma la página. Sin el último dato queda igual, con subtítulos y el mismo ritmo.
+
+Si cambia una frase de `guion-osmosis.js`, hay que volver a grabar esa frase: una prueba compara palabra por palabra.
 
 ---
 
