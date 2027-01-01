@@ -87,7 +87,7 @@ function abrir(op) {
   const cosa = (n, m, S) => Object.assign({ c: m.punto(n, S), piso: null }, m.bulto && m.bulto(n, S));
   /** Al lado de una cosa: en el aire o de pie. Nunca más abajo que lo que la sostiene. */
   function alLado(L0, m, S, q) {
-    const e = ejes(q), bu = cosa(L0.punto, m, S), P = bu.c, c = enCamara(P, q, e), cel = alta(), al = (L0.al || .5) * (cel ? .62 : 1), ra = L0.r === undefined ? (bu.r ? bu.r / (e.t * c.d) : .18 * (cel ? .8 : 1)) : L0.r, r = [ra, bu.h ? bu.h / (e.t * c.d) : ra], v = Ps.junto({ x: c.x, y: c.y, r, al, a: e.a, lado: L0.lado, alto: L0.alto || 0, an: cel ? .26 : .3 }), izq = v.x < c.x, g = q.gir + (v.lado === 'arriba' || v.lado === 'abajo' ? 0 : izq ? .42 : -.42);
+    const e = ejes(q), bu = cosa(L0.punto, m, S), P = bu.c, c = enCamara(P, q, e), cel = alta(), al = (L0.al || .56) * (cel ? .62 : 1), ra = L0.r === undefined ? (bu.r ? bu.r / (e.t * c.d) : .18 * (cel ? .8 : 1)) : L0.r, r = [ra, bu.h ? bu.h / (e.t * c.d) : ra], v = Ps.junto({ x: c.x, y: c.y, r, al, a: e.a, lado: L0.lado, alto: L0.alto || 0, an: cel ? .26 : .3 }), izq = v.x < c.x, g = q.gir + (v.lado === 'arriba' || v.lado === 'abajo' ? 0 : izq ? .42 : -.42);
     v.d = c.d * (1 - .06 * (L0.en === 'junto')); let p = deCamara(v, q, e); const s = bu.piso, k = tamano(al, v.d, e), min = L0.en === 'piso' ? (s === null ? 0 : s) : s === null ? -1e9 : s + .1 * k;
     // De pie, baja por la línea de la vista hasta lo que pisa; en el aire, sube si quedaría metido en la mesa.
     if (L0.en === 'piso') { p = v3(...P).addScaledVector(e.d, (v.x - c.x) * e.t * c.d).addScaledVector(v3(Math.sin(q.gir), 0, Math.cos(q.gir)), (L0.hacia || 0)); p.y = min; } else if (p.y < min) p.y = min;
