@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dos comas, con Iris</title>
-<meta name="claude:search" content="Lección de Lenguaje en 3D: la lechuza Iris explica cuándo la parte con «que» va entre dos comas (explicativa) y cuándo va sin comas (especificativa). Una faja cumple la nota de Elena al pie de la letra, el alumno mueve las comas y responde siete ejercicios. Para el examen de admisión.">
+<meta name="claude:search" content="Lección de Lenguaje en 3D con voz: la lechuza Iris explica cuándo la parte con «que» va entre dos comas (explicativa) y cuándo va sin comas (especificativa). Una faja cumple la nota de Elena al pie de la letra, el alumno mueve las comas y responde siete ejercicios. Para el examen de admisión.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eadcc4">
 <link rel="stylesheet" href="estilos.css">
@@ -17,7 +17,7 @@
   <p id="sub" aria-live="polite" hidden></p>
   <section id="panel" aria-label="Tu turno"></section>
   <p id="aviso" role="status"></p>
-  <div id="mandos" role="group" aria-label="Controles" hidden><button type="button" id="b-pausa"></button><button type="button" id="b-frase"></button><button type="button" id="b-vel"></button><button type="button" id="b-texto"></button></div>
+  <div id="mandos" role="group" aria-label="Controles" hidden><button type="button" id="b-pausa"></button><button type="button" id="b-frase"></button><button type="button" id="b-vel"></button><button type="button" id="b-voz" hidden></button><button type="button" id="b-texto"></button></div>
 </main>
 <dialog id="texto" aria-labelledby="t-tit"><button type="button" id="t-cierra">Cerrar</button><h2 id="t-tit">El texto de la lección</h2><div id="t-cuerpo"></div></dialog>
 <script src="three-mesa.min.js"></script>
@@ -25,11 +25,11 @@
 <script src="nucleo/personaje.js"></script>
 <script src="app/sala/aula-personajes.js"></script>
 <script src="nucleo/paseo.js"></script>
-<script src="sin-voz.js"></script>
 <script src="viaje.js"></script>
 <script src="taller3d.js"></script>
 <script src="acciones.js"></script>
 <script src="guion.js"></script>
+<script src="guion-voz.js"></script>
 <script src="motor.js"></script>
 <script src="faja.js"></script>
 <script src="leccion.js"></script>

@@ -21,6 +21,16 @@ test('todo lo que hace Iris cae en una palabra que sí dice, con cualquier respu
   recorre({}, (id, pl) => { for (let u = 0; u <= 1; u += .1) for (const [k, v] of Object.entries(V.en(pl, pl.dur * u).S)) if (typeof v === 'number') assert.ok(isFinite(v), `${id}: ${k}`); });
 });
 test('lo que cuenta la nota es lo que hay arriba', () => { recorre({}, (id, pl) => { const S = pl.S1; if (S.cuenta < 0) return; const q = L.VIAJES[S.caso][S.viaje].en(S.t).cosas; assert.equal(q.filter(p => p.x > 1.8).length, S.cuenta, id); }); });
+test('la voz: cada palabra del texto tiene su segundo, hay una pausa en las comas de la nota y ninguna donde la nota no las lleva', () => {
+  const Z = require('./guion-voz.js'), pal = t => t.split(/\s+/).map(w => w.replace(/[¿?¡!.,:;«»…]/g, '')); assert.deepEqual(Object.keys(Z), G.FRASES.map(f => f[0]));
+  for (const [id, , , t] of G.FRASES) { const z = Z[id]; assert.deepEqual(z.palabras.map(p => p[0]), pal(t), id); z.palabras.forEach((p, i) => assert.ok(p[2] > p[1] && p[1] >= (i ? z.palabras[i - 1][1] : 0) && p[2] <= z.dur + .05, `${id}: ${p}`)); assert.ok(Math.abs(z.boca.length * .04 - z.dur) < .05, id); assert.ok(/^[0-7]+$/.test(z.boca), id); }
+  const calla = (id, a, b) => { const l = Z[id].palabras, i = l.findIndex((p, k) => p[0] === a && l[k + 1][0] === b); return l[i + 1][1] - l[i][2]; };
+  for (const q of [calla('a4', 'cajas', 'que'), calla('a4', 'vidrio', 'suben')]) assert.ok(q >= .22, `con coma calla ${q.toFixed(2)} s`);
+  for (const q of [calla('d2', 'sacos', 'que'), calla('d2', 'mojados', 'salen'), calla('d6', 'sacos', 'que'), calla('d6', 'papa', 'salen')]) assert.ok(q <= .17, `sin coma calla ${q.toFixed(2)} s`);
+});
+test('la puerta hace lo que Iris va diciendo: deja pasar la que tiene vidrio y aparta la que no', () => {
+  const pl = V.planear(Object.assign({}, L.inicio, { t: 0, viaje: '00' }), L.frases.c4, L.HACE.c4), en = w => L.frases.c4.palabras.filter(p => p[0] === w), w = L.VIAJES[0]['00'], x = (t, i) => w.en(V.en(pl, t).S.t).cosas[i]; assert.ok(x(en('tiene')[0][1], 1).x <= F.M.puerta); assert.ok(x(en('pasar')[0][2] + .1, 1).x > F.M.puerta + .2, 'pasa al decirlo'); assert.ok(Math.abs(x(en('aparta')[0][1], 2).z) < .2); assert.ok(Math.abs(x(en('lado')[0][2], 2).z) > .7, 'la aparta al decirlo');
+});
 test('los siete ejercicios: el motor confirma la respuesta y cada opción explica la suya', () => {
   assert.equal(L.EJERCICIOS.length, 7); for (const e of L.EJERCICIOS) { assert.equal(e.ops.length, 3); for (const o of e.ops) assert.ok(o[1].length > 40, e.id); const r = M.lee({ antes: e.nota[0], que: e.nota[1], resto: e.nota[2], comas: e.comas.map(Boolean) }, e.cosas); assert.ok(r.bien); assert.equal(r.van.length, e.comas[0] ? e.cosas.length : e.cosas.filter(Boolean).length); }
   const de = id => L.EJERCICIOS.find(e => e.id === id); assert.equal(de('buses').cosas.filter(Boolean).length, 2); assert.equal(de('polos').cosas.length, 8); assert.equal(de('polos').cosas.filter(Boolean).length, 3); assert.deepEqual(L.EJERCICIOS.map(e => e.ok), [0, 1, 2, 0, 1, 1, 2]);
