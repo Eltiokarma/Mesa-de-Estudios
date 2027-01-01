@@ -34,7 +34,7 @@ function abrir(K) {
       agua.limpia(); const w = Math.abs(S.flujoG), v = S.flujoG > 0 ? -1 : 1; cuerpo.updateMatrixWorld(true); for (let i = 0; i < 46; i++) { if (i / 46 >= w) break; const a = i * 2.399, c = 1 - 2 * (i + .5) / 46, j = Math.acos(Math.abs(c)) / (Math.PI / 2) * n, q = f[Math.round(j)], u = (reloj * .6 + i * .618) % 1, z = mez(-.9, 2.1, u) * v, m = Math.hypot(q[0] / r, q[1] / h) || 1; E.set(q[0] * Math.cos(a) + q[0] / r / m * Math.cos(a) * z, q[0] * Math.sin(a) + q[0] / r / m * Math.sin(a) * z, Math.sign(c) * (q[1] + q[1] / h / m * z)).applyMatrix4(cuerpo.matrixWorld); agua.pon([E.x, E.y, E.z], .15 * Math.sin(Math.PI * u) ** .5); } agua.cierra();
       this.rot = [[RT.g, S.rG, [0, r + .35, 0]], [RT.m, S.rGm, [0, -r - .35, 0]], [RT.p, S.rGp, [4.7, 4, 0]], [RT.s, S.rGs, [0, -r - .4, 0]], [RT.e, S.rGe, [0, -r - .5, 0]]];
     },
-    punto(m) { return { globulo: [0, 0, 1], borde: giro([-f[n][0] * .97, .3, 0]), adentro: giro([.6, .4, .3]), afuera: [-5.4, 2.2, 0], boca: [-3.4, -.4, 2.6], sal: SUERO[cual] }[m] || [0, 0, 0]; },
+    punto(m) { return { globulo: [0, 0, 1], borde: giro([-f[n][0] * .97, .3, 0]), adentro: giro([.6, .4, .3]), afuera: [4.7, 2.9, 0], boca: [-3.4, -.4, 2.6], sal: SUERO[cual] }[m] || [0, 0, 0]; },
     bulto(m) { const c = this.punto(m); return /^(globulo|borde|adentro|boca)$/.test(m) ? { c: [0, 0, 1], r: f[n][0], h: f[n][0] } : { c, r: .5, h: .5 }; },
     toma(m) { return { globulo: { c: [0, 0, 0], w: 13.5, h: 9.6, gir: 0, alz: 4, fov: 30, al: 1 }, frente: { c: [0, 0, 0], w: 9, h: 9.4, gir: 0, alz: 0, fov: 26 } }[m]; },
     lineas: () => [], clave: () => '',
