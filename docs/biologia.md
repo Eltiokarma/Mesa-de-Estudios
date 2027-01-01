@@ -63,9 +63,9 @@ Se probó en simulación: la lección entera, con respuestas buenas y malas, en 
 
 ## La voz de Kaira
 
-Ya está grabada entera (55 frases). Es Gabriela, una voz peruana de la biblioteca de ElevenLabs: joven, cálida y algo ronca. No es clonada. **El audio no está en este repositorio, que es público**; aquí solo van los segundos de cada palabra y la boca (`guion-osmosis-voz.js`).
+Ya está grabada entera (55 frases). Es Gaby, una voz peruana de la biblioteca de ElevenLabs: dulce, expresiva y cercana. La eligió Karma el 1 de enero de 2027 entre tres, porque la primera sonaba a señora: Kaira parece de 25 a 35 años. No es clonada. **El audio no está en este repositorio, que es público**; aquí solo van los segundos de cada palabra y la boca (`guion-osmosis-voz.js`).
 
-1. `python3 herramientas/teoria-mundos/voz-a-guion.py <carpeta de la grabación> <reconocedor> osmosis` corta la grabación por frases, comprueba que diga lo mismo que el guion y escribe los tiempos y el audio. Los tiempos salen en `herramientas/teoria-mundos/`; se mueven a `herramientas/biologia/`.
+1. `python3 herramientas/teoria-mundos/voz-a-guion.py <carpeta de la grabación> <reconocedor> osmosis` corta la grabación por frases, comprueba que diga lo mismo que el guion y escribe los tiempos y el audio. Los tiempos salen en `herramientas/teoria-mundos/`; se mueven a `herramientas/biologia/`. Si una frase sale seria o ronca frente a la muestra aprobada, se repite sola: la toma nueva va al final de `pedidos.json`, y `usa` dice qué frases suyas reemplazan a las anteriores.
 2. `node herramientas/teoria-mundos/armar.js <carpeta> osmosis <audio>` arma la página. Sin el último dato queda igual, con subtítulos y el mismo ritmo.
 
 Si cambia una frase de `guion-osmosis.js`, hay que volver a grabar esa frase: una prueba compara palabra por palabra.

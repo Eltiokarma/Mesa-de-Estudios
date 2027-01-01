@@ -25,7 +25,7 @@ const HACE = {
   a2: [camara('platos', 0, 1.4), mira('alumno', 0, 'saluda'), ve('reloj', 'Aqui', { lado: 'arriba', al: .4, dura: 1.3 }), senala(['conSal', 'sinSal'], 'dos'), suelta()],
   a3: [senala('conSal', 'uno'), pon({ rSal: 1 }, 'sal', .3), senala('sinSal', 'otro'), pon({ rSin: 1 }, 'otro', .3), suelta('para', 'ofrece'), mesa('para', 1.2)],
   '~sal': [camara('conSal', 0, .8), pon({ echa: 1 }, .5, 2.3, { lineal: 1 }), mira('conSal', 0)],
-  a4: [camara('platos', 0, 1), pon({ min: 15 }, 0, 2.6), pon({ blanda: 1, charco: 1, disuelve: 1 }, .3, 3.4), mira('reloj', 0), pon({ rMin: 1 }, 1.4, .3), ve('sinSal', 'plato', { lado: 'arriba', al: .4, dura: 1.2 }), senala('sinSal', 'plato'), pon({ rMin: 0 }, 'casi', .3), camara('conSal', 'casi', 1.3), ve('conSal', 'casi', { lado: 'arriba', al: .44, dura: 1.4, mas: .5 }), senala('conSal', 'plato#2'), senala('charco', 'charquito'), suelta()],
+  a4: [camara('platos', 0, 1), pon({ min: 15 }, 0, 2.6), pon({ blanda: 1, charco: 1, disuelve: 1 }, .3, 3.4), mira('reloj', 0), pon({ rMin: 1 }, 1.4, .3), ve('sinSal', 'plato', { lado: 'arriba', al: .4, dura: 1.2 }), senala('sinSal', 'plato'), pon({ rMin: 0 }, 'casi', .3), camara('conSal', 'casi', 1.3), ve('conSal', 'casi', { lado: 'arriba', al: .44, dura: 1.4, mas: .5 }), senala('conSal', 'plato#2'), senala('charco', 'hay'), suelta()],
   a5: [mira('alumno', 0, 'duda'), mesa(0, 1.1)], qdentro: adentro, qsal: adentro, qaire: adentro, qns: adentro,
   a6: [camara('mesaFin', 0, 1.2), ve('conSal', 0, { lado: 'arriba', al: .42, dura: 1.4 }), senala('conSal', 'cebolla'), mira('charco', 'raro'), suelta('ver', 'abre')],
   b1: [calla(), camara('maqueta', 0, 1.6), pon({ maq: 1 }, .1, 1.5), ve('maqueta', 0, { lado: 'D', al: .62, dura: 1.6 }), mira('maqueta', 1.6, 'proyecta'), pon({ rMil: 1 }, 'mil', .3), senala('celdita', 'cada'), pon({ rCel: 1 }, 'celula', .3), suelta()],
@@ -62,7 +62,7 @@ const HACE = {
   e7: [pon({ rGe: 0 }, 0, .2), pon({ Vg: 1.65 }, 0, 1), ve('globulo', 0, { lado: 'D', al: .5, dura: 1.8 }), pon({ abre: 1 }, 'rompe', 3.2, { curva: z => 1 - (1 - z) * (1 - z) }), pon({ flujoG: 0 }, 'rompe', .3), mira('boca', 'derrama'), suelta()],
   e8: [calla(), mira('alumno', 0, 'abre'), pon({ salG: M.D.suero }, 'sal', 1.4), ya({ abre: 0, Vg: 1.0, otros: 1 }, 'nueve'), pon({ rGs: 1 }, 'nueve', .3), ve('sal', 'Lleva', { lado: 'abajo', al: .4, dura: 2 }), senala('sal', 'nueve'), suelta()],
   e9: [senala(['adentro', 'sal'], 'mismas'), senala('borde', 'entra'), suelta('fin', 'asiente'), casa('fin', 1.4)],
-  f1: [calla({ rSal: 1, rSin: 1 }), ya(Object.assign(cero(LET), { w_dib: 0, tab: 0, mesa: 1, maq: 0 })), { en: 0, camara: 'mesaFin', dura: 1.7 }, { en: 0, tilo: 'mesa', dura: 1.7 }, { en: 0, mundo: 'salon', modo: 'puerta', gesto: 'barre', dura: 1.7 }, ve('conSal', 'charquito', { lado: 'arriba', al: .42, dura: 1.5 }), senala('charco', 'dentro'), suelta()],
+  f1: [calla({ rSal: 1, rSin: 1 }), ya(Object.assign(cero(LET), { w_dib: 0, tab: 0, mesa: 1, maq: 0 })), { en: 0, camara: 'mesaFin', dura: 1.7 }, { en: 0, tilo: 'mesa', dura: 1.7 }, { en: 0, mundo: 'salon', modo: 'puerta', gesto: 'barre', dura: 1.7 }, ve('conSal', 'estaba', { lado: 'arriba', al: .42, dura: 1.3 }), senala('charco', 'dentro'), suelta()],
   f2: [senala('conSal', 'sal'), senala('charco', 'agua'), senala('conSal', 'celulas'), suelta()],
   f3: [mira('alumno', 0, 'celebra'), mesa(0, 1.2)],
 };
