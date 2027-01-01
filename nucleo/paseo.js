@@ -38,8 +38,10 @@ const MANERA = {
   iris: { ritmo: 1.28, va: u => ({ s: suave(u), sube: .22 * medio(u) * (1.35 - .7 * u), lado: .035 * sin(5 * PI * u) * medio(u), rueda: .16 * sin(5 * PI * u) * medio(u) }) },
   // La rana: se encoge, un salto alto y se queda.
   kaira: { ritmo: .95, va: u => { const w = lim((u - .14) / .76, 0, 1); return { s: suave(w), sube: .34 * medio(w), pliega: min(1, 2.4 * medio(u)) * (1 - .65 * medio(w)) }; } },
+  // La rana en el agua: recoge las piernas, patea y se desliza, tres veces. Un mundo de agua lo dice con `agua: 1`.
+  'kaira:agua': { ritmo: 1.25, va: u => { const n = 3, w = lim(u, 0, 1) * n, i = min(n - 1, Math.floor(w)), z = w - i, e = (i + suave(z)) / n; return { s: mez(suave(u), e, .45), sube: .05 * medio(u), lado: .07 * sin(2 * PI * u) * medio(u), rueda: .2 * sin(2 * PI * u) * medio(u), pliega: .95 * medio(z / .62) * (z < .62 ? 1 : 0) * min(1, 5 * medio(u)) }; } },
 };
-const de = quien => MANERA[quien] || MANERA.tilo, CERO = { s: 0, sube: 0, lado: 0, hondo: 0, rueda: 0, pliega: 0 };
+const de = quien => MANERA[quien] || MANERA[String(quien).split(':')[0]] || MANERA.tilo, CERO = { s: 0, sube: 0, lado: 0, hondo: 0, rueda: 0, pliega: 0 };
 const paso = (quien, u) => (u <= 0 ? Object.assign({}, CERO) : u >= 1 ? Object.assign({}, CERO, { s: 1 }) : Object.assign({}, CERO, de(quien).va(u)));
 const dura = (quien, largo) => (.5 + .62 * Math.sqrt(max(0, largo))) * de(quien).ritmo;
 /** En metros y con y hacia arriba. El adorno crece con el viaje, pero hasta 3 m: en un viaje largo no hace una montaña. */

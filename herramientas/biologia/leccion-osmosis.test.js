@@ -41,3 +41,12 @@ test('se sigue de oído: oraciones cortas, un término nuevo y sin las explicaci
   for (const f of fs.readdirSync(__dirname).filter(q => /^(leccion|guion|practica)-.*\.js$/.test(q) && !/test/.test(q))) assert.ok(!/para tu cuaderno|copia (esto|en tu)|anota|saca tu cuaderno/i.test(fs.readFileSync(`${__dirname}/${f}`, 'utf8')), f);
 });
 test('las preguntas van antes de mostrar, y la buena no se nota por el largo', () => { L.INICIA.forEach((id, i) => assert.equal(L.frases[id].p, i)); for (const p of L.PASOS.filter(q => q.ops)) { const m = Math.max(...p.ops.map(o => o[1].length)); assert.ok(p.ops.find(o => o[0] === p.ok)[1].length < m, p.preg); assert.deepEqual(p.ops.map(o => o[0]).sort(), Object.keys(p.va).sort()); } });
+
+test('Kaira va a donde está lo que explica, con las dos manos donde compara, y vuelve a su sitio antes de preguntar', () => {
+  const casa = { salon: 'mesa', celula: 'disco', membrana: 'disco', globulo: 'disco' }, fuente = Object.fromEntries(Object.keys(casa).map(n => [n, fs.readFileSync(`${__dirname}/mundo-${n}.js`, 'utf8')])), hay = (n, q, id) => assert.match(fuente[n], new RegExp(`\\b${q}(:|,)`), `${id}: falta el punto ${q} en ${n}`); let viajes = 0, fuera = 0, total = 0, dos = 0;
+  recorre((id, p) => { const van = p.l.filter(a => a.tilo); assert.ok(van.length <= 3, `${id}: ${van.length} viajes`); total += p.dur; if (!['mesa', 'disco', 'tabla'].includes(p.S1.tilo.a)) fuera += p.dur;
+    for (const a of van) { viajes++; if (/^junto:/.test(a.tilo)) { assert.ok(a.t1 - a.t0 >= .7, `${id}: de un tirón`); assert.ok(a.t1 <= p.dur + .01, `${id}: la frase acaba y sigue en camino`); hay(V.en(p, a.t1).S.mundo.a, a.tilo.split(':')[1], id); } }
+    for (const a of p.l) if (a.senala && a.senala !== 'pluma') { const l = [].concat(a.senala); if (l.length > 1) dos++; for (const q of l) if (!(q in L.PIZARRA.puntos)) hay(V.en(p, a.t0 + .01).S.mundo.a, q, id); } });
+  assert.ok(viajes >= 20 && dos >= 6, `${viajes} viajes, ${dos} veces con las dos manos`); assert.ok(fuera > .4 * total, 'casi siempre está en su sitio');
+  let S = L.inicio; for (const p of L.PASOS) { if (!p.d) assert.equal(S.tilo.a, casa[S.mundo.a], `espera en su sitio: ${p.preg || p.btn || 'las manos del alumno'}`); if (!p.d) assert.equal(S.senala, null); for (const id of p.d || (p.va ? [p.va[p.ok]] : p.mueve ? p.mueve.misiones.map(m => m.dice) : [])) S = sigue(S, id).S1; if (p.mueve) S = Object.assign({}, S, p.mueve.deja); }
+});

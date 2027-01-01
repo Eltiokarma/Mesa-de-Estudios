@@ -114,7 +114,7 @@ function abrir(op) {
       else {
         // Si la cámara ya se le fue encima o lo dejó de lado, parte de ahí y enseguida entra en cuadro: no pasa gigante delante del vidrio.
         { const z = suave(n.u * 5), al = Math.min(A0.al, Math.max(.62, B.al)), an = .3 * 2 * al; A0.al = mez(A0.al, al, z); A0.x = mez(A0.x, lim(A0.x, -e.a + an, e.a - an), z); A0.y = mez(A0.y, lim(A0.y, -1.05, Math.max(-1.05, .97 - 2 * al)), z); A0.d = mez(A0.d, Math.max(A0.d, B.d * .3), z); }
-        const u = n.u, w = Ps.paso(ficha.id || L.quien, u), al = mez(A0.al, B.al, w.s), h = 2 * al, lar = Math.min(3.2 * h, Math.hypot(B.x - A0.x, B.y - A0.y) + .12 * h), dx = B.x - A0.x, dy = B.y - A0.y, l = Math.hypot(dx, dy) || 1; V = { al, g: A0.g.clone().slerp(B.g, suave(w.s)) };
+        const u = n.u, w = Ps.paso((ficha.id || L.quien) + (m.agua ? ':agua' : ''), u), al = mez(A0.al, B.al, w.s), h = 2 * al, lar = Math.min(3.2 * h, Math.hypot(B.x - A0.x, B.y - A0.y) + .12 * h), dx = B.x - A0.x, dy = B.y - A0.y, l = Math.hypot(dx, dy) || 1; V = { al, g: A0.g.clone().slerp(B.g, suave(w.s)) };
         V.x = mez(A0.x, B.x, w.s) - dy / l * w.lado * lar; V.y = mez(A0.y, B.y, w.s) + w.sube * lar + dx / l * w.lado * lar; let d = A0.d * Math.pow(B.d / A0.d, w.s) * (1 - .5 * w.hondo);
         // Si la cosa queda al medio, da la vuelta por detrás: nunca cruza por delante.
         const Lq = Lb || La; if (Lq) { const Cm = cosa(Lq.punto, m, S), C = enCamara(Cm.c, q, e), x0 = A0.x - C.x, x1 = B.x - C.x; if (x0 * x1 < 0 && Math.abs(B.y - C.y) < 1.3) { const R = Math.max(Math.abs(x1), .3) * e.t * C.d, por = suave(1 - Math.abs(V.x - C.x) / Math.max(.25, Math.min(Math.abs(x0), Math.abs(x1)))), atras = C.d + R * 1.05; if (q.alz > .6) V.y = mez(V.y, Math.max(V.y, Math.min(.97 - 2 * V.al, C.y + (Cm.h || Cm.r || .2) / (e.t * C.d) + .04)), por); /* vista desde arriba, «detrás» quedaría fuera de cuadro: le pasa por encima */ else { d = mez(d, Math.max(d, atras), por); V.al = al * mez(1, mez(A0.d, B.d, w.s) / atras, por * (B.d / A0.d > .5 && B.d / A0.d < 2 ? 1 : 0)); c.detras = +(d > C.d * 1.02 && por > .02); c.tras = c.detras * por; } } }
@@ -153,7 +153,7 @@ function abrir(op) {
   /** El plumón va en la derecha, y solo en la pizarra: apunta a donde escribe, un poco alzado para que se le vea entero. Si con esa mano mueve algo, lo recuesta sobre el antebrazo. */
   let escribe = false;
   function empuna(S, m) {
-    plumon.visible = !!m.tablero; if (!plumon.visible) return; const C = enHueso(palma('I'), 'manI'), suelto = enHueso([palma('I')[0], palma('I')[1] + .3, palma('I')[2] + 1], 'manI').sub(C).normalize(), w = mano.I, k = suave(w.k);
+    plumon.visible = !!m.tablero && !(m.tablero.g && !m.tablero.g.visible); /* sin pizarra a la vista, sin plumón */ if (!plumon.visible) return; const C = enHueso(palma('I'), 'manI'), suelto = enHueso([palma('I')[0], palma('I')[1] + .3, palma('I')[2] + 1], 'manI').sub(C).normalize(), w = mano.I, k = suave(w.k);
     if (k > 0 && w.p[0]) suelto.lerp(escribe ? v3(...w.p[0]).applyMatrix4(inv).sub(C).normalize().multiplyScalar(.8).add(v3(-.1, .5, .3)).normalize() : enHueso(ficha.j.antI, 'antI').sub(C).normalize(), k).normalize(); plumon.position.copy(C).addScaledVector(suelto, escribe ? .15 : .15 + .09 * k); plumon.quaternion.setFromUnitVectors(eje, suelto.negate()); const c = m.tablero.tinta(S); if (plumon.c !== c) plumon.tinta(plumon.c = c);
   }
   /** El brazalete presta su luz: un aro se prende en la muñeca que trabaja, sea la suya o la otra. Así se ve con cuál mueve. */

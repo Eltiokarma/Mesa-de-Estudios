@@ -28,7 +28,7 @@ function abrir(K) {
   /** El rebote que se mira de cerca: llega a la cabeza, choca y se va; el agua que estaba delante se va con ella. */
   const rebote = (u, s) => { const x0 = 5.6, x1 = X + .4 + R_SAL + .1, v = lim(u, 0, 1); return { x: s * (v < .42 ? mez(x0, x1, Math.pow(v / .42, 1.15)) : mez(x1, x0 + .6, suave((v - .42) / .58))), y: s > 0 ? .55 : -.5, z: 1.5, fuera: suave((v - .42) / .5) }; }, JUNTO = [[.05, .62], [-.1, -.6], [.34, .1], [.28, -.25], [.18, .34]];
   return {
-    nombre: 'membrana', escena: esc, sol: null, letras, rot: [], apoyo: 1, delante: 1, tomas: ['membrana', 'choque', 'choqueAdentro'], sitios: [], ESC, luces: { sol: [.75, .7, .6], cielo: [.6, .72, .75], piso: [.2, .36, .4], borde: [.5, .7, .75], dir: [-.45, .7, .55] },
+    nombre: 'membrana', agua: 1, escena: esc, sol: null, letras, rot: [], apoyo: 1, delante: 1, tomas: ['membrana', 'choque', 'choqueAdentro', 'conteo'], sitios: [], ESC, luces: { sol: [.75, .7, .6], cielo: [.6, .72, .75], piso: [.2, .36, .4], borde: [.5, .7, .75], dir: [-.45, .7, .55] },
     ancla: { en: 'celula', M: new T.Matrix4().makeScale(ESC, ESC, ESC).setPosition(...ORILLA), esc: ESC, giro: 0 },
     mueve(S, t) {
       const d = lim(t - antes, 0, .1) * S.corre; antes = t; reloj += d; const u1 = S.reb > 0 && S.reb < 1, u2 = S.reb2 > 0 && S.reb2 < 1, k = suave(S.salM); q = { r1: rebote(S.reb, 1), r2: rebote(S.reb2, -1) };
@@ -41,11 +41,13 @@ function abrir(K) {
       // Junto a la que rebota: agua que iba a cruzar y se aparta con ella.
       for (const [si, r, s] of [[u1, q.r1, 1], [u2, q.r2, -1]]) if (si) JUNTO.forEach(([dx, dy], i) => { const v = s > 0 ? S.reb : S.reb2, llega = suave(v / .4), x = mez(X + 2.0 + i * .22, X + .62 + dx, llega) + r.fuera * (1.7 + .25 * i); cuenta.pon([s * x, r.y + dy * (1 + r.fuera * .5), 1.65], .2); });
       cuenta.cierra();
-      this.rot = [[RT.ad, S.rAd, [-5.6, 3.15, 1.5]], [RT.af, S.rAf, [5.4, 3.15, 1.5]], [RT.me, S.rMe, [0, 3.15, 1.6]], [RT.sal, S.rSa, [SALES[1][0], SALES[1][1] - .5, 1.6]]];
+      const cm = S.camara, yl = 3.15 - 1.1 * (cm.a === 'conteo' ? cm.u : cm.de === 'conteo' ? 1 - cm.u : 0); /* en la toma de contar bajan, o los taparía el título */
+      this.rot = [[RT.ad, S.rAd, [-5.6, yl, 1.5]], [RT.af, S.rAf, [5.4, yl, 1.5]], [RT.me, S.rMe, [0, 3.15, 1.6]], [RT.sal, S.rSa, [SALES[1][0], SALES[1][1] - .5, 1.6]]];
       for (const s of Object.values(hechos)) s.visible = false; if (S.rCu > .02 && c > 0) this.rot.push([cifra(`salen ${contadas(c, N)}`, { ancla: [.5, 1] }), S.rCu, [5.4, -3.0, 1.6]], [cifra(`entran ${contadas(c, n)}`, { ancla: [.5, 1] }), S.rCu, [-5.6, -3.0, 1.6]]);
     },
-    punto(n) { return { membrana: [0, .5, 1.6], adentro: [-5.6, 1, 1.5], afuera: [5.4, 1, 1.5], agua: AGUA[1][3], azucar: AD[1], sal: SALES[1], choque: [q.r1.x, q.r1.y, 1.6], choque2: [q.r2.x, q.r2.y, 1.6] }[n] || [0, 0, 1]; },
-    toma(n) { return { membrana: { c: [0, .1, .4], w: 16.6, h: 8.4, gir: 0, alz: 3, fov: 30, al: 1 }, choque: { c: [3.4, .4, 1], w: 7.2, h: 4, gir: 0, alz: 3, fov: 30, al: 1 }, choqueAdentro: { c: [-3.4, -.4, 1], w: 7.2, h: 4, gir: 0, alz: 3, fov: 30, al: 1 } }[n]; },
+    punto(n) { return { membrana: [0, .5, 1.6], adentro: [-5.6, 1, 1.5], afuera: [5.4, 1, 1.5], agua: AGUA[1][3], azucar: AD[1], sal: SALES[1], choque: [q.r1.x, q.r1.y, 1.6], choque2: [q.r2.x, q.r2.y, 1.6], azucarF: AF[1], dSalen: [5.1, -2.2, 1.6], dEntran: [-5.3, -2.2, 1.6], centro: [0, -2.9, 1.6], ladoD: [5.5, -.6, 1.6], ladoI: [-5.5, -.6, 1.6], golpeD: [5.7, .55, 1.6], golpeI: [-4.9, -.5, 1.6] }[n] || [0, 0, 1]; },
+    bulto(n) { const c = this.punto(n); return { c, r: /^golpe/.test(n) ? 1 : n === 'centro' ? .1 : .6, h: n === 'centro' ? .1 : .6 }; },
+    toma(n) { return { conteo: { c: [0, -1.2, .4], w: 16.6, h: 11, gir: 0, alz: 3, fov: 30, al: 1 }, membrana: { c: [0, .1, .4], w: 16.6, h: 8.4, gir: 0, alz: 3, fov: 30, al: 1 }, choque: { c: [3.4, .4, 1], w: 7.2, h: 4, gir: 0, alz: 3, fov: 30, al: 1 }, choqueAdentro: { c: [-4.5, -.4, 1], w: 9.4, h: 5, gir: 0, alz: 3, fov: 30, al: 1 } }[n]; },
   };
 }
 return { abrir, N, X, contadas, avance, cruza, R_AGUA, R_SAL, R_AZ, ESC, ORILLA };
