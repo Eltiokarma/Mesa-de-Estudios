@@ -65,6 +65,15 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 
 **6. Las tomas.** Cada mundo da `toma(nombre, estado, alta)` con el centro y el ancho y alto que deben verse; `escenario.js` calcula la cámara. `alta` es la pantalla de celular. El personaje va a la derecha, sobre su disco, y lo que explica queda libre a su izquierda.
 
+**El compañero va a donde está la cosa.** No se queda en su disco: la lección lo manda con las palabras de `acciones.js`.
+- `ve('farol', 'redondo', { lado: 'I', dura: 2 })` se acerca flotando y se queda al lado. `pisa('mesaL', 'es', { camina: 1 })` lo mismo, de pie y andando. `casa('cuantos')` vuelve al disco.
+- El mundo dice cuánto ocupa cada cosa con `bulto(punto, S)`: `{ c: centro, r: medio ancho, h: medio alto, piso }` (`piso` es la altura de la mesa o del suelo que la sostiene; `null` si cuelga). Con eso el escenario calcula dónde se pone para la toma que se está viendo, en PC y en celular.
+- Si la cosa queda entre él y a donde va, pasa por detrás. Nunca cruza por delante, y siempre queda dentro del cuadro aunque la cámara viaje a la vez.
+- Cada uno va a su manera (`nucleo/paseo.js`). La lección solo dice a dónde, cuándo y en cuántos segundos: menos de .7 s es un tirón.
+- **Antes de una pregunta o de que el alumno use sus manos, en casa y quieto.** Lo cuida `probar-mundo.js`. Entre pregunta y pregunta se queda donde estaba, sin mecerse.
+- El lado se elige por los letreros: si «3 que suben» va a la derecha, él va a la izquierda. `node mirar.js mide <página> nada` recorre la lección sin pintar y dice en qué segundo tapa un letrero o la cosa, o se sale.
+- Con `pasea: 1` en la lección, las pruebas piden además que pase fuera del disco buena parte del tiempo.
+
 **7. Cada magnitud con su medida.** La altura va en metros, en una cota de tinta. La energía va en partes de la barra («3 de 4 partes»), nunca en metros: un rótulo «15 metros, energía potencial» enseña que la energía se mide en metros. Y lo que se dice igual se ve igual: si dos cosas bajan 20 metros, salen y llegan a la misma altura en la pantalla, a la misma distancia de la cámara.
 
 **8. El color dice una cosa.** Carmín: energía potencial. Celeste: energía cinética. Oro: lo que el personaje señala. El fondo va apagado para no competir.

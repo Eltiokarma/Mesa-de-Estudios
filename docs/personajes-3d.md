@@ -72,6 +72,25 @@ Lo que fallaba y cómo quedó. Si se cambia un modelo, se revisa esta lista.
 
 Al caminar los brazos se sueltan solos, menos el que carga algo o va a la espalda (`caracter.lleva`).
 
+**Se mueven por el lugar** (1 ene 2027). Gerson: «están muy estáticos, sentados como que en su silla. Ellos pueden moverse e igual pueden flotar por todo el ambiente». Y antes, el 27 de diciembre: «lo importante es que no tape». `nucleo/paseo.js` tiene las dos cosas, para los ocho y Kaira, y no sabe nada de cámaras ni de dibujo:
+
+| Quién | Cómo va de un sitio a otro |
+| --- | --- |
+| Tilo | Se junta y da un solo arco limpio |
+| Bruna | Derecho y en seco: llega antes y ya está trabajando |
+| Luma | Bajito, sin apuro, meciéndose como bote |
+| Nox | Toma altura y planea en una curva larga |
+| Neri | Nada en el aire: una ese, y el cuerpo gira con ella |
+| Mara | Dos brincos |
+| Faro | Tres piques, cada uno hacia otro lado |
+| Iris | Sube en silencio y baja como hoja |
+| Kaira | Se encoge, un salto alto y se queda |
+
+- `Paseo.ruta(quien, A, B, u)` da el punto del camino en metros, para el aula o cualquier escena. `Paseo.paso(quien, u)` da lo mismo sin medidas, y `Paseo.dura(quien, largo)`, cuánto se toma.
+- `Paseo.junto({ x, y, r, al, a })` dice dónde ponerse al lado de una cosa, en la pantalla, sin taparla ni salirse.
+- El cuerpo: mientras otro mueve su sitio, `actor.lleva([vx, vy, vz], { rueda, pliega, calma })` lo hace flotar, inclinarse hacia donde va y dejar atrás la cola; `actor.lleva(null)` lo vuelve a parar. Para ir a pie, `actor.andar(puntos)` y `actor.avance(u)`.
+- **Se mueven por una razón**: ir a lo que toca mirar, mostrarlo desde el otro lado, darle sitio al alumno. Con el alumno leyendo o contestando, `calma: 0`: nadie se mece.
+
 También vuelan: `actor.vuela({ x, y, z, g, r }, { dura })` los lleva a cualquier punto, con el cuerpo echado `r` radianes, y `actor.vuela(null)` los baja. Con movimiento reducido aparecen ahí. Hoy lo usa Tilo en la pizarra; ver `docs/pizarra-viva.md`. Desde el 31 de diciembre los ocho dan su lección desde el salón.
 
 ## Tercera pasada: el brazalete y Neri

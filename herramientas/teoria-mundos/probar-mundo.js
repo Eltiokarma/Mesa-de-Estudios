@@ -19,6 +19,11 @@ module.exports = (L, { guion: G, vieja, mundo, archivos }) => {
       const vistas = new Set(); let n = 0; recorre((id, p, S) => { for (const k of Object.keys(p.S1)) if (/^w_/.test(k) && p.S1[k] === 1) vistas.add(k.slice(2)); if (S.mundo.a !== p.S1.mundo.a) { assert.equal(p.S1.mundo.modo, 'marco'); if (p.S1.mundo.a === 'salon') n++; } }); assert.equal(n, idas); assert.deepEqual(Object.keys(L.PIZARRA.piezas).filter(k => !vistas.has(k)), []);
       const Pz = require('../../nucleo/pizarra-viva.js'); for (const k of Object.keys(L.PIZARRA.piezas)) { const c = Pz.cajaDe({ piezas: L.PIZARRA.piezas }, k, {}); assert.ok(c[0] >= 4 && c[2] <= L.PIZARRA.w - 4 && c[1] >= 4 && c[3] <= L.PIZARRA.h - 4, `${k} ${c.map(Math.round)}`); }
     });
+    test('se mueve por una razón, y antes de que el alumno conteste ya está quieto en su sitio', () => {
+      const s = lee(mundo), libre = q => /^(junto|piso):/.test(q); let viajes = 0, seg = 0; recorre((id, p) => { let n = 0; for (const a of p.l) if (a.tilo) { n++; if (!L.frases[id].mudo) assert.ok(a.t1 <= p.dur + .01, `${id}: sigue viajando cuando se acabó la frase`); assert.ok(a.t1 - a.t0 >= .7, `${id}: va a ${a.tilo} en ${(a.t1 - a.t0).toFixed(1)} s, de un tirón`); if (libre(a.tilo)) assert.match(s, new RegExp(`\\b${a.tilo.split(':')[1]}(:|,)`), `${id}: ${a.tilo}`); } assert.ok(n <= 3, `${id}: ${n} viajes en una frase`); viajes += n; if (p.S1.tilo.a !== 'disco' || p.S0.tilo.a !== 'disco') seg += p.dur; });
+      let S = L.inicio; for (const p of L.PASOS) { if (p.preg || p.corta || p.mueve) { assert.ok(!libre(S.tilo.a) && S.tilo.u === 1, `«${p.preg || p.corta.preg}»: todavía anda por ${S.tilo.a}`); } for (const id of [...(p.d || []), ...(p.va ? [p.va[p.ok]] : [])]) S = sigue(S, id).S1; }
+      if (L.pasea) { assert.ok(viajes >= 8, `solo ${viajes} viajes`); assert.ok(seg > .4 * L.PASOS.flatMap(p => p.d || []).reduce((t, id) => t + L.frases[id].dur, 0), 'casi siempre está en su disco'); }
+    });
     test('nada se dicta', () => { for (const f of archivos) assert.ok(!/para tu cuaderno|copia (esto|en tu)|saca tu cuaderno/i.test(lee(f)), f); assert.ok(L.DESCUBRISTE.lineas.length >= 4 && L.CASA.pasos.length >= 2); });
   }
   return { recorre, sigue, letrero, comunes, habladas };

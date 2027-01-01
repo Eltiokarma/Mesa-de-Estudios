@@ -38,7 +38,7 @@
     else if (modo === 'hueco') { const a = ahora(); hueco -= a - reloj.antes; reloj.antes = a; if (hueco <= 0) { k++; sigue(); } }
     else if (modo === 'pausa') { s = V.en(plan, reloj.t).S; if (pausar.era === 'hueco') s = S; }
     if (corre && (modo === 'quieto' || corre.siempre) && modo !== 'pausa') s = corre(dt, s);
-    acomoda(dt); escala(s); E.pinta(calma(s), modo === 'pausa' ? 0 : dt, gestos); vigila(dt);
+    acomoda(dt); escala(s); E.pinta(calma(s), modo === 'pausa' ? 0 : dt, gestos, modo === 'quieto' || modo === 'pausa'); vigila(dt);
   }
 
   // ---------- Pantalla ----------
