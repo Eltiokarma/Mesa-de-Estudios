@@ -54,7 +54,9 @@ function abrir(K, L) {
       if (S.rPot > .02 && alto > .5) this.rot.push([rotulo('rPot', cuarto), S.rPot, [b[0] - .9, alto > 19 ? 13 : Math.max(2, alto / 2 - 1.6), b[2]]]); if (S.rCin > .02 && alto < 19.5) this.rot.push([rotulo('rCin', cuarto || (quieta && alto < .1) ? 4 - cuarto : 0), S.rCin, [b[0] - .9, alto < 1 ? 11 : alto + (20 - alto) / 2 + 1.6, b[2]]]);
       if (S.rVel > .02) this.rot.push([rotulo('rVel', Math.round(q.v)), S.rVel, alto > 14 ? deLado : [p[0] - (alto < 1 ? 1.6 : .2), p[1] + (alto < 1 ? 3.2 : 3), p[2]]]);
     },
-    punto(n, S) { const p = R.en(q.s).p, b = sitioBarra(p); return { carro: [p[0], p[1] + 1, p[2]], barra: [b[0], 12, b[2] + .4], bPot: [b[0], Math.max(1, q.alto / 2), b[2] + .5], bCin: [b[0], q.alto + (20 - q.alto) / 2, b[2] + .5], loma: [cres[0], 15.4, cres[2]], salida: [p[0], p[1] + 1, p[2]] }[n] || p; void S; },
+    punto(n, S) { const p = R.en(q.s).p, b = sitioBarra(p); return { carro: [p[0], p[1] + 1, p[2]], barra: [b[0], 12, b[2] + .4], bPot: [b[0], Math.max(1, q.alto / 2), b[2] + .5], bCin: [b[0], q.alto + (20 - q.alto) / 2, b[2] + .5], loma: [cres[0], 15.4, cres[2]], pieLoma: [cres[0], .6, cres[2] + 3.2], tope: [b[0], 19.6, b[2] + .5], base: [b[0], .5, b[2] + .5], salida: [p[0], p[1] + 1, p[2]] }[n] || p; void S; },
+    /** Cuánto ocupa cada cosa: a su lado se pone Tilo (escenario.js). Los letreros de la barra van a la izquierda. */
+    bulto(n) { const b = sitioBarra(R.en(q.s).p), y = { barra: 9.5, bPot: Math.max(5, q.alto / 2), bCin: q.alto + (20 - q.alto) / 2 }[n]; return y === undefined ? null : { c: [b[0], y, b[2]], r: .9, h: 1.5, piso: 0 }; },
     // Cada toma dice qué tiene que caber (w × h metros alrededor de c) y desde dónde se mira; la distancia sale de la pantalla.
     toma(n, S, alta) { const p = R.en(q.s).p, x = p[0]; return {
       cima: { c: [p[0] + .2, p[1] + 1.55, p[2]], w: 4.9, h: 4.4, gir: 38, alz: 7, fov: 42 }, frente: { c: [p[0] + .2, p[1] + 1.05, p[2]], w: 5.4, h: 5, gir: 52, alz: 10, fov: 52 },

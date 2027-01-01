@@ -39,3 +39,10 @@ test('la voz grabada dice el guion: una palabra con su tiempo por cada palabra e
   }
 });
 test('ninguna escena se queda andando en silencio mucho después de la voz', () => recorre({}, (id, pl) => assert.ok(pl.dur - L.frases[id].dur < 3.2, `${id}: ${(pl.dur - L.frases[id].dur).toFixed(1)} s`)));
+test('Tilo se mueve por el lugar con una razón, usa las dos manos y se queda quieto cuando el alumno contesta', () => {
+  let viajes = 0, dobles = 0; recorre({}, (id, pl) => {
+    const va = pl.l.filter(a => a.tilo && a.dura); viajes += va.length; dobles += pl.l.filter(a => Array.isArray(a.senala)).length; assert.ok(va.length <= 3, `${id}: ${va.length} viajes`);
+    for (const a of va) { assert.ok(a.dura >= .55, `${id}: viaje de ${a.dura} s`); assert.ok(a.t1 <= pl.dur + .01, `${id}: llega tarde`); }
+  }); assert.ok(viajes >= 12, `${viajes} viajes`); assert.ok(dobles >= 12, `${dobles} veces con las dos manos`);
+  let S = Object.assign({}, L.inicio); for (const p of L.PASOS) { if (!p.d) assert.ok(/^(aula|disco|roca)$/.test(S.tilo.a) && S.tilo.u === 1, `antes de «${p.preg}» está en ${S.tilo.a}`); for (const id of buena(p)) S = sigue(S, id).S1; }
+});
