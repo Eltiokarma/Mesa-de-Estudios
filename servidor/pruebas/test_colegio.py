@@ -192,3 +192,13 @@ def test_alumno_no_administra(e):
     for metodo, ruta in (("get", "/api/colegio/alumnos"), ("get", "/api/colegio/eventos"), ("get", "/api/secciones"),
                          ("post", "/api/colegio/alumnos"), ("get", "/api/general/colegios")):
         assert getattr(e.c, metodo)(ruta, headers=e.h(t)).status_code == 403
+
+
+def test_el_usuario_lleva_el_anio_en_que_se_crea(e, monkeypatch):
+    import datetime as dt
+    from types import SimpleNamespace
+
+    from app.rutas import colegio
+    monkeypatch.setattr(colegio, "dt", SimpleNamespace(date=SimpleNamespace(today=lambda: dt.date(2027, 3, 1))))
+    _, adm = e.colegio()
+    assert e.cargar(adm).json()["creados"][0]["usuario"] == "qroman27"

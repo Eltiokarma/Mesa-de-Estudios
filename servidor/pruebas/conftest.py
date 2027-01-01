@@ -71,6 +71,16 @@ class Entorno:
         return r.json()["acceso"]
 
 
+@pytest.fixture(autouse=True)
+def _siempre_2026(monkeypatch):
+    """Los usuarios llevan el año (qroman26). Con la fecha de hoy, las pruebas que los nombran fallaban al empezar 2027."""
+    import datetime as dt
+    from types import SimpleNamespace
+
+    from app.rutas import colegio
+    monkeypatch.setattr(colegio, "dt", SimpleNamespace(date=SimpleNamespace(today=lambda: dt.date(2026, 12, 1))))
+
+
 @pytest.fixture
 def e():
     return Entorno()
