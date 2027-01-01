@@ -2,7 +2,7 @@
    El farol se abre en caras y se cierra: ahí se ve por qué dos lados son un solo palito. La pizarra guarda las tres cuentas. Magenta, los lados sueltos; marrón, los palitos. */
 (function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./cosas-farol.js') : root.CosasFarol, n ? require('./guion-farol.js') : (root.GUION_PIZARRA || {}).farol); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).farol = api; })(typeof self !== 'undefined' ? self : this, function (K, Cosas, guion) {
 'use strict';
-const { texto, trazo, flecha, rayitas, ESCRIBE, DIBUJA, BORRA, TOCA, RECORRE, MUEVE, GIRA, CAMARA } = K, { F } = Cosas;
+const { texto, trazo, flecha, rayitas, ESCRIBE, DIBUJA, BORRA, TOCA, RECORRE, MUEVE, GIRA, CAMARA, SENALA } = K, { F } = Cosas;
 // Las cuentas salen de los sólidos: lados sueltos, y la mitad, porque cada arista es de dos caras.
 const cuenta = S => ({ caras: S.cs.length, lados: S.lados, aristas: S.lados / 2 }), TETRA = cuenta(F.tetra(1)), ICOSA = cuenta(F.icosa(1)), PIR = cuenta(F.piramide(1)), VARA = 100, PALITO = 20, POR = VARA / PALITO, VARAS = 7, USA = ICOSA.aristas / POR, MAL = ICOSA.lados / POR;
 const B = 150, C = 300, D = 450, E = 600, zona = (y0, alto = 88) => ({ pc: [4, y0 + 2, 148, y0 + 2 + alto], cel: [4, y0 - 10, 148, y0 + 2 + alto] });
@@ -43,7 +43,7 @@ const frases = {
   po04: [RECORRE([[vx(0), 16], [vx(6), 16]], 'siete', 'varas'), MUEVE({ tria: 0 }, en(G1, 2, 10), 'comprar', .4), BORRA(['veinte'], undefined, MUY), ESCRIBE('cuantos', 'cuántos', undefined, RAPIDO)],
   po05: [GIRA({ gya: GY - 504 }, G1, da(G1, 30, V => (GY - 144 - V.gya) / 360, 20, 360), 'girar', 3.4, { vuelta: 360, desde: 20 }), CAMARA(zona(B), 'Mejor', 1.1), MUEVE({ sb: 1 }, en(GT), 'pequeño', .8)],
   po06: [MUEVE({ papb: .34, gxb: 24 }, en(GT, 8, 0), 'queda', 1), TOCA([42, B + 32], 'base', .4), RECORRE([[22, B + 40], [42, B + 74], [62, B + 40]], 'tres', 'punta'), MUEVE({ e1b: 1 }, en(GT, 0, -14), 'tres#2', .6), MUEVE({ e2b: 1, e1b: 0 }, en(GT, 0, 12), 'tres#3', .6), ESCRIBE('seis', 'seis', undefined, MUY)],
-  po07: [MUEVE({ e2b: 0 }, en(GT), 0, .3), MUEVE({ abb: 1, papb: .85, gyb: 0, gxb: 0 }, V => [42 + 28 * V.abb, B + 48], 'cuatro', 1.9, { dos: 1 }), ESCRIBE('doce', 'suman', undefined, MUY), ESCRIBE('porque', 'qué', undefined, MUY)],
+  po07: [MUEVE({ e2b: 0 }, en(GT), 0, .3), MUEVE({ abb: 1, papb: .85, gyb: 0, gxb: 0 }, V => [42 + 28 * V.abb, B + 48], 'cuatro', 1.9, { dos: 1 }), SENALA([[15.5, B + 45], [33, B + 50], [50.5, B + 45], [68.5, B + 50]], 'cada', .9), ESCRIBE('doce', 'suman', undefined, MUY), ESCRIBE('porque', 'qué', undefined, MUY)],
   po08: [BORRA(['porque'], 'al', MUY), MUEVE({ jub: 1 }, V => [30 - 4 * V.jub, B + 48], 'cada', 1.6, { dos: 1 }), MUEVE({ unb: 1 }, en([28, B + 48]), 'dos', .5), MUEVE({ abb: 0, cab: 1, gyb: -50, gxb: 18 }, V => [28 + 24 * (1 - V.abb), B + 48], 'basta', 2, { dos: 1 })],
   po09: [MUEVE({ nub: 1 }, V => [32 + 22 * V.nub, B + 46], 'dos', 1.9), ESCRIBE('mitad', 'doce', 'seis')],
   po10: [MUEVE({ nub: 0, unb: 0, cab: 1 }, en(GT, 4, -6), 0, .4), DIBUJA('acara', 'cara', undefined, RAPIDO), ESCRIBE('cara', undefined, undefined, RAPIDO), MUEVE({ unb: 1 }, en(GT, 14, 4), 'juntan', .5), DIBUJA('aar', 'llama', undefined, RAPIDO), ESCRIBE('arista', 'arista', undefined, RAPIDO)],

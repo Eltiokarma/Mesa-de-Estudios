@@ -2,7 +2,7 @@
    Tres formas: el frasco y la cáscara se ven ocurrir en 3D, y las fichas se cuentan en la pizarra, con el frasco al lado haciendo lo mismo. Azul y cuadrado, el carbonato; ámbar y redondo, el ácido. */
 (function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./cosas-huevo.js') : root.CosasHuevo, n ? require('./guion-huevo.js') : (root.GUION_PIZARRA || {}).huevo); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).huevo = api; })(typeof self !== 'undefined' ? self : this, function (K, Cosas, guion) {
 'use strict';
-const { texto, trazo, flecha, arco, ESCRIBE, DIBUJA, SIEMBRA, BORRA, TOCA, RECORRE, MUEVE, CAMARA, NS } = K;
+const { texto, trazo, flecha, arco, ESCRIBE, DIBUJA, SIEMBRA, BORRA, TOCA, RECORRE, MUEVE, CAMARA, SENALA, NS } = K;
 const PIDE = 2, C1 = 6, A1 = 10, A2 = 20, vueltas = (c, a) => Math.min(c, Math.floor(a / PIDE)), N1 = vueltas(C1, A1), N2 = vueltas(C1, A2), lim = (x, a, b) => Math.max(a, Math.min(b, x)), suave = u => { u = lim(u, 0, 1); return u * u * (3 - 2 * u); };
 // Cinco hojas, una encima de otra: el frasco, la cáscara de cerca, las fichas, el segundo huevo y el final.
 const B = 150, C = 300, D = 450, F = 600, zona = (y0, alto = 88) => ({ pc: [4, y0 + 2, 148, y0 + 2 + alto], cel: [4, y0 - 10, 148, y0 + 2 + alto] });
@@ -76,7 +76,7 @@ const pares = SIEMBRA('pide', 'dos'), frases = {
   es09: [CAMARA(zona(C), 'para', 1), SIEMBRA('pts', 'una', undefined, { rapidez: 2 }), MUEVE({ junta: 1 }, V => [30 + 40 * V.junta, C + 56], 'Juntémoslas', 1), DIBUJA('fi1', 'fichas', undefined, RAPIDO), DIBUJA('fi2', 'ficha', undefined, RAPIDO), ESCRIBE('misma', 'trae', 'partículas#2')],
   es10: [TOCA([48, C + 43], 'carbonato', .5), DIBUJA('fi3', 'gasta', undefined, RAPIDO), SIEMBRA('pt3', undefined, undefined, { rapidez: 2 }), BORRA(['fi1', 'fi2', 'fi3', 'pt3', 'pts', 'misma'], 'Pongamos', { rapidez: 2 }), MUEVE({ sal2: 1 }, () => [132, C + 38], 'inventario', .7), ESCRIBE('lc', 'seis', undefined, RAPIDO), ESCRIBE('nc', undefined, undefined, RAPIDO), SIEMBRA('c1', undefined, undefined, RAPIDO), ESCRIBE('la', 'diez', undefined, RAPIDO), ESCRIBE('na', undefined, undefined, RAPIDO), SIEMBRA('a1', undefined, undefined, RAPIDO)],
   es11: [], es11a: [RECORRE([[10, C + 40], [104, C + 40]], 'ácido', 'fichas')], es11b: [TOCA([M1.fc[0], C + 63], 'una', .4), pares], es11c: [pares, RECORRE([[10, C + 40], [104, C + 40]], 'Diez', 'doble')], es11n: [TOCA([M1.fc[0], C + 63], 'sola', .4), SIEMBRA('pide', 'cuántas', undefined, { al: 2 })],
-  es12: S => [...(S.u.pide > 0 ? [BORRA(['pide'], 0, { rapidez: 2.2 })] : []), gasta(1, S.u.pide > 0 ? undefined : 'va', 1.7), TOCA([53, C + 77], 'cinco', .4), TOCA([36, C + 54.5], 'ocho', .4)],
+  es12: S => [...(S.u.pide > 0 ? [BORRA(['pide'], 0, { rapidez: 2.2 })] : []), gasta(1, S.u.pide > 0 ? undefined : 'va', 1.7), TOCA([53, C + 77], 'cinco', .4), SENALA([[53, C + 77], [36, C + 54.5]], 'ocho', .6)],
   es13: [gasta(2, 'segunda', 1), gasta(3, 'tercera', .9), gasta(4, ['Dos', -.9], .9), TOCA([53, C + 77], 'Dos', .3), TOCA([34, C + 54.5], 'dos#2', .3)],
   es14: [RECORRE([[8, C + 62], [18, C + 62]], 'sola', 'ficha'), gasta(5, 'lleva', 1.1)],
   es15: [TOCA([34, C + 54.5], 'ácido', .4), DIBUJA('aro', 'una'), MUEVE({ gas2: 0, gas1: 0 }, () => [132, C + 40], 'Sin', 1.4)],

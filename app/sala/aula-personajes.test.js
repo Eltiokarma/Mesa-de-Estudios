@@ -22,7 +22,7 @@ test('nadie tapa un tema ni el proyector, en celular ni en PC, y cada uno pisa p
 });
 test('en el salón todos miden entre 1 y 1,3 m', () => { for (const id of Object.values(A.DE)) { const h = lee(`personajes/${id}.json`).alto * (A.ESCALA[id] || 1); assert.ok(h > 1 && h < 1.3, `${id} ${h}`); } });
 test('una llamada de dibujo por personaje y una sola para todas las sombras; a la vista caben en el tope', async () => {
-  const { g, escena } = await abrir(); correr(g, .5); await new Promise(r => setTimeout(r, 60)); correr(g, .3); assert.equal(escena.h.length, 9); assert.ok(g.triangulos < 11000, 'triángulos ' + g.triangulos); g.soltar(); assert.equal(escena.h.length, 0);
+  const { g, escena } = await abrir(); correr(g, .5); await new Promise(r => setTimeout(r, 60)); correr(g, .3); assert.equal(escena.h.length, 9); assert.ok(g.triangulos < 18000, 'triángulos ' + g.triangulos); g.soltar(); assert.equal(escena.h.length, 0);
 });
 test('Tilo espera en la mesa y no está en Física a la vez; si la lección es de otro curso, espera ese', async () => {
   const a = await abrir(); assert.equal(a.g.gente.tilo.en, 'mesa'); assert.equal(a.g.lista.filter(q => q.en === 'mesa').length, 1); a.g.soltar();

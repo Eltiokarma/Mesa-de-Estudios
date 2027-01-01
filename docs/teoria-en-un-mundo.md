@@ -58,17 +58,29 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 1. El otro mundo da `lineas(S)`: trazos en metros, `{ t: tinta, g: grosor, p: [[x, y, z], …] }`, y `clave(S)`, que cambia cuando el dibujo cambia. `escenario.js` los proyecta desde una toma de ese mismo mundo; por eso el trazo y la cosa calzan sin acomodar nada a mano.
 2. La lección dice `estampa: { mundo, toma, marco }` (qué se dibuja y en qué zona de la pizarra) y `w_dib` de 0 a 1 (cuánto va dibujado). Lo que se escribe va en `PIZARRA.piezas`.
 3. El traslado: `{ en: 0, mundo: 'mercado', modo: 'marco', marco: 'izq', dura: 1.6 }`, junto con el de `camara` y el de `tilo`. `leccion-rosa-mundo.js` los tiene juntos en `entra()` y `vuelve()`.
+- Un compañero puede pararse dentro del mundo y no solo en su disco: el mundo lo dice con `sitios` y `sitio(n, S)`, y `actitud(S)` acomoda el cuerpo. `mundo-plaza.js` lo usa para que Faro cuente a saltos.
+- El paso `{ corta }` de `PASOS` deja que el alumno aparte de a uno hasta que no sobre nada (`app.js`, `aparta`).
 - Con movimiento reducido no hay viaje: cambia de una vez, con un fundido de un cuarto de segundo.
 - Sin 3D se abre la lección de pizarra de siempre con la misma voz (`respaldo` en la lección). Se descarga recién cuando hace falta.
 
 **6. Las tomas.** Cada mundo da `toma(nombre, estado, alta)` con el centro y el ancho y alto que deben verse; `escenario.js` calcula la cámara. `alta` es la pantalla de celular. El personaje va a la derecha, sobre su disco, y lo que explica queda libre a su izquierda.
+
+**El compañero va a donde está la cosa.** No se queda en su disco: la lección lo manda con las palabras de `acciones.js`.
+- `ve('farol', 'redondo', { lado: 'I', dura: 2 })` se acerca flotando y se queda al lado. `pisa('mesaL', 'es', { camina: 1 })` lo mismo, de pie y andando. `casa('cuantos')` vuelve al disco.
+- El mundo dice cuánto ocupa cada cosa con `bulto(punto, S)`: `{ c: centro, r: medio ancho, h: medio alto, piso }` (`piso` es la altura de la mesa o del suelo que la sostiene; `null` si cuelga). Con eso el escenario calcula dónde se pone para la toma que se está viendo, en PC y en celular.
+- Si la cosa queda entre él y a donde va, pasa por detrás. Nunca cruza por delante, y siempre queda dentro del cuadro aunque la cámara viaje a la vez.
+- Cada uno va a su manera (`nucleo/paseo.js`). La lección solo dice a dónde, cuándo y en cuántos segundos: menos de .7 s es un tirón.
+- **Antes de una pregunta o de que el alumno use sus manos, en casa y quieto.** Lo cuida `probar-mundo.js`. Entre pregunta y pregunta se queda donde estaba, sin mecerse.
+- El lado se elige por los letreros: si «3 que suben» va a la derecha, él va a la izquierda. `node mirar.js mide <página> nada` recorre la lección sin pintar y dice en qué segundo tapa un letrero o la cosa, o se sale.
+- Con `pasea: 1` en la lección, las pruebas piden además que pase fuera del disco buena parte del tiempo.
 
 **7. Cada magnitud con su medida.** La altura va en metros, en una cota de tinta. La energía va en partes de la barra («3 de 4 partes»), nunca en metros: un rótulo «15 metros, energía potencial» enseña que la energía se mide en metros. Y lo que se dice igual se ve igual: si dos cosas bajan 20 metros, salen y llegan a la misma altura en la pantalla, a la misma distancia de la cámara.
 
 **8. El color dice una cosa.** Carmín: energía potencial. Celeste: energía cinética. Oro: lo que el personaje señala. El fondo va apagado para no competir.
 
 ## Reglas que ya costaron un arreglo
-- El plumón escribe y el brazalete mueve, como en la pizarra. Con la derecha (`'I'`) lleva el plumón, y solo lo tiene junto a la pizarra (`senala: 'pluma'`). Con la izquierda (`'D'`), la del brazalete, señala y mueve todo lo demás: la alza delante del pecho, la piedra se prende y de ahí sale el hilo de luz.
+- El plumón escribe y el brazalete mueve, como en la pizarra, y con la misma regla de las dos manos (docs/pizarra-viva.md). Con la derecha (`'I'`) lleva el plumón, y solo lo tiene junto a la pizarra (`senala: 'pluma'`). Todo lo demás lo señala la mano que queda más cerca, medida como se ve en la pantalla; el aro de luz se prende en esa muñeca y la luz va derecho a la cosa.
+- **Varias cosas a la vez**, de dos a cuatro: `senala(['cara1', 'cara2'], 'triangulos')`. Trabajan las dos manos. Solo donde la frase compara o cuenta (las cuatro caras sueltas, los dos pares libres, seis fichas contra veinte). Si una luz tendría que pasar por encima de la otra cosa o de un letrero, se señala una sola.
 - El lugar va en tonos fríos y apagados, y lo que se estudia, claro y cálido con los bordes oscuros. Si el carrito y el piso son del mismo tono, no se encuentra.
 - La cámara sigue a lo que se mueve (`sigue`) y solo se abre cuando importa la distancia entera (`tramo`). Se comprueba a 390 píxeles de ancho: el letrero se lee y el carrito ocupa por lo menos un cuarto del ancho.
 - Nunca hay dos personajes a la vez: si en el otro lado aparece en otro sitio, primero se mete por la puerta.
@@ -82,7 +94,8 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 1. `node --test herramientas/teoria-mundos/*.test.js`: lo que dice coincide con el motor de la unidad, cada acción cae en una palabra que existe y ninguna respuesta corta el camino.
 2. Una hoja de cuadros de cada frase en los dos tamaños, y el recorrido entero en video.
 3. La voz: `python3 herramientas/teoria-mundos/voz-a-guion.py <carpeta de la grabación> <reconocedor> energia` corta la grabación por frases, comprueba con un reconocedor que diga lo mismo que el guion y escribe `guion-energia-voz.js` (segundos y boca, va al repositorio) y el audio aparte. El audio no está aquí, porque el repositorio es público; se le pasa a `armar.js`.
-4. `node herramientas/teoria-mundos/armar.js <carpeta> energia <voz>` arma la página; `armar.js <carpeta> rosa <voz>` arma la de Rosa y `armar.js <carpeta> doble <voz>`, la del doble.
+4. `node herramientas/teoria-mundos/armar.js <carpeta> energia <voz>` arma la página; con `rosa`, `doble`, `rampa` o `nico` arma las otras de Tilo, y con `reloj`, `farol`, `globos` o `huevo`, las de Faro, Neri y Bruna. Las pruebas comunes a cualquier lección de un mundo están en `probar-mundo.js`, y lo que se repite de un lugar a otro (telas, maderas, casas, cordeles), en `lugar-3d.js`.
+5. `node herramientas/teoria-mundos/mirar.js` saca fotos y video con la voz de la página armada, sin navegador.
 
 ## Lo que falta
 - Verla en un celular de verdad y con alumnos.

@@ -7,7 +7,7 @@ El 31 de diciembre Gerson aprobó los ocho compañeros y aprobó por completo la
 ## Qué trae la rama
 
 - El salón en 3D para toda la app, detrás del interruptor `sala` (docs/sala.md), con los objetos de las 158 unidades.
-- Los ocho compañeros, cada uno en su curso, y su lección de pizarra desde ahí: 11 lecciones (docs/pizarra-viva.md).
+- Los ocho compañeros, cada uno en su curso, y su lección de pizarra desde ahí: 15 lecciones (docs/pizarra-viva.md).
 - El interruptor nace **apagado**. Si la rama sube a `main` tal cual, los alumnos siguen viendo la app de siempre.
 
 ## Qué falta
@@ -16,8 +16,8 @@ El 31 de diciembre Gerson aprobó los ocho compañeros y aprobó por completo la
 | --- | --- |
 | Verla en Chrome, Edge y Firefox, en una computadora común de colegio. Hasta ahora se revisó con su propio código y un WebGL por software, sin navegador | Gerson prueba la página privada; se corrige lo que salga |
 | Decidir cómo se enciende: apagada y elegida en Perfil, encendida solo en computadora, o encendida para todos | Gerson |
-| Voces de los otros siete compañeros. El sitio ya está: `app/pizarra/voz/voces.json`. Sin voz, la lección va con subtítulos | La tarea de los guiones |
-| Dónde vive el audio. Las 4 lecciones de Tilo pesan 8,2 MB (de 1,2 a 2,6 cada una) y no están en el repositorio, que es público | Gerson decide |
+| Voces de las siete lecciones que van con subtítulos. El sitio ya está: `app/pizarra/voz/voces.json`. Sin voz, la lección va con subtítulos | La tarea de los guiones |
+| Dónde vive el audio. Las 8 lecciones con voz pesan 19,2 MB (de 1,2 a 3,1 cada una) y no están en el repositorio, que es público. En la página privada cada una baja al abrir su lección | Gerson decide |
 | Los cambios del celular (abajo) | Después de la computadora |
 
 **Recomendación:** subirla apagada, encenderla con `?sala=1` en dos o tres computadoras de verdad y recién después decidir el encendido para todos.
