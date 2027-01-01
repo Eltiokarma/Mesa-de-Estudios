@@ -21,7 +21,7 @@ const DE = { fisica: 'tilo', quimica: 'bruna', aritmetica: 'luma', algebra: 'nox
 const ESCALA = { luma: 1.05, iris: 1.06, nox: .9, mara: .94, faro: .98 };
 // La luz de docs/aula-plano.md, en lineal. `sol` dice de dónde viene; junto a la pared del oeste no llega.
 const LUZ = { sol: [-.778, .5, -.38], colorSol: [.88, .72, .51], cielo: [.55, .595, .70], piso: [.40, .262, .146], borde: [.40, .43, .5] };
-const NIVELES = [3.1, 6.2, 11.5];      // hasta qué distancia se usa cada malla; en un celular se ven más chicos y se cambia antes
+const NIVELES = [2.7, 6, 8.2];      // hasta qué distancia se usa cada malla; en un celular se ven más chicos y se cambia antes
 const lim = (x, a, b) => Math.max(a, Math.min(b, x));
 
 const VERTICE = `attribute vec4 hue, pes, tono, extra; uniform vec4 uH[${NH}]; uniform vec3 uB[${P.NBOCA}], uSol, uColorSol, uCielo, uPiso, uBorde; uniform float uDaSol; varying vec3 vTinte;

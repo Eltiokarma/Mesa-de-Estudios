@@ -459,7 +459,7 @@ async function armar(caja, op) {
 
   el.dataset.salon = sal; caja.appendChild(el); medir(); ro.observe(el); pizarra(); Object.assign(c, sitio(donde)); poner(); avisar(); pedir();
   return {
-    get gente() { return gente; }, get salon() { return sal; }, get afuera() { return afuera(); }, get puerta() { return puerta.a; }, pedirSalon, pedirPatio, el, plano, cargando, ir, letreros, pizarra, pedir,
+    get gente() { return gente; }, get escena() { return esc; }, get salon() { return sal; }, get afuera() { return afuera(); }, get puerta() { return puerta.a; }, pedirSalon, pedirPatio, el, plano, cargando, ir, letreros, pizarra, pedir,
     // Un cartel sobre un compañero: [{ nodo, personaje, borde }]. Dura hasta el siguiente invitar().
     invitar,
     get donde() { return donde; }, get dpr() { return dpr; }, get cuadros() { return cuadros; }, get camara() { return Object.assign({}, c); }, set camara(q) { viaje = null; Object.assign(c, q); pedir(); },
