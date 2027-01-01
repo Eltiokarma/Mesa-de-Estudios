@@ -1,4 +1,4 @@
-/* Kaira, candidata para Biología: rana gigante del Titicaca. Cabeza ancha y chata, ojos encima, boca de lado a lado y la piel en pliegues, porque
+/* Kaira, la de Biología: rana gigante del Titicaca. Cabeza ancha y chata, ojos encima, boca de lado a lado y la piel en pliegues, porque
    por ella respira. Por eso va con el pecho y los brazos al aire; de la cintura para abajo, pantalón de vadear con tirantes. */
 'use strict';
 const C = require('../cuerpo.js'); const { pieza, elipsoide, esfera, capsula, tubo, curva, gira, funde, calco, torno, toro, dos, libre, corta, infla, quita, ladrillo } = C;
