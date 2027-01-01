@@ -30,7 +30,7 @@
   let visto = '';
   function papel(s) {
     const q = [s.caso, s.c1 > .5, s.c2 > .5, s.quitada > .5, s.nota > .5, s.brilla, s.cuenta, !!toca].join('|'); if (q === visto) return; visto = q; const P = $('papel'), c = L.CASOS[s.caso]; P.hidden = s.nota <= .5; if (P.hidden) return;
-    const coma = (i, si) => (s.quitada > .5 ? '' : toca ? `<button type="button" class="coma${si ? '' : ' no'}" data-c="${i}" aria-pressed="${si}" aria-label="Coma después de «${(i ? c.que : c.antes).split(' ').pop()}»">,</button>` : `<span class="coma${si ? '' : ' no'}">${si ? ',' : ''}</span>`), foco = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.c;
+    const coma = (i, si) => (s.quitada > .5 ? '' : toca ? `<button type="button" class="coma${si ? '' : ' no'}" data-c="${i}" aria-pressed="${si}" aria-label="Coma después de «${(i ? c.que : c.antes).split(' ').pop()}»">,</button>` : `<span class="coma${si ? '' : ' no'}${s.brilla === 'comas' ? ' luz' : ''}">${si ? ',' : ''}</span>`), foco = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.c;
     P.innerHTML = `${c.antes}${coma(0, s.c1 > .5)} <span class="que${s.brilla === 'que' ? ' luz' : ''}${s.quitada > .5 ? ' fuera' : ''}">${c.que}</span>${coma(1, s.c2 > .5)} ${c.resto}.<output>${s.cuenta >= 0 ? `${s.caso ? 'Salen' : 'Suben'} ${s.cuenta}` : ''}</output>`;
     if (toca) { for (const b of P.querySelectorAll('button')) b.onclick = () => toca(+b.dataset.c); if (foco) { const b = P.querySelector(`[data-c="${foco}"]`); if (b) b.focus(); } }
   }

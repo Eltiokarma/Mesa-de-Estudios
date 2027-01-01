@@ -78,9 +78,11 @@ dialog p{margin:0 0 6px;max-width:62ch}
 #papel .que{color:#1c62a8;border-radius:5px;transition:opacity .5s ease-out}
 #papel .que.luz{background:#dcebfa}
 #papel .fuera{display:none}
-#papel .coma{display:inline-block;width:.5em;text-align:center;color:#9a5b00;font-size:1.3em;line-height:1;border-radius:50%}
+#papel .coma{display:inline-block;width:.38em;text-align:left;padding-left:1px;color:#9a5b00;font-size:1.3em;line-height:1;border-radius:4px}
+#papel .coma.luz{background:#ffe39a}
+#papel .coma.no.luz{background:#efe8da}
 #papel .coma.no{color:transparent}
-#papel button.coma{width:36px;height:40px;margin:-6px 1px;padding:0;border:2px dashed #b98a2e;border-radius:10px;background:#fff3d0;font-weight:700;line-height:1;vertical-align:middle;padding-bottom:12px}
+#papel button.coma{width:36px;height:40px;margin:-6px 1px;padding:0;text-align:center;border:2px dashed #b98a2e;border-radius:10px;background:#fff3d0;font-weight:700;line-height:1;vertical-align:middle;padding-bottom:12px}
 #papel button.coma.no{background:#fff}
 #papel button.coma:not(.no){border-style:solid}
 #papel output{position:absolute;right:10px;bottom:-22px;padding:3px 14px 4px;border-radius:999px;background:var(--tinta);color:#fff;font-size:16px;line-height:1.35;white-space:nowrap}

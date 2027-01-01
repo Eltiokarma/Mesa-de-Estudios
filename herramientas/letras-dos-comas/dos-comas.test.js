@@ -31,3 +31,5 @@ test('se puede seguir de oído', () => {
   assert.ok(!/fácil|obvio|simplemente|incorrect|equivocaste|truco|muy bien|excelente|recuerda que|—/i.test(todo + JSON.stringify(L.EJERCICIOS) + JSON.stringify(L.CUADERNO))); assert.ok(!/esto de aquí|como ves en la pantalla/i.test(todo));
   const cierre = G.FRASES.filter(f => f[1] === 4).map(f => f[3]).join(' ').split(/\s+/).length; assert.ok(cierre <= 60, `el cierre tiene ${cierre} palabras`); L.INICIA.forEach((id, i) => { if (id) assert.equal(L.frases[id].p, i); }); assert.equal(L.INICIA.length, L.partes.length);
 });
+const leer = f => require('fs').readFileSync(`${__dirname}/${f}`, 'utf8');
+test('la marca de cada coma va detrás de ella y no entra en las letras', () => { assert.match(leer('estilos.css'), /#papel \.coma\.luz\{background:/); assert.ok(!/\.coma[^{]*\{[^}]*(margin:-|box-shadow|border-radius:50%)/.test(leer('estilos.css').replace(/button\.coma[^}]*\}/g, ''))); assert.ok(!/g\.arc\(/.test(leer('grabar.js'))); });
