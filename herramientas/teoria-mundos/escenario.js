@@ -95,7 +95,7 @@ function abrir(op) {
   let escribe = false;
   function empuna(S, m) {
     plumon.visible = !!m.tablero; if (!plumon.visible) return; const C = enHueso(palma('I'), 'manI'), suelto = enHueso([palma('I')[0], palma('I')[1] + .3, palma('I')[2] + 1], 'manI').sub(C).normalize(), w = mano.I, k = suave(w.k);
-    if (k > 0 && w.p[0]) suelto.lerp(escribe ? v3(...w.p[0]).applyMatrix4(inv).sub(C).normalize().multiplyScalar(.8).add(v3(-.1, .5, .3)).normalize() : enHueso(ficha.j.antI, 'antI').sub(C).normalize(), k).normalize(); plumon.position.copy(C).addScaledVector(suelto, .15); plumon.quaternion.setFromUnitVectors(eje, suelto.negate()); const c = m.tablero.tinta(S); if (plumon.c !== c) plumon.tinta(plumon.c = c);
+    if (k > 0 && w.p[0]) suelto.lerp(escribe ? v3(...w.p[0]).applyMatrix4(inv).sub(C).normalize().multiplyScalar(.8).add(v3(-.1, .5, .3)).normalize() : enHueso(ficha.j.antI, 'antI').sub(C).normalize(), k).normalize(); plumon.position.copy(C).addScaledVector(suelto, escribe ? .15 : .15 + .09 * k); plumon.quaternion.setFromUnitVectors(eje, suelto.negate()); const c = m.tablero.tinta(S); if (plumon.c !== c) plumon.tinta(plumon.c = c);
   }
   /** El brazalete presta su luz: un aro se prende en la muñeca que trabaja, sea la suya o la otra. Así se ve con cuál mueve. */
   function hacerAros() { const g = new T.Group(); aros = {}; for (const l of ['I', 'D']) { const a = new T.Mesh(new T.TorusGeometry(1, .13, 8, 40), new T.MeshBasicMaterial({ color: '#ffc94a', transparent: true, depthWrite: false, fog: false })); a.frustumCulled = false; a.renderOrder = 39; a.visible = false; g.add(a); aros[l] = a; } return g; }

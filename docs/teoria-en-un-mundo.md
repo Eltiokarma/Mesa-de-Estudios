@@ -70,7 +70,8 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 **8. El color dice una cosa.** Carmín: energía potencial. Celeste: energía cinética. Oro: lo que el personaje señala. El fondo va apagado para no competir.
 
 ## Reglas que ya costaron un arreglo
-- El plumón escribe y el brazalete mueve, como en la pizarra. Con la derecha (`'I'`) lleva el plumón, y solo lo tiene junto a la pizarra (`senala: 'pluma'`). Con la izquierda (`'D'`), la del brazalete, señala y mueve todo lo demás: la alza delante del pecho, la piedra se prende y de ahí sale el hilo de luz.
+- El plumón escribe y el brazalete mueve, como en la pizarra, y con la misma regla de las dos manos (docs/pizarra-viva.md). Con la derecha (`'I'`) lleva el plumón, y solo lo tiene junto a la pizarra (`senala: 'pluma'`). Todo lo demás lo señala la mano que queda más cerca, medida como se ve en la pantalla; el aro de luz se prende en esa muñeca y la luz va derecho a la cosa.
+- **Varias cosas a la vez**, de dos a cuatro: `senala(['cara1', 'cara2'], 'triangulos')`. Trabajan las dos manos. Solo donde la frase compara o cuenta (las cuatro caras sueltas, los dos pares libres, seis fichas contra veinte). Si una luz tendría que pasar por encima de la otra cosa o de un letrero, se señala una sola.
 - El lugar va en tonos fríos y apagados, y lo que se estudia, claro y cálido con los bordes oscuros. Si el carrito y el piso son del mismo tono, no se encuentra.
 - La cámara sigue a lo que se mueve (`sigue`) y solo se abre cuando importa la distancia entera (`tramo`). Se comprueba a 390 píxeles de ancho: el letrero se lee y el carrito ocupa por lo menos un cuarto del ancho.
 - Nunca hay dos personajes a la vez: si en el otro lado aparece en otro sitio, primero se mete por la puerta.

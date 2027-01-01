@@ -78,7 +78,7 @@ También vuelan: `actor.vuela({ x, y, z, g, r }, { dura })` los lleva a cualquie
 
 31 dic 2026. Karma aprobó a Neri como está: «está mucho más femenina y se ve muy bien».
 
-- **Los ocho llevan un brazalete en la izquierda**, la mano mágica, cada uno a su estilo (`C.brazalete`, en `cuerpo.js`). Lo llevan todos para que el alumno aprenda una sola regla: **el plumón escribe; el brazalete mueve**. Su piedra es el sitio de donde sale la luz (`ficha.brazalete`). En la malla 3, la de lejos, no va.
+- **Los ocho llevan un brazalete en la izquierda**, cada uno a su estilo (`C.brazalete`, en `cuerpo.js`). Lo llevan todos para que el alumno aprenda una sola regla: **el plumón escribe; el brazalete mueve**. Su luz se prende en la muñeca que mueve, sea esa o la otra (`ficha.brazalete`). En la malla 3, la de lejos, no va.
 - **Neri** es una nutria mujer: chaleco frambuesa ceñido (`#c43d62`, vuelta rosada), una cantuta en la oreja y pestañas. La cantuta rompe el contorno, así que en grises y de lejos no se confunde con Bruna. El respaldo SVG lleva lo mismo.
 - Las pestañas van prendidas del párpado: bajan con él y no tocan la ceja.
 
