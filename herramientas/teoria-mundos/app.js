@@ -120,7 +120,8 @@
   // ---------- Arranque ----------
   mandos(); inicio(); aviso(); requestAnimationFrame(cuadro);
   /** Sin 3D: la misma lección y la misma voz en la pizarra de siempre, si la tiene; si no, en texto. */
-  const enTexto = () => { panel(''); $('nota').textContent = 'Este equipo no pudo abrir el mundo en 3D. Aquí está la lección en texto.'; const d = document.createElement('div'); d.innerHTML = $('t-cuerpo').innerHTML; if (L.PRACTICA) { panel(btn('b-practica', `Practicar con ${L.PRACTICA.length} preguntas`)); $('b-practica').onclick = practica; } $('panel').append(d); enTexto.si = true; };
+  const enTexto = () => { panel(''); $('nota').textContent = 'Este equipo no pudo abrir el mundo en 3D. Aquí está la lección en texto.'; const d = document.createElement('div'); d.innerHTML = $('t-cuerpo').innerHTML; if (L.PRACTICA) { panel(btn('b-practica', `Practicar con ${L.PRACTICA.length} preguntas`)); $('b-practica').onclick = practica; } $('panel').append(d); enTexto.si = true;
+    /* sin práctica, terminar es haberlo leído */ if (!L.PRACTICA) { d.insertAdjacentHTML('beforeend', btn('b-leido', 'Ya lo leí')); $('b-leido').onclick = fin; } };
   const trae = u => new Promise((si, no) => { const s = document.createElement('script'); s.src = u; s.onload = si; s.onerror = no; document.body.append(s); });
   async function sin3D(e) {
     console.warn(e); document.body.classList.add('lista'); const r = window.RESPALDO; if (!r) return enTexto();
