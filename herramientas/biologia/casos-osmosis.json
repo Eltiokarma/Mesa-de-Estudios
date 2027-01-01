@@ -1,0 +1,274 @@
+{
+ "plantilla": "osmosis (en obra, fuera del catálogo)",
+ "unidades": "sal en g/L de NaCl; concentraciones en osm/L; presión en MPa; V comparado con el volumen de referencia",
+ "convencion": "Cada caso llama a la función 'fn' de motor-osmosis.js con 'args' y compara 'espera' con el resultado; 'valor' si devuelve un número. 'tol' es la diferencia permitida. Los valores salieron de otro cálculo (Python, fórmula cerrada), no del motor.",
+ "casos": [
+  {
+   "id": "suero",
+   "fn": "osm",
+   "args": [
+    9
+   ],
+   "espera": {
+    "valor": 0.2864
+   },
+   "tol": 0.001,
+   "nota": "0,154 mol/L de NaCl (etiqueta del suero) × 2 iones × 0,93"
+  },
+  {
+   "id": "nada",
+   "fn": "osm",
+   "args": [
+    0
+   ],
+   "espera": {
+    "valor": 0
+   },
+   "tol": 0,
+   "nota": "agua pura"
+  },
+  {
+   "id": "ida-y-vuelta",
+   "fn": "sal",
+   "args": [
+    0.6365503080082137
+   ],
+   "espera": {
+    "valor": 20
+   },
+   "tol": 1e-09,
+   "nota": "inversa de osm"
+  },
+  {
+   "id": "cebolla-16",
+   "fn": "cebolla",
+   "args": [
+    16
+   ],
+   "espera": {
+    "V": 0.8953,
+    "P": 0,
+    "estado": "separada"
+   },
+   "tol": 0.0002,
+   "nota": "las partículas de adentro no cambian: agua que queda = partículas ÷ concentración de afuera"
+  },
+  {
+   "id": "cebolla-22",
+   "fn": "cebolla",
+   "args": [
+    22
+   ],
+   "espera": {
+    "V": 0.6784,
+    "P": 0,
+    "estado": "separada"
+   },
+   "tol": 0.0002,
+   "nota": "las partículas de adentro no cambian: agua que queda = partículas ÷ concentración de afuera"
+  },
+  {
+   "id": "cebolla-30",
+   "fn": "cebolla",
+   "args": [
+    30
+   ],
+   "espera": {
+    "V": 0.5242,
+    "P": 0,
+    "estado": "separada"
+   },
+   "tol": 0.0002,
+   "nota": "las partículas de adentro no cambian: agua que queda = partículas ÷ concentración de afuera"
+  },
+  {
+   "id": "cebolla-40",
+   "fn": "cebolla",
+   "args": [
+    40
+   ],
+   "espera": {
+    "V": 0.4181,
+    "P": 0,
+    "estado": "separada"
+   },
+   "tol": 0.0002,
+   "nota": "las partículas de adentro no cambian: agua que queda = partículas ÷ concentración de afuera"
+  },
+  {
+   "id": "cebolla-0",
+   "fn": "cebolla",
+   "args": [
+    0
+   ],
+   "espera": {
+    "V": 1.1565,
+    "P": 0.939,
+    "estado": "apretada"
+   },
+   "tol": 0.001,
+   "nota": "ecuación de segundo grado: presión de la pared = diferencia de partículas × RT"
+  },
+  {
+   "id": "cebolla-5",
+   "fn": "cebolla",
+   "args": [
+    5
+   ],
+   "espera": {
+    "V": 1.1003,
+    "P": 0.602,
+    "estado": "apretada"
+   },
+   "tol": 0.001,
+   "nota": "ecuación de segundo grado: presión de la pared = diferencia de partículas × RT"
+  },
+  {
+   "id": "cebolla-10",
+   "fn": "cebolla",
+   "args": [
+    10
+   ],
+   "espera": {
+    "V": 1.045,
+    "P": 0.27,
+    "estado": "apretada"
+   },
+   "tol": 0.001,
+   "nota": "ecuación de segundo grado: presión de la pared = diferencia de partículas × RT"
+  },
+  {
+   "id": "globulo-suero",
+   "fn": "globulo",
+   "args": [
+    9
+   ],
+   "espera": {
+    "V": 1,
+    "rompe": false
+   },
+   "tol": 0.002,
+   "nota": "en el suero casi no cambia"
+  },
+  {
+   "id": "globulo-6",
+   "fn": "globulo",
+   "args": [
+    6
+   ],
+   "espera": {
+    "V": 1.2488,
+    "rompe": false
+   },
+   "tol": 0.0002,
+   "nota": "mitad del volumen es agua que se reparte"
+  },
+  {
+   "id": "globulo-45",
+   "fn": "globulo",
+   "args": [
+    4.5
+   ],
+   "espera": {
+    "V": 1.4984,
+    "rompe": false
+   },
+   "tol": 0.0002,
+   "nota": "hinchado; en la sangre real aquí ya se rompen algunos"
+  },
+  {
+   "id": "globulo-3",
+   "fn": "globulo",
+   "args": [
+    3
+   ],
+   "espera": {
+    "V": 1.65,
+    "rompe": true
+   },
+   "tol": 0,
+   "nota": "medido: a 3 g/L se rompen todos"
+  },
+  {
+   "id": "globulo-0",
+   "fn": "globulo",
+   "args": [
+    0
+   ],
+   "espera": {
+    "V": 1.65,
+    "rompe": true
+   },
+   "tol": 0,
+   "nota": "agua pura"
+  },
+  {
+   "id": "globulo-15",
+   "fn": "globulo",
+   "args": [
+    15
+   ],
+   "espera": {
+    "V": 0.7995,
+    "rompe": false
+   },
+   "tol": 0.0002,
+   "nota": "en agua más salada se encoge"
+  },
+  {
+   "id": "cruces-iguales",
+   "fn": "cruces",
+   "args": [
+    0.45,
+    0.45
+   ],
+   "espera": {
+    "salen": 8,
+    "entran": 8
+   },
+   "tol": 0,
+   "nota": "mismas partículas a los dos lados"
+  },
+  {
+   "id": "cruces-sal",
+   "fn": "cruces",
+   "args": [
+    0.45,
+    0.95
+   ],
+   "espera": {
+    "salen": 8,
+    "entran": 3
+   },
+   "tol": 0,
+   "nota": "exagerado para contarlo"
+  },
+  {
+   "id": "cruces-adentro",
+   "fn": "cruces",
+   "args": [
+    0.45,
+    0
+   ],
+   "espera": {
+    "salen": 3,
+    "entran": 8
+   },
+   "tol": 1,
+   "nota": "con menos afuera, entra más"
+  },
+  {
+   "id": "real",
+   "fn": "cruceReal",
+   "args": [
+    0.45,
+    0.95
+   ],
+   "espera": {
+    "valor": 0.00886
+   },
+   "tol": 1e-05,
+   "nota": "la diferencia verdadera: menos de 1 de cada 100"
+  }
+ ]
+}
