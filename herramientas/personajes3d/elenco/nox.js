@@ -1,15 +1,15 @@
 /* Nox, cuervo de Álgebra: el más alto y delgado. Pico largo, cresta de tres plumas, impermeable mostaza en campana, patas finas. */
 'use strict';
-const C = require('../cuerpo.js'); const { pieza, elipsoide, esfera, capsula, tubo, curva, gira, funde, calco, torno, toro, dos, libre, corta, infla, quita, ladrillo } = C;
+const C = require('../cuerpo.js'); const { pieza, elipsoide, esfera, capsula, tubo, curva, gira, funde, calco, tornoLiso, toro, dos, libre, corta, infla, quita, ladrillo } = C;
 const PLUMA = '363a43', PICO = '8b9099', DISCO = 'efe8da', MOSTAZA = 'cda03a', MOSTAZA2 = 'a97f22', PATA = '7a7f88';
 const m = { cadera: .46, cintura: .62, cuello: .955, cuelloZ: 0, quijada: [0, 1.075, .1], ingle: .062, tobillo: .05, pie: .07,
   hombro: [.1, .895, 0], codo: [.172, .735, -.02], mano: [.225, .575, .03], rMano: .056, oreja: [0, 1.3, -.02], oreja2: [0, 1.36, -.05], ceja: [.07, 1.244, .13],
-  ojo: { c: [.065, 1.158, .121], g: [2, 27], r: [.041, .047, .03], iris: 46, pupila: 31, ab: .96 }, cola: [[0, .44, -.12], [0, .36, -.24], [0, .3, -.32]] };
+  ojo: { c: [.065, 1.158, .121], g: [2, 27], r: [.041, .047, .03], iris: 46, pupila: 31, fino: 28, ab: .96 }, cola: [[0, .44, -.12], [0, .36, -.24], [0, .3, -.32]] };
 m.dedo = C.dedoDe(m); const J = C.articulaciones(m); m.J = J;
 const B = C.brazalete(m, { r: .058, t: -.02, h: .0062, color: 'd3d8e0', brillo: .7, piedra: .0155 });      // un solo aro delgado
-const craneo = funde(.05, elipsoide([0, 1.15, 0], [.156, .15, .15]), capsula([0, 1.12, .1], [0, 1.115, .15], .062, .045)), abrigo = torno([[.17, .3], [.186, .31], [.168, .45], [.14, .62], [.118, .78], [.095, .89], [.06, .94]], [0, 0, 0], 1, .88, .016);
+const craneo = funde(.05, elipsoide([0, 1.15, 0], [.156, .15, .15]), capsula([0, 1.12, .1], [0, 1.115, .15], .062, .045)), abrigo = tornoLiso([[.17, .3], [.186, .31], [.168, .45], [.14, .62], [.118, .78], [.095, .89], [.06, .94]], [0, 0, 0], 1, .88, .016);
 const cresta = (g, y, L, r) => { const a = [0, 1.27, -.01 - g * .03], b = [0, 1.27 + L * Math.cos(g), -.01 - g * .03 - L * Math.sin(g)]; return capsula(a, b, r, .007); };
-module.exports = { nombre: 'Nox', alto: 1.4, anchoTotal: .46, m, J, suela: .05,
+module.exports = { nombre: 'Nox', alto: 1.4, anchoTotal: .46, m, J, suela: .05, tope: [2.5, 1.7, 1.5, 1.5],
   ojos: m.ojo, boca: { c: [0, 1.1, .1], r: [.05, .05, .1], w: 0, y: 0, curva: 0, h: 0, g: .1 },
   colorOjos: { blanco: 'fdf6e6', pupila: '20202a', iris: '5c7f9c', parpado: 'd8cfbe', filo: '1b1c22' },
   brazalete: B.sitio, caracter: { lleva: 'ID', paso: .5, largo: .34, alza: .06, cola: 3, brio: .9, mece: .6, vaiven: .5, braceo: .45, punta: 6 }, dedo: [.85, 1.12],
@@ -23,7 +23,7 @@ module.exports = { nombre: 'Nox', alto: 1.4, anchoTotal: .46, m, J, suela: .05,
   reposo: { son: 0, cl: 0, pi: -2, hi: 3, hl: 3, aDx: -.13, aDy: -.84, aDz: -.4, aIx: .13, aIy: -.84, aIz: -.4, eD: 30, eI: 30 },
   grupos: [
     ...B.grupos,
-    { n: 'cabeza', color: C.tono(PLUMA, '55627a', (x, y, z) => (y - 1.14) * 4 - z * 1.2), brillo: 1.25, piezas: [pieza('cabeza', craneo), pieza('pecho', capsula([0, .9, 0], [0, .97, 0], .082, .082), .02), pieza('cabeza', capsula([0, 1.0, 0], [0, 1.08, 0], .082, .09), .03),
+    { n: 'cabeza', peso: 1.5, lejos: 1, linea: 24, paso: .0078, color: C.tono(PLUMA, '55627a', (x, y, z) => (y - 1.14) * 4 - z * 1.2), brillo: 1.25, piezas: [pieza('cabeza', craneo), pieza('pecho', capsula([0, .9, 0], [0, .97, 0], .082, .082), .02), pieza('cabeza', capsula([0, 1.0, 0], [0, 1.08, 0], .082, .09), .03),
       ...[['cabeza', 0, .15, .034], ['oreI', -.6, .12, .028], ['oreD', .55, .125, .028]].map(([h, g, L, r]) => pieza(h, tubo(curva([[Math.sin(g) * .05, 1.265, .02, r], [Math.sin(g) * .1, 1.265 + L * .6, .0, r * .8], [Math.sin(g) * .17, 1.265 + L * (1 - Math.abs(g) * .25), -.06, .005]], 4)), .012))],
       marcas: [-1, 1].map(s => ({ color: DISCO, brillo: 1.2, d: C.delante(elipsoide([s * .07, 1.16, .13], [.062, .069, .1]), .03) })) },
     ...dos((l, s) => [C.ceja(m, l, s, craneo, 'c3c7d1', .0095, .032)]),
@@ -35,7 +35,7 @@ module.exports = { nombre: 'Nox', alto: 1.4, anchoTotal: .46, m, J, suela: .05,
     { n: 'capucha', color: MOSTAZA2, brillo: .1, piezas: [pieza('pecho', gira(toro([0, .945, -.012], .088, .036, [1.05, 1, 1.05]), [0, .945, 0], [14, 0, 0])), pieza('pecho', elipsoide([0, .915, -.105], [.1, .085, .055]), .04)] },
     ...dos((l, s) => [...C.brazo(m, l, s, { r: [.054, .054, .058], color: MOSTAZA, brillo: .1, puno: MOSTAZA2, rp: .058, junta: 1 }), C.ala(m, l, s, m.rMano, PLUMA)]),
     // Lo suyo: el morral de los cuadernos, cruzado al pecho.
-    { n: 'tirante', color: '5b4636', brillo: .15, piezas: [C.tronco(m, calco(infla(abrigo, .006), { bb: [[-.2, .5, -.2], [.2, .94, .2]], d: (x, y, z) => Math.max(Math.abs((x + .13) * .78 - (y - .55) * .62) * 1 - .016, .53 - y, y - .925) }, .009, .005))] },
+    { n: 'tirante', paso: .006, color: '5b4636', brillo: .15, piezas: [C.tronco(m, calco(infla(abrigo, .006), { bb: [[-.2, .5, -.2], [.2, .94, .2]], d: (x, y, z) => Math.max(Math.abs((x + .13) * .78 - (y - .55) * .62) * 1 - .016, .53 - y, y - .925) }, .009, .005))] },
     { n: 'morral', color: '7a5c42', brillo: .15, marcas: [{ color: '5b4636', brillo: .15, d: (x, y, z) => .462 - y + Math.abs(z - .01) * .28 }], piezas: [pieza('cadera', gira(ladrillo([-.2, .455, .015], [.034, .072, .092], .02), [-.2, .5, 0], [0, 6, -7]))] },
     { n: 'hojas', color: 'f3ead6', peso: 1.4, cerca: true, piezas: [pieza('cadera', gira(ladrillo([-.198, .52, .02], [.013, .03, .068], .004), [-.2, .5, 0], [6, 6, -7]))] },
     ...dos((l, s) => C.pata(m, l, s, .021, PATA, { muslo: .042, largo: .11 })),
