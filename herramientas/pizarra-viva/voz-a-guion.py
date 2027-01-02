@@ -59,20 +59,22 @@ def frase(x, texto):
         if rms[h] < piso: v[h] = '0'
     return pal, ''.join(v), dif
 def mp3(x):
-    sf.write('/dev/shm/v.wav', x, SR); subprocess.run('ffmpeg -v error -y -i /dev/shm/v.wav -ac 1 -b:a 64k /dev/shm/v.mp3'.split(), check=True); return base64.b64encode(open('/dev/shm/v.mp3', 'rb').read()).decode()
-D = json.load(open(ENT + '/pagina/datos.json')); F = json.load(open(ENT + '/obra/frases.json')); os.makedirs(SAL, exist_ok=True)
-for l in SOLO or L:
-    x = leer(f'{ENT}/pagina/audio/{l}.mp3'); FF = [f for f in F.values() if f['u'] == L[l]]; porT = {f['t']: f for f in D[l]['fr'] if not f.get('resp')}; G = []; V = {}; nd = 0
-    for f in FF:
-        t = ' '.join(p['voz'] for p in f['partes']); r = f['op'] is not None
-        if r: y = leer(f'{ENT}/pagina/audio/{l}-{f["id"]}.mp3')
-        else: q = porT[t]; y = x[max(0, int((q['i'] - .05) * SR)):int((q['f'] + .08) * SR)]
-        pal, boca, dif = frase(y, t); nd += len(dif)
-        if dif: print(l, f['id'], dif)
-        g = {'id': f['id'], 'cara': f['cara'], 'sub': t, 'dur': round(len(y) / SR, 2), 'palabras': pal, 'boca': boca}; pa = f['partes'][-1]['pausa']
-        if pa: g['aire'] = pa
-        G.append(g); V[f['id']] = mp3(y)
-    cab = f"// Lo arma herramientas/pizarra-viva/voz-a-guion.py con la grabación: no se edita a mano. La voz no vive aquí (docs/pizarra-viva.md, «Dónde va la voz»)."
-    open(f'{AQUI}guion-{l}.js', 'w').write(cab + "\n(function (root, api) { if (typeof module === 'object' && module.exports) module.exports = api; else (root.GUION_PIZARRA = root.GUION_PIZARRA || {})['" + l + "'] = api; })(typeof self !== 'undefined' ? self : this, [\n" + ',\n'.join(json.dumps(g, ensure_ascii=False, separators=(',', ':')) for g in G) + '\n]);\n')
-    open(f'{SAL}/{l}.js', 'w').write('window.VOZ3=Object.assign(window.VOZ3||{},' + json.dumps(V, separators=(',', ':')) + ');\n')
-    print(l, len(G), 'frases', round(sum(g['dur'] for g in G)), 's, diferencias', nd, os.path.getsize(f'{SAL}/{l}.js') // 1024, 'KB')
+    b = f'/dev/shm/v{os.getpid()}'; sf.write(b + '.wav', x, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', b + '.wav', '-ac', '1', '-b:a', '64k', b + '.mp3'], check=True); r = base64.b64encode(open(b + '.mp3', 'rb').read()).decode(); os.remove(b + '.wav'); os.remove(b + '.mp3'); return r      # el nombre lleva el proceso: dos lecciones a la vez no se pisan
+def cabeza(l): return "\n(function (root, api) { if (typeof module === 'object' && module.exports) module.exports = api; else (root.GUION_PIZARRA = root.GUION_PIZARRA || {})['" + l + "'] = api; })(typeof self !== 'undefined' ? self : this, [\n"
+if __name__ == '__main__':
+    D = json.load(open(ENT + '/pagina/datos.json')); F = json.load(open(ENT + '/obra/frases.json')); os.makedirs(SAL, exist_ok=True)
+    for l in SOLO or L:
+        x = leer(f'{ENT}/pagina/audio/{l}.mp3'); FF = [f for f in F.values() if f['u'] == L[l]]; porT = {f['t']: f for f in D[l]['fr'] if not f.get('resp')}; G = []; V = {}; nd = 0
+        for f in FF:
+            t = ' '.join(p['voz'] for p in f['partes']); r = f['op'] is not None
+            if r: y = leer(f'{ENT}/pagina/audio/{l}-{f["id"]}.mp3')
+            else: q = porT[t]; y = x[max(0, int((q['i'] - .05) * SR)):int((q['f'] + .08) * SR)]
+            pal, boca, dif = frase(y, t); nd += len(dif)
+            if dif: print(l, f['id'], dif)
+            g = {'id': f['id'], 'cara': f['cara'], 'sub': t, 'dur': round(len(y) / SR, 2), 'palabras': pal, 'boca': boca}; pa = f['partes'][-1]['pausa']
+            if pa: g['aire'] = pa
+            G.append(g); V[f['id']] = mp3(y)
+        cab = f"// Lo arma herramientas/pizarra-viva/voz-a-guion.py con la grabación: no se edita a mano. La voz no vive aquí (docs/pizarra-viva.md, «Dónde va la voz»)."
+        open(f'{AQUI}guion-{l}.js', 'w').write(cab + cabeza(l) + ',\n'.join(json.dumps(g, ensure_ascii=False, separators=(',', ':')) for g in G) + '\n]);\n')
+        open(f'{SAL}/{l}.js', 'w').write('window.VOZ3=Object.assign(window.VOZ3||{},' + json.dumps(V, separators=(',', ':')) + ');\n')
+        print(l, len(G), 'frases', round(sum(g['dur'] for g in G)), 's, diferencias', nd, os.path.getsize(f'{SAL}/{l}.js') // 1024, 'KB')

@@ -1,6 +1,6 @@
-/* «El agua, átomo por átomo», para que Bruna lo haga en su pizarra: balancear contando antes y después (docs/pizarra-viva.md). Todavía sin voz: va con subtítulos.
+/* «El agua, átomo por átomo», para que Bruna lo haga en su pizarra: balancear contando antes y después (docs/pizarra-viva.md). Sus tiempos salen de la voz grabada (guion-agua.js).
    Todo comparte dos columnas, antes y después, y un eje: el dibujo, la ecuación y el inventario hablan de lo mismo sin tener que buscarlo. */
-(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./sin-voz.js') : root.SinVoz, n ? require('../../nucleo/letra-de-mano.js') : root.LetraDeMano); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).agua = api; })(typeof self !== 'undefined' ? self : this, function (K, SinVoz, Letra) {
+(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./sin-voz.js') : root.SinVoz, n ? require('../../nucleo/letra-de-mano.js') : root.LetraDeMano, n ? require('./guion-agua.js') : (root.GUION_PIZARRA || {}).agua); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).agua = api; })(typeof self !== 'undefined' ? self : this, function (K, SinVoz, Letra, grabado) {
 'use strict';
 const { texto, trazo, flecha, arco, franja, ESCRIBE, DIBUJA, SIEMBRA, BORRA, RESALTA, TOCA, MUEVE, CAMARA, CUENTA, ENFRENTA, NS } = K;
 
@@ -110,7 +110,7 @@ const guion = SinVoz.frases([
   ['h3', 3, 'alegria', 'Comprobado: seis antes y seis después, y lo que se formó sigue siendo amoníaco.', P1],
   ['h4', 3, 'piensa', 'Eso es balancear: agregar moléculas enteras, porque otra fórmula es otra sustancia.', P1],
   ['h5', 3, 'complice', 'Cuenta cada elemento antes y después, y cambia solo los números grandes.'],
-]);
+], grabado);
 const o = (c, t) => `<b class="${c}">${t}</b>`;
 const dice = id => guion.find(f => f.id === id).sub;      // lo que se lee en la pregunta es lo mismo que se oye
 const pasos = { partes: ['El oxígeno suelto', 'Un lugar para el oxígeno', 'Ya cuadra', 'Te toca'], ini: ['a0', '~cuenta', 'e1', 'g1'], cierre: 'Cuenta los átomos de cada lado y agrega moléculas enteras. Si cambias el número pequeño, cambias de sustancia.',

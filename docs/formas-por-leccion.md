@@ -99,7 +99,7 @@ La primera idea es un lugar y la segunda es otro. En medio hay una rueda de made
 Al costado de la rueda no se usa «porque» ni «ya que» cuando la noticia empieza con la lluvia: «Llovió toda la noche, porque la chacra amaneció inundada» también es español correcto (ahí «porque» da la prueba), y un alumno que lo leyera así tendría razón.
 
 ## Las lecciones de los demás compañeros
-Ya todas pasan en su propio lugar (2 ene 2027). Las siete que salieron al final van con subtítulos hasta tener voz: el agua, el orden, el cuadrado, los ángulos, la altura, los letreros y los conectores. La tabla de cada una está en este documento.
+Ya todas pasan en su propio lugar (2 ene 2027). Las siete que salieron al final ya tienen voz grabada (2 ene 2027): el agua, el orden, el cuadrado, los ángulos, la altura, los letreros y los conectores. La tabla de cada una está en este documento.
 
 ## Hecha: El farol de Lucio, con Neri (29 frases)
 Ocurre en el patio del colegio, la tarde antes del paseo de faroles (`leccion-farol-mundo.js`, `mundo-faroles.js`, `solidos-3d.js`). Neri viaja en curva, y en po05 da la vuelta entera al farol para mostrar que contar con el dedo falla.
@@ -184,7 +184,7 @@ En las preguntas la rueda queda quieta y no se dibuja la línea que une las dos 
 ## Lo que trabó a los lectores de Nox, Luma y Mara
 Tres oyentes simulados que solo vieron los cuadros resolvieron sus dos casos nuevos. Se corrigió lo que no entendieron: el huevo con un sexto de cáscara se veía entero; la molécula que duda se movía sin decir que duda, y ahora lo dice un letrero; los globos en cruz seguían detrás del oxígeno; la pirámide tapaba tres de sus palitos; en la pizarra, el farol pequeño parecía un triángulo plano. Quedan dos cosas de la voz, que no se regrabó: «no se tocan, como los globos» se puede entender al revés, y no se dice qué pasa si los grupos son tres. **Falta un alumno de verdad.**
 
-## Hecha, con subtítulo: El agua, con Bruna (42 frases)
+## Hecha: El agua, con Bruna (42 frases)
 Ocurre dentro de un matraz (`leccion-agua-mundo.js`, `mundo-matraz.js`). Los átomos de antes y de después son los mismos objetos: ninguno aparece ni desaparece.
 
 | Frases | Con qué | Qué se ve |
@@ -195,7 +195,7 @@ Ocurre dentro de un matraz (`leccion-agua-mundo.js`, `mundo-matraz.js`). Los át
 | g1 a h4 | Mundo y **manos del alumno** | Mete tres moléculas de H₂ para el amoníaco, y se le dice cuántos hidrógenos faltan |
 | h5 | Pizarra | La regla |
 
-## Hecha, con subtítulo: Los tres ángulos, con Neri (33 frases)
+## Hecha: Los tres ángulos, con Neri (33 frases)
 Ocurre en el taller de arte (`leccion-angulos-mundo.js`, `mundo-cartulinas.js`), con cartulinas de verdad, regla y transportador.
 
 | Frases | Con qué | Qué se ve |
@@ -206,7 +206,7 @@ Ocurre en el taller de arte (`leccion-angulos-mundo.js`, `mundo-cartulinas.js`),
 | d1 a e2 | Mundo, con pregunta | El triángulo chato de 20° y 30° |
 | e3 | Pizarra | La regla |
 
-## Hecha, con subtítulo: Los letreros, con Faro (35 frases)
+## Hecha: Los letreros, con Faro (35 frases)
 Ocurre en el patio de una quinta (`leccion-letreros-mundo.js`, `mundo-quinta.js`). Cada ✓ y ✗ sale de la lógica del problema (`geo` en `app/pizarra/leccion-letreros.js`), no está escrita a mano.
 
 | Frases | Con qué | Qué se ve |
