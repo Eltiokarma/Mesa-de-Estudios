@@ -59,7 +59,7 @@ def frase(x, texto):
         if rms[h] < piso: v[h] = '0'
     return pal, ''.join(v), dif
 def mp3(x):
-    sf.write('/dev/shm/v.wav', x, SR); subprocess.run('ffmpeg -v error -y -i /dev/shm/v.wav -ac 1 -b:a 64k /dev/shm/v.mp3'.split(), check=True); return base64.b64encode(open('/dev/shm/v.mp3', 'rb').read()).decode()
+    b = f'/dev/shm/v{os.getpid()}'; sf.write(b + '.wav', x, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', b + '.wav', '-ac', '1', '-b:a', '64k', b + '.mp3'], check=True); r = base64.b64encode(open(b + '.mp3', 'rb').read()).decode(); os.remove(b + '.wav'); os.remove(b + '.mp3'); return r      # el nombre lleva el proceso: dos lecciones a la vez no se pisan
 def cabeza(l): return "\n(function (root, api) { if (typeof module === 'object' && module.exports) module.exports = api; else (root.GUION_PIZARRA = root.GUION_PIZARRA || {})['" + l + "'] = api; })(typeof self !== 'undefined' ? self : this, [\n"
 if __name__ == '__main__':
     D = json.load(open(ENT + '/pagina/datos.json')); F = json.load(open(ENT + '/obra/frases.json')); os.makedirs(SAL, exist_ok=True)
