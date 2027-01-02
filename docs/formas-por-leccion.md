@@ -83,13 +83,12 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 
 | Lección | Sale de la pizarra hacia | Manos | Queda en pizarra |
 | --- | --- | --- | --- |
-| El agua (Bruna) | Dentro del matraz, con moléculas del tamaño de Bruna | Agregar moléculas enteras hasta que no sobre ninguna | La ecuación balanceada |
 | Cuando el orden se da la vuelta (Nox) | Una recta en el piso, con un espejo de pie en el cero | Pasar cada número al otro lado del espejo | El paso de la inecuación |
 | El cuadrado más grande (Luma) | Un patio que se enloseta con cuadrados iguales | Elegir la medida de la losa hasta que no sobre | La cadena de restas |
-| Los tres ángulos (Neri) | El triángulo de cartulina en la mesa: se cortan las puntas y se juntan | Deformar el triángulo y volver a juntar | La suma igual a 180° |
 | La altura del punto (Mara) | Una rueda de la fortuna, desde la cabina | Girar la rueda y leer la altura | El seno como altura entre radio |
-| Los letreros (Faro) | Un pasadizo con tres puertas | Suponer cuál dice la verdad y ver si algo choca | La tabla de los tres casos |
 | Los conectores (Iris) | Un camino que sigue derecho o dobla según el conector | Poner el conector y ver adónde lleva | La oración terminada |
+
+El agua, Los tres ángulos y Los letreros ya están hechas, con subtítulo: sus tablas van al final.
 
 ## En qué orden
 Las cuatro con la voz de Tilo ya están. Siguen:
@@ -133,3 +132,40 @@ Ocurre en la mesa de la cocina, donde una unidad son diez centímetros (`leccion
 
 ## Lo que trabó a los lectores de estas tres
 Tres oyentes simulados que solo vieron los cuadros resolvieron sus dos casos nuevos. Se corrigió lo que no entendieron: el huevo con un sexto de cáscara se veía entero; la molécula que duda se movía sin decir que duda, y ahora lo dice un letrero; los globos en cruz seguían detrás del oxígeno; la pirámide tapaba tres de sus palitos; en la pizarra, el farol pequeño parecía un triángulo plano. Quedan dos cosas de la voz, que no se regrabó: «no se tocan, como los globos» se puede entender al revés, y no se dice qué pasa si los grupos son tres. **Falta un alumno de verdad.**
+
+## Hecha, con subtítulo: El agua, con Bruna (42 frases)
+Ocurre dentro de un matraz (`leccion-agua-mundo.js`, `mundo-matraz.js`). Los átomos de antes y de después son los mismos objetos: ninguno aparece ni desaparece.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a0 a aq | Mundo, con pregunta | Las moléculas de H₂ y O₂, del tamaño de Bruna; qué cuenta el 2 pequeño |
+| b1 a cq | Mundo, con pregunta | Se arma una de agua y queda un oxígeno suelto; el inventario marca ✓ y ✗ |
+| d0 a e4 | Mundo, con pregunta | Meterlo en la misma molécula da agua oxigenada; con moléculas enteras, la cuenta cierra |
+| g1 a h4 | Mundo y **manos del alumno** | Mete tres moléculas de H₂ para el amoníaco, y se le dice cuántos hidrógenos faltan |
+| h5 | Pizarra | La regla |
+
+## Hecha, con subtítulo: Los tres ángulos, con Neri (33 frases)
+Ocurre en el taller de arte (`leccion-angulos-mundo.js`, `mundo-cartulinas.js`), con cartulinas de verdad, regla y transportador.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a1 a b0b | Mundo, con pregunta | La cartulina con sus tres esquinas pintadas; al estirar la punta, una se cierra y dos se abren |
+| b1 a bq | Mundo, con pregunta | Dos copias clavadas a mitad de cada lado giran media vuelta y juntan los tres ángulos sobre una recta |
+| c1 y c2 | Mundo y **manos del alumno** | Mueve la punta con una perilla y cumple dos retos; la suma no cambia |
+| d1 a e2 | Mundo, con pregunta | El triángulo chato de 20° y 30° |
+| e3 | Pizarra | La regla |
+
+## Hecha, con subtítulo: Los letreros, con Faro (35 frases)
+Ocurre en el patio de una quinta (`leccion-letreros-mundo.js`, `mundo-quinta.js`). Cada ✓ y ✗ sale de la lógica del problema (`geo` en `app/pizarra/leccion-letreros.js`), no está escrita a mano.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a1 a aq | Mundo, con pregunta | Tres cajas con su letrero y la condición siempre a la vista |
+| d2 a c2 | Mundo, con pregunta | Una cuerda une a los dos que se niegan: la medalla «VERDAD» está en una punta o en la otra, y hay un «?» en cada una mientras no se sabe |
+| después de c2 | **Manos del alumno** | Supone el premio en las otras dos cajas y cuenta: siempre salen 2 verdades |
+| d4 y d4b | Mundo | Se dan vuelta los letreros y aparecen dos que chocan sin negarse: fallan los dos |
+| e1 a f3 | Mundo, con pregunta | Ana, Beto, Caro y la maceta rota |
+| f4 | Pizarra | La regla; al salir, Caro planta la flor en otra maceta |
+
+## Lo que trabó a los lectores de estas tres
+Un lector simulado por lección, que solo vio los cuadros. Se corrigió: en el agua, el inventario se adelantaba a la cuenta; en los ángulos, las copias tapaban las letras y no se sabía cuál era el lado compartido; en los letreros, la medalla esperaba justo encima del azul y parecía decir que acertaba, la maceta estaba a los pies de Caro y la delataba, y «acertar» no se igualaba con «decir la verdad». **Falta un alumno de verdad, y verlas en un navegador y en un celular.**
