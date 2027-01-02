@@ -1,6 +1,6 @@
 /* «Dos que se contradicen», para que Faro lo haga en su pizarra: verdades y mentiras por el camino corto. Si uno niega exactamente lo que dice el otro, entre los dos hay una sola verdad (docs/pizarra-viva.md). Va con subtítulos.
    Qué letrero dice la verdad no está escrito a mano: sale de `dicen`, según dónde esté el premio. */
-(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./sin-voz.js') : root.SinVoz); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).letreros = api; })(typeof self !== 'undefined' ? self : this, function (K, SinVoz) {
+(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./sin-voz.js') : root.SinVoz, n ? require('./guion-letreros.js') : (root.GUION_PIZARRA || {}).letreros); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).letreros = api; })(typeof self !== 'undefined' ? self : this, function (K, SinVoz, grabado) {
 'use strict';
 const { texto, trazo, franja, gente, ESCRIBE, DIBUJA, SIEMBRA, BORRA, TOCA, MUEVE, CUENTA, ELIGE, CAMARA, NS } = K, C = { centro: 1 }, AL = 7.3, M = 150, H2 = 300, X = [27, 75, 123], YC = 28;
 /** Las cajas: 0 roja, 1 azul, 2 verde. Los amigos: 0 Ana, 1 Beto, 2 Caro. Cada función dice si lo que se afirma es verdad cuando el premio (o el culpable) es d. `sueltos`: dos que chocan sin negarse. */
@@ -84,7 +84,7 @@ const guion = SinVoz.frases([
   ['f2', 3, 'alegria', 'Entonces Caro miente cuando dice que no fue. Fue Caro.', UN],
   ['f3', 3, 'piensa', 'Entre dos que se niegan exactamente siempre hay una verdad, y aquí era la única.', UN],
   ['f4', 3, 'complice', 'Cuando haya una sola verdad, busca primero ese par: todos los demás mienten.'],
-]);
+], grabado);
 const o = (c, t) => `<b class="${c}">${t}</b>`, dice = id => guion.find(f => f.id === id).sub;
 const pasos = { partes: ['Los tres letreros', 'La única verdad', 'Cuándo sirve', 'Te toca'], ini: ['a1', 'd2', 'd4', 'e1'], cierre: 'Si uno niega exactamente lo que dice el otro, uno acierta y el otro miente. Si solo hay una verdad, los demás mienten.',
   enunciado: `Hay un premio en una de tres cajas. La ${o('v', 'roja')} dice: “Está aquí”. La ${o('e', 'azul')}: “No está aquí”. La ${o('i', 'verde')}: “No está en la roja”. Solo un letrero dice la verdad; los demás mienten, es decir, lo que dicen es falso. ¿Dónde está el premio?`,

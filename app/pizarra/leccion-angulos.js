@@ -1,6 +1,6 @@
 /* «Los tres ángulos, en una recta», para que Neri lo haga en su pizarra: por qué suman 180° en cualquier triángulo (docs/pizarra-viva.md). Va con subtítulos.
    No se mide: se gira una copia media vuelta sobre la mitad de un lado; con eso la esquina llega a la punta, y su base queda acostada, paralela a la de abajo. */
-(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./sin-voz.js') : root.SinVoz); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).angulos = api; })(typeof self !== 'undefined' ? self : this, function (K, SinVoz) {
+(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./sin-voz.js') : root.SinVoz, n ? require('./guion-angulos.js') : (root.GUION_PIZARRA || {}).angulos); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).angulos = api; })(typeof self !== 'undefined' ? self : this, function (K, SinVoz, grabado) {
 'use strict';
 const { texto, trazo, arco, ESCRIBE, DIBUJA, BORRA, RESALTA, TOCA, MUEVE, GIRA, CAMARA, RECORRE, NS } = K, G = Math.PI / 180, tan = g => Math.tan(g * G);
 const medio = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], rot = (p, c, g) => { const k = Math.cos(g * G), s = Math.sin(g * G), x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * k - y * s, c[1] + x * s + y * k]; }, dir = (p, q) => Math.atan2(q[1] - p[1], q[0] - p[0]) / G;
@@ -81,7 +81,7 @@ const guion = SinVoz.frases([
   ['e1', 3, 'explica', 'Los de abajo ocupan 50°, y la punta llena lo que falta hasta 180°: son 130°.', S1],
   ['e2', 3, 'piensa', 'Suman 180° en cualquier triángulo, porque juntos llenan media vuelta.', S1],
   ['e3', 3, 'complice', 'Si conoces dos ángulos, súmalos y resta el resultado de 180°: sale el tercero.'],
-]);
+], grabado);
 const o = (c, t) => `<b class="${c}">${t}</b>`, dice = id => guion.find(f => f.id === id).sub;
 const pasos = { partes: ['El triángulo', 'Juntar los ángulos', 'La suma', 'Te toca'], ini: ['a1', 'b1', 'c1', 'd1'], cierre: 'Los tres ángulos de un triángulo suman 180°, porque juntos llenan media vuelta.',
   enunciado: `Un triángulo puede ser alto, chato o inclinado. ¿Cuánto suman sus ángulos ${o('o', 'A')}, ${o('e', 'B')} y ${o('i', 'C')}, y por qué?`,

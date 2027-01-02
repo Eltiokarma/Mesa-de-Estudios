@@ -88,7 +88,7 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 | La altura del punto (Mara) | Una rueda de la fortuna, desde la cabina | Girar la rueda y leer la altura | El seno como altura entre radio |
 | Los conectores (Iris) | Un camino que sigue derecho o dobla según el conector | Poner el conector y ver adónde lleva | La oración terminada |
 
-El agua, Los tres ángulos y Los letreros ya están hechas, con subtítulo: sus tablas van al final.
+El agua, Los tres ángulos y Los letreros ya están hechas, con voz: sus tablas van al final.
 
 ## En qué orden
 Las cuatro con la voz de Tilo ya están. Siguen:
@@ -133,7 +133,7 @@ Ocurre en la mesa de la cocina, donde una unidad son diez centímetros (`leccion
 ## Lo que trabó a los lectores de estas tres
 Tres oyentes simulados que solo vieron los cuadros resolvieron sus dos casos nuevos. Se corrigió lo que no entendieron: el huevo con un sexto de cáscara se veía entero; la molécula que duda se movía sin decir que duda, y ahora lo dice un letrero; los globos en cruz seguían detrás del oxígeno; la pirámide tapaba tres de sus palitos; en la pizarra, el farol pequeño parecía un triángulo plano. Quedan dos cosas de la voz, que no se regrabó: «no se tocan, como los globos» se puede entender al revés, y no se dice qué pasa si los grupos son tres. **Falta un alumno de verdad.**
 
-## Hecha, con subtítulo: El agua, con Bruna (42 frases)
+## Hecha: El agua, con Bruna (42 frases)
 Ocurre dentro de un matraz (`leccion-agua-mundo.js`, `mundo-matraz.js`). Los átomos de antes y de después son los mismos objetos: ninguno aparece ni desaparece.
 
 | Frases | Con qué | Qué se ve |
@@ -144,7 +144,7 @@ Ocurre dentro de un matraz (`leccion-agua-mundo.js`, `mundo-matraz.js`). Los át
 | g1 a h4 | Mundo y **manos del alumno** | Mete tres moléculas de H₂ para el amoníaco, y se le dice cuántos hidrógenos faltan |
 | h5 | Pizarra | La regla |
 
-## Hecha, con subtítulo: Los tres ángulos, con Neri (33 frases)
+## Hecha: Los tres ángulos, con Neri (33 frases)
 Ocurre en el taller de arte (`leccion-angulos-mundo.js`, `mundo-cartulinas.js`), con cartulinas de verdad, regla y transportador.
 
 | Frases | Con qué | Qué se ve |
@@ -155,7 +155,7 @@ Ocurre en el taller de arte (`leccion-angulos-mundo.js`, `mundo-cartulinas.js`),
 | d1 a e2 | Mundo, con pregunta | El triángulo chato de 20° y 30° |
 | e3 | Pizarra | La regla |
 
-## Hecha, con subtítulo: Los letreros, con Faro (35 frases)
+## Hecha: Los letreros, con Faro (35 frases)
 Ocurre en el patio de una quinta (`leccion-letreros-mundo.js`, `mundo-quinta.js`). Cada ✓ y ✗ sale de la lógica del problema (`geo` en `app/pizarra/leccion-letreros.js`), no está escrita a mano.
 
 | Frases | Con qué | Qué se ve |
