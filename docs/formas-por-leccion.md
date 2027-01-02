@@ -84,7 +84,6 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 | Lección | Sale de la pizarra hacia | Manos | Queda en pizarra |
 | --- | --- | --- | --- |
 | El agua (Bruna) | Dentro del matraz, con moléculas del tamaño de Bruna | Agregar moléculas enteras hasta que no sobre ninguna | La ecuación balanceada |
-| Cuando el orden se da la vuelta (Nox) | Una recta en el piso, con un espejo de pie en el cero | Pasar cada número al otro lado del espejo | El paso de la inecuación |
 | El cuadrado más grande (Luma) | Un patio que se enloseta con cuadrados iguales | Elegir la medida de la losa hasta que no sobre | La cadena de restas |
 | Los tres ángulos (Neri) | El triángulo de cartulina en la mesa: se cortan las puntas y se juntan | Deformar el triángulo y volver a juntar | La suma igual a 180° |
 | La altura del punto (Mara) | Una rueda de la fortuna, desde la cabina | Girar la rueda y leer la altura | El seno como altura entre radio |
@@ -130,6 +129,22 @@ Ocurre en la mesa de la cocina, donde una unidad son diez centímetros (`leccion
 | antes de es21 | **Manos del alumno** | Gasta las seis de carbonato con el doble de vinagre |
 | es21 a es23 | Mundo | Sobran ocho, y Milagros mira la yema contra la ventana |
 | es24 | Pizarra | La regla, con los dos frascos: hay, piden y quién limita |
+
+## Hecha: Cuando el orden se da la vuelta, con Nox (32 frases, con subtítulos)
+Ocurre de noche en un muelle del lago (`leccion-reflejo-mundo.js`, `mundo-muelle.js`). Las tablas son la recta y cada número es un farol. Nox planea en curva y se queda en el aire entre los dos faroles para mostrar cada uno con una mano.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a0 a aq | Mundo, con pregunta | La inecuación y la duda; el 2 y el 5 se prenden en su tabla |
+| antes de b1 | **Manos del alumno** | Pasa cada farol al otro lado del cero: da media vuelta, y el radio es su distancia |
+| b1 a b4 | Mundo | La huella de los dos viajes; se levanta el espejo del cero y los faroles de antes quedan como su reflejo |
+| c1 a c2 | Mundo, con pregunta | −2x y 6 se acercan al cero sin cruzarse; después pasan al otro lado y se cruzan. Se prenden las tablas que cumplen |
+| c4 y c5 | Mundo | Un farol blanco prueba el 0 y el −5, cada uno con su cuenta |
+| después de c5 | **Manos del alumno** | Lleva el farol blanco hasta el primer número que ya no cumple: el −3, que por eso queda fuera |
+| dq a e5 | Mundo, con pregunta | Lo mismo con −3x < 12, y otra vez el 2 y el 5 frente al espejo |
+| e6 | Pizarra | Las dos inecuaciones resueltas, la regla y la comprobación |
+
+La pizarra decía en un costado «−5 < 2» y «5 > −2»; aquí eso se ve en la posición de los faroles.
 
 ## Lo que trabó a los lectores de estas tres
 Tres oyentes simulados que solo vieron los cuadros resolvieron sus dos casos nuevos. Se corrigió lo que no entendieron: el huevo con un sexto de cáscara se veía entero; la molécula que duda se movía sin decir que duda, y ahora lo dice un letrero; los globos en cruz seguían detrás del oxígeno; la pirámide tapaba tres de sus palitos; en la pizarra, el farol pequeño parecía un triángulo plano. Quedan dos cosas de la voz, que no se regrabó: «no se tocan, como los globos» se puede entender al revés, y no se dice qué pasa si los grupos son tres. **Falta un alumno de verdad.**
