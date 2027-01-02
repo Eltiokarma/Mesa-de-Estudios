@@ -1,6 +1,6 @@
 /* La lección dentro de un mundo: un reloj, una cola de frases y las preguntas. Todo lo que se ve sale de (frase, segundo) con viaje.js.
    El reloj es la voz si la lección la trae (`conVoz` y window.VOZ3); si no, el del subtítulo. Qué lección: window.LECCION_MUNDO.
-   Los pasos: { d } frases · { ops, va } pregunta · { busca } prueba un valor · { juega } suelta desde una altura · { btn, aparte } pausa · { propio } lo dice el alumno ·
+   Los pasos: { d } frases · { ops, va } pregunta; con `insiste`, las que dejan pasar: si elige otra, ve qué pasa y vuelve a elegir · { busca } prueba un valor · { juega } suelta desde una altura · { btn, aparte } pausa · { propio } lo dice el alumno ·
      { corta } el alumno aparta de a uno hasta que no queda · { mueve } el alumno mueve un valor y el mundo le sigue hasta que logra lo que se le pide. Al final, si la lección los trae: EXAMEN, CASA y PRACTICA. */
 (function () {
   'use strict';
@@ -69,7 +69,7 @@
   function paso(i) {
     const q = L.PASOS[i], sig = () => paso(i + 1); corre = null; pendiente = null; if (!q) return fin(); if (q.d) { panel(''); return tocar(q.d, sig); } if (q.juega) return juega(q, sig); if (q.cuenta) return cuenta(q, sig); if (q.dice) return busca(q, sig); if (q.mueve) return mueve(q.mueve, sig); if (q.corta) return aparta(q.corta, sig); if (q.btn) return pausa(q, sig); if (q.propio) return propio(q, sig);
     const muestra = () => { $('sub').hidden = true; }; muestra(); pendiente = muestra; const larga = q.ops.some(o => o[1].length > 17); panel(`<p class="preg">${q.preg}</p><div class="ops${larga ? ' larga' : ''}">${q.ops.map(o => `<button type="button" class="op${/^ns?$/.test(o[0]) ? ' nose' : ''}" data-op="${o[0]}">${o[1]}</button>`).join('')}</div>`); const bs = [...$('panel').querySelectorAll('.op')];
-    for (const b of bs) b.onclick = () => { corta(); pendiente = null; if (q.id) suyo[q.id] = b.textContent; for (const x of bs) x.disabled = true; b.classList.add('elegida'); tocar([q.va[b.dataset.op]], () => { panel(''); sig(); }); };
+    for (const b of bs) b.onclick = () => { corta(); pendiente = null; if (q.id) suyo[q.id] = b.textContent; for (const x of bs) x.disabled = true; b.classList.add('elegida'); tocar([q.va[b.dataset.op]], () => { panel(''); if (q.insiste && !q.insiste.includes(b.dataset.op)) paso(i); else sig(); }); };
   }
   function pausa(q, sig) { const ver = () => { $('sub').hidden = true; panel(`<div class="fila">${btn('b-sig', q.btn)}${q.aparte ? btn('b-aparte', q.aparte[0], 1) : ''}</div>`); $('b-sig').onclick = () => { panel(''); pendiente = null; sig(); }; if (q.aparte) $('b-aparte').onclick = () => { const s = S; panel(''); pendiente = null; tocar(q.aparte[1], () => { S = s; ver(); pendiente = ver; }); }; }; ver(); pendiente = ver; }
   /** El alumno mueve un valor y el mundo responde con él; Tilo comenta el que deja puesto. Con `fijo`, nada corre: cada valor es una pose. */

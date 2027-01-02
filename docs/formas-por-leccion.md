@@ -78,6 +78,26 @@ De las cuatro lecciones de la muestra (huevo, globos, farol y reloj) es la que m
 
 Un oyente simulado que solo vio los cuadros resolvió dos casos nuevos (se adelanta 20, se atrasa 15) y dijo por qué falla quitar 7 veces 10. Lo que lo trabó ya se corrigió: la luz cruzaba un reloj para señalar el otro, el error no decía a qué hora llevaba (1:50), y no se veía a doña Justa en el bus. **Falta un alumno de verdad.**
 
+## Hecha: Los conectores, con Iris (31 frases y 3 viajes del alumno)
+2 ene 2027. Karma: «faltan varios cursos que no tienen movimiento». Ocurre en el camino que recorre quien lee la noticia de Iris (`leccion-conectores-mundo.js`, `mundo-chacra.js`). Están las 31 frases, sin cambiarles nada, y ya no se va a la pizarra: la oración terminada queda impresa en el periódico mural.
+
+La primera idea es un lugar y la segunda es otro. En medio hay una rueda de madera con un letrero vacío. El conector gira la rueda: **de frente**, a lo que se esperaba (así que, por eso); **al costado**, a lo contrario (pero, aunque, sin embargo); **hacia atrás**, a la causa (porque, ya que). Los tres caminos salen siempre hacia el mismo lado, también cuando la noticia empieza por el final. Lo que quien lee todavía no sabe está bajo la neblina, y lo que solo espera tiene contorno cortado.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a0 a a0c | Mundo | El periódico mural: dos ideas en renglones y, en medio, el sitio de la palabra que falta |
+| a1 a aq, y sus respuestas | Mundo, con pregunta | Llueve; el agua que se espera en la chacra, y después la que hay. Cada conector manda a quien lee a un sitio, y ahí se ve si era |
+| b1 | Mundo | «Así que»: sigue de frente y llega |
+| c1 a d1 | Mundo, con pregunta | La misma lluvia y otra chacra, seca, en el camino del costado |
+| d2 | Mural | Las dos noticias, una al lado de la otra: cambió el final y cambió el conector |
+| e0 a f1 | Mundo, con pregunta | Empieza en la chacra y «porque» lo lleva de vuelta a la lluvia |
+| después de f1 | **Manos del alumno** | Tres viajes: pone un conector y mira adónde lleva. Aquí descubre «por eso», «sin embargo» y «ya que», que en la pizarra solo se leían |
+| g0 | Mural | Las tres noticias |
+| g1, g2 | Mundo, desde arriba | Los tres caminos, cada uno con su pregunta y sus dos conectores |
+| al final | Práctica | Seis preguntas con otras ideas |
+
+Al costado de la rueda no se usa «porque» ni «ya que» cuando la noticia empieza con la lluvia: «Llovió toda la noche, porque la chacra amaneció inundada» también es español correcto (ahí «porque» da la prueba), y un alumno que lo leyera así tendría razón.
+
 ## Las lecciones de los demás compañeros
 Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es la forma de partida.
 
@@ -86,7 +106,6 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 | El agua (Bruna) | Dentro del matraz, con moléculas del tamaño de Bruna | Agregar moléculas enteras hasta que no sobre ninguna | La ecuación balanceada |
 | Los tres ángulos (Neri) | El triángulo de cartulina en la mesa: se cortan las puntas y se juntan | Deformar el triángulo y volver a juntar | La suma igual a 180° |
 | Los letreros (Faro) | Un pasadizo con tres puertas | Suponer cuál dice la verdad y ver si algo choca | La tabla de los tres casos |
-| Los conectores (Iris) | Un camino que sigue derecho o dobla según el conector | Poner el conector y ver adónde lleva | La oración terminada |
 
 ## En qué orden
 Las cuatro con la voz de Tilo ya están. Siguen:
