@@ -1,5 +1,5 @@
 // «La altura del punto que gira» fuera de la pizarra: no falta ninguna frase de Mara, la altura sale del giro, la respuesta no se adelanta y nada se dicta.
-const test = require('node:test'), assert = require('node:assert'), L = require('./leccion-onda-mundo.js'), VIEJA = require('../../app/pizarra/leccion-onda.js'), P = require('./probar-mundo.js')(L, { guion: VIEJA.guion, vieja: VIEJA, mundo: 'mundo-rueda.js', archivos: ['leccion-onda-mundo.js', 'mundo-rueda.js'] }), V = require('./viaje.js'), M = require('./mundo-rueda.js');
+const test = require('node:test'), assert = require('node:assert'), L = require('./leccion-onda-mundo.js'), VIEJA = require('../../app/pizarra/leccion-onda.js'), P = require('./probar-mundo.js')(L, { guion: VIEJA.guion, tiempos: require('./guion-onda-voz.js'), vieja: VIEJA, mundo: 'mundo-rueda.js', archivos: ['leccion-onda-mundo.js', 'mundo-rueda.js'] }), V = require('./viaje.js'), M = require('./mundo-rueda.js');
 const { A, B, sen, num } = L.D;
 
 P.comunes({ frases: VIEJA.guion.length, idas: 2 });
