@@ -99,18 +99,7 @@ La primera idea es un lugar y la segunda es otro. En medio hay una rueda de made
 Al costado de la rueda no se usa «porque» ni «ya que» cuando la noticia empieza con la lluvia: «Llovió toda la noche, porque la chacra amaneció inundada» también es español correcto (ahí «porque» da la prueba), y un alumno que lo leyera así tendría razón.
 
 ## Las lecciones de los demás compañeros
-Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es la forma de partida.
-
-| Lección | Sale de la pizarra hacia | Manos | Queda en pizarra |
-| --- | --- | --- | --- |
-| El agua (Bruna) | Dentro del matraz, con moléculas del tamaño de Bruna | Agregar moléculas enteras hasta que no sobre ninguna | La ecuación balanceada |
-| Los tres ángulos (Neri) | El triángulo de cartulina en la mesa: se cortan las puntas y se juntan | Deformar el triángulo y volver a juntar | La suma igual a 180° |
-| Los letreros (Faro) | Un pasadizo con tres puertas | Suponer cuál dice la verdad y ver si algo choca | La tabla de los tres casos |
-
-## En qué orden
-Las cuatro con la voz de Tilo ya están. Siguen:
-
-1. Las de los demás compañeros, cuando tengan voz.
+Ya todas pasan en su propio lugar (2 ene 2027). Las siete que salieron al final van con subtítulos hasta tener voz: el agua, el orden, el cuadrado, los ángulos, la altura, los letreros y los conectores. La tabla de cada una está en este documento.
 
 ## Hecha: El farol de Lucio, con Neri (29 frases)
 Ocurre en el patio del colegio, la tarde antes del paseo de faroles (`leccion-farol-mundo.js`, `mundo-faroles.js`, `solidos-3d.js`). Neri viaja en curva, y en po05 da la vuelta entera al farol para mostrar que contar con el dedo falla.
@@ -192,5 +181,42 @@ Ocurre en una rueda de Chicago, al atardecer (`leccion-onda-mundo.js`, `mundo-ru
 
 En las preguntas la rueda queda quieta y no se dibuja la línea que une las dos alturas, porque daría la respuesta.
 
-## Lo que trabó a los lectores de estas tres
+## Lo que trabó a los lectores de Nox, Luma y Mara
 Tres oyentes simulados que solo vieron los cuadros resolvieron sus dos casos nuevos. Se corrigió lo que no entendieron: el huevo con un sexto de cáscara se veía entero; la molécula que duda se movía sin decir que duda, y ahora lo dice un letrero; los globos en cruz seguían detrás del oxígeno; la pirámide tapaba tres de sus palitos; en la pizarra, el farol pequeño parecía un triángulo plano. Quedan dos cosas de la voz, que no se regrabó: «no se tocan, como los globos» se puede entender al revés, y no se dice qué pasa si los grupos son tres. **Falta un alumno de verdad.**
+
+## Hecha, con subtítulo: El agua, con Bruna (42 frases)
+Ocurre dentro de un matraz (`leccion-agua-mundo.js`, `mundo-matraz.js`). Los átomos de antes y de después son los mismos objetos: ninguno aparece ni desaparece.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a0 a aq | Mundo, con pregunta | Las moléculas de H₂ y O₂, del tamaño de Bruna; qué cuenta el 2 pequeño |
+| b1 a cq | Mundo, con pregunta | Se arma una de agua y queda un oxígeno suelto; el inventario marca ✓ y ✗ |
+| d0 a e4 | Mundo, con pregunta | Meterlo en la misma molécula da agua oxigenada; con moléculas enteras, la cuenta cierra |
+| g1 a h4 | Mundo y **manos del alumno** | Mete tres moléculas de H₂ para el amoníaco, y se le dice cuántos hidrógenos faltan |
+| h5 | Pizarra | La regla |
+
+## Hecha, con subtítulo: Los tres ángulos, con Neri (33 frases)
+Ocurre en el taller de arte (`leccion-angulos-mundo.js`, `mundo-cartulinas.js`), con cartulinas de verdad, regla y transportador.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a1 a b0b | Mundo, con pregunta | La cartulina con sus tres esquinas pintadas; al estirar la punta, una se cierra y dos se abren |
+| b1 a bq | Mundo, con pregunta | Dos copias clavadas a mitad de cada lado giran media vuelta y juntan los tres ángulos sobre una recta |
+| c1 y c2 | Mundo y **manos del alumno** | Mueve la punta con una perilla y cumple dos retos; la suma no cambia |
+| d1 a e2 | Mundo, con pregunta | El triángulo chato de 20° y 30° |
+| e3 | Pizarra | La regla |
+
+## Hecha, con subtítulo: Los letreros, con Faro (35 frases)
+Ocurre en el patio de una quinta (`leccion-letreros-mundo.js`, `mundo-quinta.js`). Cada ✓ y ✗ sale de la lógica del problema (`geo` en `app/pizarra/leccion-letreros.js`), no está escrita a mano.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a1 a aq | Mundo, con pregunta | Tres cajas con su letrero y la condición siempre a la vista |
+| d2 a c2 | Mundo, con pregunta | Una cuerda une a los dos que se niegan: la medalla «VERDAD» está en una punta o en la otra, y hay un «?» en cada una mientras no se sabe |
+| después de c2 | **Manos del alumno** | Supone el premio en las otras dos cajas y cuenta: siempre salen 2 verdades |
+| d4 y d4b | Mundo | Se dan vuelta los letreros y aparecen dos que chocan sin negarse: fallan los dos |
+| e1 a f3 | Mundo, con pregunta | Ana, Beto, Caro y la maceta rota |
+| f4 | Pizarra | La regla; al salir, Caro planta la flor en otra maceta |
+
+## Lo que trabó a los lectores de Bruna, Neri y Faro
+Un lector simulado por lección, que solo vio los cuadros. Se corrigió: en el agua, el inventario se adelantaba a la cuenta; en los ángulos, las copias tapaban las letras y no se sabía cuál era el lado compartido; en los letreros, la medalla esperaba justo encima del azul y parecía decir que acertaba, la maceta estaba a los pies de Caro y la delataba, y «acertar» no se igualaba con «decir la verdad». **Falta un alumno de verdad, y verlas en un navegador y en un celular.**

@@ -4,7 +4,7 @@
 
 El mismo día se sumaron las cinco de Tilo que ya salían de la pizarra: la rampa, Rosa, Rosa con el doble, las monedas de Nico y una nueva, «El carrito sin motor» (la montaña rusa). Y Kaira e Iris recibieron su versión con movimiento.
 
-2 ene 2027. Gerson pidió: «Creo que faltan varios cursos que no tienen movimiento. Por favor, avancemos con todos ellos». Salen de la pizarra las siete que quedaban. Ya están tres, con subtítulos: el agua (Bruna), el orden (Nox) y el cuadrado (Luma). Para sumar otra: su entrada en `armar.js`, su nombre en `LECCIONES` (`a-la-app.js`) y en `MUNDOS` (`indice.js`), y correr `a-la-app.js`. Sin 3D y en modo plano siguen viéndose en la pizarra.
+2 ene 2027. Gerson pidió: «Creo que faltan varios cursos que no tienen movimiento. Por favor, avancemos con todos ellos». Salieron de la pizarra las siete que quedaban, con subtítulos: el agua (Bruna), el orden (Nox), el cuadrado (Luma), los ángulos (Neri), la altura (Mara), los letreros (Faro) y los conectores (Iris). Para sumar otra: su entrada en `armar.js`, su nombre en `LECCIONES` (`a-la-app.js`) y en `MUNDOS` (`indice.js`), y correr `a-la-app.js`. Sin 3D y en modo plano siguen viéndose en la pizarra.
 
 ## Qué ve el alumno
 
