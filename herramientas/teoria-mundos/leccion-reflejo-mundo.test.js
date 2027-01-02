@@ -1,5 +1,5 @@
 // «Cuando el orden se da la vuelta» fuera de la pizarra: no falta ninguna frase de Nox, los números salen de la inecuación, la respuesta no se adelanta y nada se dicta.
-const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), L = require('./leccion-reflejo-mundo.js'), VIEJA = require('../../app/pizarra/leccion-reflejo.js'), P = require('./probar-mundo.js')(L, { guion: VIEJA.guion, vieja: VIEJA, mundo: 'mundo-muelle.js', archivos: ['leccion-reflejo-mundo.js', 'mundo-muelle.js'] }), V = require('./viaje.js'), M = require('./mundo-muelle.js');
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), L = require('./leccion-reflejo-mundo.js'), VIEJA = require('../../app/pizarra/leccion-reflejo.js'), P = require('./probar-mundo.js')(L, { guion: VIEJA.guion, tiempos: require('./guion-reflejo-voz.js'), vieja: VIEJA, mundo: 'mundo-muelle.js', archivos: ['leccion-reflejo-mundo.js', 'mundo-muelle.js'] }), V = require('./viaje.js'), M = require('./mundo-muelle.js');
 const { I1, I2 } = L.D;
 
 P.comunes({ frases: 32, idas: 1 });

@@ -136,7 +136,7 @@ Ocurre en la mesa de la cocina, donde una unidad son diez centímetros (`leccion
 | es21 a es23 | Mundo | Sobran ocho, y Milagros mira la yema contra la ventana |
 | es24 | Pizarra | La regla, con los dos frascos: hay, piden y quién limita |
 
-## Hecha: Cuando el orden se da la vuelta, con Nox (32 frases, con subtítulos)
+## Hecha: Cuando el orden se da la vuelta, con Nox (32 frases, con voz)
 Ocurre de noche en un muelle del lago (`leccion-reflejo-mundo.js`, `mundo-muelle.js`). Las tablas son la recta y cada número es un farol. Nox planea en curva y se queda en el aire entre los dos faroles para mostrar cada uno con una mano.
 
 | Frases | Con qué | Qué se ve |
@@ -152,7 +152,7 @@ Ocurre de noche en un muelle del lago (`leccion-reflejo-mundo.js`, `mundo-muelle
 
 La pizarra decía en un costado «−5 < 2» y «5 > −2»; aquí eso se ve en la posición de los faroles.
 
-## Hecha: El cuadrado más grande que entra justo, con Luma (con subtítulos)
+## Hecha: El cuadrado más grande que entra justo, con Luma (con voz)
 Ocurre en el escritorio de Luma, donde ella es del tamaño de un borrador (`leccion-cuadrado-mundo.js`, `mundo-escritorio.js`). No es un patio con losetas, porque sus frases hablan de una cartulina y de tarjetas. Luma se desliza bajito, a un lado de la cartulina, y nunca se para encima de lo que se mide: una regla de madera corre por cada lado.
 
 | Frases | Con qué | Qué se ve |
@@ -165,7 +165,7 @@ Ocurre en el escritorio de Luma, donde ella es del tamaño de un borrador (`lecc
 | e6 y e7 | Pizarra | Las dos cadenas de restas |
 | al final | **Manos del alumno** | Quita los cuadrados de una de 15 por 9 hasta que no queda nada |
 
-## Hecha: La altura del punto que gira, con Mara (con subtítulos)
+## Hecha: La altura del punto que gira, con Mara (con voz)
 Ocurre en una rueda de Chicago, al atardecer (`leccion-onda-mundo.js`, `mundo-rueda.js`). Mara sube a su cabina de dos brincos y da la vuelta con ella; cuando compara las dos fotos baja al pie de la rueda y las señala con los dos brazos. Un solo número, los grados girados, mueve la rueda, la cabina, el ángulo y la altura. Las cabinas van delante de los aros para que siempre se vea quién va adentro.
 
 | Frases | Con qué | Qué se ve |

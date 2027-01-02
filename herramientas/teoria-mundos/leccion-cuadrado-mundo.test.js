@@ -1,5 +1,5 @@
 // «El cuadrado más grande que entra justo» fuera de la pizarra: no falta ninguna frase de Luma, las tarjetas llenan de verdad, la respuesta no se adelanta y nada se dicta.
-const test = require('node:test'), assert = require('node:assert'), L = require('./leccion-cuadrado-mundo.js'), VIEJA = require('../../app/pizarra/leccion-cuadrado.js'), P = require('./probar-mundo.js')(L, { guion: VIEJA.guion, vieja: VIEJA, mundo: 'mundo-escritorio.js', archivos: ['leccion-cuadrado-mundo.js', 'mundo-escritorio.js'] });
+const test = require('node:test'), assert = require('node:assert'), L = require('./leccion-cuadrado-mundo.js'), VIEJA = require('../../app/pizarra/leccion-cuadrado.js'), P = require('./probar-mundo.js')(L, { guion: VIEJA.guion, tiempos: require('./guion-cuadrado-voz.js'), vieja: VIEJA, mundo: 'mundo-escritorio.js', archivos: ['leccion-cuadrado-mundo.js', 'mundo-escritorio.js'] });
 const { UNA, DOS, TRES, SEIS, CUATRO, mcd, quita } = L.D;
 /** ¿Estos cuadrados cubren todo el rectángulo sin montarse ni salirse? Casilla por casilla, de un centímetro. */
 const cubre = (a, b, l) => { const t = new Map(); for (const [u, v, s] of l) for (let i = 0; i < s; i++) for (let j = 0; j < s; j++) { const k = `${u + i},${v + j}`; assert.ok(u + i < a && v + j < b && !t.has(k), k); t.set(k, 1); } return t.size === a * b; };
