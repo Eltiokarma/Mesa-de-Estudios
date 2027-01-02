@@ -104,10 +104,7 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 | Lección | Sale de la pizarra hacia | Manos | Queda en pizarra |
 | --- | --- | --- | --- |
 | El agua (Bruna) | Dentro del matraz, con moléculas del tamaño de Bruna | Agregar moléculas enteras hasta que no sobre ninguna | La ecuación balanceada |
-| Cuando el orden se da la vuelta (Nox) | Una recta en el piso, con un espejo de pie en el cero | Pasar cada número al otro lado del espejo | El paso de la inecuación |
-| El cuadrado más grande (Luma) | Un patio que se enloseta con cuadrados iguales | Elegir la medida de la losa hasta que no sobre | La cadena de restas |
 | Los tres ángulos (Neri) | El triángulo de cartulina en la mesa: se cortan las puntas y se juntan | Deformar el triángulo y volver a juntar | La suma igual a 180° |
-| La altura del punto (Mara) | Una rueda de la fortuna, desde la cabina | Girar la rueda y leer la altura | El seno como altura entre radio |
 | Los letreros (Faro) | Un pasadizo con tres puertas | Suponer cuál dice la verdad y ver si algo choca | La tabla de los tres casos |
 
 ## En qué orden
@@ -149,6 +146,51 @@ Ocurre en la mesa de la cocina, donde una unidad son diez centímetros (`leccion
 | antes de es21 | **Manos del alumno** | Gasta las seis de carbonato con el doble de vinagre |
 | es21 a es23 | Mundo | Sobran ocho, y Milagros mira la yema contra la ventana |
 | es24 | Pizarra | La regla, con los dos frascos: hay, piden y quién limita |
+
+## Hecha: Cuando el orden se da la vuelta, con Nox (32 frases, con subtítulos)
+Ocurre de noche en un muelle del lago (`leccion-reflejo-mundo.js`, `mundo-muelle.js`). Las tablas son la recta y cada número es un farol. Nox planea en curva y se queda en el aire entre los dos faroles para mostrar cada uno con una mano.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a0 a aq | Mundo, con pregunta | La inecuación y la duda; el 2 y el 5 se prenden en su tabla |
+| antes de b1 | **Manos del alumno** | Pasa cada farol al otro lado del cero: da media vuelta, y el radio es su distancia |
+| b1 a b4 | Mundo | La huella de los dos viajes; se levanta el espejo del cero y los faroles de antes quedan como su reflejo |
+| c1 a c2 | Mundo, con pregunta | −2x y 6 se acercan al cero sin cruzarse; después pasan al otro lado y se cruzan. Se prenden las tablas que cumplen |
+| c4 y c5 | Mundo | Un farol blanco prueba el 0 y el −5, cada uno con su cuenta |
+| después de c5 | **Manos del alumno** | Lleva el farol blanco hasta el primer número que ya no cumple: el −3, que por eso queda fuera |
+| dq a e5 | Mundo, con pregunta | Lo mismo con −3x < 12, y otra vez el 2 y el 5 frente al espejo |
+| e6 | Pizarra | Las dos inecuaciones resueltas, la regla y la comprobación |
+
+La pizarra decía en un costado «−5 < 2» y «5 > −2»; aquí eso se ve en la posición de los faroles.
+
+## Hecha: El cuadrado más grande que entra justo, con Luma (con subtítulos)
+Ocurre en el escritorio de Luma, donde ella es del tamaño de un borrador (`leccion-cuadrado-mundo.js`, `mundo-escritorio.js`). No es un patio con losetas, porque sus frases hablan de una cartulina y de tarjetas. Luma se desliza bajito, a un lado de la cartulina, y nunca se para encima de lo que se mide: una regla de madera corre por cada lado.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a2 a aq | Mundo, con pregunta | La cartulina y sus dos reglas; las tarjetas de 4 cm caen y dejan una franja roja |
+| antes de b0 | **Manos del alumno** | Mueve el lado de 2 a 12 cm: la cartulina se llena con ese y se lee cuánto sobra |
+| b0 a bq | Mundo, con pregunta | El cuadrado de 12 se marca y se llena seguro; la tira de 6 también, con dos tarjetas |
+| c1 a c3 | Mundo | Una de 8 cm se sale de la tira; la de 6 es la mayor |
+| d1 a e5 | Mundo, con pregunta | Entra otra cartulina: cuadrados de 12, de 8 y dos de 4; un marco de luz baja del todo a lo que sobra |
+| e6 y e7 | Pizarra | Las dos cadenas de restas |
+| al final | **Manos del alumno** | Quita los cuadrados de una de 15 por 9 hasta que no queda nada |
+
+## Hecha: La altura del punto que gira, con Mara (con subtítulos)
+Ocurre en una rueda de Chicago, al atardecer (`leccion-onda-mundo.js`, `mundo-rueda.js`). Mara sube a su cabina de dos brincos y da la vuelta con ella; cuando compara las dos fotos baja al pie de la rueda y las señala con los dos brazos. Un solo número, los grados girados, mueve la rueda, la cabina, el ángulo y la altura. Las cabinas van delante de los aros para que siempre se vea quién va adentro.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a1 a aq | Mundo, con pregunta | Mara sube, gira 30° y toma la primera foto. a1b va en la pizarra porque la frase la nombra |
+| antes de b1 | **Manos del alumno** | Gira la rueda hasta volver a la altura de la primera foto |
+| b1 a b3b | Mundo | La cabina pasa por lo más alto y baja; los 30° que faltan son los 30° de la primera foto |
+| antes de a3 | **Manos del alumno** | Dobla la rueda por la mitad: un lado cae justo encima del otro |
+| a3 a c1 | Mundo, con pregunta | La altura se mide desde el centro y se lee en un mástil que va de −1 a 1 |
+| después de c1 | **Manos del alumno** | Lee el seno en el mástil: busca el 1 y busca el −0,5 |
+| d1 a e2 | Mundo, con pregunta | Otro par de fotos, a los 50° y a los 130° |
+| e3 | Pizarra | La regla: lo que falta para 180° |
+
+En las preguntas la rueda queda quieta y no se dibuja la línea que une las dos alturas, porque daría la respuesta.
 
 ## Lo que trabó a los lectores de estas tres
 Tres oyentes simulados que solo vieron los cuadros resolvieron sus dos casos nuevos. Se corrigió lo que no entendieron: el huevo con un sexto de cáscara se veía entero; la molécula que duda se movía sin decir que duda, y ahora lo dice un letrero; los globos en cruz seguían detrás del oxígeno; la pirámide tapaba tres de sus palitos; en la pizarra, el farol pequeño parecía un triángulo plano. Quedan dos cosas de la voz, que no se regrabó: «no se tocan, como los globos» se puede entender al revés, y no se dice qué pasa si los grupos son tres. **Falta un alumno de verdad.**
