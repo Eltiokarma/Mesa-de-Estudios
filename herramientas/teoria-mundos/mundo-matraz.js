@@ -93,7 +93,7 @@ function abrir(K, L) {
     },
     /** Cuánto ocupa cada cosa, para ponerse al lado. Aquí dentro todo flota; afuera, la mesa. */
     bulto(q, S, a) {
-      const b = this.mide(q); if (!a || !b || b.piso !== null) return b; const filas = S.iH > .5 || S.iO > .5 || S.iM > .5, y0 = filas ? YO - 1.6 : /^(o2|suelto)$/.test(q) ? -1.3 : b.c[1] - b.h, y1 = b.c[1] + b.h; return { c: [b.c[0], (y0 + y1) / 2, 0], r: b.r, h: (y1 - y0) / 2, piso: null }; // en el celular se queda debajo de lo que se lee
+      const b = this.mide(q); if (!a || !b || b.piso !== null) return b; const filas = S.iH > .5 || S.iO > .5 || S.iM > .5, y0 = filas ? YO - 2.2 : /^(o2|suelto)$/.test(q) ? -1.3 : b.c[1] - b.h, y1 = b.c[1] + b.h; return { c: [filas ? (b.c[0] > 20 ? OX : 0) - .75 : b.c[0], (y0 + y1) / 2, 0], r: filas ? .2 : b.r, h: (y1 - y0) / 2, piso: null }; // en el celular se queda debajo de lo que se lee, y su luz sube por en medio de las dos columnas
     },
     mide(q) {
       if (q === 'matraz') return { c: [0, 2, 0], r: R + 1, h: R, piso: YB }; if (q === 'llega') return { c: this.punto(q, {}), r: .1, piso: YB }; if (q === 'matraz2') return { c: [OX, 2, 0], r: R + 1, h: R, piso: YB };

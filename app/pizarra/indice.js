@@ -9,7 +9,7 @@
 const l = (id, curso, unidad, quien, nombre, corto, tema, mas = ['sin-voz']) => ({ id, curso, unidad: unidad.includes('.') ? unidad : `${curso}.${unidad}`, quien, nombre, corto, tema, mas });
 const TILO = ['mundo-carrito', 'guion-tilo'];
 // Las que salen de la pizarra y pasan en un lugar (app/mundos/<id>.js). Sin 3D, y en modo plano, se ven en la pizarra.
-const MUNDOS = ['rosa', 'doble', 'rampa', 'nico', 'huevo', 'globos', 'farol', 'reloj', 'agua', 'reflejo', 'cuadrado', 'onda'];
+const MUNDOS = ['rosa', 'doble', 'rampa', 'nico', 'huevo', 'globos', 'farol', 'reloj', 'agua', 'reflejo', 'cuadrado', 'angulos', 'onda'];
 const LISTA = [
   l('rampa', 'fisica', 'trabajo-y-energia', 'Tilo', 'El cajón en la rampa', 'La rampa', 'Trabajo y energía', ['guion-tilo']),
   l('rosa', 'fisica', 'trabajo-y-energia', 'Tilo', 'El carrito de Rosa', 'Rosa', 'Trabajo y energía', TILO),
