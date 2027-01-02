@@ -1,7 +1,9 @@
 // «Hacia dónde va la idea» fuera de la pizarra: las mismas frases, y cada conector lleva a quien lee adonde le toca.
 const test = require('node:test'), assert = require('node:assert'), V = require('./viaje.js'), L = require('./leccion-conectores-mundo.js'), vieja = require('../../app/pizarra/leccion-conectores.js'), W = require('./mundo-chacra.js');
-const { recorre, sigue, comunes } = require('./probar-mundo.js')(L, { guion: vieja.guion, vieja, mundo: 'mundo-chacra.js', archivos: ['leccion-conectores-mundo.js', 'mundo-chacra.js'] });
-comunes({ frases: vieja.guion.length, idas: 0 });
+const VOZ = require('../../app/pizarra/guion-conectores-voz.js'), TODO = Object.keys(VOZ).map(id => ({ id, sub: L.frases[id].sub, dur: VOZ[id].dur }));
+const { recorre, sigue, comunes } = require('./probar-mundo.js')(L, { guion: TODO, vieja, mundo: 'mundo-chacra.js', archivos: ['leccion-conectores-mundo.js', 'mundo-chacra.js'] });
+comunes({ frases: 45, idas: 0 });
+test('las 31 frases de la pizarra siguen tal cual, y las 45 traen sus tiempos de la grabación', () => { assert.equal(vieja.guion.length, 31); for (const f of vieja.guion) assert.equal(L.frases[f.id].sub, f.sub); assert.deepEqual(Object.keys(VOZ), Object.keys(L.frases)); const pal = t => t.split(/\s+/).map(w => w.replace(/[¿?¡!.,:;«»…]/g, '')); for (const f of Object.values(L.frases)) { assert.deepEqual(VOZ[f.id].palabras.map(p => p[0]), pal(f.sub), f.id); assert.equal(f.dur, VOZ[f.id].dur); } });
 /** Cómo está el mundo después de una frase, contestando bien. */
 const tras = (() => { const r = {}; recorre((id, p) => { r[id] = p.S1; }); return r; })();
 /** Hasta qué brazo llegó quien lee durante una frase. */

@@ -1,6 +1,6 @@
 /* «Hacia dónde va la idea», para que Iris lo haga en su pizarra: la relación entre dos ideas es una flecha, y el conector la nombra (docs/pizarra-viva.md). Va con subtítulos. La voz no nombra la flecha: en un examen no hay ninguna.
    Las frases se vuelven una escena: lo que esperas va en líneas cortadas; lo que pasó, en líneas llenas. */
-(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./sin-voz.js') : root.SinVoz, n ? require('../../nucleo/letra-de-mano.js') : root.LetraDeMano); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).conectores = api; })(typeof self !== 'undefined' ? self : this, function (K, SinVoz, Letra) {
+(function (root, fabrica) { const n = typeof module === 'object' && module.exports, api = fabrica(n ? require('./kit.js') : root.KitPizarra, n ? require('./sin-voz.js') : root.SinVoz, n ? require('../../nucleo/letra-de-mano.js') : root.LetraDeMano, n ? require('./guion-conectores-voz.js') : (root.TIEMPOS_VOZ || {}).conectores); if (n) module.exports = api; else (root.LECCIONES = root.LECCIONES || {}).conectores = api; })(typeof self !== 'undefined' ? self : this, function (K, SinVoz, Letra, VOZ) {
 'use strict';
 const { texto, trazo, arco, franja, ESCRIBE, DIBUJA, SIEMBRA, BORRA, RESALTA, TOCA, MUEVE, ENLAZA, CAMARA, NS } = K;
 const curva = l => Letra.curva(l.map(p => p.slice()), 1.5), cortada = (t, lleno = 2.6, hueco = 2) => { const r = []; let q = [t[0]], s = 0, d = 0; for (let i = 1; i < t.length; i++) { const a = t[i - 1], b = t[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); let u = 0; while (u < l) { const m = (d ? hueco : lleno) - s, k = Math.min(m, l - u); u += k; s += k; const p = [a[0] + (b[0] - a[0]) * u / l, a[1] + (b[1] - a[1]) * u / l]; if (!d) q.push(p); if (s >= (d ? hueco : lleno) - 1e-6) { if (!d) { r.push(q); q = []; } else q = [p]; d = 1 - d; s = 0; } } } if (!d && q.length > 1) r.push(q); return r; };
@@ -86,12 +86,12 @@ const guion = SinVoz.frases([
   ['g0', 3, 'piensa', 'El conector depende de cómo se relacionan las dos ideas, no de una sola.', S1],
   ['g1', 3, 'complice', 'En tu examen, lee las dos y pregúntate qué hace la segunda.'],
   ['g2', 3, 'complice', '¿Cumple lo que esperabas, lo contradice o te dice la causa?'],
-]);
+]).map(f => Object.assign(f, VOZ[f.id]));   // los tiempos son los de la grabación (guion-conectores-voz.js): si cambia un texto, se vuelve a grabar esa frase
 const o = (c, t) => `<b class="${c}">${t}</b>`, dice = id => guion.find(f => f.id === id).sub;
 const pasos = { partes: ['Pasó lo que esperabas', 'Pasó lo contrario', 'Empezar por el final', 'En resumen'], ini: ['a0', 'c1', 'e0', 'g0'], cierre: 'Primero busca la relación entre las dos ideas; después, el conector que la nombra.',
   enunciado: `Iris escribe una noticia con dos ideas: ${o('e', 'la lluvia de anoche')} y ${o('i', 'cómo amaneció la chacra')}. ¿Cómo sabe qué conector va entre las dos?`,
   pasos: [{ d: ['a0', 'a0b', 'a0c', 'a1', 'a3', 'a4', 'aq'] }, { op: 'q', preg: dice('aq'), ops: [['pero', 'pero'], ['asi', 'así que'], ['aunque', 'aunque'], NS], ok: 'asi', luego: ['b1', 'c1', 'cq'] },
     { op: 'r', preg: dice('cq'), ops: [['eso', 'por eso'], ['ademas', 'además'], ['pero', 'pero'], NS], ok: 'pero', luego: ['d1', 'd2', 'e0', 'e1', 'eq'] },
     { op: 't', preg: dice('eq'), ops: [['porque', 'porque'], ['eso', 'por eso'], ['aunque', 'aunque'], NS], ok: 'porque', luego: ['f1', 'g0', 'g1', 'g2'] }] };
-return { id: 'conectores', nombre: 'Hacia dónde va la idea', corto: 'Los conectores', tema: 'Conectores', quien: { id: 'iris', nombre: 'Iris' }, sinVoz: true, guion, def, frases, pasos };
+return { id: 'conectores', nombre: 'Hacia dónde va la idea', corto: 'Los conectores', tema: 'Conectores', quien: { id: 'iris', nombre: 'Iris' }, guion, def, frases, pasos };
 });

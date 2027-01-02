@@ -22,7 +22,7 @@ const LISTA = [
   l('angulos', 'geometria', 'triangulos', 'Neri', 'Los tres ángulos, en una recta', 'Los ángulos', 'Triángulos', ['sin-voz', 'guion-angulos']),
   l('onda', 'trigonometria', 'funciones-trigonometricas', 'Mara', 'La altura del punto que gira', 'La altura', 'Seno de un ángulo'),
   l('letreros', 'razonamiento-matematico', 'verdades-y-mentiras', 'Faro', 'Dos que se contradicen', 'Los letreros', 'Verdades y mentiras', ['sin-voz', 'guion-letreros']),
-  l('conectores', 'razonamiento-verbal', 'conectores', 'Iris', 'Hacia dónde va la idea', 'Los conectores', 'Conectores'),
+  l('conectores', 'razonamiento-verbal', 'conectores', 'Iris', 'Hacia dónde va la idea', 'Los conectores', 'Conectores', ['sin-voz', 'guion-conectores-voz']),
   // Con voz grabada y objetos que salen de la pizarra
   l('huevo', 'quimica', 'estequiometria', 'Bruna', 'El huevo de Milagros', 'El huevo', 'Reactivo limitante', ['objetos', 'cosas-huevo', 'guion-huevo']),
   l('globos', 'quimica', 'geometria-molecular', 'Bruna', 'Los globos de Nilda', 'Los globos', 'Geometría molecular', ['objetos', 'cosas-globos', 'guion-globos']),

@@ -46,10 +46,15 @@ function abrir(raiz, op) {
   // Si el equipo no puede con el 3D, la pizarra se hace igual, sin Tilo.
   const solo = () => { let P = null, S = null; return { frase: (f, a, S0) => (P = V.planear(L.def, S = S0, f, a, { vista: cual() })), en: t => { const e = P ? V.en(P, t, quieto) : { S, activa: null, punta: null }; S = e.S; return e; }, prepara() {}, calla() {}, termina() {}, espera() {}, cara() {} }; }; let tilo = solo();
 
-  const audio = new Audio(); audio.preload = 'auto'; const VEL = [0.75, 1, 1.25], VOZ = window.VOZ3 = window.VOZ3 || {}, conTeclas = () => !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches), urls = new Map();
+  const audio = new Audio(); audio.preload = 'auto'; const VEL = [0.75, 1, 1.25], voces = {}, conTeclas = () => !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches), urls = new Map();
   let vel = +leer('vel', '1') || 1, sub = leer('sub', 'no') === 'si', mudo = false, sinAudio = false, S = inicial(), S0 = S, plan = null, cola = [], k = 0, act = null, modo = 'quieto', luego = null, ultima = null, reloj = { t: 0, antes: 0, audio: false }, hueco = 0;
-  function fuente(id) { if (!VOZ[id]) return null; if (!urls.has(id)) { const b = atob(VOZ[id]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); urls.set(id, URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' }))); } return urls.get(id); }
-  function cargarVoz(listo) { const id = U.ini[0]; if (VOZ[id]) return listo(true); const s = document.createElement('script'); s.src = op.voz(L.id); s.onload = () => listo(!!VOZ[id]); s.onerror = () => listo(false); document.head.appendChild(s); }
+  // Dos lecciones pueden llamar igual a una frase («a0» del agua y «a0» de los conectores): cada una se queda con su grabación, y se traen de a una.
+  function fuente(id) { const v = (voces[L.id] || {})[id], c = `${L.id}:${id}`; if (!v) return null; if (!urls.has(c)) { const b = atob(v), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); urls.set(c, URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' }))); } return urls.get(c); }
+  let fila = Promise.resolve();
+  function cargarVoz(listo) {
+    const l = L.id, id = U.ini[0], src = op.voz(l); if (voces[l]) return listo(true); if ((window.VOZ3 || {})[id]) { voces[l] = window.VOZ3; return listo(true); }
+    fila = fila.then(() => new Promise(ya => { const antes = window.VOZ3, s = document.createElement('script'), fin = () => { const q = window.VOZ3; window.VOZ3 = antes; if (q && q[id]) voces[l] = q; listo(!!voces[l]); ya(); }; window.VOZ3 = {}; s.src = src; s.onload = s.onerror = fin; document.head.appendChild(s); }));
+  }
 
   const muestra = (w, luz, s) => { vista.encuadra(w, luz); aula.escrito(w, s.V); };
   function pintar(e) { vista.pinta(e || { S, activa: null }); if (!e && L.def.magia) muestra(M.ventana(S.c, cual()), M.dentro(L.def, S, S.c, cual()), S); else if (!e) aula.camara({ de: S.c, a: S.c, u: 1 }); const t = vista.texto((e || { S }).S); if (t !== null) $('escrito').textContent = t; }
