@@ -85,7 +85,6 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 | --- | --- | --- | --- |
 | El agua (Bruna) | Dentro del matraz, con moléculas del tamaño de Bruna | Agregar moléculas enteras hasta que no sobre ninguna | La ecuación balanceada |
 | Los tres ángulos (Neri) | El triángulo de cartulina en la mesa: se cortan las puntas y se juntan | Deformar el triángulo y volver a juntar | La suma igual a 180° |
-| La altura del punto (Mara) | Una rueda de la fortuna, desde la cabina | Girar la rueda y leer la altura | El seno como altura entre radio |
 | Los letreros (Faro) | Un pasadizo con tres puertas | Suponer cuál dice la verdad y ver si algo choca | La tabla de los tres casos |
 | Los conectores (Iris) | Un camino que sigue derecho o dobla según el conector | Poner el conector y ver adónde lleva | La oración terminada |
 
@@ -157,6 +156,22 @@ Ocurre en el escritorio de Luma, donde ella es del tamaño de un borrador (`lecc
 | d1 a e5 | Mundo, con pregunta | Entra otra cartulina: cuadrados de 12, de 8 y dos de 4; un marco de luz baja del todo a lo que sobra |
 | e6 y e7 | Pizarra | Las dos cadenas de restas |
 | al final | **Manos del alumno** | Quita los cuadrados de una de 15 por 9 hasta que no queda nada |
+
+## Hecha: La altura del punto que gira, con Mara (con subtítulos)
+Ocurre en una rueda de Chicago, al atardecer (`leccion-onda-mundo.js`, `mundo-rueda.js`). Mara sube a su cabina de dos brincos y da la vuelta con ella; cuando compara las dos fotos baja al pie de la rueda y las señala con los dos brazos. Un solo número, los grados girados, mueve la rueda, la cabina, el ángulo y la altura. Las cabinas van delante de los aros para que siempre se vea quién va adentro.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a1 a aq | Mundo, con pregunta | Mara sube, gira 30° y toma la primera foto. a1b va en la pizarra porque la frase la nombra |
+| antes de b1 | **Manos del alumno** | Gira la rueda hasta volver a la altura de la primera foto |
+| b1 a b3b | Mundo | La cabina pasa por lo más alto y baja; los 30° que faltan son los 30° de la primera foto |
+| antes de a3 | **Manos del alumno** | Dobla la rueda por la mitad: un lado cae justo encima del otro |
+| a3 a c1 | Mundo, con pregunta | La altura se mide desde el centro y se lee en un mástil que va de −1 a 1 |
+| después de c1 | **Manos del alumno** | Lee el seno en el mástil: busca el 1 y busca el −0,5 |
+| d1 a e2 | Mundo, con pregunta | Otro par de fotos, a los 50° y a los 130° |
+| e3 | Pizarra | La regla: lo que falta para 180° |
+
+En las preguntas la rueda queda quieta y no se dibuja la línea que une las dos alturas, porque daría la respuesta.
 
 ## Lo que trabó a los lectores de estas tres
 Tres oyentes simulados que solo vieron los cuadros resolvieron sus dos casos nuevos. Se corrigió lo que no entendieron: el huevo con un sexto de cáscara se veía entero; la molécula que duda se movía sin decir que duda, y ahora lo dice un letrero; los globos en cruz seguían detrás del oxígeno; la pirámide tapaba tres de sus palitos; en la pizarra, el farol pequeño parecía un triángulo plano. Quedan dos cosas de la voz, que no se regrabó: «no se tocan, como los globos» se puede entender al revés, y no se dice qué pasa si los grupos son tres. **Falta un alumno de verdad.**
