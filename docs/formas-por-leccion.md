@@ -84,7 +84,6 @@ Van con subtítulo hasta tener voz. Quien las trabaje decide el detalle; esta es
 | Lección | Sale de la pizarra hacia | Manos | Queda en pizarra |
 | --- | --- | --- | --- |
 | El agua (Bruna) | Dentro del matraz, con moléculas del tamaño de Bruna | Agregar moléculas enteras hasta que no sobre ninguna | La ecuación balanceada |
-| El cuadrado más grande (Luma) | Un patio que se enloseta con cuadrados iguales | Elegir la medida de la losa hasta que no sobre | La cadena de restas |
 | Los tres ángulos (Neri) | El triángulo de cartulina en la mesa: se cortan las puntas y se juntan | Deformar el triángulo y volver a juntar | La suma igual a 180° |
 | La altura del punto (Mara) | Una rueda de la fortuna, desde la cabina | Girar la rueda y leer la altura | El seno como altura entre radio |
 | Los letreros (Faro) | Un pasadizo con tres puertas | Suponer cuál dice la verdad y ver si algo choca | La tabla de los tres casos |
@@ -145,6 +144,19 @@ Ocurre de noche en un muelle del lago (`leccion-reflejo-mundo.js`, `mundo-muelle
 | e6 | Pizarra | Las dos inecuaciones resueltas, la regla y la comprobación |
 
 La pizarra decía en un costado «−5 < 2» y «5 > −2»; aquí eso se ve en la posición de los faroles.
+
+## Hecha: El cuadrado más grande que entra justo, con Luma (con subtítulos)
+Ocurre en el escritorio de Luma, donde ella es del tamaño de un borrador (`leccion-cuadrado-mundo.js`, `mundo-escritorio.js`). No es un patio con losetas, porque sus frases hablan de una cartulina y de tarjetas. Luma se desliza bajito, a un lado de la cartulina, y nunca se para encima de lo que se mide: una regla de madera corre por cada lado.
+
+| Frases | Con qué | Qué se ve |
+|---|---|---|
+| a2 a aq | Mundo, con pregunta | La cartulina y sus dos reglas; las tarjetas de 4 cm caen y dejan una franja roja |
+| antes de b0 | **Manos del alumno** | Mueve el lado de 2 a 12 cm: la cartulina se llena con ese y se lee cuánto sobra |
+| b0 a bq | Mundo, con pregunta | El cuadrado de 12 se marca y se llena seguro; la tira de 6 también, con dos tarjetas |
+| c1 a c3 | Mundo | Una de 8 cm se sale de la tira; la de 6 es la mayor |
+| d1 a e5 | Mundo, con pregunta | Entra otra cartulina: cuadrados de 12, de 8 y dos de 4; un marco de luz baja del todo a lo que sobra |
+| e6 y e7 | Pizarra | Las dos cadenas de restas |
+| al final | **Manos del alumno** | Quita los cuadrados de una de 15 por 9 hasta que no queda nada |
 
 ## Lo que trabó a los lectores de estas tres
 Tres oyentes simulados que solo vieron los cuadros resolvieron sus dos casos nuevos. Se corrigió lo que no entendieron: el huevo con un sexto de cáscara se veía entero; la molécula que duda se movía sin decir que duda, y ahora lo dice un letrero; los globos en cruz seguían detrás del oxígeno; la pirámide tapaba tres de sus palitos; en la pizarra, el farol pequeño parecía un triángulo plano. Quedan dos cosas de la voz, que no se regrabó: «no se tocan, como los globos» se puede entender al revés, y no se dice qué pasa si los grupos son tres. **Falta un alumno de verdad.**
