@@ -1,0 +1,15 @@
+// «Dos que se contradicen» fuera de la pizarra: no cambia ninguna frase, cada marca sale de la lógica del problema y la respuesta no se adelanta.
+const test = require('node:test'), assert = require('node:assert'), L = require('./leccion-letreros-mundo.js'), VIEJA = require('../../app/pizarra/leccion-letreros.js'), P = require('./probar-mundo.js')(L, { guion: VIEJA.guion, vieja: VIEJA, mundo: 'mundo-quinta.js', archivos: ['leccion-letreros-mundo.js', 'mundo-quinta.js'] }), Q = require('./mundo-quinta.js'), Geo = VIEJA.geo;
+const S = {}, signo = v => Math.sign(Math.round(v)), vale = f => (f ? 1 : -1); P.recorre((id, p) => { S[id] = p.S1; });
+
+P.comunes({ frases: VIEJA.guion.length, idas: 1 });
+test('hay una sola respuesta: la caja azul, y Caro', () => { assert.equal(L.D.ESTA, 1); assert.equal(L.D.CULPA, 2); assert.deepEqual([0, 1, 2].map(Q.verdades), [2, 1, 2]); assert.deepEqual([0, 1, 2].map(d => L.D.aciertan(d, Geo.dicen2).length), [2, 2, 1]); });
+test('el rojo y el verde se niegan siempre; los cambiados fallan los dos en la verde', () => { for (const d of [0, 1, 2]) assert.notEqual(Geo.dicen[0](d), Geo.dicen[2](d)); for (const d of [0, 1, 2]) assert.notEqual(Geo.dicen2[0](d), Geo.dicen2[1](d)); assert.deepEqual(Geo.sueltos.map(f => f(2)), [false, false]); assert.deepEqual([S.d4b.k0, S.d4b.k1, S.d4b.fp].map(Math.round), [-1, -1, 2]); });
+test('cada marca es lo que ese letrero vale con el premio ahí', () => {
+  assert.deepEqual([0, 1, 2].map(i => signo(S.c2['k' + i])), Geo.dicen.map(f => vale(f(1)))); for (const [su, d] of [[1, 0], [2, 2]]) assert.deepEqual([0, 1, 2].map(i => signo(Q.marca3(Object.assign({}, S.c2, { su }), i))), Geo.dicen.map(f => vale(f(d))));
+  assert.equal(signo(S.f2.q2), vale(Geo.dicen2[2](L.D.CULPA))); assert.deepEqual([S.d2.k0, S.d2.k2].map(signo), [-1, 1]);
+});
+test('en el letrero se lee lo mismo que se oye', () => { const sin = t => t.normalize('NFD').replace(/[^a-zA-Z ]/g, '').toLowerCase(), oye = id => sin(VIEJA.guion.find(f => f.id === id).sub); [['a2', 0], ['a2b', 1]].forEach(([id, i]) => assert.ok(oye(id).includes(sin(Q.DICE[i].join(' '))), id)); assert.match(oye('a2c'), /no esta en la caja roja/); assert.equal(sin(Q.DICE[2].join(' ')), 'el premio no esta en la roja'); });
+test('la respuesta no se adelanta', () => { P.recorre((id, p) => { if (id === 'aq') { assert.equal(p.S1.cu, 0); assert.equal(p.S1.mv, 0); } if (/^(d2c|dq)$/.test(id)) { assert.equal(p.S1.k1, 0); assert.equal(p.S1.pr, 0); } if (/^(eq|t3)$/.test(id)) { assert.equal(p.S1.q2, 0); assert.equal(p.S1.fc, 0); assert.equal(p.S1.cu2, 0); } }); });
+test('en la pregunta, la medalla no se queda con ninguno de los dos', () => { for (const id of ['d2c', 'dq']) assert.equal(S[id].me, .5); assert.equal(S.f1.me2, .5); assert.equal(S.c2.me, 1); });
+test('el alumno prueba las otras dos cajas y cuenta 2 verdades en cada una', () => { const q = L.PASOS.find(p => p.corta).corta; assert.equal(q.hasta, 2); assert.match(q.lee(0), /una sola verdad/); assert.match(q.lee(1), /roja acertarían el rojo y el azul: 2/); assert.match(q.lee(2), /verde acertarían el azul y el verde: 2.*solo queda la azul/); });

@@ -15,7 +15,7 @@ const LECCIONES = {
   cebolla: mundo('osmosis'),
   energia: mundo('energia'), rosa: mundo('rosa'), doble: mundo('doble'), rampa: mundo('rampa'), nico: mundo('nico'),
   huevo: mundo('huevo'), globos: mundo('globos'), farol: mundo('farol'), reloj: mundo('reloj'),
-  agua: mundo('agua'), reflejo: mundo('reflejo'), cuadrado: mundo('cuadrado'), angulos: mundo('angulos'), onda: mundo('onda'),
+  agua: mundo('agua'), reflejo: mundo('reflejo'), cuadrado: mundo('cuadrado'), letreros: mundo('letreros'), angulos: mundo('angulos'), onda: mundo('onda'),
   comas: { pagina: DC + 'index.html', css: DC + 'estilos.css', guiones: [...de(TM, 'viaje acciones taller3d'), ...de(DC, 'guion guion-voz motor faja leccion manos mundo-deposito escena app')] },
 };
 /** Cada regla, colgada de la caja de la lección. El alto y el ancho de la pantalla pasan a ser los de la caja. */
