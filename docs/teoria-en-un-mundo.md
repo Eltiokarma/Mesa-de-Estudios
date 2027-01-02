@@ -60,6 +60,7 @@ Hay tres lecciones: «El carrito de Rosa», que sale de la pizarra y vuelve a el
 3. El traslado: `{ en: 0, mundo: 'mercado', modo: 'marco', marco: 'izq', dura: 1.6 }`, junto con el de `camara` y el de `tilo`. `leccion-rosa-mundo.js` los tiene juntos en `entra()` y `vuelve()`.
 - Un compañero puede pararse dentro del mundo y no solo en su disco: el mundo lo dice con `sitios` y `sitio(n, S)`, y `actitud(S)` acomoda el cuerpo. `mundo-plaza.js` lo usa para que Faro cuente a saltos.
 - El paso `{ corta }` de `PASOS` deja que el alumno aparte de a uno hasta que no sobre nada (`app.js`, `aparta`).
+- Una pregunta con `insiste: ['sin', 'pero']` deja probar: si el alumno elige otra, ve qué pasa y vuelve a elegir; sigue cuando da con una de esas. Sirve cuando equivocarse enseña, como en los viajes de `leccion-conectores-mundo.js`.
 - Con movimiento reducido no hay viaje: cambia de una vez, con un fundido de un cuarto de segundo.
 - Sin 3D se abre la lección de pizarra de siempre con la misma voz (`respaldo` en la lección). Se descarga recién cuando hace falta.
 
