@@ -3,7 +3,7 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), V = require('./viaje.js'), lee = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8');
 module.exports = (L, { guion: G, tiempos, vieja, mundo, archivos }) => {
-  const limpia = w => w.toLowerCase().replace(/[^a-záéíóúüñ0-9<>−°]/g, ''), habladas = Object.values(L.frases).filter(f => !f.mudo && f.id[0] !== '~').map(f => f.id).sort(), dela = p => [...(p.d || []), ...Object.values(p.va || {}), ...(p.mueve ? p.mueve.misiones.map(m => m.dice) : [])], sigue = (S, id) => V.planear(Object.assign({}, S, { cara: L.frases[id].cara }), L.frases[id], L.HACE[id]);
+  const limpia = w => w.toLowerCase().replace(/[^a-záéíóúüñ0-9<>−°]/g, ''), habladas = Object.values(L.frases).filter(f => !f.mudo && (f.id[0] !== '~' || G.some(g => g.id === f.id))).map(f => f.id).sort(), dela = p => [...(p.d || []), ...Object.values(p.va || {}), ...(p.mueve ? p.mueve.misiones.map(m => m.dice) : [])], sigue = (S, id) => V.planear(Object.assign({}, S, { cara: L.frases[id].cara }), L.frases[id], L.HACE[id]);
   /** Recorre la lección con una respuesta para cada pregunta; `por` recibe cada frase planeada. */
   function recorre(por = () => {}, otra = {}) { let S = L.inicio; const va = id => { const p = sigue(S, id); por(id, p, S); S = p.S1; }; L.PASOS.forEach((p, i) => { if (p.d) p.d.forEach(va); if (p.va) va(p.va[otra[i] || p.ok]); if (p.mueve) { p.mueve.misiones.forEach(m => va(m.dice)); S = Object.assign({}, S, p.mueve.deja); } if (p.corta) S = Object.assign({}, S, { [p.corta.clave]: p.corta.hasta }, Object.fromEntries((p.corta.con || []).map(k => [k, p.corta.hasta]))); }); return S; }
   const letrero = n => assert.ok(lee(mundo).includes(n), `falta el letrero «${n}»`);

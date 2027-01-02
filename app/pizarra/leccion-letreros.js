@@ -91,5 +91,5 @@ const pasos = { partes: ['Los tres letreros', 'La única verdad', 'Cuándo sirve
   pasos: [{ d: ['a1', 'a2', 'a2b', 'a2c', 'a3', 'a4', 'aq'] }, { op: 'r', preg: dice('aq'), ops: [['nin', 'Ninguno'], ['uno', 'Uno'], ['dos', 'Los dos'], NS], ok: 'uno', luego: ['d2', 'd2b', 'd2c', 'dq'] },
     { op: 's', preg: dice('dq'), ops: [['ver', 'Dice la verdad'], ['mie', 'Miente'], ['fal', 'Falta un dato para saberlo'], NS], ok: 'mie', luego: ['d3', 'd3b', 'c2', 'd4', 'd4b'] },
     { btn: 'Probar con otro caso' }, { d: ['e1', 'e2', 'eq'] }, { op: 't', preg: dice('eq'), ops: [['ana', 'Ana'], ['bet', 'Beto'], ['car', 'Caro'], NS], ok: 'car', luego: ['f1', 'f2', 'f3', 'f4'] }] };
-return { id: 'letreros', nombre: 'Dos que se contradicen', corto: 'Los letreros', tema: 'Verdades y mentiras', quien: { id: 'faro', nombre: 'Faro' }, sinVoz: true, guion, def, frases, pasos, geo: { dicen, dicen2, sueltos, marcas, par } };
+return { id: 'letreros', nombre: 'Dos que se contradicen', corto: 'Los letreros', tema: 'Verdades y mentiras', quien: { id: 'faro', nombre: 'Faro' }, guion, def, frases, pasos, geo: { dicen, dicen2, sueltos, marcas, par } };
 });

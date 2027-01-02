@@ -1384,7 +1384,7 @@ return { abrir, PI };
 };
 G["app/pizarra/sin-voz.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
 /* Una lección que todavía no tiene grabación: del subtítulo salen los tiempos de cada palabra y la boca, al paso de quien habla con calma (docs/pizarra-viva.md).
-   frases([[id, parte, cara, subtítulo, { pausa }], …]) → lo mismo que trae el guion grabado: [{ id, p, cara, sub, dur, palabras, boca }]. Cuando haya voz, esto se cambia por ella y nada más. */
+   frases([[id, parte, cara, subtítulo, { pausa }], …], grabado) → lo mismo que trae el guion grabado: [{ id, p, cara, sub, dur, palabras, boca }]. Cuando hay grabación, se le pasa y manda ella. */
 (function (root, fabrica) { const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.SinVoz = api; })(typeof self !== 'undefined' ? self : this, function () {
 'use strict';
 const PASO = .04, LETRA = .052, PALABRA = .15, PAUSA = { ',': .2, ':': .34, ';': .34, '.': .46, '?': .46, '!': .46 };
@@ -1400,7 +1400,19 @@ function frase([id, p, cara, sub, mas]) {   // mas: { pausa } son los segundos c
   if (mas && mas.pausa) { t += mas.pausa; hasta(t, 0); }
   return Object.assign({ id, p, cara, sub, dur: +(t + .1).toFixed(2), palabras, boca: boca.join('') }, mas);
 }
-return { suena, frase, frases: l => l.map(frase) };
+/** Con la grabación (guion-<lección>.js) el texto sigue siendo el de la lista, y los tiempos, la boca y el silencio del final son los de la voz. */
+const frases = (l, grabado) => l.map(q => { const f = frase(q), g = (grabado || []).find(x => x.id === f.id); if (!g || g.sub !== f.sub) return f; const { dur, palabras, boca, aire } = g, o = Object.assign(f, { dur, palabras, boca }); delete o.pausa; return aire === undefined ? o : Object.assign(o, { aire }); });
+return { suena, frase, frases };
+});
+
+};
+G["herramientas/teoria-mundos/hablada.js"] = function (window, self, document, module, globalThis, requestAnimationFrame, setTimeout, matchMedia, Audio) {
+/* Una lección que nació con subtítulos y ya tiene su grabación.
+     hablada(frases, tiempos) → las mismas frases, con los segundos de cada palabra y la boca que salen de la voz (guion-<lección>-voz.js, de voz-a-guion.py).
+   La pausa que pedía el guion pasa a `aire`: lo que calla después de hablar. */
+(function (root, fabrica) { const api = fabrica(); if (typeof module === 'object' && module.exports) module.exports = api; else root.hablada = api; })(typeof self !== 'undefined' ? self : this, function () {
+'use strict';
+return (frases, tiempos) => Object.fromEntries(Object.entries(frases).map(([id, f]) => { if (!tiempos[id]) throw new Error(`${id}: falta su voz`); const { mudo, pausa, aire, ...r } = f; return [id, Object.assign(r, tiempos[id], pausa ? { aire: +(.45 + .6 * pausa).toFixed(2) } : {})]; }));
 });
 
 };

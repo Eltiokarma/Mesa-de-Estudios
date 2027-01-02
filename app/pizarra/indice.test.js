@@ -50,6 +50,6 @@ test('las reglas de estilo de la lección no salen de su caja', () => {
 });
 
 test('las que salen de sin-voz con su grabación: cada frase tiene sus tiempos de verdad y el texto es el mismo', () => {
-  const con = P.LISTA.filter(q => q.mas.includes('sin-voz') && q.mas.length > 1).map(q => q.id); assert.deepEqual(con, ['agua', 'angulos', 'letreros']);
+  const con = P.LISTA.filter(q => q.mas.includes('sin-voz') && q.mas.includes(`guion-${q.id}`)).map(q => q.id); assert.deepEqual(con, ['agua', 'angulos', 'letreros']);
   for (const id of con) { const L = require(`./leccion-${id}.js`), G = require(`./guion-${id}.js`); assert.deepEqual(G.map(f => [f.id, f.sub, f.cara]), L.guion.map(f => [f.id, f.sub, f.cara])); G.forEach((f, i) => { assert.equal(L.guion[i].dur, f.dur); assert.equal(f.palabras.length, f.sub.split(' ').length, `${id} ${f.id}`); for (let k = 0; k < f.palabras.length; k++) assert.ok(f.palabras[k][1] < f.palabras[k][2] && f.palabras[k][2] <= f.dur + .01 && (!k || f.palabras[k][1] >= f.palabras[k - 1][1]), `${id} ${f.id} ${f.palabras[k][0]}`); }); }
 });

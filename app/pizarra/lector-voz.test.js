@@ -8,3 +8,9 @@ test('cada lección se queda con sus frases, aunque se llamen igual y se pidan a
   await Promise.all(['agua', 'conectores', 'onda'].map(pide)); assert.deepEqual(hechos, [['agua', true], ['conectores', true], ['onda', false]]);
   for (const l of ['agua', 'conectores', 'agua']) { m.pon(l); assert.equal(m.fuente('a0'), l); } m.pon('onda'); assert.equal(m.fuente('a0'), null); assert.equal(window.VOZ3, undefined);
 });
+
+// El orden, el cuadrado y la altura tienen su grabación medida solo para el mundo: en la pizarra sonaría a destiempo de lo que se escribe.
+test('en la pizarra solo suena la lección que tiene ahí los tiempos de su voz', () => {
+  assert.match(src, /conVoz = \(\) => !L\.sinVoz && /); const mudas = ['reflejo', 'cuadrado', 'onda'];
+  for (const id of ['agua', 'angulos', 'letreros', 'conectores', ...mudas]) { const L = require(`./leccion-${id}.js`), M = require(`../../herramientas/teoria-mundos/leccion-${id}-mundo.js`); assert.equal(!!L.sinVoz, mudas.includes(id), id); if (!L.sinVoz) for (const f of L.guion) assert.equal(M.frases[f.id].dur, f.dur, `${id} ${f.id}`); }
+});

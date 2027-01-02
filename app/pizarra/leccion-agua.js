@@ -119,5 +119,5 @@ const pasos = { partes: ['El oxígeno suelto', 'Un lugar para el oxígeno', 'Ya 
     { op: 'r', preg: dice('cq'), ops: [['sub', 'Cambiar H₂O por H₂O₂'], ['coe', 'Formar otra molécula de agua'], ['quita', 'Quitarle un oxígeno a O₂'], NS], ok: 'coe', luego: ['d0', 'd0b', 'd1', 'd2', 'dq'] },
     { op: 's', preg: dice('dq'), ops: [['4', 'Un 4'], ['2', 'Un 2'], ['nada', 'Ninguno'], NS], ok: '2', luego: ['e1', 'e3', 'e4'] },
     { btn: 'Ahora, con el amoníaco' }, { d: ['g1', 'g2', 'gq'] }, { op: 't', preg: dice('gq'), ops: [['2', 'Un 2'], ['3', 'Un 3'], ['6', 'Un 6'], NS], ok: '3', luego: ['h1', 'h3', 'h4', 'h5'] }] };
-return { id: 'agua', nombre: 'El agua, átomo por átomo', corto: 'El agua', tema: 'Balance de ecuaciones', quien: { id: 'bruna', nombre: 'Bruna' }, sinVoz: true, guion, def, frases, pasos, AT, BT };
+return { id: 'agua', nombre: 'El agua, átomo por átomo', corto: 'El agua', tema: 'Balance de ecuaciones', quien: { id: 'bruna', nombre: 'Bruna' }, guion, def, frases, pasos, AT, BT };
 });

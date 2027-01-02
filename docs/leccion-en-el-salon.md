@@ -4,13 +4,13 @@
 
 El mismo día se sumaron las cinco de Tilo que ya salían de la pizarra: la rampa, Rosa, Rosa con el doble, las monedas de Nico y una nueva, «El carrito sin motor» (la montaña rusa). Y Kaira e Iris recibieron su versión con movimiento.
 
-2 ene 2027. Gerson pidió: «Creo que faltan varios cursos que no tienen movimiento. Por favor, avancemos con todos ellos». Salieron de la pizarra las siete que quedaban, con subtítulos: el agua (Bruna), el orden (Nox), el cuadrado (Luma), los ángulos (Neri), la altura (Mara), los letreros (Faro) y los conectores (Iris). Para sumar otra: su entrada en `armar.js`, su nombre en `LECCIONES` (`a-la-app.js`) y en `MUNDOS` (`indice.js`), y correr `a-la-app.js`. Sin 3D y en modo plano siguen viéndose en la pizarra.
+2 ene 2027. Gerson pidió: «Creo que faltan varios cursos que no tienen movimiento. Por favor, avancemos con todos ellos». Salieron de la pizarra las siete que quedaban, y el mismo día se les puso voz: el agua (Bruna), el orden (Nox), el cuadrado (Luma), los ángulos (Neri), la altura (Mara), los letreros (Faro) y los conectores (Iris). Para sumar otra: su entrada en `armar.js`, su nombre en `LECCIONES` (`a-la-app.js`) y en `MUNDOS` (`indice.js`), y correr `a-la-app.js`. Sin 3D y en modo plano siguen viéndose en la pizarra.
 
 ## Qué ve el alumno
 
 - Biología y Lenguaje ya no dicen solo «En preparación». El cartel colgado dice «Una lección de muestra», y su panel: «Lección de muestra, con Kaira. El resto del curso está en preparación.»
 - La lección se abre desde el curso, desde la lista «Cursos» o con el compañero. Al salir, el alumno vuelve al curso de donde vino.
-- Once de las que pasan en un lugar tienen voz grabada; las que salieron de la pizarra el 2 de enero van con subtítulos. Kaira e Iris hablan con las que eligió Karma el 1 de enero («Kaira 3 e Iris 3»), después de rechazar las primeras; `vista.py` las toma de las carpetas con `voz-osmosis.js` y `comas.js`. El audio no está en el repositorio, que es público: se pasa aparte, y sin él la lección va con subtítulos.
+- Las dieciocho que pasan en un lugar tienen voz grabada. Las siete últimas se grabaron el 2 de enero; Karma eligió «Nox 3, Luma 1, Mara 1». Kaira e Iris hablan con las que eligió Karma el 1 de enero («Kaira 3 e Iris 3»), después de rechazar las primeras; `vista.py` las toma de las carpetas con `voz-osmosis.js` y `comas.js`. El audio no está en el repositorio, que es público: se pasa aparte, y sin él la lección va con subtítulos.
 - **No cuentan en el avance.** Su curso no está en `catalogo.json`, así que no aparecen en la pizarra como un curso con porcentaje ni en Avance. Apenas el curso entre al catálogo, la lección pide un tema de verdad: lo cuida `app/pizarra/indice.test.js`.
 - En modo plano o sin 3D, las dos de muestra se leen en texto, con sus láminas y su práctica, y las demás vuelven a su versión de pizarra. «El carrito sin motor» no tiene versión de pizarra, así que también se lee en texto (`sinPizarra` en `indice.js`).
 

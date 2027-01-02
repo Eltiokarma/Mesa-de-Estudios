@@ -88,5 +88,5 @@ const pasos = { partes: ['El triángulo', 'Juntar los ángulos', 'La suma', 'Te 
   pasos: [{ d: ['a1', 'a2', 'a2b', 'aq'] }, { op: 'q', preg: dice('aq'), ops: [['sube', 'Aumenta'], ['baja', 'Disminuye'], ['igual', 'No cambia'], NS], ok: 'igual', luego: ['b0', 'b0b', 'b1', 'b2', 'b3', 'b4', 'b4b', 'b5', 'b5b', 'bq'] },
     { op: 's', preg: dice('bq'), ops: [['90', '90°'], ['180', '180°'], ['360', '360°'], NS], ok: '180', luego: ['c1', 'c2', 'd1', 'dq'] },
     { op: 't', preg: dice('dq'), ops: [['50', '50°'], ['130', '130°'], ['180', '180°'], NS], ok: '130', luego: ['e1', 'e2', 'e3'] }] };
-return { id: 'angulos', nombre: 'Los tres ángulos, en una recta', corto: 'Los ángulos', tema: 'Triángulos', quien: { id: 'neri', nombre: 'Neri' }, sinVoz: true, guion, def, frases, pasos, geo: { A, B, C, MA, MB, rot, dir, ang, CASA } };
+return { id: 'angulos', nombre: 'Los tres ángulos, en una recta', corto: 'Los ángulos', tema: 'Triángulos', quien: { id: 'neri', nombre: 'Neri' }, guion, def, frases, pasos, geo: { A, B, C, MA, MB, rot, dir, ang, CASA } };
 });

@@ -53,7 +53,7 @@ for f in sorted(glob.glob('app/mundos/*.js')):
 if len(sys.argv) > 2:
     TILO = {'rosa': 'voz1.js', 'doble': 'voz2.js', 'rampa': 'voz3.js', 'nico': 'voz4.js', 'energia': 'voz-energia.js', 'cebolla': 'voz-osmosis.js'}; VOZ = {}
     for k in sorted({os.path.basename(f)[8:-3] for f in glob.glob('app/pizarra/leccion-*.js') if not f.endswith('.test.js')} | {os.path.basename(f)[:-3] for f in glob.glob('app/mundos/*.js')}):
-        v = TILO.get(k, k + '.js'); f = f'app/pizarra/voz/{v}'; de_ella = [c for c in (os.path.join(q, v) for q in sys.argv[2:]) if os.path.isfile(c)]
+        de_ella = [c for v in ([TILO[k]] if k in TILO else [k + '.js', f'voz-{k}.js']) for c in (os.path.join(q, v) for q in sys.argv[2:]) if os.path.isfile(c)]; v = os.path.basename(de_ella[0]) if de_ella else ''; f = f'app/pizarra/voz/{v}'
         if de_ella: VOZ[k] = v; nombres.append('voz-' + k); json.dump({f: open(de_ella[0], encoding='utf8').read()}, open(f'{sal}/paquetes/voz-{k}.json', 'w'), separators=(',', ':')); donde[f] = [len(nombres) - 1]
     t = json.load(open(f'{sal}/paquetes/pizarra.json')); t['app/pizarra/voz/voces.json'] = json.dumps(VOZ); json.dump(t, open(f'{sal}/paquetes/pizarra.json', 'w'), ensure_ascii=False, separators=(',', ':')); print('con voz:', ', '.join(VOZ))
 for f in glob.glob('app/pizarra/*.webp') + glob.glob('app/sala/**/*.webp', recursive=True) + glob.glob('app/sala/fuentes/*.woff2') + ['app/iconos/icono.svg']:
